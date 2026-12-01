@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تركيب زهرة نبات اللوف</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#fcf8fd;--card:#fff;--ink:#3a2347;--ink2:#7a6585;--line:#e8d8f0;--grid:#f3e8f8;--acc:#c46bd9;--accd:#8a3aa8;--stage:#e9f2fb;--sun:#ffc83d;--red:#e8584f;--ok:#1a9a55;--tint:#f6eafb;--h1:#f2d9fb;--h2:#ffe9c4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#170e1f;--card:#24152e;--ink:#f3e8f8;--ink2:#c3aad0;--line:#46295a;--grid:#1f1229;--acc:#d68ae8;--accd:#e0a3f0;--stage:#1b2a3e;--tint:#33193f;--h1:#33193f;--h2:#40301a;--ok:#5fd18d;--red:#ef6a5e}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.9;font-size:18px}
+.hero{background:linear-gradient(135deg,var(--h1),var(--h2));padding:8px 14px;border-bottom:4px solid var(--acc);display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.hero h1{font-size:1.35rem;margin:0;font-weight:800}
+.tg{display:inline-block;background:var(--sun);color:#3a2a00;font-weight:800;border-radius:8px;padding:0 12px;font-size:.9rem}
+.lesson{max-width:1040px;margin:0 auto;padding:14px 14px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.stagebox{position:sticky;top:10px}
+.stage{position:relative;aspect-ratio:1;border:3px solid var(--line);border-radius:22px;overflow:hidden;background:var(--stage)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+#ov{pointer-events:none}.stage svg{transition:opacity .26s ease}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px}
+.panel h2{font-size:1.45rem;font-weight:800;margin:4px 0 6px;line-height:1.5}.panel p{margin:6px 0}
+.def{background:var(--tint);border-radius:12px;padding:8px 14px;margin:10px 0;border-inline-start:5px solid var(--acc);font-size:.98rem}
+.demo{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}.demo:empty{display:none}
+button{font-family:inherit;font-size:1rem;font-weight:600;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer;margin:4px 3px}
+button:hover:not(:disabled){background:var(--tint)}button.on{background:var(--ink);color:var(--bg)}button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opt{display:block;width:100%;text-align:right;border-radius:12px;margin:5px 0}
+.good{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}.bad{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+.res{margin-top:6px;font-size:.98rem}.res.ok{color:var(--ok);font-weight:700}.res.no{color:var(--red);font-weight:700}.res.md{background:var(--tint);border-radius:10px;padding:6px 12px}
+.in{font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:0 10px;width:8.5em;background:var(--bg);color:var(--ink);margin:0 4px}
+textarea{width:100%;font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink);margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--accd)}
+.qq{border:2px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0}
+.steps{position:relative;padding-inline-start:32px}
+.steps::before{content:"";position:absolute;inset-inline-start:11px;top:30px;bottom:30px;width:4px;background:var(--line);border-radius:2px}
+.step{position:relative;min-height:74vh;display:flex;align-items:center;padding:14px 0}
+.step .node{position:absolute;inset-inline-start:-32px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--card);border:4px solid var(--line);transition:all .3s;z-index:1}
+.step.dn .node{border-color:var(--acc)}.step.on .node{background:var(--acc);border-color:var(--acc);transform:scale(1.25)}
+.step .panel{width:100%;opacity:.5;transition:opacity .4s,box-shadow .4s,border-color .4s}
+.step.on .panel{opacity:1;border-color:var(--acc);box-shadow:0 8px 0 -3px color-mix(in srgb,var(--acc) 45%,transparent)}
+.sn{display:flex;justify-content:space-between;gap:8px;margin-top:14px;border-top:2px dashed var(--line);padding-top:10px}
+.sn button{background:var(--acc);border-color:var(--acc);color:#2a0f35;font-weight:800;padding:4px 22px}.sn button.g{background:var(--card);color:var(--ink);border-color:var(--ink)}
+#prog{position:fixed;top:0;inset-inline:0;height:5px;z-index:40}#prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:0 3px 3px 0;transition:width .15s}
+.sum{max-width:760px;margin:0 auto 60px;padding:0 16px}
+.note{background:#fff7b8;color:#3a3200;border-radius:6px 6px 22px 6px;padding:18px 24px 22px;box-shadow:0 10px 0 -4px rgba(120,100,0,.18);transform:rotate(-1deg);border-top:14px solid #f3dc5b}
+.note h2{margin:0 0 6px;font-size:1.5rem}.note li{margin:4px 0}.note b{color:#7a2a96}
+@keyframes pl{50%{transform:scale(1.3);opacity:.4}}.pulse{animation:pl 1.4s infinite;transform-box:fill-box;transform-origin:center}
+.bub rect,.bub circle{fill:var(--card);stroke:var(--ink2);stroke-width:3}.bub text{fill:var(--ink);font-family:Cairo,sans-serif}.b1{font-size:25px;font-weight:800}.b2{font-size:21px}
+#ov .bub{transition:opacity .4s}
+@media(max-width:780px){.lesson{grid-template-columns:1fr;padding-top:6px}.stagebox{top:0;margin:0 -14px;padding:8px 14px 10px;z-index:20;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border-bottom:4px solid var(--acc);box-shadow:0 10px 16px -8px rgba(31,61,43,.35)}.stage{width:min(100%,42vh);margin:0 auto}.step{min-height:50vh}.steps{padding-inline-start:28px}.step .node{inset-inline-start:-28px;width:22px;height:22px;margin-top:-11px}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.flow{stroke-dasharray:8 9;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-34}}
+.br{animation:br 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes br{50%{transform:scale(1.14)}}
+button.on:hover:not(:disabled){background:var(--ink)}
+.hlg ellipse{animation:dsh 1.4s linear infinite}@keyframes dsh{to{stroke-dashoffset:-38}}
+.lbx{transition:opacity .35s}
+.swb{width:44px;height:44px;border-radius:50%;padding:0;border:3px solid var(--ink);margin:4px 5px}
+.cmp{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:.92rem}.cmp th,.cmp td{padding:4px 8px;border:2px solid var(--line);background:var(--card);text-align:center;line-height:1.6}.cmp th{background:var(--tint)}.cmp th.hd{background:var(--acc);color:#2a0f35;border-color:var(--acc);font-size:.88rem}.cmp tr.rw{cursor:pointer}.cmp tr.on td{border-color:var(--acc);background:var(--tint);font-weight:700}
+
+.lfx{max-width:760px;margin:-30px auto 60px;padding:16px;background:var(--card);border:2px solid var(--line);border-radius:18px;text-align:center}
+.lfx-q{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+.lfx-btns{display:flex;justify-content:center;gap:12px}
+.lfx-b{font-size:1.6rem;min-width:64px;min-height:54px;border-radius:14px;padding:4px 14px}
+.lfx-b.selected{background:var(--tint);border-color:var(--acc);opacity:1}
+.lfx-t{margin-top:8px;color:var(--ok);font-weight:800}
+</style></head><body>
+<div id="prog"><i></i></div>
+<header class="hero"><span class="tg">الفصل الخامس | الدرس الأول</span><h1>تركيب زهرة نبات اللوف</h1></header>
+<main class="lesson"><div class="stagebox"><div class="stage"><svg id="scene" viewBox="0 0 760 760" role="img" aria-label="زهرة نبات اللوف"></svg><svg id="ov" viewBox="0 0 760 760" aria-hidden="true"></svg></div></div><div class="steps" id="steps"></div></main>
+<section class="sum"><aside class="note"><h2>الملخص</h2><ul>
+<li>الزهرة هي الجزء المسئول عن إنتاج الثمار والبذور في النبات التي تنبت لتكوين نباتات جديدة.</li>
+<li>تحتوي نباتات <b>اللوف والقرع</b> على نوعين من الأزهار في النبات الواحد: <b>الزهرة المذكرة</b> و<b>الزهرة المؤنثة</b>.</li>
+<li><b>الزهرة المذكرة (٣ أجزاء):</b> <b>سبلات</b> (أوراق خضراء تحيط بالزهرة من الخارج)، <b>بتلات</b> (أوراق ملونة)، <b>أسدية</b> (توجد في مركز الزهرة وتنتج حبوب لقاح صفراء اللون).</li>
+<li><b>حبوب اللقاح:</b> مسحوق أصفر اللون تنتجه السداة في الزهرة المذكرة.</li>
+<li><b>الزهرة المؤنثة (٣ أجزاء):</b> <b>سبلات</b> (أوراق خضراء تحيط بالزهرة من الخارج)، <b>بتلات</b> (أوراق ملونة)، <b>كربلة</b> (توجد في مركز الزهرة وتنتهي بطرف منقسم).</li>
+<li>تتميز الكربلة بطرف منقسم <b>لاستقبال حبوب اللقاح</b>.</li>
+<li>يوجد <b>انتفاخ صغير</b> يشبه الثمرة أسفل البتلات عند قاعدة الزهرة المؤنثة، <b>يتحول إلى ثمرة لاحقًا</b>.</li>
+<li><b>المقارنة:</b> المذكرة: سبلة، بتلة، سداة – في المركز سداة – لا يوجد انتفاخ – وظيفتها تنتج حبوب اللقاح. المؤنثة: سبلة، بتلة، كربلة – في المركز كربلة ذات طرف منقسم – يوجد انتفاخ صغير (يشبه الثمرة) – وظيفتها تكون الثمار بعد تلقيحها. والجزءان المشتركان: سبلات – بتلات.</li></ul></aside></section>
+<section class="lfx" id="lfx" data-lesson="ch4-l1" hidden aria-label="تقييم الدرس">
+  <div class="lfx-q">الدرس عجبك؟</div>
+  <div class="lfx-btns">
+    <button type="button" class="lfx-b" data-v="up" aria-label="عجبني">👍</button>
+    <button type="button" class="lfx-b" data-v="down" aria-label="مش عجبني">👎</button>
+  </div>
+  <div class="lfx-t" hidden>شكرًا على رأيك! 💚</div>
+</section>
+<script>var $=function(s){return document.querySelector(s)};
+var CAM={full:{x:0,y:0,w:760},msep:{x:140,y:270,w:380},mpet:{x:110,y:70,w:540},mctr:{x:225,y:80,w:310},fov:{x:100,y:180,w:600},fctr:{x:225,y:70,w:310},ftip:{x:290,y:135,w:180}};
+function hx(c){return[parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]}
+function mix(a,b,t){a=hx(a);b=hx(b);return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
+function cl(x){return Math.max(0,Math.min(1,x))}
+function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.charAt(d)})}
+function FS(o){return Object.assign({sep:1,pet:1,ctr:1,foc:'',fr:0,pc:0,hc:0,hp:0,hs:0,ho:0,hk:0,sp:1},o||{})}
+function T0(){return{sc:'male',m:FS(),f:FS(),pm:FS(),pf:FS(),L:{},ins:1,pu:0,pup:0,tr:0,pr:0,pz:0,cy:0,mir:0}}
+var P=T0(),cam={x:0,y:0,w:760},CUR=null,cur=-1,raf=0,ready={},PCC={};
+var BX=380,BY=330,BS=1.3;
+/* ---------- flower drawing ---------- */
+/* ---------- flower drawing (loofah): origin = center of corolla, up = negative y ---------- */
+var SQ=.55;
+var PET='M8 -7 C28 -30 76 -64 126 -54 C156 -48 164 -22 152 0 C164 22 156 48 126 54 C76 64 28 30 8 7Z';
+var VEINS=['M12 0 L142 0','M14 -3 C52 -14 98 -28 134 -38','M14 3 C52 14 98 28 134 38','M18 -5 C48 -26 84 -44 112 -50','M18 5 C48 26 84 44 112 50'];
+var PC=[{a:'#f0a500',b:'#ffe25a',s:'#c88600',v:'#a96a00'},{a:'#e0508f',b:'#ffb8d4',s:'#b03470',v:'#8c2556'},{a:'#ff7a2e',b:'#ffc48a',s:'#d06a1c',v:'#a8510f'},{a:'#8a5be0',b:'#d6c0ff',s:'#6a3fc0',v:'#4f2d96'},{a:'#dfe3f5',b:'#ffffff',s:'#8e98c0',v:'#8e98c0'}];
+function DEFS(){return '<defs>'+
+ '<linearGradient id="sepG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc243"/><stop offset="1" stop-color="#2f8a2c"/></linearGradient>'+
+ '<linearGradient id="stG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3f8a26"/><stop offset=".45" stop-color="#9bd152"/><stop offset="1" stop-color="#3a7f24"/></linearGradient>'+
+ '<linearGradient id="ovG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a9628"/><stop offset=".38" stop-color="#b0de62"/><stop offset=".72" stop-color="#7cbf3c"/><stop offset="1" stop-color="#3d8624"/></linearGradient>'+
+ '<linearGradient id="colG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e08a00"/><stop offset=".5" stop-color="#ffc533"/><stop offset="1" stop-color="#d97f00"/></linearGradient>'+
+ '<radialGradient id="anG" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#ffd24a"/><stop offset="1" stop-color="#f08c00"/></radialGradient>'+
+ '<g id="grain"><circle r="20" fill="#f7d84a" stroke="#bf9a00" stroke-width="2.5"/><g fill="#e9bd1c" stroke="#bf9a00" stroke-width="1.6"><circle cx="20" cy="0" r="4"/><circle cx="16.2" cy="11.8" r="4"/><circle cx="6.2" cy="19" r="4"/><circle cx="-6.2" cy="19" r="4"/><circle cx="-16.2" cy="11.8" r="4"/><circle cx="-20" cy="0" r="4"/><circle cx="-16.2" cy="-11.8" r="4"/><circle cx="-6.2" cy="-19" r="4"/><circle cx="6.2" cy="-19" r="4"/><circle cx="16.2" cy="-11.8" r="4"/></g><g fill="#fff3a8" opacity=".9"><circle cx="-6" cy="-6" r="3"/><circle cx="6" cy="3" r="2.6"/><circle cx="-3" cy="8" r="2.2"/><circle cx="8" cy="-8" r="2"/></g></g>'+
+ '</defs>'}
+function pets(id,angs){return angs.map(function(a){return '<g transform="scale(1 '+SQ+') rotate('+a+')"><path class="pp" d="'+PET+'" fill="url(#'+id+'_g)" stroke="#c88600" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'+VEINS.map(function(v){return '<path class="pv" d="'+v+'" fill="none" stroke="#a96a00" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'}).join('')+'</g>'}).join('')}
+function sepals(kind){var A=[[-17,172,.95],[-9,136,.85],[0,92,.7],[9,44,.85],[17,8,.95]],y=kind=='m'?76:68;
+ return (kind=='m'?'<path d="M-23 58 C-23 78 -15 98 -8 116 L8 116 C15 98 23 78 23 58Z" fill="url(#sepG)" stroke="#2c6e22" stroke-width="2.5"/><path d="M-9 70 L-4 114 M0 70 L0 116 M9 70 L4 114" stroke="#2c6e22" stroke-opacity=".45" stroke-width="1.6" fill="none"/>':'')+
+ A.map(function(a,i){return '<g transform="translate('+a[0]+' '+y+') rotate('+a[1]+') scale('+a[2]+' 1)"><path d="M0 0 C12 -9 50 -12 92 0 C50 12 12 9 0 0Z" fill="url(#sepG)" stroke="#2c6e22" stroke-width="2.2" stroke-linejoin="round"/><path d="M6 0 L86 0" stroke="#2c6e22" stroke-opacity=".6" stroke-width="1.6" fill="none"/></g>'}).join('')}
+function stamens(){var s='<g transform="scale(1.3)"><ellipse cx="0" cy="3" rx="36" ry="17" fill="#d98400"/><ellipse cx="0" cy="1" rx="26" ry="11" fill="#b86c00" opacity=".55"/>'+
+ '<path d="M-10 4 C-11 -14 -10 -30 -8 -44 L8 -44 C10 -30 11 -14 10 4Z" fill="url(#colG)" stroke="#b86c00" stroke-width="2"/>';
+ [-64,-32,0,32,64].forEach(function(t,i){s+='<g transform="translate(0 -42) rotate('+t+')"><path d="M0 0 L0 -12" stroke="#d98400" stroke-width="5" stroke-linecap="round"/><ellipse cx="0" cy="-27" rx="8.5" ry="16" fill="url(#anG)" stroke="#b86c00" stroke-width="2"/><path d="M0 -40 L0 -14" stroke="#b86c00" stroke-opacity=".55" stroke-width="1.4"/><g fill="#fff3a8"><circle cx="-3" cy="-31" r="2.2"/><circle cx="3" cy="-24" r="2"/><circle cx="-2" cy="-19" r="1.8"/></g></g>'});
+ s+='<g fill="#ffe96b" stroke="#d9b400" stroke-width=".8"><circle cx="-22" cy="-52" r="3"/><circle cx="24" cy="-58" r="3"/><circle cx="-12" cy="-80" r="2.6"/><circle cx="16" cy="-78" r="2.6"/><circle cx="30" cy="-40" r="2.4"/><circle cx="-30" cy="-44" r="2.4"/></g></g>';return s}
+function carpel(id){var s='<g transform="scale(1.3)"><ellipse cx="0" cy="3" rx="30" ry="15" fill="#d98400" opacity=".9"/><ellipse cx="0" cy="1" rx="22" ry="9" fill="#b86c00" opacity=".5"/>'+
+ '<path d="M-8 4 C-9 -10 -8 -24 -6 -36 L6 -36 C8 -24 9 -10 8 4Z" fill="#8fc23f" stroke="#5f8f24" stroke-width="2"/>';
+ var arms=[[-28,-56,'M-3 -36 C-12 -42 -22 -46 -28 -56'],[0,-64,'M0 -36 L0 -62'],[28,-56,'M3 -36 C12 -42 22 -46 28 -56']];
+ var st=arms.map(function(a){return '<path d="'+a[2]+'" fill="none" stroke="#b6d84a" stroke-width="9" stroke-linecap="round"/><path d="'+a[2]+'" fill="none" stroke="#8fb534" stroke-width="2" stroke-linecap="round" opacity=".6"/>'});
+ arms.forEach(function(a,i){var x=a[0],y=a[1]-6;s+='<g id="'+id+'_a'+i+'">'+st[i]+'<g><circle cx="'+(x-6)+'" cy="'+y+'" r="9" fill="#f1e64a" stroke="#b3a82a" stroke-width="2"/><circle cx="'+(x+6)+'" cy="'+y+'" r="9" fill="#f1e64a" stroke="#b3a82a" stroke-width="2"/><path d="M'+x+' '+(y-9)+' L'+x+' '+(y+4)+'" stroke="#b3a82a" stroke-width="1.8"/><g fill="#d4c93a"><circle cx="'+(x-9)+'" cy="'+(y-3)+'" r="1.5"/><circle cx="'+(x-4)+'" cy="'+(y+3)+'" r="1.5"/><circle cx="'+(x+4)+'" cy="'+(y-2)+'" r="1.5"/><circle cx="'+(x+9)+'" cy="'+(y+3)+'" r="1.5"/></g></g></g>'});
+ return s+'</g>'}
+function FL(kind,id){
+ var m=kind=='m';
+ var g='<g id="'+id+'_T">'+
+ '<linearGradient id="'+id+'_g" x1="0" y1="0" x2="1" y2="0"><stop id="'+id+'_g0" offset="0" stop-color="#f0a500"/><stop id="'+id+'_g1" offset=".6" stop-color="#ffd21f"/><stop id="'+id+'_g2" offset="1" stop-color="#ffe97a"/></linearGradient>';
+ g+='<g id="'+id+'_st"><path d="'+(m?'M-6 112 L-5 440 L5 440 L6 112Z':'M-8 196 L-7 320 L7 320 L8 196Z')+'" fill="url(#stG)" stroke="#2f6e22" stroke-width="2"/></g>';
+ if(!m)g+='<g id="'+id+'_ov"><path d="M-28 62 C-40 96 -40 150 -20 184 C-14 192 -11 198 -10 206 L10 206 C11 198 14 192 20 184 C40 150 40 96 28 62Z" fill="url(#ovG)" stroke="#2f6e22" stroke-width="2.5"/><path d="M-9 72 C-15 112 -15 160 -6 198 M9 72 C15 112 15 160 6 198 M0 70 L0 200" fill="none" stroke="#2f6e22" stroke-opacity=".35" stroke-width="1.8"/><path d="M-18 90 C-22 120 -22 150 -14 176" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/></g>';
+ g+='<g id="'+id+'_sep">'+sepals(kind)+'</g>';
+ g+='<g id="'+id+'_pb">'+pets(id,[-90,-18,198])+'</g>';
+ g+='<g id="'+id+'_ctr">'+(m?stamens():carpel(id))+'</g>';
+ g+='<g id="'+id+'_pf">'+pets(id,[54,126])+'</g>';
+ var ring='fill="none" stroke="#ff9a1f" stroke-width="6" stroke-dasharray="11 8" stroke-linecap="round" style="opacity:0;transition:opacity .3s"';
+ g+='<g class="hlg"><ellipse id="'+id+'_hc" cx="0" cy="-52" rx="62" ry="72" '+ring+'/><ellipse id="'+id+'_hp" cx="0" cy="-4" rx="186" ry="104" '+ring+'/><ellipse id="'+id+'_hs" cx="0" cy="104" rx="112" ry="46" '+ring+'/>'+(m?'':'<ellipse id="'+id+'_hk" cx="0" cy="-86" rx="70" ry="44" '+ring+'/><ellipse id="'+id+'_ho" cx="0" cy="134" rx="50" ry="82" '+ring+'/>')+'</g>';
+ return g+'</g>'}
+/* ---------- scenes ---------- */
+function WR(id,x,y,s,inner){return '<g id="'+id+'_W" transform="translate('+x+' '+y+') scale('+s+')">'+inner+'</g>'}
+function LBL(k,t,bx,by,tx,ty,w){w=w||132;var cx=bx+w/2,cy=by+23,ex=tx>cx?bx+w:bx;return '<g id="lb_'+k+'" class="lbx" style="opacity:0"><line x1="'+ex+'" y1="'+cy+'" x2="'+tx+'" y2="'+ty+'" stroke="var(--accd)" stroke-width="3"/><circle cx="'+tx+'" cy="'+ty+'" r="6" fill="var(--accd)"/><rect x="'+bx+'" y="'+by+'" width="'+w+'" height="46" rx="12" fill="var(--card)" stroke="var(--accd)" stroke-width="3"/><text x="'+cx+'" y="'+(by+31)+'" text-anchor="middle" font-size="23" font-weight="800" font-family="Cairo" fill="var(--ink)">'+t+'</text></g>'}
+var LBS=['m_sep','m_pet','m_ctr','m_pol','f_pet','f_sep','f_ctr','f_ov'];
+function PUF(id,n){var s='<g id="'+id+'">';for(var i=0;i<n;i++)s+='<circle id="'+id+i+'" r="4.5" fill="#ffe96b" stroke="#d9b400" stroke-width="1.4" style="opacity:0"/>';return s+'</g>'}
+function puff(id,n,ox,oy,u){for(var i=0;i<n;i++){var a=(-150+((i*47)%13)*10)*Math.PI/180,sp=50+((i*29)%7)*14,e=$('#'+id+i);
+ e.setAttribute('cx',ox+Math.cos(a)*sp*u*1.6);e.setAttribute('cy',oy+Math.sin(a)*sp*u*1.6+150*u*u);e.style.opacity=u<=0?0:u<.15?u/.15:u>.75?(1-u)/.25:1}}
+function LEAF(x,y,rot,sc){var pts=[],veins='';for(var d=-144;d<=144;d+=4){var th=d*Math.PI/180,r=100*(.74+.26*Math.pow(Math.abs(Math.cos(2.5*th)),.8));pts.push((r*Math.sin(th)).toFixed(1)+' '+(-r*Math.cos(th)).toFixed(1))}
+ [-144,-72,0,72,144].forEach(function(d){var th=d*Math.PI/180;veins+='M0 0 L'+(96*Math.sin(th)).toFixed(1)+' '+(-96*Math.cos(th)).toFixed(1)+' '});
+ return '<g transform="translate('+x+' '+y+') rotate('+rot+') scale('+sc+')"><path d="M0 8 L'+pts.join(' L')+' Z" fill="url(#lfG)" stroke="#2f7a2a" stroke-width="3" stroke-linejoin="round"/><path d="'+veins+'" stroke="#2f7a2a" stroke-opacity=".5" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>'}
+var PG=[];(function(){var s=7;function r(){s=(s*16807)%2147483647;return s/2147483647}for(var i=0;i<500;i++)PG.push([(r()-.5)*460,(r()-.5)*460,.8+r()*.5])})();
+function PLANT(){
+ var pet=function(d){return '<path d="'+d+'" fill="none" stroke="#4f9a2b" stroke-width="7" stroke-linecap="round"/>'};
+ return '<g id="g_plant" opacity="0">'+LEAF(70,230,-8,1.2)+pet('M70 240 C80 400 90 560 100 668')+LEAF(390,190,6,1.1)+pet('M392 200 C380 330 350 480 332 610')+LEAF(690,150,10,1.05)+pet('M690 160 C720 280 740 400 748 520')+LEAF(440,500,-24,.8)+pet('M440 510 C430 550 410 570 395 590')+
+ '<path d="M330 610 C300 560 370 540 340 505 C322 478 358 470 352 494" fill="none" stroke="#5aa332" stroke-width="4" stroke-linecap="round"/>'+
+ WR('qf',210,414,.7,FL('f','qf'))+WR('qm',598,236,.7,FL('m','qm'))+
+ '<path d="M-30 690 C120 650 230 640 330 610 C450 575 520 560 800 500" fill="none" stroke="#3f8a26" stroke-width="16" stroke-linecap="round"/><path d="M-30 690 C120 650 230 640 330 610 C450 575 520 560 800 500" fill="none" stroke="#7fc243" stroke-width="6" stroke-linecap="round" opacity=".7"/>'+
+ '<circle data-h="f" cx="210" cy="404" r="105" fill="transparent" style="cursor:pointer"/><circle data-h="m" cx="598" cy="228" r="105" fill="transparent" style="cursor:pointer"/>'+
+ '<g id="pl_f" class="lbx" style="opacity:0"><rect x="120" y="640" width="180" height="44" rx="22" fill="var(--card)" stroke="var(--accd)" stroke-width="3"/><text x="210" y="671" text-anchor="middle" font-size="22" font-weight="800" font-family="Cairo" fill="var(--ink)">الزهرة المؤنثة</text></g>'+
+ '<g id="pl_m" class="lbx" style="opacity:0"><rect x="508" y="560" width="180" height="44" rx="22" fill="var(--card)" stroke="var(--accd)" stroke-width="3"/><text x="598" y="591" text-anchor="middle" font-size="22" font-weight="800" font-family="Cairo" fill="var(--ink)">الزهرة المذكرة</text></g></g>'}
+function CYC(){
+ var pill=function(x,y,t){return '<g><rect x="'+(x-70)+'" y="'+y+'" width="140" height="42" rx="21" fill="var(--card)" stroke="var(--accd)" stroke-width="3"/><text x="'+x+'" y="'+(y+29)+'" text-anchor="middle" font-size="22" font-weight="800" font-family="Cairo" fill="var(--ink)">'+t+'</text></g>'};
+ var arr=function(id,d){return '<g id="'+id+'" style="opacity:0"><path d="'+d+'" fill="none" stroke="var(--accd)" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14"/></g>'};
+ var seeds='';[[-30,-20,20],[10,-34,-30],[34,6,50],[-12,24,-60],[-38,22,10],[22,32,80]].forEach(function(s){seeds+='<ellipse cx="'+s[0]+'" cy="'+s[1]+'" rx="8" ry="13" transform="rotate('+s[2]+' '+s[0]+' '+s[1]+')" fill="#2a2020" stroke="#000" stroke-width="1.5"/>'});
+ return '<g id="g_cycle" opacity="0">'+
+ '<g id="cy0" style="opacity:0">'+WR('cf',200,205,.5,FL('f','cf'))+pill(200,372,'زهرة')+'</g>'+
+ arr('ca1','M290 240 C350 200 420 200 470 232')+
+ '<g id="cy1" style="opacity:0"><g transform="translate(570 250) rotate(-16)"><path d="M-110 -34 C-60 -44 60 -44 104 -30 C124 -24 126 26 104 30 C60 44 -60 44 -110 34 C-126 30 -126 -30 -110 -34Z" fill="url(#ovG)" stroke="#2f6e22" stroke-width="3"/><path d="M-108 -16 C-40 -24 60 -24 108 -12 M-112 0 C-40 -6 60 -6 114 0 M-108 16 C-40 22 60 22 108 12" fill="none" stroke="#2f6e22" stroke-opacity=".4" stroke-width="2.5"/><path d="M-110 -2 L-138 -10" stroke="#6b8f2a" stroke-width="9" stroke-linecap="round"/><path d="M-100 -22 C-70 -32 20 -34 70 -26" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="6" stroke-linecap="round"/></g>'+pill(570,330,'ثمرة')+'</g>'+
+ arr('ca2','M600 395 C640 440 640 480 600 520')+
+ '<g id="cy2" style="opacity:0"><g transform="translate(560 590)"><circle r="78" fill="#6aa83a" stroke="#2f6e22" stroke-width="3"/><circle r="66" fill="#f3efc6"/><path d="M0 0 L0 -66 M0 0 L57 33 M0 0 L-57 33" stroke="#cfc88a" stroke-width="4"/><g transform="translate(0 4)">'+seeds+'</g></g><g transform="translate(690 640)"><ellipse rx="8" ry="13" transform="rotate(30)" fill="#2a2020"/><ellipse cx="22" cy="-10" rx="8" ry="13" transform="rotate(-20 22 -10)" fill="#2a2020"/></g>'+pill(560,676,'بذور')+'</g>'+
+ arr('ca3','M470 600 C410 640 340 640 290 600')+
+ '<g id="cy3" style="opacity:0"><ellipse cx="200" cy="640" rx="116" ry="30" fill="#9a6a45"/><ellipse cx="200" cy="632" rx="116" ry="26" fill="#b98558"/><path d="M200 640 C196 600 206 560 200 520" fill="none" stroke="#6fb53a" stroke-width="10" stroke-linecap="round"/><path d="M200 524 C170 518 150 490 164 470 C190 474 202 500 200 524Z" fill="#6fb53a" stroke="#3f7a1a" stroke-width="3"/><path d="M202 530 C232 520 250 494 238 474 C212 478 200 504 202 530Z" fill="#94cc4a" stroke="#3f7a1a" stroke-width="3"/><path d="M200 640 C190 660 180 676 182 690 M200 640 C214 662 226 672 232 686" stroke="#efe3b0" stroke-width="4" fill="none" stroke-linecap="round"/>'+pill(200,700,'نبات جديد')+'</g></g>'}
+function MALE(){
+ var ig='';[[615,125,1.15],[665,118,1.25],[640,162,1.3],[598,168,1],[684,166,1],[628,198,1.1],[664,200,1],[604,98,.9],[676,92,.9],[640,114,1]].forEach(function(g){ig+='<use href="#grain" transform="translate('+g[0]+' '+g[1]+') scale('+g[2]+')"/>'});
+ return '<g id="g_male" opacity="0">'+WR('m',BX,BY,BS,FL('m','m'))+
+ '<g id="m_ins"><clipPath id="insC"><circle cx="640" cy="150" r="84"/></clipPath><line x1="590" y1="176" x2="406" y2="214" stroke="var(--ink2)" stroke-width="3" stroke-dasharray="7 7"/><circle cx="640" cy="150" r="84" fill="#fff6c9"/><g clip-path="url(#insC)">'+ig+'</g><circle cx="640" cy="150" r="84" fill="none" stroke="var(--accd)" stroke-width="7"/></g>'+
+ PUF('mp',14)+LBL('m_ctr','سداة',14,150,328,216)+LBL('m_pet','بتلة',14,262,224,314)+LBL('m_sep','سبلة',14,420,302,489)+LBL('m_pol','حبوب لقاح',600,262,634,236,146)+'</g>'}
+function FEM(){
+ return '<g id="g_female" opacity="0">'+WR('f',BX,BY,BS,FL('f','f'))+
+ '<g id="fr_g"></g>'+LBL('f_ctr','كربلة',614,150,427,225)+LBL('f_pet','بتلة',14,262,224,314)+LBL('f_sep','سبلة',14,420,302,487)+LBL('f_ov','انتفاخ صغير',596,430,416,499,150)+'<g id="rn">'+(function(){var s='';for(var i=0;i<8;i++)s+='<use id="rn'+i+'" href="#grain" transform="scale(.5)" style="opacity:0"/>';return s})()+'</g></g>'}
+function PAIR(){
+ return '<g id="g_pair" opacity="0">'+WR('pf',190,340,.72,FL('f','pf'))+WR('pm',570,340,.72,FL('m','pm'))+PUF('pp',14)+'<g id="tv">'+(function(){var s='';for(var i=0;i<10;i++)s+='<use id="tv'+i+'" href="#grain" transform="scale(.4)" style="opacity:0"/>';return s})()+'</g></g>'}
+function POL(){
+ var g='';PG.forEach(function(p,i){g+='<use id="pg'+i+'" href="#grain"/>'});
+ return '<g id="g_pol" opacity="0"><clipPath id="polC"><circle cx="380" cy="350" r="290"/></clipPath><circle cx="380" cy="350" r="290" fill="#fff7d6"/><g clip-path="url(#polC)">'+g+'</g><path d="M585 555 L690 660" stroke="#6b4a7a" stroke-width="30" stroke-linecap="round"/><circle cx="380" cy="350" r="290" fill="none" stroke="#8a3aa8" stroke-width="22"/></g>'}
+function SCN(){
+ return '<rect x="-600" y="-600" width="2000" height="2000" fill="var(--stage)"/>'+DEFS()+
+ '<defs><linearGradient id="lfG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3f8f2f"/><stop offset="1" stop-color="#86cc48"/></linearGradient></defs>'+
+ PLANT()+CYC()+MALE()+FEM()+PAIR()+POL()+'<g id="tgt"></g>'}
+/* ---------- render ---------- */
+function rFl(id,s,fem,gy){
+ var E=function(x){return $('#'+id+'_'+x)},df=function(p){return s.foc&&s.foc!=p?.22:1},pt=1-cl((s.fr-.2)/.4);
+ E('sep').style.opacity=s.sep*df('sep');E('pb').style.opacity=E('pf').style.opacity=s.pet*df('pet')*pt;E('ctr').style.opacity=s.ctr*df('ctr')*pt;
+ if(fem){var gk=1+gy*s.fr,w=1+.35*s.fr;E('ov').setAttribute('transform','translate(0 62) scale('+w+' '+gk+') translate(0 -62)');E('ov').style.opacity=df('ov');E('st').setAttribute('transform','translate(0 '+(144*gy*s.fr)+')');E('st').style.opacity=df('ov')}
+ else E('st').style.opacity=df('x');
+ ['hc','hp','hs','ho','hk'].forEach(function(k){var e=E(k);if(e)e.style.opacity=s[k]});if(fem){E('a0').setAttribute('transform','rotate('+(52*(1-s.sp))+' -3 -36)');E('a2').setAttribute('transform','rotate('+(-52*(1-s.sp))+' 3 -36)')}
+ if(PCC[id]!==s.pc){PCC[id]=s.pc;var c=PC[s.pc];E('g0').setAttribute('stop-color',c.a);E('g1').setAttribute('stop-color',mix(c.a,c.b,.5));E('g2').setAttribute('stop-color',c.b);
+  document.querySelectorAll('#'+id+'_T .pp').forEach(function(e){e.setAttribute('stroke',c.s)});document.querySelectorAll('#'+id+'_T .pv').forEach(function(e){e.setAttribute('stroke',c.v)})}}
+function render(){
+ ['plant','cycle','male','female','pair','pol'].forEach(function(k){var g=$('#g_'+k);g.style.opacity=P.sc==k?1:0;g.style.pointerEvents=P.sc==k?'auto':'none'});
+ rFl('m',P.m,0);rFl('f',P.f,1,.9);rFl('pm',P.pm,0);rFl('pf',P.pf,1,1.7);
+ $('#m_W').setAttribute('transform','translate('+BX+' '+BY+') scale('+(P.mir?-BS:BS)+' '+BS+')');$('#f_W').setAttribute('transform','translate('+BX+' '+BY+') scale('+(P.mir?-BS:BS)+' '+BS+')');
+ LBS.forEach(function(k){$('#lb_'+k).style.opacity=P.L[k]?1:0});
+ ['f','m'].forEach(function(k){$('#pl_'+k).style.opacity=P.L['q'+k]?1:0});
+ $('#m_ins').style.opacity=P.ins;
+ puff('mp',14,BX,205,P.pu);puff('pp',14,570,272,P.pup);
+ for(var i=0;i<10;i++){var u=cl(P.tr*1.6-i*.06),e=$('#tv'+i),a=1-u,tx=190+((i%5)-2)*9,ty=276-(i%3)*8,x=a*a*570+2*a*u*380+u*u*tx,y=a*a*272+2*a*u*40+u*u*ty;e.setAttribute('transform','translate('+x+' '+y+') scale(.4)');e.style.opacity=P.tr>0&&u>0?1-cl(P.pf.fr*4):0}
+ var RT=[[325,217],[340,224],[372,203],[388,206],[420,218],[436,224],[380,194],[352,232]];
+ for(var j=0;j<8;j++){var v=cl((P.pr*1.7-j*.09)/.7),r=$('#rn'+j),sx=RT[j][0]+((j*37)%9-4)*14,x2=sx+(RT[j][0]-sx)*v,y2=20+(RT[j][1]-20)*v*v;r.setAttribute('transform','translate('+x2+' '+y2+') scale(.5)');r.style.opacity=P.pr>0&&v>0?1:0}
+ var z=1+P.pz*6.5;PG.forEach(function(p,k){$('#pg'+k).setAttribute('transform','translate('+(380+z*p[0])+' '+(350+z*p[1])+') scale('+(.22*z*p[2])+')')});
+ for(var q=0;q<4;q++){var cv=cl(P.cy-q);$('#cy'+q).style.opacity=cv;if(q)$('#ca'+q).style.opacity=cv}}
+function tw(obj,to,ms,cb){var f={},t0=null,k;for(k in to)f[k]=obj[k];function s(t){if(!t0)t0=t;var u=Math.min(1,(t-t0)/ms);for(var k in to)obj[k]=f[k]+(to[k]-f[k])*u;render();if(u<1)requestAnimationFrame(s);else if(cb)cb()}requestAnimationFrame(s)}
+/* ---------- camera + bubbles ---------- */
+function setCam(c,ms,cb){var f={x:cam.x,y:cam.y,w:cam.w},t0=null;cancelAnimationFrame(raf);hideBub();
+ function s(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam={x:f.x+(c.x-f.x)*e,y:f.y+(c.y-f.y)*e,w:f.w+(c.w-f.w)*e};$('#scene').setAttribute('viewBox',cam.x+' '+cam.y+' '+cam.w+' '+cam.w);if(k<1)raf=requestAnimationFrame(s);else if(cb)cb()}raf=requestAnimationFrame(s)}
+function hideBub(){document.querySelectorAll('#ov g.bub').forEach(function(b){b.style.opacity=0})}
+function bub(t1,t2,pos,tx,ty,w,slot){
+ slot=slot||0;w=w||320;var h=t2?88:60,Q={tl:[14,14],tr:[746-w,14],bl:[14,746-h],br:[746-w,746-h]}[pos]||[14,14];
+ var sx=(tx-cam.x)/cam.w*760,sy=(ty-cam.y)/cam.w*760,top=Q[1]+h/2<sy,ax=Q[0]+w/2,ay=top?Q[1]+h:Q[1],d='';
+ [[.4,9],[.72,6]].forEach(function(q){d+='<circle cx="'+(ax+(sx-ax)*q[0])+'" cy="'+(ay+(sy-ay)*q[0])+'" r="'+q[1]+'"/>'});
+ var old=$('#bs'+slot);if(old)old.remove();
+ $('#ov').insertAdjacentHTML('beforeend','<g id="bs'+slot+'" class="bub"><rect x="'+Q[0]+'" y="'+Q[1]+'" width="'+w+'" height="'+h+'" rx="34"/>'+d+'<text class="b1" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+38)+'" text-anchor="middle">'+t1+'</text>'+(t2?'<text class="b2" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+68)+'" text-anchor="middle">'+t2+'</text>':'')+'</g>');
+ var b=$('#bs'+slot);b.style.opacity=0;requestAnimationFrame(function(){b.style.opacity=1})}
+/* ---------- helpers ---------- */
+function nm(s){return s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim().replace(/^ال/,'')}
+function say(box,ok,t){var r=box.querySelector('.res');r.className='res '+(ok?'ok':'no');r.textContent=t}
+function mc(box,ans,okT,noT){box.querySelectorAll('.opt').forEach(function(b,i){b.onclick=function(){box.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=i==ans;b.classList.add(ok?'good':'bad');say(box,ok,ok?okT:noT)}})}
+function reveal(box){box.querySelectorAll('[data-rv]').forEach(function(b){b.onclick=function(){var r=b.nextElementSibling;r.className='res md';r.textContent='الإجابة النموذجية: '+b.dataset.rv}})}
+function pour(cx,cb){P.pdx=cx;P.pd=0;tw(P,{pd:1},500,function(){P.pd=0;tw(P,{pd:1},500,function(){P.pd=0;render();if(cb)cb()})})}
+var HD='<div class="def"><b>التعريف:</b> ';
+function mq(box,ans,okT,noT){box.querySelectorAll('.opt').forEach(function(b,i){b.onclick=function(){box.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=i==ans;b.classList.add(ok?'good':'bad');say(box,ok,ok?okT:(Array.isArray(noT)?noT[i]:noT))}})}
+function grade(b,sid,n,always){var done={};b.querySelectorAll('.qq').forEach(function(w,i){w.querySelectorAll('button').forEach(function(x){x.onclick=function(){var ok=x.dataset.v==w.dataset.a,r=w.querySelector('.res');r.className='res '+(ok?'ok':'no');r.textContent=(ok?'صح! ':'مش كده.')+(ok||always?w.dataset.e:' جرّب تاني.');if(ok)done[i]=1;else delete done[i];$(sid).textContent='إجاباتك الصح: '+ar(Object.keys(done).length)+' من '+ar(n)}})})}
+function on(id){var e=$(id);if(e)e.disabled=false}
+function tx(id,t){var e=$(id);if(e)e.textContent=t}
+function mcq(q,opts,id){return '<div class="qq" id="'+id+'"><b>'+q+'</b>'+opts.map(function(o){return '<button class="opt">'+o+'</button>'}).join('')+'<div class="res"></div></div>'}
+function partsDemo(key,cn,cm){return{h:'<button class="pt" data-p="sep">شيل السبلات</button><button class="pt" data-p="pet">شيل البتلات</button><button class="pt" data-p="ctr">شيل '+cn+'</button><button id="prs">رجّع الكل</button><div class="res md" id="ptm">دوس على أي زرار وشوف إيه اللي بيتشال من الزهرة.</div>',b:function(b){
+ var M={sep:'السبلات: أوراق خضراء بتحيط بالزهرة من الخارج.',pet:'البتلات: أوراق ملونة. ولاحظ إن من غيرها الجزء اللي في النص بيبان بوضوح.',ctr:cm};
+ b.querySelectorAll('.pt').forEach(function(x){x.onclick=function(){var p=x.dataset.p,off=x.classList.toggle('on'),o={};o[p]=off?0:1;tw(P[key],o,450);$('#ptm').textContent=off?M[p]:'رجّعنا الجزء ده مكانه.'}});
+ $('#prs').onclick=function(){b.querySelectorAll('.pt').forEach(function(x){x.classList.remove('on')});tw(P[key],{sep:1,pet:1,ctr:1},450);$('#ptm').textContent='رجّعنا كل الأجزاء.'}}}}
+function labelGame(T){
+ var g=$('#tgt'),ch=$('#chips'),lr=$('#lr'),sel=null,cnt=0,done={},n=T.length;
+ window.__tg=function(){g.innerHTML=T.map(function(t,i){return '<circle data-t="'+i+'" cx="'+t[1]+'" cy="'+t[2]+'" r="26" fill="#ffc83d" fill-opacity=".5" stroke="#ffc83d" stroke-width="4" stroke-dasharray="6 5" style="cursor:pointer"/><text x="'+t[1]+'" y="'+(t[2]+8)+'" text-anchor="middle" font-size="24" font-weight="800" font-family="Cairo" fill="#3a2a00" style="pointer-events:none">'+ar(i+1)+'</text>'}).join('')};
+ T.map(function(_,i){return i}).sort(function(){return Math.random()-.5}).forEach(function(k){ch.insertAdjacentHTML('beforeend','<button class="cp" data-n="'+k+'">'+T[k][0]+'</button>')});
+ function put(k,t){if(done[t])return;if(k!=t){lr.className='res no';lr.textContent='مش المكان ده. جرّب تاني.';return}done[t]=1;cnt++;var c=g.querySelector('[data-t="'+t+'"]');c.setAttribute('fill','#1a9a55');c.setAttribute('stroke','#1a9a55');c.removeAttribute('stroke-dasharray');
+  g.insertAdjacentHTML('beforeend','<text x="'+T[t][1]+'" y="'+(T[t][2]-38)+'" text-anchor="middle" font-size="26" font-weight="800" font-family="Cairo" fill="#3a2347" style="paint-order:stroke;stroke:#fff;stroke-width:6px">'+T[t][0]+'</text>');ch.querySelector('[data-n="'+k+'"]').style.visibility='hidden';lr.className='res ok';lr.textContent=cnt==n?'برافو! سمّيت كل الأجزاء.':'صح! كمّل.'}
+ ch.querySelectorAll('.cp').forEach(function(c){c.addEventListener('pointerdown',function(e){var k=+c.dataset.n,mv=false,cc=c.cloneNode(true);cc.style.cssText='position:fixed;pointer-events:none;z-index:99;margin:0;left:'+(e.clientX-40)+'px;top:'+(e.clientY-20)+'px';document.body.appendChild(cc);
+  function m(ev){mv=true;cc.style.left=(ev.clientX-40)+'px';cc.style.top=(ev.clientY-20)+'px'}
+  function up(ev){document.removeEventListener('pointermove',m);document.removeEventListener('pointerup',up);cc.remove();if(mv){var t=document.elementFromPoint(ev.clientX,ev.clientY);t=t&&t.closest&&t.closest('[data-t]');if(t)put(k,+t.dataset.t)}else{sel=sel===k?null:k;ch.querySelectorAll('.cp').forEach(function(x){x.classList.toggle('on',+x.dataset.n===sel)})}}
+  document.addEventListener('pointermove',m);document.addEventListener('pointerup',up)})});
+ g.onclick=function(e){var t=e.target.closest('[data-t]');if(t&&sel!==null){put(sel,+t.dataset.t);sel=null;ch.querySelectorAll('.cp').forEach(function(x){x.classList.remove('on')})}}}
+var LGH='<div id="chips" style="text-align:center"></div><div class="res" id="lr"></div>';
+var CB='<button data-v="m">مذكرة</button><button data-v="f">مؤنثة</button><button data-v="b">الاتنين</button><div class="res"></div></div>';
+var TBL=[['التركيب','سبلة، بتلة، سداة','سبلة، بتلة، كربلة'],['العضو الموجود في المركز','سداة','كربلة ذات طرف منقسم'],['الانتفاخ أسفل البتلات','لا يوجد انتفاخ','يوجد انتفاخ صغير (يشبه الثمرة)'],['الأجزاء المشتركة','سبلات – بتلات','سبلات – بتلات'],['الوظيفة','تنتج حبوب اللقاح','تكون الثمار بعد تلقيحها']];
+var HL=[{pm:{hs:1,hp:1,hc:1},pf:{hs:1,hp:1,hc:1}},{pm:{hc:1},pf:{hc:1}},{pf:{ho:1}},{pm:{hs:1,hp:1},pf:{hs:1,hp:1}},{}];
+/* ---------- steps ---------- */
+var STEPS=[
+{t:'لغز',h:'الأزهار مش كلها زي بعض',p:'ليست كل الأزهار متشابهة: ممكن تختلف عن بعضها في اللون والشكل والوظيفة. بص كويس على الزهرتين في الرسمة، وقولّي إيه الاختلافات بينهم.',d:'<div class="def"><b>فكّر:</b> ليست كل الأزهار متشابهة؛ فقد تختلف عن بعضها في اللون والشكل والوظيفة. اذكر الاختلافات بين الزهرتين في الشكل المقابل.</div>',cam:'full',st:{sc:'pair'},bub:['زهرتين شكلهم مختلف','','tl',380,300,380],
+ demo:{h:'<b>اختار الاختلافات اللي لاقيتها بين الزهرتين:</b><button class="df" data-ok="1">الجزء اللي في وسط الزهرة</button><button class="df" data-ok="1">وجود انتفاخ صغير أسفل البتلات</button><button class="df" data-ok="0">لون البتلات</button><button class="df" data-ok="0">وجود السبلات (الأوراق الخضراء)</button><br><button id="dck">تأكد</button><div class="res md" id="dmm">اختار كل الاختلافات اللي شفتها وبعدين دوس تأكد.</div>',b:function(b){
+  b.querySelectorAll('.df').forEach(function(x){x.onclick=function(){x.classList.toggle('on')}});
+  $('#dck').onclick=function(){var ok=1;b.querySelectorAll('.df').forEach(function(x){if((x.dataset.ok=='1')!=x.classList.contains('on'))ok=0});
+   if(ok){P.pm.hc=1;P.pf.hc=1;P.pf.ho=1;render();$('#dmm').textContent='برافو! الزهرتين مختلفتين في الجزء اللي في الوسط (جزء في كل زهرة غير التاني)، وفي وجود انتفاخ صغير أسفل البتلات في زهرة واحدة بس. البتلات والسبلات زي بعض. هنعرف كل ده بالتفصيل.'}
+   else $('#dmm').textContent='فيه اختيار ناقص أو مش مظبوط. بص تاني على الزهرتين: قارن الوسط وقارن أسفل البتلات، واللون والسبلات.'}}}},
+{t:'الزهرة',h:'الزهرة: مصنع الثمار والبذور',p:'الزهرة هي الجزء اللي بيطلّع الثمار والبذور في النبات، والبذور دي بتنبت وتكوّن نباتات جديدة. دوس على الأزرار بالترتيب وتابع الرحلة من الزهرة لحد النبات الجديد.',d:'<div class="def"><b>الزهرة:</b> تعد الزهرة هي الجزء المسئول عن إنتاج الثمار والبذور في النبات التي تنبت لتكوين نباتات جديدة.</div>',cam:'full',st:{sc:'cycle'},
+ demo:{h:'<button class="cs" data-k="1">١ الزهرة</button><button class="cs" data-k="2" disabled>٢ الثمرة</button><button class="cs" data-k="3" disabled>٣ البذور</button><button class="cs" data-k="4" disabled>٤ نبات جديد</button><div class="res md" id="cm">ابدأ بالزهرة.</div>'+mcq('الجزء المسئول عن إنتاج الثمار والبذور في النبات هو:',['الزهرة','الجذر','الساق'],'mq1'),b:function(b){
+  var M=['','دي الزهرة: هي المسئولة عن إنتاج الثمار والبذور.','الزهرة بتكوّن الثمرة (دي ثمرة اللوف).','وجوّه الثمرة بذور.','والبذور دي بتنبت وتكوّن نبات جديد، وبكده الدورة بتكمل.'];
+  b.querySelectorAll('.cs').forEach(function(x){x.onclick=function(){var k=+x.dataset.k;x.disabled=true;tw(P,{cy:k},900);$('#cm').textContent=M[k];var nx=b.querySelector('.cs[data-k="'+(k+1)+'"]');if(nx)nx.disabled=false}});
+  mq(b.querySelector('#mq1'),0,'صح! الزهرة هي المسئولة عن الثمار والبذور.','لأ، الجزء ده مش هو اللي بيطلّع الثمار والبذور. الإجابة هي الزهرة.')}}},
+{t:'أنواع الأزهار',h:'نوعين من الأزهار على نفس النبات',p:'نبات اللوف (وكمان القرع) بيحمل نوعين من الأزهار على النبات الواحد: زهرة مذكرة وزهرة مؤنثة. دوس على كل زهرة في الرسمة وشوف نوعها.',d:'<div class="def"><b>أنواع الأزهار في نبات اللوف:</b> تحتوي نباتات اللوف والقرع على نوعين من الأزهار في النبات الواحد هما: ١- الزهرة المذكرة. ٢- الزهرة المؤنثة.</div>',cam:'full',st:{sc:'plant'},bub:['نبات لوف','دوس على الزهرتين','tl',380,380,340],
+ onHot:function(k){P.L['q'+k]=1;render();if(k=='f')bub('زهرة مؤنثة','لاحظ الانتفاخ الصغير تحتها','tl',210,430,340,0);else bub('زهرة مذكرة','النوع التاني من الأزهار','tr',598,262,340,1);$('#hm').textContent=P.L.qf&&P.L.qm?'كده شفت النوعين على نفس النبات: مذكرة ومؤنثة.':'كمّل: دوس على الزهرة التانية.'},
+ demo:{h:'<div class="res md" id="hm">دوس على الزهرتين في الرسمة.</div>'+mcq('على نبات اللوف الواحد بنلاقي ... من الأزهار.',['نوع واحد','نوعين','تلاتة أنواع'],'mq2'),b:function(b){mq(b.querySelector('#mq2'),1,'صح! نوعين: مذكرة ومؤنثة.','لأ، كتير مننا بيفتكر كده. بص تاني على الرسمة: فيه زهرة مذكرة وزهرة مؤنثة.')}}},
+{t:'الزهرة المذكرة',h:'الزهرة المذكرة: بتتكوّن من إيه؟',p:'الزهرة المذكرة فيها ٣ أجزاء رئيسية: سبلات وبتلات وأسدية. جرّب تشيل كل جزء وشوف إيه اللي بيفضل، وكده تعرف مكان كل واحد.',d:'<div class="def"><b>(١) الزهرة المذكرة — التركيب:</b> تحتوي الزهرة المذكرة على ثلاثة أجزاء رئيسية هي: ١ سبلات ٢ بتلات ٣ أسدية.</div>',cam:'full',st:{sc:'male',ins:0,L:{m_sep:1,m_pet:1,m_ctr:1}},
+ demo:partsDemo('m','الأسدية','الأسدية: بتوجد في مركز الزهرة، وبتنتج حبوب اللقاح.')},
+{t:'الزهرة المذكرة',h:'١) السبلات',p:'السبلات هي الأوراق الخضرا اللي بتلفّ حوالين الزهرة من برّه. شوف مكانها في الرسمة.',d:'<div class="def"><b>١ سبلات:</b> عبارة عن أوراق خضراء تحيط بالزهرة من الخارج.</div>',cam:'msep',st:{sc:'male',ins:0,m:FS({foc:'sep'})},bub:['السبلات','أوراق خضراء بتحيط بالزهرة','tr',330,440,340],
+ demo:{h:mcq('السبلات: أوراق ... تحيط بالزهرة من الخارج.',['خضراء','ملونة','صفراء'],'mq3'),b:function(b){mq(b.querySelector('#mq3'),0,'صح! السبلات أوراق خضراء بتحيط بالزهرة من الخارج.','لأ، السبلات لونها أخضر. الأوراق الملونة هي البتلات.')}}},
+{t:'الزهرة المذكرة',h:'٢) البتلات',p:'البتلات هي الأوراق الملونة اللي بتشوفها أول ما تبص على الزهرة. والأزهار بتختلف في الألوان، جرّب تغيّر لون البتلات.',d:'<div class="def"><b>٢ بتلات:</b> عبارة عن أوراق ملونة.</div>',cam:'mpet',st:{sc:'male',ins:0,m:FS({foc:'pet'})},bub:['البتلات','أوراق ملونة','tl',380,320,300],
+ demo:{h:'<div id="swr" style="text-align:center"></div><div class="res md" id="swm">اختار لون وشوف البتلات.</div>'+mcq('البتلات عبارة عن أوراق ...',['ملونة','خضراء'],'mq4'),b:function(b){
+  var N=['أصفر (لون زهرة اللوف)','وردي','برتقالي','بنفسجي','أبيض'];
+  $('#swr').innerHTML=PC.map(function(c,i){return '<button class="swb" data-i="'+i+'" title="'+N[i]+'" aria-label="'+N[i]+'" style="background:'+c.a+'"></button>'}).join('');
+  b.querySelectorAll('.swb').forEach(function(x){x.onclick=function(){var i=+x.dataset.i;P.m.pc=i;render();$('#swm').textContent=i==0?'ده لون بتلات زهرة اللوف: أصفر.':'البتلات بقت '+N[i]+'. البتلات أوراق ملونة، والأزهار بتختلف في اللون، لكن بتلات زهرة اللوف صفراء.'}});
+  mq(b.querySelector('#mq4'),0,'صح! البتلات أوراق ملونة.','لأ، الأوراق الخضراء هي السبلات. البتلات ملونة.')}}},
+{t:'الزهرة المذكرة',h:'٣) الأسدية',p:'الأسدية في نص الزهرة بالظبط، والواحدة منها اسمها سداة. السداة هي اللي بتنتج حبوب اللقاح الصفرا. دوس على الزرار وشوف.',d:'<div class="def"><b>٣ أسدية:</b> توجد في مركز الزهرة وتنتج حبوب لقاح صفراء اللون.</div>',cam:'mctr',st:{sc:'male',ins:0,m:FS({foc:'ctr'})},bub:['الأسدية','في مركز الزهرة','tl',380,200,300],
+ demo:{h:'<button id="pb">خلّي السداة تنتج حبوب اللقاح</button><div class="res md" id="pm2">دوس عشان تشوف حبوب اللقاح الصفرا.</div>'+mcq('توجد الأسدية في ... الزهرة.',['مركز','أسفل','خارج'],'mq5'),b:function(b){
+  $('#pb').onclick=function(){this.disabled=true;P.pu=0;tw(P,{pu:1},2200,function(){on('#pb');tx('#pm2','السداة بتنتج حبوب لقاح صفراء اللون. ودوس تاني لو عايز تشوفها تاني.')});$('#pm2').textContent='بتنتج حبوب اللقاح...'};
+  mq(b.querySelector('#mq5'),0,'صح! الأسدية في مركز الزهرة.','لأ، الأسدية في نص الزهرة بالظبط.')}}},
+{t:'الزهرة المذكرة',h:'حبوب اللقاح',p:'اللي بتنتجه السداة اسمه حبوب اللقاح. بالعين بتبان زي مسحوق أصفر، لكن لما نكبّرها بالعدسة بنشوف كل حبة لوحدها. حرّك السلايدر وكبّر.',d:'<div class="def"><b>حبوب اللقاح:</b> مسحوق أصفر اللون تنتجه السداة في الزهرة المذكرة.</div>',cam:'full',st:{sc:'pol'},bub:['مسحوق أصفر','ده شكله بالعين','tl',380,350,320],
+ demo:{h:'<b>كبّر بالعدسة:</b><input type="range" id="zs" min="0" max="100" value="0" aria-label="التكبير"><div class="res md" id="zm">حرّك السلايدر عشان تكبّر.</div>'+mcq('حبوب اللقاح مسحوق لونه ...',['أصفر','أخضر','أبيض'],'mq6'),b:function(b){
+  var last=-1;$('#zs').oninput=function(){var v=this.value/100;P.pz=v;render();var k=v<.25?0:v<.7?1:2;if(k!=last){last=k;$('#zm').textContent=['بالعين بتبان مسحوق أصفر.','بنقرّب: المسحوق طلع حبات صغيرة.','كل حبة لقاح لوحدها بتبان مدورة، وكلها صفرا.'][k];bub(['مسحوق أصفر','حبات صغيرة','حبة لقاح'][k],'','tl',380,350,300)}};
+  mq(b.querySelector('#mq6'),0,'صح! حبوب اللقاح مسحوق أصفر اللون.','لأ، حبوب اللقاح لونها أصفر.')}}},
+{t:'تدريب',h:'سمّي أجزاء الزهرة المذكرة',p:'اسحب كل اسم لمكانه على الرسمة (أو دوس على الاسم وبعدها على الدايرة).',cam:'full',st:{sc:'male',ins:1},demo:{h:LGH,b:function(){labelGame([['سبلة',302,489],['بتلة',224,314],['سداة',328,216],['حبوب لقاح',634,126]])}}},
+{t:'الزهرة المؤنثة',h:'الزهرة المؤنثة: بتتكوّن من إيه؟',p:'الزهرة المؤنثة برضه فيها ٣ أجزاء: السبلات والبتلات (زي المذكرة بالظبط)، والجزء التالت مختلف وهو الكربلة. جرّب تشيل كل جزء.',d:'<div class="def"><b>(٢) الزهرة المؤنثة — التركيب:</b> تحتوي الزهرة المؤنثة على ثلاثة أجزاء رئيسية هي:</div><div class="def"><b>١ سبلات:</b> عبارة عن أوراق خضراء تحيط بالزهرة من الخارج.</div><div class="def"><b>٢ بتلات:</b> عبارة عن أوراق ملونة.</div><div class="def"><b>٣ كربلة:</b> توجد في مركز الزهرة وتنتهي بطرف منقسم.</div>',cam:'full',st:{sc:'female',L:{f_sep:1,f_pet:1,f_ctr:1}},
+ demo:partsDemo('f','الكربلة','الكربلة: بتوجد في مركز الزهرة وبتنتهي بطرف منقسم.')},
+{t:'الزهرة المؤنثة',h:'٣) الكربلة',p:'الكربلة في مركز الزهرة المؤنثة، وبتنتهي من فوق بطرف منقسم لفصوص. دوس على الزرار وشوف الطرف المنقسم.',d:'<div class="def"><b>٣ كربلة:</b> توجد في مركز الزهرة وتنتهي بطرف منقسم.</div>',cam:'fctr',st:{sc:'female',f:FS({foc:'ctr'})},bub:['الكربلة','في مركز الزهرة','tl',380,215,300],
+ demo:{h:'<button id="zb">قرّب على الطرف</button><button id="cb2">اقفل الفصوص</button><div class="res md" id="sm2">دوس "قرّب على الطرف" عشان تشوفه من قريب.</div>'+mcq('الكربلة بتنتهي بطرف ...',['منقسم','مدبب فقط','مستدير'],'mq7'),b:function(b){
+  var zoomed=0,closed=0,busy=0;
+  $('#zb').onclick=function(){zoomed=!zoomed;this.textContent=zoomed?'ارجع للصورة الكاملة':'قرّب على الطرف';this.classList.toggle('on',!!zoomed);P.f.hk=zoomed?1:0;render();
+   if(zoomed){setCam(CAM.ftip,900,function(){P.f.hk=0;render();bub('الطرف المنقسم','بينقسم لفصوص','tr',380,225,300,1)});$('#sm2').textContent='قرّبنا على طرف الكربلة: مش حتة واحدة، ده منقسم لفصوص. جرّب تقفل الفصوص وتفتحها.'}
+   else{setCam(CAM.fctr,900,function(){bub('الكربلة','في مركز الزهرة','tl',380,215,300)});$('#sm2').textContent='رجعنا للصورة الكاملة.'}};
+  $('#cb2').onclick=function(){if(busy)return;busy=1;closed=!closed;var me=this;me.textContent=closed?'افتح الفصوص':'اقفل الفصوص';tw(P.f,{sp:closed?0:1},900,function(){busy=0});
+   $('#sm2').textContent=closed?'لما الفصوص اتقفلت الطرف بقى شكله حتة واحدة.':'لما الفصوص اتفتحت ظهر الطرف المنقسم، ودي شكله الطبيعي في الكربلة. هنعرف في الخطوة الجاية ليه هو منقسم.'};
+  mq(b.querySelector('#mq7'),0,'صح! الكربلة بتنتهي بطرف منقسم.','لأ، الكربلة بتنتهي بطرف منقسم.')}}},
+{t:'علل',h:'ليه الكربلة طرفها منقسم؟',p:'فكّر في الإجابة الأول، وبعدين نزّل حبوب اللقاح على الكربلة وشوف الطرف المنقسم بيعمل إيه.',d:'<div class="def"><b>علل:</b> تتميز الكربلة بطرف منقسم.</div>',cam:'fctr',st:{sc:'female',f:FS({foc:'ctr'})},bub:['الطرف المنقسم','','tl',380,205,300],
+ demo:{h:'<button id="rb">نزّل حبوب اللقاح</button><div class="res md" id="rm">دوس عشان تنزّل حبوب اللقاح على الكربلة.</div><div class="qq"><b>علل: تتميز الكربلة بطرف منقسم.</b><textarea rows="2" placeholder="اكتب إجابتك"></textarea><button data-rv="لاستقبال حبوب اللقاح.">شوف الإجابة</button><div class="res"></div></div>',b:function(b){
+  reveal(b);$('#rb').onclick=function(){this.disabled=true;P.pr=0;tw(P,{pr:1},2600,function(){on('#rb');tx('#rm','حبوب اللقاح اتجمّعت على فصوص الطرف المنقسم: الطرف ده بيستقبل حبوب اللقاح.');if(CUR&&CUR.h.indexOf('الكربلة طرفها')<0)return;bub('استقبلت حبوب اللقاح','الطرف المنقسم','tr',380,205,340,1)});$('#rm').textContent='حبوب اللقاح بتنزل...'}}}},
+{t:'الزهرة المؤنثة',h:'الانتفاخ الصغير: بداية الثمرة',p:'في الزهرة المؤنثة بنلاقي انتفاخ صغير تحت البتلات عند قاعدة الزهرة، شكله شبه الثمرة. وبعدين بيتحول لثمرة بجد. حرّك السلايدر وشوف.',d:'<div class="def"><b>الانتفاخ:</b> يوجد انتفاخ صغير يشبه الثمرة أسفل البتلات عند قاعدة الزهرة، يتحول إلى ثمرة لاحقًا.</div>',cam:'fov',st:{sc:'female',f:FS({foc:'ov',ho:1}),L:{}},bub:['انتفاخ صغير','يشبه الثمرة','tr',380,470,320],
+ demo:{h:'<b>مع الوقت (لاحقًا):</b><input type="range" id="fs" min="0" max="100" value="0" aria-label="لاحقًا"><div class="res md" id="fm2">حرّك السلايدر وشوف الانتفاخ بيحصل له إيه.</div>',b:function(b){
+  var last=-1;$('#fs').oninput=function(){var v=this.value/100;P.f.fr=v;P.f.ho=v<.05?1:0;P.f.foc=v>.3?'':'ov';render();var k=v<.15?0:v<.7?1:2;if(k!=last){last=k;$('#fm2').textContent=['انتفاخ صغير يشبه الثمرة تحت البتلات.','الانتفاخ بيكبر والبتلات بتدبل.','الانتفاخ اتحوّل إلى ثمرة.'][k];bub(['انتفاخ صغير','بيكبر','ثمرة!'][k],['يشبه الثمرة','والبتلات بتدبل','اتحوّل إلى ثمرة'][k],'tr',380,470,320)}}}}},
+{t:'تدريب',h:'سمّي أجزاء الزهرة المؤنثة',p:'اسحب كل اسم لمكانه على الرسمة (أو دوس على الاسم وبعدها على الدايرة).',cam:'full',st:{sc:'female'},demo:{h:LGH,b:function(){labelGame([['بتلة',224,314],['سبلة',302,487],['كربلة',427,225],['انتفاخ صغير',416,499]])}}},
+{t:'الوظيفة',h:'من الزهرة للثمرة',p:'الزهرة المذكرة بتنتج حبوب اللقاح، والزهرة المؤنثة بتكوّن الثمار بعد ما حبوب اللقاح توصل لها (التلقيح). مشّي الخطوات بالترتيب.',d:'<div class="def"><b>الوظيفة:</b> الزهرة المذكرة: تنتج حبوب اللقاح. الزهرة المؤنثة: تكون الثمار بعد تلقيحها.</div>',cam:'full',st:{sc:'pair'},bub:['الزهرة المؤنثة (شمال)','والمذكرة (يمين)','tl',380,300,380],
+ demo:{h:'<button id="g1">١ الزهرة المذكرة تنتج حبوب اللقاح</button><button id="g2" disabled>٢ حبوب اللقاح توصل للكربلة</button><button id="g3" disabled>٣ الانتفاخ يتحول إلى ثمرة</button><div class="res md" id="gm">ابدأ بالخطوة الأولى.</div>',b:function(b){
+  var m=function(t){tx('#gm',t)};
+  $('#g1').onclick=function(){this.disabled=true;P.pup=0;m('الزهرة المذكرة (على اليمين) بتنتج حبوب اللقاح.');bub('الزهرة المذكرة','تنتج حبوب اللقاح','tr',570,262,340);tw(P,{pup:1},1800,function(){on('#g2')})};
+  $('#g2').onclick=function(){this.disabled=true;P.tr=0;m('حبوب اللقاح بتنتقل لطرف الكربلة المنقسم في الزهرة المؤنثة...');tw(P,{tr:1},2600,function(){on('#g3');m('وصلت حبوب اللقاح لطرف الكربلة: اتلقّحت الزهرة المؤنثة.');bub('تم التلقيح','حبوب اللقاح وصلت للكربلة','tl',190,276,340)})};
+  $('#g3').onclick=function(){this.disabled=true;hideBub();m('الانتفاخ الصغير بيكبر...');tw(P.pf,{fr:1},2600,function(){m('الزهرة المؤنثة كوّنت الثمرة بعد تلقيحها: الانتفاخ الصغير اتحوّل لثمرة.');bub('ثمرة!','تكونت بعد التلقيح','tl',190,540,320)})}}}},
+{t:'المقارنة',h:'مقارنة بين الزهرة المذكرة والمؤنثة',p:'دوس على أي صف في الجدول وشوف الفرق على الرسمة نفسها. (المؤنثة على الشمال والمذكرة على اليمين.)',cam:'full',st:{sc:'pair'},
+ demo:{h:'<table class="cmp"><tr><th>الزهرة المذكرة</th><th>الزهرة المؤنثة</th></tr>'+TBL.map(function(r,i){return '<tr class="rw" data-r="'+i+'"><th colspan="2" class="hd">'+r[0]+'</th></tr><tr class="rw" data-r="'+i+'"><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</table><div class="res md" id="tm2">دوس على أي صف.</div>',b:function(b){
+  b.querySelectorAll('.rw').forEach(function(x){x.onclick=function(){var r=+x.dataset.r;b.querySelectorAll('.rw').forEach(function(y){y.classList.toggle('on',+y.dataset.r==r)});
+   ['pm','pf'].forEach(function(k){P[k]=FS({fr:P[k].fr});var h=HL[r][k]||{};for(var q in h)P[k][q]=h[q]});P.pup=0;render();
+   bub('الزهرة المؤنثة',TBL[r][2],'tl',190,300,360,0);bub('الزهرة المذكرة',TBL[r][1],'tr',570,300,360,1);
+   if(r==4)tw(P,{pup:1},1800);$('#tm2').textContent=TBL[r][0]+': المذكرة ← '+TBL[r][1]+' | المؤنثة ← '+TBL[r][2]}})}}},
+{t:'تدريب',h:'مذكرة ولا مؤنثة ولا الاتنين؟',p:'صنّف كل عنصر: بتاع الزهرة المذكرة، ولا المؤنثة، ولا موجود في الاتنين.',cam:'full',st:{sc:'pair'},
+ demo:{h:'<div class="qq" data-a="m" data-e="السداة في مركز الزهرة المذكرة."><b>سداة</b><br>'+CB+'<div class="qq" data-a="f" data-e="الكربلة في مركز الزهرة المؤنثة."><b>كربلة</b><br>'+CB+'<div class="qq" data-a="b" data-e="السبلات موجودة في الزهرتين."><b>سبلات</b><br>'+CB+'<div class="qq" data-a="b" data-e="البتلات موجودة في الزهرتين."><b>بتلات</b><br>'+CB+'<div class="qq" data-a="f" data-e="الانتفاخ الصغير (اللي يشبه الثمرة) في المؤنثة بس."><b>انتفاخ صغير أسفل البتلات</b><br>'+CB+'<div class="qq" data-a="m" data-e="الزهرة المذكرة هي اللي تنتج حبوب اللقاح."><b>تنتج حبوب اللقاح</b><br>'+CB+'<div class="qq" data-a="f" data-e="المؤنثة بتكوّن الثمار بعد تلقيحها."><b>تكوّن الثمار بعد تلقيحها</b><br>'+CB+'<div class="qq" data-a="f" data-e="الطرف المنقسم بتاع الكربلة."><b>طرف منقسم</b><br>'+CB+'<div class="res md" id="cj">إجاباتك الصح: ٠ من ٨</div>',b:function(b){grade(b,'#cj',8,0)}}},
+{t:'تحدي',h:'تحدي التعرّف: مذكرة ولا مؤنثة؟',p:'هتشوف ٦ أزهار، ولونها واتجاهها بيتغيروا كل مرة. اعتمد على الأجزاء مش على اللون: بص على الوسط وعلى أسفل البتلات.',cam:'full',st:{sc:'male',ins:0},
+ demo:{h:'<div class="res md" id="gq">جاري التحضير...</div><button id="gk1">مذكرة</button><button id="gk2">مؤنثة</button><button id="gnx" style="display:none">التالي</button><div class="res" id="gres"></div>',b:function(b){
+  var me=CUR,n=0,sc=0,locked=1,cur=0,order=[1,1,1,0,0,0].sort(function(){return Math.random()-.5});
+  function round(){if(CUR!==me)return;if(n>=6){var t='نتيجتك: '+ar(sc)+' من ٦. '+(sc>=5?'ممتاز!':sc>=3?'كويس، كمّل تدريب.':'راجع الفرق بين الزهرتين وجرّب تاني.');$('#gq').textContent='خلص التحدي.';$('#gres').className='res md';$('#gres').textContent=t;$('#gnx').style.display='';$('#gnx').textContent='ابدأ من جديد';n=-1;return}
+   locked=1;cur=order[n];$('#gnx').style.display='none';$('#gres').textContent='';var sv=$('#scene');sv.style.opacity=0;
+   setTimeout(function(){if(CUR!==me)return;P.sc=cur?'male':'female';var c=Math.floor(Math.random()*5);P.m.pc=c;P.f.pc=c;P.mir=Math.random()<.5?1:0;P.ins=0;P.L={};render();sv.style.opacity=1;locked=0;$('#gq').textContent='الزهرة رقم '+ar(n+1)+' من ٦: مذكرة ولا مؤنثة؟'},260)}
+  function ans(a){if(locked)return;locked=1;var ok=a==cur;if(ok)sc++;$('#gres').className='res '+(ok?'ok':'no');$('#gres').textContent=(ok?'صح! ':'مش كده. ')+(cur?'في الوسط سداة، ومفيش انتفاخ تحت البتلات: دي زهرة مذكرة.':'في الوسط كربلة بطرف منقسم، وفيه انتفاخ صغير تحت البتلات: دي زهرة مؤنثة.');n++;$('#gnx').style.display='';$('#gnx').textContent=n>=6?'شوف النتيجة':'التالي'}
+  $('#gk1').onclick=function(){ans(1)};$('#gk2').onclick=function(){ans(0)};
+  $('#gnx').onclick=function(){if(n==-1){n=0;sc=0;order.sort(function(){return Math.random()-.5})}round()};
+  setTimeout(round,700)}}},
+{t:'اختبر نفسك',h:'أسئلة على الدرس',p:'جاوب على الأسئلة دي، والمقالي فيه إجابة نموذجية.',cam:'full',st:{sc:'pair'},custom:'quiz'}];
+var QZ=[['mc','الجزء المسئول عن إنتاج الثمار والبذور في النبات هو:',['الزهرة','الجذر','الساق'],0],
+['mc','تحتوي نباتات اللوف والقرع على ... من الأزهار في النبات الواحد:',['نوع واحد','نوعين','ثلاثة أنواع'],1],
+['mc','السبلات عبارة عن:',['أوراق خضراء تحيط بالزهرة من الخارج','أوراق ملونة','حبوب لقاح صفراء'],0],
+['mc','البتلات عبارة عن:',['أوراق خضراء','أوراق ملونة','مسحوق أصفر'],1],
+['fill','تنتج السداة في الزهرة المذكرة ___ صفراء اللون.',['حبوب اللقاح','حبوب لقاح']],
+['mc','توجد الأسدية في ... الزهرة:',['مركز','أسفل','خارج'],0],
+['mc','العضو الموجود في مركز الزهرة المؤنثة هو:',['سداة','كربلة ذات طرف منقسم','سبلة'],1],
+['fill','يوجد في الزهرة المؤنثة انتفاخ صغير يشبه ___.',['الثمرة','ثمرة']],
+['mc','لا يوجد انتفاخ أسفل البتلات في الزهرة:',['المذكرة','المؤنثة','المذكرة والمؤنثة'],0],
+['mc','الأجزاء المشتركة بين الزهرة المذكرة والمؤنثة هي:',['سبلات – بتلات','سداة – كربلة','كربلة – بتلات'],0],
+['open','علل: تتميز الكربلة بطرف منقسم.','لاستقبال حبوب اللقاح.'],
+['open','اذكر وظيفة كل من الزهرة المذكرة والزهرة المؤنثة.','المذكرة: تنتج حبوب اللقاح. المؤنثة: تكون الثمار بعد تلقيحها.']];
+$('#scene').addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('[data-h]');if(h&&CUR&&CUR.onHot)CUR.onHot(h.dataset.h)});
+function quiz(box){var h='';QZ.forEach(function(q,i){h+='<div class="qq" data-i="'+i+'"><b>'+ar(i+1)+') '+(q[0]=='fill'?q[1].replace('___','<input class="in">'):q[1])+'</b>';if(q[0]=='mc')q[2].forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+o+'</button>'});else if(q[0]=='fill')h+='<br><button data-f="1">تأكد</button>';else h+='<textarea rows="2" placeholder="اكتب إجابتك"></textarea><button data-o="1">شوف الإجابة النموذجية</button>';h+='<div class="res"></div></div>'});
+ box.innerHTML=h+'<div class="res md" id="qs">إجاباتك الصح: ٠</div>';var done={};function upd(i,ok){if(ok)done[i]=1;else delete done[i];$('#qs').textContent='إجاباتك الصح: '+ar(Object.keys(done).length)}
+ box.querySelectorAll('.qq').forEach(function(w){var i=+w.dataset.i,q=QZ[i],r=w.querySelector('.res');
+  w.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){w.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=+b.dataset.k==q[3];b.classList.add(ok?'good':'bad');r.className='res '+(ok?'ok':'no');r.textContent=ok?'صح!':'جرّب تاني.';upd(i,ok)}});
+  var f=w.querySelector('[data-f]');if(f)f.onclick=function(){var ok=q[2].some(function(a){return nm(a)==nm(w.querySelector('input').value)});r.className='res '+(ok?'ok':'no');r.textContent=ok?'صح!':'مش مظبوط. الإجابة: '+q[2][0];upd(i,ok)};
+  var o=w.querySelector('[data-o]');if(o)o.onclick=function(){r.className='res md';r.textContent='الإجابة النموذجية: '+q[2]}})}
+/* ---------- scroll engine ---------- */
+function stepsHTML(){return STEPS.map(function(s,i){return '<section class="step" id="st'+i+'" data-i="'+i+'"><span class="node"></span><div class="panel"><span class="tg">'+s.t+'</span><h2>'+s.h+'</h2><p>'+s.p+'</p>'+(s.d||'')+'<div class="demo" id="demo'+i+'"></div><div class="sn">'+(i?'<button class="g" data-go="'+(i-1)+'">السابق</button>':'<span></span>')+(i<STEPS.length-1?'<button data-go="'+(i+1)+'">التالي</button>':'')+'</div></div></section>'}).join('')}
+var FV=0;
+function activate(i){
+ if(i<0||i>=STEPS.length||i==cur)return;var lfx=document.getElementById('lfx');if(lfx)lfx.hidden=(i!==STEPS.length-1);var S=STEPS[i],first=cur<0,my=++FV;CUR=S;
+ function swap(){P=Object.assign(T0(),JSON.parse(JSON.stringify(S.st)));render();$('#ov').innerHTML='';$('#tgt').innerHTML='';if(window.__tg){window.__tg();window.__tg=null}var b=S.bub;setCam(CAM[S.cam],500,function(){if(b)bub(b[0],b[1],b[2],b[3],b[4],b[5])})}
+ STEPS.forEach(function(s2,k){if(k!=i&&!s2.custom)$('#demo'+k).innerHTML=''});
+ var box=$('#demo'+i);if(S.custom=='quiz'){if(!ready[i]){quiz(box);ready[i]=1}}else if(S.demo){box.innerHTML=S.demo.h;if(S.demo.b)S.demo.b(box)}
+ var sv=[$('#scene'),$('#ov')];
+ if(first||matchMedia('(prefers-reduced-motion:reduce)').matches)swap();
+ else{sv.forEach(function(e){e.style.opacity=0});setTimeout(function(){if(my!=FV)return;swap();sv.forEach(function(e){e.style.opacity=1})},260)}
+ cur=i;document.querySelectorAll('.step').forEach(function(e,k){e.classList.toggle('on',k==i);e.classList.toggle('dn',k<i)})}
+var tick=0;
+function stepTarget(){var m=innerWidth<=780,t=m?$('.stagebox').getBoundingClientRect().bottom:0;return t+(innerHeight-t)/2}
+function scrollToStep(i){var e=$('#st'+i);if(!e)return;var r=e.getBoundingClientRect();scrollBy({top:r.top+r.height/2-stepTarget(),behavior:'smooth'})}
+function onScroll(){if(tick)return;tick=requestAnimationFrame(function(){tick=0;var t=stepTarget(),best=0,bd=1e9;document.querySelectorAll('.step').forEach(function(e,k){var r=e.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-t);if(d<bd){bd=d;best=k}});activate(best);var h=document.documentElement;$('#prog i').style.width=Math.min(100,scrollY/Math.max(1,h.scrollHeight-innerHeight)*100)+'%'})}
+$('#scene').innerHTML=SCN();$('#steps').innerHTML=stepsHTML();
+$('#steps').addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g)scrollToStep(+g.dataset.go)});
+$('#scene').addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('[data-fi]');if(c&&CUR&&CUR.onCell)CUR.onCell(+c.dataset.fi)});
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key=='ArrowLeft')scrollToStep(cur+1);if(e.key=='ArrowRight')scrollToStep(cur-1)});
+activate(0);onScroll();
+
+(function(){
+  var box=document.getElementById('lfx');
+  if(!box)return;
+  var lesson=box.dataset.lesson;
+  var key='lfx-'+lesson;
+  var thanks=box.querySelector('.lfx-t');
+  var buttons=box.querySelectorAll('.lfx-b');
+  var saved=null;
+  try{saved=localStorage.getItem(key)}catch(e){}
+  if(saved){
+    buttons.forEach(function(b){
+      b.disabled=true;
+      b.classList.toggle('selected',b.dataset.v===saved);
+    });
+    thanks.hidden=false;
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click',function(){
+      var vote=b.dataset.v;
+      try{localStorage.setItem(key,vote)}catch(e){}
+      buttons.forEach(function(x){
+        x.disabled=true;
+        x.classList.toggle('selected',x===b);
+      });
+      thanks.hidden=false;
+      try{window.parent.postMessage({type:'lfx',lesson:lesson,vote:vote},'*')}catch(e){}
+    });
+  });
+})();
+</script></body></html>

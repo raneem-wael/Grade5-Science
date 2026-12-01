@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>النبات بيتغير طول السنة | معمل النبات</title>
+<title>التغيرات خلال السنة</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbfdf3;--card:#fff;--ink:#2a3a1e;--ink2:#667a55;--line:#d9e6bf;--navy:#dff0c2;--g:#6bb52f;--gD:#3f8a1c;--tint:#eef8d9;--sun:#ffd23f;--am:#f2b705;--lime:#a8cf45;--ol:#8a9a2b;--h1:#e1f3c4;--h2:#fff2b3;--grid:#ecf3da;--ok:#2e8b2e;--bad:#c0561f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -53,9 +53,18 @@ button.on{background:var(--g);border-color:var(--g);color:#10240a}button:focus-v
 .chip.d{z-index:9;cursor:grabbing}.chip.ok{background:var(--ok);color:#fff;cursor:default}.chip.sh{animation:sh .4s 2}@keyframes sh{25%{left:8px}75%{left:-8px}}
 .tray{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0;min-height:36px}
 .sd{transform-box:fill-box;transform-origin:center;transition:transform .6s,fill .6s}
+
+/* Lesson feedback counter */
+.lfx{margin:26px auto 0;padding:18px 16px;background:var(--card);border:2px solid var(--g);border-radius:16px;text-align:center}
+.lfx[hidden]{display:none!important}
+.lfx p{font-weight:800;margin:0 0 8px}
+.lfx button{min-width:64px;font-size:1.2rem}
+.lfx button:disabled{opacity:.65;cursor:default}
+.lfx button.selected{background:var(--g);border-color:var(--g);color:#10240a}
+.lfx .lfxm{min-height:1.8em;margin-top:8px;font-weight:700;color:var(--gD)}
 </style></head><body>
 <header class="hero"><div class="wrap">
-<span class="tg">معمل النبات | الدرس الأول</span>
+<span class="tg">الفصل الثاني | الدرس الأول</span>
 <h1>النبات بيتغير طول السنة<br>إيه اللي بيحرّكه؟</h1>
 <p class="lead">اسحب، جرّب، افهم... وبعدين حل التدريبات.</p>
 <div class="nav"><a href="#learn">الشرح</a><a href="#practice" class="o">التدريبات</a></div>
@@ -76,7 +85,7 @@ button.on{background:var(--g);border-color:var(--g);color:#10240a}button:focus-v
 <section class="blk" style="--c:var(--lime)"><div class="bd"><span class="tg">تجربة ١</span><h2>حرّك الحرارة وشوف النبات</h2>
 <p>اسحب الكورة من الحر (ناحية اليمين) للبرد (ناحية الشمال)، وراقب النبات:</p>
 <div class="box"><div class="scene" id="sc1"></div><div class="track" id="tk1"></div>
-<div class="ends"><span>❄️ حرارة واطية</span><span>☀️ حرارة عالية</span></div><div class="msg" id="m1"></div></div>
+<div class="ends"><span>❄️ حرارة منخفضة</span><span>☀️ حرارة مرتفعة</span></div><div class="msg" id="m1"></div></div>
 <div class="two"><div class="def" style="background:#fff2b3;color:#3a2a00"><b class="t">☀️ حرارة عالية</b>البذور بتنبت، والسيقان بتطول، والأوراق بتتفرد، والزهور بتبقى ثمار.</div>
 <div class="def" style="background:#dbe9d4;color:#1d3a24"><b class="t">❄️ حرارة واطية</b>النبات بيدبل ولونه بيتغير، والأوراق بتقع، وبيطلع بذور تستنى الدفا.</div></div></div>
 <aside class="stk"><b class="h">📌 ملخص الجزء</b><table class="cmp"><tr><th></th><th>☀️ الصيف<br>(الحرارة مرتفعة)</th><th>❄️ الشتاء<br>(الحرارة منخفضة)</th></tr><tr><td>البذور</td><td>تنبت</td><td>تنتج بذورًا للجيل التالي</td></tr><tr><td>السيقان</td><td>تنمو وتصبح طويلة</td><td>تذبل ويتغير لونها</td></tr><tr><td>الأوراق</td><td>تنتشر خضراء على نطاق واسع</td><td>تسقط</td></tr><tr><td>الأزهار والثمار</td><td>تنتج الأزهار وتكوّن الثمار</td><td>—</td></tr><tr><td>بعد ذلك</td><td>—</td><td>تنتظر قدوم الفصل الدافئ التالي</td></tr></table></aside></section>
@@ -104,7 +113,12 @@ button.on{background:var(--g);border-color:var(--g);color:#10240a}button:focus-v
 <div id="s1"></div>
 <div id="s2" hidden><p><b>اسحب كل مرحلة من مراحل اللوف لفصلها:</b></p><div class="zones z2" id="z2"><div class="zn h" data-k="h"><small>☀️ الصيف</small></div><div class="zn cd" data-k="c"><small>❄️ الشتا</small></div></div><div class="tray" id="tr2"></div></div>
 <div id="s3" hidden><p><b>رتّب مراحل الطماطم:</b> اسحب كل مرحلة لرقمها الصح.</p><div class="zones" id="z3"></div><div class="tray" id="tr3"></div></div>
-<div class="qq c" style="margin-top:26px"><b>الدرس فادك؟</b><br><button onclick="fb(this,'up')">👍</button><button onclick="fb(this,'down')">👎</button><div id="fbm"></div></div>
+<div class="lfx" id="lfx" hidden data-lesson="ch2-l1">
+  <p>الدرس عجبك؟</p>
+  <button type="button" data-vote="up" aria-label="أعجبني">👍</button>
+  <button type="button" data-vote="down" aria-label="لم يعجبني">👎</button>
+  <div class="lfxm" id="lfxm" aria-live="polite"></div>
+</div>
 </div></section>
 
 <script>
@@ -175,6 +189,18 @@ const mkc=(tr,host,t,z)=>{const c=document.createElement('div');c.className='chi
 LS&&[['إنبات البذور','h'],['طول السيقان','h'],['انتشار الأوراق','h'],['إنتاج الأزهار','h'],['الذبول','c'],['إنتاج البذور','c'],['الانتظار','c']].sort(()=>Math.random()-.5).forEach(x=>mkc($('tr2'),$('s2'),x[0],x[1]));
 CY.t.I.forEach((m,i)=>$('z3').insertAdjacentHTML('beforeend',`<div class="zn" data-k="${i}" data-cap="1"><small>${i+1}</small></div>`));
 CY.t.I.map((m,i)=>[m[0],i]).sort(()=>Math.random()-.5).forEach(x=>mkc($('tr3'),$('s3'),x[0],x[1]));
-[['t1','s1'],['t2','s2'],['t3','s3']].forEach(a=>$(a[0]).onclick=()=>{['1','2','3'].forEach(n=>{$('s'+n).hidden=a[1]!='s'+n;$('t'+n).classList.toggle('on',a[0]=='t'+n)})});
-function fb(b,v){[...b.parentNode.querySelectorAll('button')].forEach(c=>c.classList.remove('on'));b.classList.add('on');$('fbm').textContent='شكرًا ❤️';try{window.goatcounter&&goatcounter.count({path:'lesson-seasons-'+v,title:'feedback '+v,event:true})}catch(e){}}
+[['t1','s1'],['t2','s2'],['t3','s3']].forEach(a=>$(a[0]).onclick=()=>{['1','2','3'].forEach(n=>{$('s'+n).hidden=a[1]!='s'+n;$('t'+n).classList.toggle('on',a[0]=='t'+n)});$('lfx').hidden=(a[0]!=='t3')});
+(()=>{
+ const panel=$('lfx'),lesson='ch2-l1',key='lfx-'+lesson;
+ const msg=$('lfxm'),buttons=[...panel.querySelectorAll('[data-vote]')];
+ function show(v){buttons.forEach(b=>{b.disabled=true;b.classList.toggle('selected',b.dataset.vote===v)});msg.textContent='شكرًا على رأيك! 💚'}
+ try{const saved=localStorage.getItem(key);if(saved==='up'||saved==='down')show(saved)}catch(e){}
+ buttons.forEach(b=>b.addEventListener('click',()=>{
+  if(buttons.some(x=>x.disabled))return;
+  const vote=b.dataset.vote;
+  try{localStorage.setItem(key,vote)}catch(e){}
+  show(vote);
+  try{window.parent.postMessage({type:'lfx',lesson:lesson,vote:vote},'*')}catch(e){}
+ }));
+})();
 </script></body></html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الهواء والإنبات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#f9fcf5;--card:#fff;--ink:#1f3d2b;--ink2:#587566;--line:#d6e6cc;--grid:#e8f2de;--acc:#8cc63f;--accd:#4f8a14;--stage:#f1f9e6;--sun:#ffc83d;--red:#e8584f;--ok:#1a9a55;--tint:#edf7de;--h1:#e3f5c8;--h2:#fff1c6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1a12;--card:#13271b;--ink:#e6f2e9;--ink2:#9db8a6;--line:#2b4a36;--grid:#112218;--acc:#9bd84a;--accd:#9bd84a;--stage:#16301f;--tint:#183324;--h1:#16301f;--h2:#24401a;--ok:#5fd18d;--red:#ef6a5e}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.9;font-size:18px}
+.hero{background:linear-gradient(135deg,var(--h1),var(--h2));padding:8px 14px;border-bottom:4px solid var(--acc);display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.hero h1{font-size:1.35rem;margin:0;font-weight:800}
+.tg{display:inline-block;background:var(--sun);color:#3a2a00;font-weight:800;border-radius:8px;padding:0 12px;font-size:.9rem}
+.lesson{max-width:1040px;margin:0 auto;padding:14px 14px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.stagebox{position:sticky;top:10px}
+.stage{position:relative;aspect-ratio:1;border:3px solid var(--line);border-radius:22px;overflow:hidden;background:var(--stage)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+#ov{pointer-events:none}.stage svg{transition:opacity .26s ease}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px}
+.panel h2{font-size:1.45rem;font-weight:800;margin:4px 0 6px;line-height:1.5}.panel p{margin:6px 0}
+.def{background:var(--tint);border-radius:12px;padding:8px 14px;margin:10px 0;border-inline-start:5px solid var(--acc);font-size:.98rem}
+.demo{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}.demo:empty{display:none}
+button{font-family:inherit;font-size:1rem;font-weight:600;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer;margin:4px 3px}
+button:hover:not(:disabled){background:var(--tint)}button.on{background:var(--ink);color:var(--bg)}button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opt{display:block;width:100%;text-align:right;border-radius:12px;margin:5px 0}
+.good{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}.bad{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+.res{margin-top:6px;font-size:.98rem}.res.ok{color:var(--ok);font-weight:700}.res.no{color:var(--red);font-weight:700}.res.md{background:var(--tint);border-radius:10px;padding:6px 12px}
+.in{font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:0 10px;width:8.5em;background:var(--bg);color:var(--ink);margin:0 4px}
+textarea{width:100%;font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink);margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--accd)}
+.qq{border:2px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0}
+.steps{position:relative;padding-inline-start:32px}
+.steps::before{content:"";position:absolute;inset-inline-start:11px;top:30px;bottom:30px;width:4px;background:var(--line);border-radius:2px}
+.step{position:relative;min-height:74vh;display:flex;align-items:center;padding:14px 0}
+.step .node{position:absolute;inset-inline-start:-32px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--card);border:4px solid var(--line);transition:all .3s;z-index:1}
+.step.dn .node{border-color:var(--acc)}.step.on .node{background:var(--acc);border-color:var(--acc);transform:scale(1.25)}
+.step .panel{width:100%;opacity:.5;transition:opacity .4s,box-shadow .4s,border-color .4s}
+.step.on .panel{opacity:1;border-color:var(--acc);box-shadow:0 8px 0 -3px color-mix(in srgb,var(--acc) 45%,transparent)}
+.sn{display:flex;justify-content:space-between;gap:8px;margin-top:14px;border-top:2px dashed var(--line);padding-top:10px}
+.sn button{background:var(--acc);border-color:var(--acc);color:#1c3a00;font-weight:800;padding:4px 22px}.sn button.g{background:var(--card);color:var(--ink);border-color:var(--ink)}
+#prog{position:fixed;top:0;inset-inline:0;height:5px;z-index:40}#prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:0 3px 3px 0;transition:width .15s}
+.sum{max-width:760px;margin:0 auto 60px;padding:0 16px}
+.note{background:#fff7b8;color:#3a3200;border-radius:6px 6px 22px 6px;padding:18px 24px 22px;box-shadow:0 10px 0 -4px rgba(120,100,0,.18);transform:rotate(-1deg);border-top:14px solid #f3dc5b}
+.note h2{margin:0 0 6px;font-size:1.5rem}.note li{margin:4px 0}.note b{color:#4a6e00}
+@keyframes pl{50%{transform:scale(1.3);opacity:.4}}.pulse{animation:pl 1.4s infinite;transform-box:fill-box;transform-origin:center}
+.bub rect,.bub circle{fill:var(--card);stroke:var(--ink2);stroke-width:3}.bub text{fill:var(--ink);font-family:Cairo,sans-serif}.b1{font-size:25px;font-weight:800}.b2{font-size:21px}
+#ov .bub{transition:opacity .4s}
+@media(max-width:780px){.lesson{grid-template-columns:1fr;padding-top:6px}.stagebox{top:0;margin:0 -14px;padding:8px 14px 10px;z-index:20;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border-bottom:4px solid var(--acc);box-shadow:0 10px 16px -8px rgba(31,61,43,.35)}.stage{width:min(100%,42vh);margin:0 auto}.step{min-height:50vh}.steps{padding-inline-start:28px}.step .node{inset-inline-start:-28px;width:22px;height:22px;margin-top:-11px}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.flow{stroke-dasharray:8 9;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-34}}
+.br{animation:br 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes br{50%{transform:scale(1.14)}}
+
+/* Lesson feedback */
+.lfx{max-width:760px;margin:24px auto 48px;padding:18px 16px;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:18px;color:var(--ink)}
+.lfx-q{font-size:1.12rem;font-weight:800;margin-bottom:8px}
+.lfx-btns{display:flex;justify-content:center;gap:12px}
+.lfx .lfx-b{font-size:1.5rem;line-height:1.3;min-width:64px;padding:7px 18px;margin:3px;border:2px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer}
+.lfx .lfx-b:hover:not(:disabled){background:var(--tint);border-color:var(--acc)}
+.lfx .lfx-b.selected{background:var(--tint);border-color:var(--accd);box-shadow:0 0 0 2px var(--acc) inset}
+.lfx .lfx-b:disabled{opacity:1;cursor:default}
+.lfx-t{margin-top:8px;color:var(--ok);font-weight:700}
+
+</style></head><body>
+<div id="prog"><i></i></div>
+<header class="hero"><span class="tg">الفصل الثالث | الدرس الثالث</span><h1>الهواء والإنبات</h1></header>
+<main class="lesson"><div class="stagebox"><div class="stage"><svg id="scene" viewBox="0 0 760 760" role="img" aria-label="تجربة الهواء والإنبات"></svg><svg id="ov" viewBox="0 0 760 760" aria-hidden="true"></svg></div></div><div class="steps" id="steps"></div></main>
+<section class="sum"><aside class="note"><h2>الملخص</h2><ul>
+<li>تعد البذور مثل باقي الكائنات الحية، تحتاج إلى <b>الهواء</b> كشرط أساسي لكي تنبت.</li>
+<li>عند التحقق من أهمية الهواء: <b>الشرط المتغيّر</b> هو التعرض للهواء أم عدم التعرض للهواء، و<b>الشروط الثابتة</b> هي درجة الحرارة – الماء – الإضاءة – نوع البذور.</li>
+<li><b>النشاط:</b> الكوب (أ) فيه قطن مبلل بالماء وبذور فاصوليا فوقه (معرضة للهواء)، والكوب (ب) فيه بذور فاصوليا مغمورة بالماء تمامًا (غير معرضة للهواء)، ويُتركان في نفس المكان الدافئ لبضعة أيام.</li>
+<li><b>الملاحظة:</b> تنبت بذور الفاصوليا الموجودة في الكوب (أ) المعرضة للهواء، بينما لا تنبت بذور الفاصوليا الموجودة في الكوب (ب) المغمورة بالماء وغير معرضة للهواء.</li>
+<li><b>الاستنتاج:</b> الهواء شرط أساسي وضروري جدًا لعملية إنبات البذور؛ حيث تحتاج النبتة الصغيرة للتنفس لكي تبدأ في النمو.</li></ul></aside></section>
+<section class="lfx" id="lfx" data-lesson="ch3-l3" hidden aria-label="تقييم الدرس">
+  <div class="lfx-q">الدرس عجبك؟</div>
+  <div class="lfx-btns">
+    <button type="button" class="lfx-b" data-v="up" aria-label="عجبني">👍</button>
+    <button type="button" class="lfx-b" data-v="down" aria-label="مش عجبني">👎</button>
+  </div>
+  <div class="lfx-t" hidden>شكرًا على رأيك! 💚</div>
+</section>
+<script>var $=function(s){return document.querySelector(s)};
+var CAM={full:{x:0,y:0,w:760}};
+function hx(c){return[parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]}
+function mix(a,b,t){a=hx(a);b=hx(b);return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
+function cl(x){return Math.max(0,Math.min(1,x))}
+function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.charAt(d)})}
+function CS(){return{wet:0,lv:0,g:0,cot:1,sd:1,sk:0,air:0}}
+function CP(o){return Object.assign(CS(),o||{})}
+function T0(){return{sc:'cups',A:CS(),B:CS(),E:CS(),pd:0,pdx:210,capA:'',capB:'',capE:'',dt:''}}
+var P=T0(),cam={x:0,y:0,w:760},CUR=null,cur=-1,raf=0,ready={};
+var XS=[-48,0,48],FF=[1,.82,.93],AX=[-72,-24,24,72];
+/* ---------- scene ---------- */
+function cupSVG(k,cx){
+ var cupP='M-105 380 L-90 610 Q-88 626 -70 626 L70 626 Q88 626 90 610 L105 380Z';
+ var s='<g id="cup'+k+'" transform="translate('+cx+' 0)"><path d="'+cupP+'" fill="rgba(210,235,248,.35)"/>';
+ s+='<path id="ct'+k+'" d="M-90 522 Q-70 498 -46 512 Q-22 494 2 510 Q26 494 50 512 Q72 498 90 522 L90 610 Q88 622 70 622 L-70 622 Q-88 622 -90 610Z" fill="#fff" stroke="#e1e7ea" stroke-width="3"/><g id="sd'+k+'">';
+ XS.forEach(function(x,i){
+  s+='<path id="rt'+k+i+'" pathLength="100" d="M'+x+' 512 C'+(x-8)+' 540 '+(x+8)+' 570 '+(x-3)+' 602" fill="none" stroke="#e4cf7a" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 120"/>';
+ });
+ XS.forEach(function(x,i){
+  s+='<ellipse id="bn'+k+i+'" cx="'+x+'" cy="500" rx="22" ry="14" fill="#c0392b" stroke="#7d1f16" stroke-width="3"/><ellipse cx="'+(x-6)+'" cy="495" rx="7" ry="3" fill="rgba(255,255,255,.35)"/>';
+ });
+ XS.forEach(function(x,i){
+  s+='<g id="sg'+k+i+'" transform="translate('+x+' 488)"><path id="sh'+k+i+'" pathLength="100" d="M0 0 C8 -40 -8 -80 2 -130" fill="none" stroke="#6fb53a" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 120"/><g id="lf'+k+i+'" transform="translate(2 -130) scale(0)"><path d="M0 0 C-40 -4 -56 -36 -40 -54 C-16 -48 -2 -26 0 0Z" fill="#6fb53a" stroke="#3f7a1a" stroke-width="3"/><path d="M0 0 C36 -10 52 -42 34 -58 C12 -50 0 -28 0 0Z" fill="#94cc4a" stroke="#3f7a1a" stroke-width="3"/></g></g>';
+ });
+ s+='</g><clipPath id="cw'+k+'"><path d="'+cupP+'"/></clipPath><rect id="wt'+k+'" x="-110" y="622" width="220" height="0" fill="#4fb3e8" opacity=".5" clip-path="url(#cw'+k+')"/>';
+ s+='<path d="'+cupP+'" fill="none" stroke="#7fa6b8" stroke-width="5" stroke-linejoin="round"/><path d="M-84 400 L-72 590" stroke="rgba(255,255,255,.7)" stroke-width="6" stroke-linecap="round"/>';
+ s+='<g id="ar'+k+'" style="opacity:0"><text x="0" y="296" text-anchor="middle" font-size="26" font-weight="800" font-family="Cairo" fill="#2b82b8" style="paint-order:stroke;stroke:#fff;stroke-width:5px">هواء</text>';
+ AX.forEach(function(x,i){s+='<line id="al'+k+i+'" class="flow" x1="'+x+'" y1="316" x2="'+x+'" y2="470" stroke="#5aa9d6" stroke-width="6" stroke-linecap="round"/><path id="ah'+k+i+'" d="M-10 -14 L0 0 L10 -14" transform="translate('+x+' 480)" fill="none" stroke="#5aa9d6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'});
+ s+='<g id="ax'+k+'" transform="translate(0 500)" style="opacity:0"><path d="M-16 -16 L16 16 M16 -16 L-16 16" stroke="#e8584f" stroke-width="8" stroke-linecap="round"/></g></g></g>';
+ return s}
+function SCN(){
+ var tx=function(x,y,t,sz,f){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+sz+'" font-weight="800" font-family="Cairo" fill="'+(f||'#1f3d2b')+'">'+t+'</text>'};
+ var tbl='<rect x="-100" y="526" width="960" height="300" fill="#c79a62"/><rect x="-100" y="526" width="960" height="12" fill="#a87a45"/>';
+ var cups='<g id="g_cups">'+tbl+'<g transform="translate(0 -100)">'+cupSVG('A',210)+cupSVG('B',550)+'</g>'+tx(210,580,'كوب (أ)',28,'#3a2a14')+tx(550,580,'كوب (ب)',28,'#3a2a14')+
+  '<text id="capA" x="210" y="622" text-anchor="middle" font-size="22" font-weight="700" font-family="Cairo" fill="#3a2a14"></text><text id="capB" x="550" y="622" text-anchor="middle" font-size="22" font-weight="700" font-family="Cairo" fill="#3a2a14"></text></g>';
+ var rays='';for(var a=0;a<8;a++){var r=a*Math.PI/4;rays+='<line x1="'+(640+46*Math.cos(r))+'" y1="'+(150+46*Math.sin(r))+'" x2="'+(640+60*Math.cos(r))+'" y2="'+(150+60*Math.sin(r))+'" stroke="#ffc83d" stroke-width="7" stroke-linecap="round"/>'}
+ var one='<g id="g_one" opacity="0">'+tbl+'<g transform="translate(0 -100)">'+cupSVG('E',380)+'</g><circle cx="640" cy="150" r="34" fill="#ffc83d"/>'+rays+tx(640,246,'مكان دافئ',22)+
+  '<text id="capE" x="380" y="585" text-anchor="middle" font-size="26" font-weight="800" font-family="Cairo" fill="#3a2a14"></text></g>';
+ var lbl='<g id="g_lbl"><text id="dt" x="380" y="715" text-anchor="middle" font-size="26" font-weight="800" font-family="Cairo" fill="#3a2a14"></text><circle id="pdl" r="10" fill="#4fb3e8" style="opacity:0"/></g>';
+ return '<rect x="-600" y="-600" width="2000" height="2000" fill="var(--stage)"/>'+cups+one+lbl;
+}
+/* ---------- render ---------- */
+function renderCup(k,s){
+ var ct=$('#ct'+k);ct.setAttribute('fill',mix('#ffffff','#a9d4f0',s.wet));ct.style.opacity=s.cot;
+ var sd=$('#sd'+k);sd.style.opacity=s.sd;sd.setAttribute('transform','translate(0 '+(98*s.sk)+')');
+ var h=s.lv*240,w=$('#wt'+k);w.setAttribute('y',622-h);w.setAttribute('height',h);
+ var sT=486+98*s.sk,wT=622-h,bl=s.lv>0&&wT<sT,tip=bl?wT:sT-8;
+ var g=s.g,rl=cl(g/.6),sl=cl((g-.2)/.6),lf=cl((g-.65)/.35),sw=Math.max(s.wet,s.lv>0?1:0);
+ for(var i=0;i<3;i++){var f=FF[i];
+  var b=$('#bn'+k+i);b.setAttribute('rx',22+4*sw);b.classList.toggle('br',s.air>.5&&!bl&&g==0&&s.sd>.5);
+  var r=$('#rt'+k+i);r.setAttribute('stroke-dasharray',(rl*100)+' 120');r.style.opacity=rl>0?1:0;
+  var sh=$('#sh'+k+i);sh.setAttribute('stroke-dasharray',(sl*f*100)+' 120');sh.style.opacity=sl>0?1:0;
+  $('#lf'+k+i).setAttribute('transform','translate('+(2*sl*f)+' '+(-130*sl*f)+') scale('+(lf*f)+')')}
+ $('#ar'+k).style.opacity=s.air;
+ for(var j=0;j<4;j++){$('#al'+k+j).setAttribute('y2',tip-14);$('#ah'+k+j).setAttribute('transform','translate('+AX[j]+' '+tip+')')}
+ var ax=$('#ax'+k);ax.setAttribute('transform','translate(0 '+(tip+26)+')');ax.style.opacity=bl?1:0}
+function render(){
+ $('#g_cups').style.opacity=P.sc=='cups'?1:0;$('#g_one').style.opacity=P.sc=='one'?1:0;
+ renderCup('A',P.A);renderCup('B',P.B);renderCup('E',P.E);
+ $('#capA').textContent=P.capA;$('#capB').textContent=P.capB;$('#capE').textContent=P.capE;$('#dt').textContent=P.dt;
+ var pd=P.pd,d=$('#pdl');d.setAttribute('cx',P.pdx);d.setAttribute('cy',150+250*pd);d.style.opacity=(pd>0&&pd<1)?1:0}
+function tw(obj,to,ms,cb){var f={},t0=null,k;for(k in to)f[k]=obj[k];function s(t){if(!t0)t0=t;var u=Math.min(1,(t-t0)/ms);for(var k in to)obj[k]=f[k]+(to[k]-f[k])*u;render();if(u<1)requestAnimationFrame(s);else if(cb)cb()}requestAnimationFrame(s)}
+/* ---------- camera + bubbles ---------- */
+function setCam(c,ms,cb){var f={x:cam.x,y:cam.y,w:cam.w},t0=null;cancelAnimationFrame(raf);hideBub();
+ function s(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam={x:f.x+(c.x-f.x)*e,y:f.y+(c.y-f.y)*e,w:f.w+(c.w-f.w)*e};$('#scene').setAttribute('viewBox',cam.x+' '+cam.y+' '+cam.w+' '+cam.w);if(k<1)raf=requestAnimationFrame(s);else if(cb)cb()}raf=requestAnimationFrame(s)}
+function hideBub(){document.querySelectorAll('#ov g.bub').forEach(function(b){b.style.opacity=0})}
+function bub(t1,t2,pos,tx,ty,w,slot){
+ slot=slot||0;w=w||320;var h=t2?88:60,Q={tl:[14,14],tr:[746-w,14],bl:[14,746-h],br:[746-w,746-h]}[pos]||[14,14];
+ var sx=(tx-cam.x)/cam.w*760,sy=(ty-cam.y)/cam.w*760,top=Q[1]+h/2<sy,ax=Q[0]+w/2,ay=top?Q[1]+h:Q[1],d='';
+ [[.4,9],[.72,6]].forEach(function(q){d+='<circle cx="'+(ax+(sx-ax)*q[0])+'" cy="'+(ay+(sy-ay)*q[0])+'" r="'+q[1]+'"/>'});
+ var old=$('#bs'+slot);if(old)old.remove();
+ $('#ov').insertAdjacentHTML('beforeend','<g id="bs'+slot+'" class="bub"><rect x="'+Q[0]+'" y="'+Q[1]+'" width="'+w+'" height="'+h+'" rx="34"/>'+d+'<text class="b1" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+38)+'" text-anchor="middle">'+t1+'</text>'+(t2?'<text class="b2" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+68)+'" text-anchor="middle">'+t2+'</text>':'')+'</g>');
+ var b=$('#bs'+slot);b.style.opacity=0;requestAnimationFrame(function(){b.style.opacity=1})}
+/* ---------- helpers ---------- */
+function nm(s){return s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim().replace(/^ال/,'')}
+function say(box,ok,t){var r=box.querySelector('.res');r.className='res '+(ok?'ok':'no');r.textContent=t}
+function mc(box,ans,okT,noT){box.querySelectorAll('.opt').forEach(function(b,i){b.onclick=function(){box.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=i==ans;b.classList.add(ok?'good':'bad');say(box,ok,ok?okT:noT)}})}
+function reveal(box){box.querySelectorAll('[data-rv]').forEach(function(b){b.onclick=function(){var r=b.nextElementSibling;r.className='res md';r.textContent='الإجابة النموذجية: '+b.dataset.rv}})}
+function pour(cx,cb){P.pdx=cx;P.pd=0;tw(P,{pd:1},500,function(){P.pd=0;tw(P,{pd:1},500,function(){P.pd=0;render();if(cb)cb()})})}
+var HD='<div class="def"><b>التعريف:</b> ';
+function mq(box,ans,okT,noT){box.querySelectorAll('.opt').forEach(function(b,i){b.onclick=function(){box.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=i==ans;b.classList.add(ok?'good':'bad');say(box,ok,ok?okT:(Array.isArray(noT)?noT[i]:noT))}})}
+function grade(b,sid,n,always){var done={};b.querySelectorAll('.qq').forEach(function(w,i){w.querySelectorAll('button').forEach(function(x){x.onclick=function(){var ok=x.dataset.v==w.dataset.a,r=w.querySelector('.res');r.className='res '+(ok?'ok':'no');r.textContent=(ok?'صح! ':'مش كده.')+(ok||always?w.dataset.e:' جرّب تاني.');if(ok)done[i]=1;else delete done[i];$(sid).textContent='إجاباتك الصح: '+ar(Object.keys(done).length)+' من '+ar(n)}})})}
+var QB='<button data-v="m">متغيّر</button><button data-v="c">ثابت</button><div class="res"></div></div>';
+var JB='<br><button data-v="1">عادلة</button><button data-v="0">مش عادلة</button><div class="res"></div></div>';
+/* ---------- steps ---------- */
+var STEPS=[
+{t:'لغز',h:'بذور في كأس مليانة ماء!',p:'تلميذ حط بذور نباتات في كأس مليانة بالماء تمامًا، وسابها في مكان دافئ لعدة أيام. فكّر معانا: هل البذور دي هتنبت؟',cam:'full',st:{sc:'one',E:CP({cot:0,sd:1,sk:1,lv:1}),capE:'كأس مملوءة تمامًا بالماء'},bub:['بذور في كأس مليانة ماء','في مكان دافئ','tl',380,480,380],
+ demo:{h:'<b>قام أحد التلاميذ بوضع بذور نباتات في كأس مملوءة تمامًا بالماء وتركها في مكان دافئ لعدة أيام، في رأيك، هل تنبت هذه البذور؟</b><br><button id="y1">نعم</button><button id="y2">لا</button><div class="res"></div><div class="res md" id="ym">اختار إجابتك وشوف اللي بيحصل.</div>',b:function(b){
+  var me=CUR,busy=0;
+  function pick(i){$('#y1').classList.remove('good','bad');$('#y2').classList.remove('good','bad');$(i?'#y2':'#y1').classList.add(i?'good':'bad');
+   say(b,!!i,i?'صح! البذور دي ما هتنبتش. بس ليه؟ هنعرف في الدرس ده.':'مش كده. استنى وشوف البذور بعد كام يوم.');
+   if(busy)return;busy=1;P.dt='اليوم ٠';render();var n=0,iv=setInterval(function(){if(CUR!==me){clearInterval(iv);return}n++;P.dt='اليوم '+ar(n);render();
+    if(n==5){clearInterval(iv);busy=0;$('#ym').textContent='بعد ٥ أيام: البذور لسه زي ما هي، ما نبتتش!';bub('ما نبتتش!','البذور زي ما هي','tl',380,480,340)}},500)}
+  $('#y1').onclick=function(){pick(0)};$('#y2').onclick=function(){pick(1)}}}},
+{t:'الهواء والإنبات',h:'البذرة كائن حي: بتحتاج هواء',p:'البذور زيها زي أي كائن حي، بتحتاج الهواء. وده تاني شرط من الشروط التلاتة اللي عرفناها (الماء والهواء ودرجة الحرارة المناسبة). دوس على الزرار وشوف الهواء وهو بيوصل للبذور.',d:'<div class="def"><b>الهواء والإنبات:</b> تعد البذور مثل باقي الكائنات الحية، تحتاج إلى الهواء كشرط أساسي لكي تنبت.</div>',cam:'full',st:{sc:'one',E:CP({wet:1,cot:1,sd:1,sk:0,lv:0,air:0}),capE:'بذور فوق قطن مبلول'},bub:['بذور فوق قطن مبلول','','tl',380,400,380],
+ demo:{h:'<button id="ab">وريني الهواء</button><div class="res md" id="am1">دوس عشان تشوف الهواء وهو بيوصل للبذور.</div><div class="qq" id="mq1"><b>تعد البذور مثل باقي الكائنات الحية، وتحتاج إلى ... كشرط أساسي لكي تنبت.</b><button class="opt">الهواء</button><button class="opt">السماد</button><button class="opt">الملح</button><div class="res"></div></div>',b:function(b){
+  var on=0;$('#ab').onclick=function(){on=!on;tw(P.E,{air:on?1:0},500);this.textContent=on?'خبّي الهواء':'وريني الهواء';
+   $('#am1').textContent=on?'الهواء واصل للبذور، والبذور بتتنفس عشان تقدر تنبت.':'دوس عشان تشوف الهواء وهو بيوصل للبذور.';
+   if(on)bub('الهواء واصل للبذور','البذور بتتنفس','tl',380,400,380);else hideBub()};
+  mq(b.querySelector('#mq1'),0,'صح! الهواء شرط أساسي لكي تنبت.','ده مش من شروط الإنبات اللي في الدرس. فكّر في الشروط التلاتة.')}}},
+{t:'الهواء والإنبات',h:'الشرط المتغيّر والشروط الثابتة',p:'عشان نتأكد إن الهواء مهم للإنبات، بناخد بالنا من حاجتين: إيه الشرط اللي هنغيّره؟ وإيه الشروط اللي هنثبّتها؟ صنّف العناصر تحت.',d:'<div class="def"><b>الهواء والإنبات:</b> عند التحقق من أهمية الهواء في عملية الإنبات نراعي كلًّا من:</div><div class="def"><b>الشرط المتغيّر:</b> الشرط الذي نغيّره: التعرض للهواء أم عدم التعرض للهواء.</div><div class="def"><b>الشروط الثابتة:</b> الشروط التي نحافظ عليها ثابتة كما هي: درجة الحرارة – الماء – الإضاءة – نوع البذور.</div>',cam:'full',st:{sc:'cups',A:CP({wet:1,cot:1,sd:1,air:1}),B:CP({cot:0,sd:1,sk:1,lv:.55,air:1}),capA:'معرّضة للهواء',capB:'مغمورة بالماء'},bub:['الشرط المتغيّر','التعرض للهواء أم عدمه','tl',380,330,380],
+ demo:{h:'<b>صنّف كل عنصر: متغيّر ولا ثابت؟</b><div class="qq" data-a="m" data-e="ده الشرط اللي بنغيّره: كوب (أ) معرّض للهواء وكوب (ب) مغمور بالماء."><b>التعرض للهواء أم عدم التعرض للهواء</b><br>'+QB+'<div class="qq" data-a="c" data-e="بنحافظ عليها ثابتة: الكوبين في نفس المكان الدافئ."><b>درجة الحرارة</b><br>'+QB+'<div class="qq" data-a="c" data-e="ثابت: الماء موجود في الكوبين (قطن مبلول في (أ) وبذور مغمورة في (ب))."><b>الماء</b><br>'+QB+'<div class="qq" data-a="c" data-e="بنحافظ عليها ثابتة."><b>الإضاءة</b><br>'+QB+'<div class="qq" data-a="c" data-e="بذور فاصوليا في الكوبين."><b>نوع البذور</b><br>'+QB+'<div class="res md" id="sm">إجاباتك الصح: ٠ من ٥</div>',b:function(b){grade(b,'#sm',5,0)}}},
+{t:'نشاط',h:'هيا نقارن بين تعرض البذور للهواء وعدم التعرض له (١)',p:'للتعرف على أهمية الهواء لكي تنبت البذور نقوم بإجراء النشاط التالي. الأدوات: ٢ كوب زجاجي (بلاستيك) شفاف – بذور فاصوليا – قطع من القطن. دوس على كل أداة عشان تجهّزها، وبعدين نمشي على الخطوات.',cam:'full',st:{sc:'cups',A:CP({cot:0,sd:0}),B:CP({cot:0,sd:0,sk:1})},bub:['جهّز الأدوات','٢ كوب + بذور + قطن','tr',380,330,380],
+ demo:{h:'<div><button class="tool">٢ كوب زجاجي (بلاستيك) شفاف</button><button class="tool">بذور فاصوليا</button><button class="tool">قطع من القطن</button></div><div class="res md" id="tm">دوس على كل أداة عشان تجهّزها (٠ من ٣).</div><button id="a1" disabled>١ ضع القطن المبلول في كوب (أ) وفوقه البذور</button><button id="a2" disabled>٢ ضع البذور في كوب (ب) واغمرها بالماء تمامًا</button><button id="a3" disabled>٣ اترك الكوبين في نفس المكان الدافئ</button><div class="res md" id="am">جهّز الأدوات الأول.</div>',b:function(b){
+  var m=function(t){$('#am').textContent=t},c=0;
+  b.querySelectorAll('.tool').forEach(function(x){x.onclick=function(){if(x.classList.contains('on'))return;x.classList.add('on');c++;$('#tm').textContent='جهّزت '+ar(c)+' من ٣ أدوات.';if(c==3){$('#tm').textContent='الأدوات كلها جاهزة!';$('#a1').disabled=false;m('ابدأ بالخطوة الأولى.')}}});
+  $('#a1').onclick=function(){this.disabled=true;m('بنحط القطن في الكوب (أ) ونبلّله بالماء...');tw(P.A,{cot:1},600,function(){pour(210,function(){tw(P.A,{wet:1},700,function(){tw(P.A,{sd:1},600,function(){m('حطينا قطنًا مبللًا بالماء في الكوب (أ)، وبعدين حطينا بعض بذور الفاصوليا فوق القطن.');$('#a2').disabled=false})})})})};
+  $('#a2').onclick=function(){this.disabled=true;m('بنحط البذور في الكوب (ب) ونغمرها بالماء...');tw(P.B,{sd:1},600,function(){pour(550,function(){tw(P.B,{lv:.55},1200,function(){m('حطينا بعض بذور الفاصوليا في الكوب (ب) وغمرناها بالماء تمامًا بحيث لا تتعرض للهواء.');$('#a3').disabled=false})})})};
+  $('#a3').onclick=function(){this.disabled=true;P.dt='في نفس المكان الدافئ لبضعة أيام';render();m('سيبنا الكوبين في نفس المكان الدافئ لبضعة أيام. كمّل للخطوة اللي بعدها وراقب البذور كل يوم لمعرفة أيهما ستنبت.');bub('نفس المكان الدافئ','بضعة أيام','tl',380,330,340)}}}},
+{t:'نشاط',h:'هيا نقارن بين تعرض البذور للهواء وعدم التعرض له (٢)',p:'بعد بضعة أيام بنراقب البذور كل يوم عشان نعرف أي كوب هتنبت بذوره. توقّع الأول، وبعدين حرّك سلايدر الأيام.',d:'<div class="def"><b>الملاحظة:</b> تنبت بذور الفاصوليا الموجودة في الكوب (أ) المعرضة للهواء، بينما لا تنبت بذور الفاصوليا الموجودة في الكوب (ب) المغمورة بالماء وغير معرضة للهواء.</div>',cam:'full',st:{sc:'cups',A:CP({wet:1,cot:1,sd:1,air:1}),B:CP({cot:0,sd:1,sk:1,lv:.55,air:1}),capA:'معرّضة للهواء',capB:'مغمورة بالماء',dt:'اليوم ٠'},
+ demo:{h:'<b>توقّع: أي كوب هتنبت بذوره؟</b><button id="p1">(أ) المعرّضة للهواء</button><button id="p2">(ب) المغمورة بالماء</button><div class="res"></div><input type="range" id="ds" min="0" max="100" value="0" aria-label="الأيام"><div class="res md" id="dm2">حرّك السلايدر عشان تعدّي الأيام.</div>',b:function(b){
+  $('#p1').onclick=function(){say(b,1,'توقّع حلو! حرّك السلايدر وشوف.')};
+  $('#p2').onclick=function(){say(b,0,'مش دقيق. حرّك السلايدر وشوف بنفسك.')};
+  var fl=0;$('#ds').oninput=function(){var v=this.value/100,day=Math.round(v*5);P.A.g=v;P.A.air=cl(1-v*3);P.dt='اليوم '+ar(day);render();
+   $('#dm2').textContent=day==0?'اليوم ٠: البذور في الكوبين لسه زي ما هي.':v<.5?'بدأ جذر صغير يظهر في بذور الكوب (أ) المعرّضة للهواء، لكن بذور (ب) زي ما هي.':'النبتة طلعت وكبرت في الكوب (أ)، وبذور (ب) المغمورة بالماء ما نبتتش.';
+   var s=v>=.6?1:0;if(s!=fl){fl=s;if(s){bub('كوب (أ): نبتت','معرّضة للهواء','tl',210,330,330,0);bub('كوب (ب): ما نبتتش','مغمورة وغير معرّضة للهواء','tr',550,480,330,1)}else hideBub()}}}}},
+{t:'الاستنتاج',h:'إيه الاستنتاج؟',p:'من التجربة عرفنا حاجة مهمة. جاوب على السؤال، وبعدين شغّل التجربة تاني لو عايز.',d:'<div class="def"><b>الاستنتاج:</b> الهواء شرط أساسي وضروري جدًا لعملية إنبات البذور؛ حيث تحتاج النبتة الصغيرة للتنفس لكي تبدأ في النمو.</div>',cam:'full',st:{sc:'cups',A:CP({wet:1,cot:1,sd:1,g:1,air:0}),B:CP({cot:0,sd:1,sk:1,lv:.55,air:1}),capA:'نبتت',capB:'ما نبتتش',dt:'اليوم ٥'},bub:['الهواء شرط أساسي','وضروري جدًا للإنبات','tl',380,330,380],
+ demo:{h:'<div class="qq" id="mq2"><b>ليه بذور الكوب (ب) ما نبتتش؟</b><button class="opt">لأن غمرها بالماء منع وصول الهواء إليها، والنبتة الصغيرة تحتاج للتنفس</button><button class="opt">لأن القطن جاف</button><button class="opt">لأن الكوب (ب) في مكان بارد</button><div class="res"></div></div><button id="rp">شغّل التجربة تاني</button>',b:function(b){
+  mq(b.querySelector('#mq2'),0,'صح! الهواء شرط أساسي وضروري جدًا، والنبتة الصغيرة بتتنفس عشان تبدأ تنمو.',['','لأ، الماء موجود في الكوبين: القطن مبلول في (أ) والبذور مغمورة في (ب).','لأ، الكوبين في نفس المكان الدافئ. الشرط الوحيد اللي اتغيّر هو التعرض للهواء.']);
+  $('#rp').onclick=function(){hideBub();P.A.g=0;P.A.air=1;P.dt='اليوم ٠';render();tw(P.A,{g:1,air:0},2500,function(){P.dt='اليوم ٥';render()})}}}},
+{t:'علل',h:'ليه؟',p:'فكّر في الإجابة الأول واكتبها، وبعدين شوف الإجابة النموذجية.',cam:'full',st:{sc:'cups',A:CP({wet:1,cot:1,sd:1,g:1}),B:CP({cot:0,sd:1,sk:1,lv:.55,air:1}),capA:'نبتت',capB:'ما نبتتش'},
+ demo:{h:'<div class="qq"><b>١) علل: لا تنبت بذور الفاصوليا الموجودة في الكوب (ب).</b><textarea rows="2" placeholder="اكتب إجابتك"></textarea><button data-rv="لأنها مغمورة بالماء وغير معرضة للهواء.">شوف الإجابة</button><div class="res"></div></div><div class="qq"><b>٢) علل: تحتاج البذور إلى الهواء لكي تنبت.</b><textarea rows="2" placeholder="اكتب إجابتك"></textarea><button data-rv="لأن النبتة الصغيرة تحتاج للتنفس لكي تبدأ في النمو.">شوف الإجابة</button><div class="res"></div></div><div class="qq"><b>٣) علل: احرص على عدم وضع كمية كبيرة جدًا من الماء (غمر البذور بالكامل) في تجربة أهمية الماء.</b><textarea rows="2" placeholder="اكتب إجابتك"></textarea><button data-rv="لتتمكن البذور من ملامسة الهواء والحصول على الأكسجين اللازم للتنفس.">شوف الإجابة</button><div class="res"></div></div>',b:function(b){reveal(b)}}},
+{t:'تدريب',h:'قاضي التجربة',p:'ده تدريب على اللي فهمناه. اقرأ كل تجربة عن أهمية الهواء وقرّر: عادلة ولا مش عادلة؟',cam:'full',st:{sc:'cups',A:CP({wet:1,cot:1,sd:1,air:1}),B:CP({cot:0,sd:1,sk:1,lv:.55,air:1}),capA:'معرّضة للهواء',capB:'مغمورة بالماء'},
+ demo:{h:'<div class="qq" data-a="0" data-e="غيّرنا ٣ حاجات (نوع البذور والتعرض للهواء ودرجة الحرارة)، فمش هنعرف السبب."><b>١) كوب (أ): بذور فاصوليا فوق قطن مبلول في مكان دافئ. كوب (ب): بذور عدس مغمورة بالماء في مكان بارد.</b>'+JB+'<div class="qq" data-a="1" data-e="اتغيّر التعرض للهواء بس، وباقي الشروط ثابتة."><b>٢) كوب (أ): بذور فاصوليا فوق قطن مبلول. كوب (ب): بذور فاصوليا مغمورة بالماء تمامًا. الكوبين في نفس المكان الدافئ ونفس الإضاءة.</b>'+JB+'<div class="qq" data-a="0" data-e="اتغيّر التعرض للهواء والإضاءة: شرطين مع بعض."><b>٣) كوب (أ): بذور فاصوليا فوق قطن مبلول في الضوء. كوب (ب): بذور فاصوليا مغمورة بالماء في الضلمة.</b>'+JB+'<div class="res md" id="jm">إجاباتك الصح: ٠ من ٣</div>',b:function(b){grade(b,'#jm',3,1)}}},
+{t:'ربط بالدرس اللي فات',h:'الماء الكتير بيمنع الهواء',p:'افتكر تنبيه تجربة الماء: ما نغمرش البذور بالكامل. دلوقتي فهمنا السبب! حرّك مستوى الماء وشوف الهواء بيوصل للبذور ولا لأ.',cam:'full',st:{sc:'one',E:CP({wet:1,cot:1,sd:1,sk:0,lv:.17,air:1}),capE:'الهواء واصل للبذور'},bub:['البذور فوق القطن','والهواء واصل لها','tl',380,400,380],
+ demo:{h:'<b>مستوى الماء:</b><input type="range" id="wl" min="0" max="100" value="20" aria-label="مستوى الماء"><div class="res md" id="wm">الماء مش غامر البذور: الهواء واصل لها وبتتنفس، فتقدر تنبت.</div>',b:function(b){
+  var last=0;$('#wl').oninput=function(){var L=this.value/100*.85,sub=L>.567;P.E.lv=L;P.capE=sub?'البذور مغمورة بالكامل':'الهواء واصل للبذور';render();
+   $('#wm').textContent=sub?'غمرنا البذور بالكامل: الهواء مش واصل لها، والنبتة الصغيرة محتاجة تتنفس فمش هتنبت. عشان كده في تجربة أهمية الماء بنحرص على عدم غمر البذور بالكامل.':'الماء مش غامر البذور: الهواء واصل لها وبتتنفس، فتقدر تنبت.';
+   if(sub!=last){last=sub;if(sub)bub('البذور غرقانة','مفيش هواء بيوصلها','tl',380,480,360);else hideBub()}}}}},
+{t:'اختبر نفسك',h:'أسئلة على الدرس',p:'جاوب على الأسئلة دي، والمقالي فيه إجابة نموذجية.',cam:'full',st:{sc:'cups',A:CP({wet:1,cot:1,sd:1,g:1}),B:CP({cot:0,sd:1,sk:1,lv:.55})},custom:'quiz'}];
+var QZ=[['mc','تحتاج البذور مثل باقي الكائنات الحية إلى ... كشرط أساسي لكي تنبت:',['الهواء','الصوت','السماد'],0],
+['mc','الشرط المتغيّر في تجربة أهمية الهواء هو:',['التعرض للهواء أم عدم التعرض للهواء','درجة الحرارة','نوع البذور'],0],
+['mc','من الشروط الثابتة في تجربة أهمية الهواء:',['التعرض للهواء','الإضاءة','عدم التعرض للهواء'],1],
+['mc','في الكوب (أ) وُضعت بذور الفاصوليا فوق:',['قطن مبلل بالماء','قطن جاف','ماء فقط'],0],
+['mc','في الكوب (ب) كانت بذور الفاصوليا:',['فوق قطن جاف','مغمورة بالماء تمامًا','فوق قطن مبلل'],1],
+['fill','الهواء شرط ___ وضروري جدًا لعملية إنبات البذور.',['أساسي']],
+['mc','لا تنبت بذور الكوب (ب) لأنها:',['مغمورة بالماء وغير معرضة للهواء','في مكان بارد','موضوعة فوق قطن جاف'],0],
+['mc','تحتاج النبتة الصغيرة إلى الهواء من أجل:',['التنفس لكي تبدأ في النمو','تغيير لونها','تخزين النشا'],0],
+['open','علل: الهواء شرط أساسي لإنبات البذور.','لأن النبتة الصغيرة تحتاج للتنفس لكي تبدأ في النمو.'],
+['open','اذكر الشروط الثابتة في تجربة أهمية الهواء.','درجة الحرارة – الماء – الإضاءة – نوع البذور.']];
+function quiz(box){var h='';QZ.forEach(function(q,i){h+='<div class="qq" data-i="'+i+'"><b>'+ar(i+1)+') '+(q[0]=='fill'?q[1].replace('___','<input class="in">'):q[1])+'</b>';if(q[0]=='mc')q[2].forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+o+'</button>'});else if(q[0]=='fill')h+='<br><button data-f="1">تأكد</button>';else h+='<textarea rows="2" placeholder="اكتب إجابتك"></textarea><button data-o="1">شوف الإجابة النموذجية</button>';h+='<div class="res"></div></div>'});
+ box.innerHTML=h+'<div class="res md" id="qs">إجاباتك الصح: ٠</div>';var done={};function upd(i,ok){if(ok)done[i]=1;else delete done[i];$('#qs').textContent='إجاباتك الصح: '+ar(Object.keys(done).length)}
+ box.querySelectorAll('.qq').forEach(function(w){var i=+w.dataset.i,q=QZ[i],r=w.querySelector('.res');
+  w.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){w.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=+b.dataset.k==q[3];b.classList.add(ok?'good':'bad');r.className='res '+(ok?'ok':'no');r.textContent=ok?'صح!':'جرّب تاني.';upd(i,ok)}});
+  var f=w.querySelector('[data-f]');if(f)f.onclick=function(){var ok=q[2].some(function(a){return nm(a)==nm(w.querySelector('input').value)});r.className='res '+(ok?'ok':'no');r.textContent=ok?'صح!':'مش مظبوط. الإجابة: '+q[2][0];upd(i,ok)};
+  var o=w.querySelector('[data-o]');if(o)o.onclick=function(){r.className='res md';r.textContent='الإجابة النموذجية: '+q[2]}})}
+/* ---------- scroll engine ---------- */
+function stepsHTML(){return STEPS.map(function(s,i){return '<section class="step" id="st'+i+'" data-i="'+i+'"><span class="node"></span><div class="panel"><span class="tg">'+s.t+'</span><h2>'+s.h+'</h2><p>'+s.p+'</p>'+(s.d||'')+'<div class="demo" id="demo'+i+'"></div><div class="sn">'+(i?'<button class="g" data-go="'+(i-1)+'">السابق</button>':'<span></span>')+(i<STEPS.length-1?'<button data-go="'+(i+1)+'">التالي</button>':'')+'</div></div></section>'}).join('')}
+var FV=0;
+function activate(i){
+ if(i<0||i>=STEPS.length||i==cur)return;
+ var lfx=document.getElementById('lfx');if(lfx)lfx.hidden=(i!==STEPS.length-1);var S=STEPS[i],first=cur<0,my=++FV;CUR=S;
+ function swap(){P=Object.assign(T0(),JSON.parse(JSON.stringify(S.st)));render();$('#ov').innerHTML='';var b=S.bub;setCam(CAM[S.cam],500,function(){if(b)bub(b[0],b[1],b[2],b[3],b[4],b[5])})}
+ STEPS.forEach(function(s2,k){if(k!=i&&!s2.custom)$('#demo'+k).innerHTML=''});
+ var box=$('#demo'+i);if(S.custom=='quiz'){if(!ready[i]){quiz(box);ready[i]=1}}else if(S.demo){box.innerHTML=S.demo.h;if(S.demo.b)S.demo.b(box)}
+ var sv=[$('#scene'),$('#ov')];
+ if(first||matchMedia('(prefers-reduced-motion:reduce)').matches)swap();
+ else{sv.forEach(function(e){e.style.opacity=0});setTimeout(function(){if(my!=FV)return;swap();sv.forEach(function(e){e.style.opacity=1})},260)}
+ cur=i;document.querySelectorAll('.step').forEach(function(e,k){e.classList.toggle('on',k==i);e.classList.toggle('dn',k<i)})}
+var tick=0;
+function stepTarget(){var m=innerWidth<=780,t=m?$('.stagebox').getBoundingClientRect().bottom:0;return t+(innerHeight-t)/2}
+function scrollToStep(i){var e=$('#st'+i);if(!e)return;var r=e.getBoundingClientRect();scrollBy({top:r.top+r.height/2-stepTarget(),behavior:'smooth'})}
+function onScroll(){if(tick)return;tick=requestAnimationFrame(function(){tick=0;var t=stepTarget(),best=0,bd=1e9;document.querySelectorAll('.step').forEach(function(e,k){var r=e.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-t);if(d<bd){bd=d;best=k}});activate(best);var h=document.documentElement;$('#prog i').style.width=Math.min(100,scrollY/Math.max(1,h.scrollHeight-innerHeight)*100)+'%'})}
+$('#scene').innerHTML=SCN();$('#steps').innerHTML=stepsHTML();
+$('#steps').addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g)scrollToStep(+g.dataset.go)});
+$('#scene').addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('[data-fi]');if(c&&CUR&&CUR.onCell)CUR.onCell(+c.dataset.fi)});
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key=='ArrowLeft')scrollToStep(cur+1);if(e.key=='ArrowRight')scrollToStep(cur-1)});
+activate(0);onScroll();
+
+/* ---------- lesson feedback ---------- */
+(function(){
+  var box=document.getElementById('lfx');
+  if(!box)return;
+  var lesson=box.dataset.lesson;
+  var key='lfx-'+lesson;
+  var thanks=box.querySelector('.lfx-t');
+  var buttons=box.querySelectorAll('.lfx-b');
+  var saved=null;
+  try{saved=localStorage.getItem(key)}catch(e){}
+  if(saved){
+    buttons.forEach(function(b){
+      b.disabled=true;
+      b.classList.toggle('selected',b.dataset.v===saved);
+    });
+    thanks.hidden=false;
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click',function(){
+      var vote=b.dataset.v;
+      try{localStorage.setItem(key,vote)}catch(e){}
+      buttons.forEach(function(x){
+        x.disabled=true;
+        x.classList.toggle('selected',x===b);
+      });
+      thanks.hidden=false;
+      try{window.parent.postMessage({type:'lfx',lesson:lesson,vote:vote},'*')}catch(e){}
+    });
+  });
+})();
+
+</script></body></html>

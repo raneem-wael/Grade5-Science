@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ما بداخل البذرة | معمل العلوم</title>
+<title>ما بداخل البذرة</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>:root{--bg:#f9fcf5;--card:#fff;--ink:#1f3d2b;--ink2:#587566;--line:#d6e6cc;--grid:#e8f2de;--acc:#8cc63f;--accd:#4f8a14;--stage:#f1f9e6;--sun:#ffc83d;--red:#e8584f;--ok:#1a9a55;--tint:#edf7de;--h1:#e3f5c8;--h2:#fff1c6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1a12;--card:#13271b;--ink:#e6f2e9;--ink2:#9db8a6;--line:#2b4a36;--grid:#112218;--acc:#9bd84a;--accd:#9bd84a;--stage:#16301f;--tint:#183324;--h1:#16301f;--h2:#24401a;--ok:#5fd18d;--red:#ef6a5e}}
@@ -48,9 +48,20 @@ input[type=range]{width:100%;accent-color:var(--accd)}
 .sw{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:middle;margin-inline-end:6px;border:2px solid var(--ink2)}
 @media(max-width:780px){.lesson{grid-template-columns:1fr;padding-top:6px}.stagebox{top:0;margin:0 -14px;padding:8px 14px 10px;z-index:20;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border-bottom:4px solid var(--acc);box-shadow:0 10px 16px -8px rgba(31,61,43,.35)}.stage{width:min(100%,42vh);margin:0 auto}.step{min-height:50vh}.steps{padding-inline-start:28px}.step .node{inset-inline-start:-28px;width:22px;height:22px;margin-top:-11px}body{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Lesson feedback */
+.lfx{max-width:760px;margin:24px auto 48px;padding:18px 16px;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:18px;color:var(--ink)}
+.lfx-q{font-size:1.12rem;font-weight:800;margin-bottom:8px}
+.lfx-btns{display:flex;justify-content:center;gap:12px}
+.lfx .lfx-b{font-size:1.5rem;line-height:1.3;min-width:64px;padding:7px 18px;margin:3px;border:2px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer}
+.lfx .lfx-b:hover:not(:disabled){background:var(--tint);border-color:var(--acc)}
+.lfx .lfx-b.selected{background:var(--tint);border-color:var(--accd);box-shadow:0 0 0 2px var(--acc) inset}
+.lfx .lfx-b:disabled{opacity:1;cursor:default}
+.lfx-t{margin-top:8px;color:var(--ok);font-weight:700}
+
 </style></head><body>
 <div id="prog"><i></i></div>
-<header class="hero"><span class="tg">الفصل ٣: شروط الإنبات | الدرس ١</span><h1>ما بداخل البذرة</h1></header>
+<header class="hero"><span class="tg">الفصل الثالث | الدرس الأول</span><h1>ما بداخل البذرة</h1></header>
 <main class="lesson"><div class="stagebox"><div class="stage"><svg id="scene" viewBox="90 140 580 580" role="img" aria-label="بذرة الفاصوليا"></svg><svg id="ov" viewBox="0 0 760 760" aria-hidden="true"></svg></div></div><div class="steps" id="steps"></div></main>
 <section class="sum"><aside class="note"><h2>الملخص</h2><ul>
 <li>البذرة محاطة بـ<b>غلاف البذرة (القشرة)</b> وبداخلها جزءان أساسيان: <b>الجنين</b> و<b>الفلقتان</b>.</li>
@@ -60,6 +71,14 @@ input[type=range]{width:100%;accent-color:var(--accd)}
 <li><b>محلول اليود</b> بني مصفر ويتحول إلى أزرق داكن مع وجود النشا.</li>
 <li>النشا أكبر في البذرة غير المنبتة وتقل كميته بعد الإنبات لأن النبتة الصغيرة تستهلك جزءًا منه.</li>
 <li>تختلف البذور في حجمها وشكلها، لكنها تحتوي جميعًا على جنين وعناصر غذائية تساعدها على الإنبات.</li></ul></aside></section>
+<section class="lfx" id="lfx" data-lesson="ch3-l1" hidden aria-label="تقييم الدرس">
+  <div class="lfx-q">الدرس عجبك؟</div>
+  <div class="lfx-btns">
+    <button type="button" class="lfx-b" data-v="up" aria-label="عجبني">👍</button>
+    <button type="button" class="lfx-b" data-v="down" aria-label="مش عجبني">👎</button>
+  </div>
+  <div class="lfx-t" hidden>شكرًا على رأيك! 💚</div>
+</section>
 <script>var $=function(s){return document.querySelector(s)};
 var IOD='#d9972b',DB='#1d2b7a',LB='#6c84cf',CAM={sC:{x:90,y:140,w:580},sO:{x:20,y:70,w:720},emb:{x:460,y:235,w:200},cmp:{x:0,y:170,w:760},germ:{x:30,y:200,w:700}};
 var BEAN='M170 380 C165 290 250 240 360 238 C470 236 590 280 590 370 C590 450 520 480 460 470 C420 462 400 440 360 445 C320 450 280 495 230 480 C190 468 172 430 170 380Z';
@@ -192,7 +211,8 @@ function labelGame(){
 /* ---------- scroll engine ---------- */
 function stepsHTML(){return STEPS.map(function(s,i){return '<section class="step" id="st'+i+'" data-i="'+i+'"><span class="node"></span><div class="panel"><span class="tg">'+s.t+'</span><h2>'+s.h+'</h2><p>'+s.p+'</p>'+(s.d||'')+'<div class="demo" id="demo'+i+'"></div><div class="sn">'+(i?'<button class="g" data-go="'+(i-1)+'">السابق</button>':'<span></span>')+(i<STEPS.length-1?'<button data-go="'+(i+1)+'">التالي</button>':'')+'</div></div></section>'}).join('')}
 function activate(i){
- if(i<0||i>=STEPS.length||i==cur)return;var S=STEPS[i],prev=cur;CUR=S;P=Object.assign(T0(),S.st);render();
+ if(i<0||i>=STEPS.length||i==cur)return;
+ var lfx=document.getElementById('lfx');if(lfx)lfx.hidden=(i!==STEPS.length-1);var S=STEPS[i],prev=cur;CUR=S;P=Object.assign(T0(),S.st);render();
  $('#hot').style.display=S.hunt?'block':'none';$('#tgt').innerHTML='';
  STEPS.forEach(function(s2,k){if(k!=i&&!s2.custom)$('#demo'+k).innerHTML=''});
  var box=$('#demo'+i);if(S.custom=='quiz'){if(!ready[i]){quiz(box);ready[i]=1}}else if(S.demo){box.innerHTML=S.demo.h;if(S.demo.b)S.demo.b(box)}
@@ -208,4 +228,36 @@ $('#scene').addEventListener('click',function(e){if(CUR&&CUR.hunt&&e.target.id==
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
 document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key=='ArrowLeft')scrollToStep(cur+1);if(e.key=='ArrowRight')scrollToStep(cur-1)});
 activate(0);onScroll();
+
+/* ---------- lesson feedback ---------- */
+(function(){
+  var box=document.getElementById('lfx');
+  if(!box)return;
+  var lesson=box.dataset.lesson;
+  var key='lfx-'+lesson;
+  var thanks=box.querySelector('.lfx-t');
+  var buttons=box.querySelectorAll('.lfx-b');
+  var saved=null;
+  try{saved=localStorage.getItem(key)}catch(e){}
+  if(saved){
+    buttons.forEach(function(b){
+      b.disabled=true;
+      b.classList.toggle('selected',b.dataset.v===saved);
+    });
+    thanks.hidden=false;
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click',function(){
+      var vote=b.dataset.v;
+      try{localStorage.setItem(key,vote)}catch(e){}
+      buttons.forEach(function(x){
+        x.disabled=true;
+        x.classList.toggle('selected',x===b);
+      });
+      thanks.hidden=false;
+      try{window.parent.postMessage({type:'lfx',lesson:lesson,vote:vote},'*')}catch(e){}
+    });
+  });
+})();
+
 </script></body></html>

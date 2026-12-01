@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>الحيوانات ودرجة الحرارة | معمل الحيوان</title>
+<title>الحيوانات ودرجة الحرارة</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbfdf3;--card:#fff;--ink:#2a3a1e;--ink2:#667a55;--line:#d9e6bf;--navy:#dff0c2;--g:#6bb52f;--gD:#3f8a1c;--tint:#eef8d9;--sun:#ffd23f;--am:#f2b705;--lime:#a8cf45;--ol:#8a9a2b;--h1:#e1f3c4;--h2:#fff2b3;--grid:#ecf3da;--ok:#2e8b2e;--bad:#c0561f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -54,9 +54,18 @@ button.on{background:var(--g);border-color:var(--g);color:#10240a}button:focus-v
 .tray{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0;min-height:36px}
 .sd{transform-box:fill-box;transform-origin:center;transition:transform .6s,fill .6s}
 .meter{height:16px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0}.meter i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#f2b705,#6bb52f)}.vs{touch-action:none;user-select:none;display:block;width:100%;direction:ltr}.g1{display:grid;grid-template-columns:minmax(0,1fr) 165px;gap:12px}.side{display:flex;flex-direction:column;gap:8px}.pc{background:var(--tint);border-radius:14px;padding:6px 8px;text-align:center;font-size:.95rem}.pc svg{width:100%;height:84px;display:block}.pc small{display:block;font-weight:700;color:var(--ink2)}@media(max-width:700px){.g1{grid-template-columns:1fr}.side{flex-direction:row}.pc{flex:1}}.vs.dr{cursor:grab}
+
+/* Lesson feedback counter */
+.lfx{margin:26px auto 0;padding:18px 16px;background:var(--card);border:2px solid var(--g);border-radius:16px;text-align:center}
+.lfx[hidden]{display:none!important}
+.lfx p{font-weight:800;margin:0 0 8px}
+.lfx button{min-width:64px;font-size:1.2rem}
+.lfx button:disabled{opacity:.65;cursor:default}
+.lfx button.selected{background:var(--g);border-color:var(--g);color:#10240a}
+.lfx .lfxm{min-height:1.8em;margin-top:8px;font-weight:700;color:var(--gD)}
 </style></head><body>
 <header class="hero"><div class="wrap">
-<span class="tg">معمل الحيوان | الدرس الثاني</span>
+<span class="tg">الفصل الثاني | الدرس الثاني</span>
 <h1>الحيوانات ودرجة الحرارة<br>مين بينشط ومين بيستخبّى؟</h1>
 <p class="lead">حرّك، اسحب، جرّب... وافهم الحيوان بيعمل إيه في الصيف والشتا.</p>
 <div class="nav"><a href="#learn">الشرح</a><a href="#practice" class="o">التدريبات</a></div>
@@ -71,7 +80,7 @@ button.on{background:var(--g);border-color:var(--g);color:#10240a}button:focus-v
 <section class="blk" style="--c:var(--am)"><div class="bd"><span class="tg">اعرف</span><h2>الحرارة بتحرّك الحيوانات 🦎</h2>
 <p>نشاط بعض الحيوانات زي <b>السحالي</b> والثعابين والضفادع بيتغير جدًا حسب درجة الحرارة. يعني سلوكها بيختلف من فصل لفصل.</p>
 <h3 style="margin-top:12px">🎮 لعبة: حرّك الشمس</h3>
-<p>اسحب الشمس بإيدك: <b>بعيد عن السحابة = صيف ☀️</b>، و<b>ورا السحابة = شتا ❄️</b>. وراقب الضفدع والسحلية والثعبان وهم بيدوّروا على الأكل 🪰. كل واحد بيدوّر في منطقته.</p>
+<p>اسحب الشمس بإيدك: <b>بعيد عن السحابة = صيف ☀️</b>، <b>ورا السحابة = شتا ❄️</b>. وراقب الضفدع والسحلية والثعبان وهم بيدوّروا على الأكل 🪰. كل واحد بيدوّر في منطقته.</p>
 <div class="box"><div class="g1"><div><div class="scene" id="sc1"><svg class="vs dr" id="v1" viewBox="0 0 400 270"></svg></div><div class="msg" id="m1"></div></div>
 <div class="side"><div class="pc"><svg id="pf" viewBox="0 0 140 110"></svg><b>الضفدع</b><small>النشاط</small><div class="meter"><i id="af"></i></div></div><div class="pc"><svg id="pz" viewBox="0 0 140 110"></svg><b>السحلية</b><small>النشاط</small><div class="meter"><i id="az"></i></div></div><div class="pc"><svg id="ps" viewBox="0 0 140 110"></svg><b>الثعبان</b><small>النشاط</small><div class="meter"><i id="as"></i></div></div></div></div></div>
 <div class="two"><div class="def" style="background:#fff2b3;color:#3a2a00"><b class="t">☀️ حرارة عالية (الصيف)</b>١) نشاطها بيزيد.<br>٢) بتتحرك بسرعة تدوّر على الأكل أو تهرب من الخطر.<br>٣) بعض الحيوانات بتنمو وتتكاثر <i class="w">(يعني تخلّف وتزيد)</i> في الفصول الدافية.</div>
@@ -124,7 +133,12 @@ button.on{background:var(--g);border-color:var(--g);color:#10240a}button:focus-v
 <div id="s1"></div>
 <div id="s2" hidden><p><b>اسحب كل جملة للفصل بتاعها:</b></p><div class="zones z2"><div class="zn h" data-k="h"><small>☀️ الصيف</small></div><div class="zn cd" data-k="c"><small>❄️ الشتا</small></div></div><div class="tray" id="tr2"></div></div>
 <div id="s3" hidden><p><b>اسحب كل جملة للطريقة بتاعتها:</b></p><div class="zones z2"><div class="zn cd" data-k="b"><small>😴 البيات الشتوي</small></div><div class="zn h" data-k="m"><small>✈️ الهجرة</small></div></div><div class="tray" id="tr3"></div></div>
-<div class="qq c" style="margin-top:26px"><b>الدرس فادك؟</b><br><button onclick="fb(this,'up')">👍</button><button onclick="fb(this,'down')">👎</button><div id="fbm"></div></div>
+<div class="lfx" id="lfx" hidden data-lesson="ch2-l2">
+  <p>الدرس عجبك؟</p>
+  <button type="button" data-vote="up" aria-label="أعجبني">👍</button>
+  <button type="button" data-vote="down" aria-label="لم يعجبني">👎</button>
+  <div class="lfxm" id="lfxm" aria-live="polite"></div>
+</div>
 </div></section>
 
 <script>
@@ -231,6 +245,18 @@ function drag(c,host){let sx,sy,on=0;c.onpointerdown=e=>{if(c.classList.contains
 const mkc=(tr,host,t,z)=>{const c=document.createElement('div');c.className='chip';c.textContent=t;c.dataset.z=z;tr.appendChild(c);drag(c,host)};
 [['نشاطها بيزيد','h'],['بتتحرك بسرعة','h'],['بتنمو وتتكاثر','h'],['نشاطها بيقل','c'],['حركتها بطيئة','c'],['بتفضل ساكنة في التربة','c']].sort(()=>Math.random()-.5).forEach(x=>mkc($('tr2'),$('s2'),x[0],x[1]));
 [['بتفضل ساكنة في شق صخرة','b'],['بتنتقل لمكان أدفأ','m'],['الفلامنجو والبط','m'],['بتوفّر طاقتها','b'],['بتسافر حسب الفصل','m'],['بتستخبى في التربة','b']].sort(()=>Math.random()-.5).forEach(x=>mkc($('tr3'),$('s3'),x[0],x[1]));
-[['t1','s1'],['t2','s2'],['t3','s3']].forEach(a=>$(a[0]).onclick=()=>{['1','2','3'].forEach(n=>{$('s'+n).hidden=a[1]!='s'+n;$('t'+n).classList.toggle('on',a[0]=='t'+n)})});
-function fb(b,v){[...b.parentNode.querySelectorAll('button')].forEach(c=>c.classList.remove('on'));b.classList.add('on');$('fbm').textContent='شكرًا ❤️';try{window.goatcounter&&goatcounter.count({path:'lesson-seasons-'+v,title:'feedback '+v,event:true})}catch(e){}}
+[['t1','s1'],['t2','s2'],['t3','s3']].forEach(a=>$(a[0]).onclick=()=>{['1','2','3'].forEach(n=>{$('s'+n).hidden=a[1]!='s'+n;$('t'+n).classList.toggle('on',a[0]=='t'+n)});$('lfx').hidden=(a[0]!=='t3')});
+(()=>{
+ const panel=$('lfx'),lesson='ch2-l2',key='lfx-'+lesson;
+ const msg=$('lfxm'),buttons=[...panel.querySelectorAll('[data-vote]')];
+ function show(v){buttons.forEach(b=>{b.disabled=true;b.classList.toggle('selected',b.dataset.vote===v)});msg.textContent='شكرًا على رأيك! 💚'}
+ try{const saved=localStorage.getItem(key);if(saved==='up'||saved==='down')show(saved)}catch(e){}
+ buttons.forEach(b=>b.addEventListener('click',()=>{
+  if(buttons.some(x=>x.disabled))return;
+  const vote=b.dataset.vote;
+  try{localStorage.setItem(key,vote)}catch(e){}
+  show(vote);
+  try{window.parent.postMessage({type:'lfx',lesson:lesson,vote:vote},'*')}catch(e){}
+ }));
+})();
 </script></body></html>

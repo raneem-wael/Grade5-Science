@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ضوء الشمس والنمو</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#f7fcfa;--card:#fff;--ink:#1f3d2b;--ink2:#587566;--line:#cfe6dc;--grid:#e3f2ea;--acc:#2fb583;--accd:#16795a;--stage:#e8f7f0;--sun:#ffc83d;--red:#e8584f;--ok:#1a9a55;--tint:#e3f5ed;--h1:#d3f3e6;--h2:#fff1c6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1a12;--card:#13271b;--ink:#e6f2e9;--ink2:#9db8a6;--line:#2b4a36;--grid:#112218;--acc:#9bd84a;--accd:#9bd84a;--stage:#16301f;--tint:#183324;--h1:#16301f;--h2:#24401a;--ok:#5fd18d;--red:#ef6a5e}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.9;font-size:18px}
+.hero{background:linear-gradient(135deg,var(--h1),var(--h2));padding:8px 14px;border-bottom:4px solid var(--acc);display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.hero h1{font-size:1.35rem;margin:0;font-weight:800}
+.tg{display:inline-block;background:var(--sun);color:#3a2a00;font-weight:800;border-radius:8px;padding:0 12px;font-size:.9rem}
+.lesson{max-width:1040px;margin:0 auto;padding:14px 14px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.stagebox{position:sticky;top:10px}
+.stage{position:relative;aspect-ratio:1;border:3px solid var(--line);border-radius:22px;overflow:hidden;background:var(--stage)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+#ov{pointer-events:none}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px}
+.panel h2{font-size:1.45rem;font-weight:800;margin:4px 0 6px;line-height:1.5}.panel p{margin:6px 0}
+.def{background:var(--tint);border-radius:12px;padding:8px 14px;margin:10px 0;border-inline-start:5px solid var(--acc);font-size:.98rem}
+.demo{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}.demo:empty{display:none}
+button{font-family:inherit;font-size:1rem;font-weight:600;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer;margin:4px 3px}
+button:hover:not(:disabled){background:var(--tint)}button.on{background:var(--ink);color:var(--bg)}button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opt{display:block;width:100%;text-align:right;border-radius:12px;margin:5px 0}
+.good{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}.bad{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+.res{margin-top:6px;font-size:.98rem}.res.ok{color:var(--ok);font-weight:700}.res.no{color:var(--red);font-weight:700}.res.md{background:var(--tint);border-radius:10px;padding:6px 12px}
+.in{font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:0 10px;width:8.5em;background:var(--bg);color:var(--ink);margin:0 4px}
+textarea{width:100%;font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink);margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--accd)}
+.qq{border:2px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0}
+.cp{touch-action:none;cursor:grab}.cp.on{background:var(--ink);color:var(--bg)}
+.steps{position:relative;padding-inline-start:32px}
+.steps::before{content:"";position:absolute;inset-inline-start:11px;top:30px;bottom:30px;width:4px;background:var(--line);border-radius:2px}
+.step{position:relative;min-height:74vh;display:flex;align-items:center;padding:14px 0}
+.step .node{position:absolute;inset-inline-start:-32px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--card);border:4px solid var(--line);transition:all .3s;z-index:1}
+.step.dn .node{border-color:var(--acc)}.step.on .node{background:var(--acc);border-color:var(--acc);transform:scale(1.25)}
+.step .panel{width:100%;opacity:.5;transition:opacity .4s,box-shadow .4s,border-color .4s}
+.step.on .panel{opacity:1;border-color:var(--acc);box-shadow:0 8px 0 -3px color-mix(in srgb,var(--acc) 45%,transparent)}
+.sn{display:flex;justify-content:space-between;gap:8px;margin-top:14px;border-top:2px dashed var(--line);padding-top:10px}
+.sn button{background:var(--acc);border-color:var(--acc);color:#1c3a00;font-weight:800;padding:4px 22px}.sn button.g{background:var(--card);color:var(--ink);border-color:var(--ink)}
+#prog{position:fixed;top:0;inset-inline:0;height:5px;z-index:40}#prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:0 3px 3px 0;transition:width .15s}
+.sum{max-width:760px;margin:0 auto 60px;padding:0 16px}
+.note{background:#fff7b8;color:#3a3200;border-radius:6px 6px 22px 6px;padding:18px 24px 22px;box-shadow:0 10px 0 -4px rgba(120,100,0,.18);transform:rotate(-1deg);border-top:14px solid #f3dc5b}
+.note h2{margin:0 0 6px;font-size:1.5rem}.note li{margin:4px 0}.note b{color:#4a6e00}
+@keyframes pl{50%{transform:scale(1.3);opacity:.4}}.pulse{animation:pl 1.2s infinite;transform-box:fill-box;transform-origin:center}
+.bub rect,.bub circle{fill:var(--card);stroke:var(--ink2);stroke-width:3}.bub text{fill:var(--ink);font-family:Cairo,sans-serif}.b1{font-size:25px;font-weight:800}.b2{font-size:21px}
+#ov .bub{transition:opacity .4s}
+.chip{display:inline-block;border-radius:999px;padding:0 12px;font-weight:700;font-size:.92rem;margin:2px}.chip.g{background:var(--acc);color:#04301f}.sw{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:middle;margin-inline-end:6px;border:2px solid var(--ink2)}
+@media(max-width:780px){.lesson{grid-template-columns:1fr;padding-top:6px}.stagebox{top:0;margin:0 -14px;padding:8px 14px 10px;z-index:20;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border-bottom:4px solid var(--acc);box-shadow:0 10px 16px -8px rgba(31,61,43,.35)}.stage{width:min(100%,42vh);margin:0 auto}.step{min-height:50vh}.steps{padding-inline-start:28px}.step .node{inset-inline-start:-28px;width:22px;height:22px;margin-top:-11px}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Lesson feedback counter */
+.lfx{max-width:760px;margin:0 auto 36px;padding:18px 20px;background:var(--card);border:2px solid var(--line);border-radius:18px;text-align:center;color:var(--ink)}
+.lfx[hidden]{display:none}
+.lfx p{margin:0 0 8px;font-weight:800;font-size:1.15rem}
+.lfx .lfx-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.lfx button{font-size:1.35rem;min-width:64px;padding:5px 18px}
+.lfx button:disabled{opacity:.75;cursor:default}
+.lfx button.selected{background:var(--acc);border-color:var(--acc);color:#17351f;opacity:1}
+.lfx .lfx-thanks{margin-top:8px;color:var(--accd);font-weight:800}
+</style></head><body>
+<div id="prog"><i></i></div>
+<header class="hero"><span class="tg">الفصل الرابع | الدرس الأول</span><h1>ضوء الشمس والنمو</h1></header>
+<main class="lesson"><div class="stagebox"><div class="stage"><svg id="scene" viewBox="0 0 760 760" role="img" aria-label="نبات وضوء الشمس"></svg><svg id="ov" viewBox="0 0 760 760" aria-hidden="true"></svg></div></div><div class="steps" id="steps"></div></main>
+<section class="sum"><aside class="note"><h2>الملخص</h2><ul>
+<li>بعد الإنبات يحتاج النبات إلى عوامل تساعده على النمو مثل: <b>ضوء الشمس</b> و<b>السماد</b>.</li>
+<li><b>نمو النبات:</b> عملية حيوية يزداد فيها حجم النبات وطوله ليصبح نباتًا كاملًا.</li>
+<li>يحتاج النبات إلى <b>ضوء الشمس</b> لينمو بشكل صحي؛ لأنه يستخدم أشعة الشمس لصنع الغذاء اللازم للنمو.</li>
+<li><b>الشرط المتغير:</b> وجود ضوء الشمس أو غيابه.</li>
+<li><b>الشروط الثابتة:</b> الماء والهواء ودرجة الحرارة والسماد ونوع النبات ونوع التربة.</li>
+<li>النبات الذي يتعرض للشمس: أوراقه <b>خضراء داكنة</b> وساقه <b>سميكة وقوية</b>.</li>
+<li>النبات الذي لا يتعرض للشمس: أوراقه <b>صفراء باهتة</b> وساقه <b>رفيعة وضعيفة</b>.</li>
+<li>ضوء الشمس شرط ضروري وأساسي لنمو النبات وصحته؛ لأنه يمكّنه من <b>عملية البناء الضوئي</b> لصنع غذائه.</li></ul></aside></section>
+<section class="lfx" id="lfx" data-lesson="ch4-l1" hidden aria-label="تقييم الدرس">
+  <p>الدرس عجبك؟</p>
+  <div class="lfx-actions">
+    <button type="button" data-vote="up" aria-label="أعجبني">👍</button>
+    <button type="button" data-vote="down" aria-label="لم يعجبني">👎</button>
+  </div>
+  <div class="lfx-thanks" hidden>شكرًا على رأيك! 💚</div>
+</section>
+<script>var $=function(s){return document.querySelector(s)};
+function hx(c){return[parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]}
+function mix(a,b,t){a=hx(a);b=hx(b);return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
+function cl(x){return Math.max(0,Math.min(1,x))}
+/* ---------- camera + bubbles ---------- */
+function setCam(c,ms,cb){var f={x:cam.x,y:cam.y,w:cam.w},t0=null;cancelAnimationFrame(raf);hideBub();
+ function s(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam={x:f.x+(c.x-f.x)*e,y:f.y+(c.y-f.y)*e,w:f.w+(c.w-f.w)*e};$('#scene').setAttribute('viewBox',cam.x+' '+cam.y+' '+cam.w+' '+cam.w);if(k<1)raf=requestAnimationFrame(s);else if(cb)cb()}raf=requestAnimationFrame(s)}
+function hideBub(){document.querySelectorAll('#ov g.bub').forEach(function(b){b.style.opacity=0})}
+function bub(t1,t2,pos,tx,ty,w,slot){
+ slot=slot||0;w=w||320;var h=t2?88:60,Q={tl:[14,14],tr:[746-w,14],bl:[14,746-h],br:[746-w,746-h]}[pos]||[14,14];
+ var sx=(tx-cam.x)/cam.w*760,sy=(ty-cam.y)/cam.w*760,top=Q[1]+h/2<sy,ax=Q[0]+w/2,ay=top?Q[1]+h:Q[1],d='';
+ [[.4,9],[.72,6]].forEach(function(q){d+='<circle cx="'+(ax+(sx-ax)*q[0])+'" cy="'+(ay+(sy-ay)*q[0])+'" r="'+q[1]+'"/>'});
+ var old=$('#bs'+slot);if(old)old.remove();
+ $('#ov').insertAdjacentHTML('beforeend','<g id="bs'+slot+'" class="bub"><rect x="'+Q[0]+'" y="'+Q[1]+'" width="'+w+'" height="'+h+'" rx="34"/>'+d+'<text class="b1" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+38)+'" text-anchor="middle">'+t1+'</text>'+(t2?'<text class="b2" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+68)+'" text-anchor="middle">'+t2+'</text>':'')+'</g>');
+ var b=$('#bs'+slot);b.style.opacity=0;requestAnimationFrame(function(){b.style.opacity=1})}
+function nm(s){return s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim().replace(/^ال/,'')}
+function say(box,ok,t){var r=box.querySelector('.res');r.className='res '+(ok?'ok':'no');r.textContent=t}
+function mc(box,ans,okT,noT){box.querySelectorAll('.opt').forEach(function(b,i){b.onclick=function(){box.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=i==ans;b.classList.add(ok?'good':'bad');say(box,ok,ok?okT:noT)}})}
+function reveal(box){box.querySelectorAll('[data-rv]').forEach(function(b){b.onclick=function(){var r=b.nextElementSibling;r.className='res md';r.textContent='الإجابة النموذجية: '+b.dataset.rv}})}
+var HD = '<div class="def"><b>التعريف:</b> ';
+var SPACE = '<div class="def"><b></b> ';
+
+function quiz(box){var h='';QZ.forEach(function(q,i){h+='<div class="qq" data-i="'+i+'"><b>'+(i+1)+') '+(q[0]=='fill'?q[1].replace('___','<input class="in">'):q[1])+'</b>';if(q[0]=='mc')q[2].forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+o+'</button>'});else if(q[0]=='fill')h+='<br><button data-f="1">تأكد</button>';else h+='<textarea rows="2" placeholder="اكتب إجابتك"></textarea><button data-o="1">شوف الإجابة النموذجية</button>';h+='<div class="res"></div></div>'});
+ box.innerHTML=h+'<div class="res md" id="qs">إجاباتك الصح: 0</div>';var done={};function upd(i,ok){if(ok)done[i]=1;else delete done[i];$('#qs').textContent='إجاباتك الصح: '+Object.keys(done).length}
+ box.querySelectorAll('.qq').forEach(function(w){var i=+w.dataset.i,q=QZ[i],r=w.querySelector('.res');
+  w.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){w.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=+b.dataset.k==q[3];b.classList.add(ok?'good':'bad');r.className='res '+(ok?'ok':'no');r.textContent=ok?'صح!':'جرّب تاني.';upd(i,ok)}});
+  var f=w.querySelector('[data-f]');if(f)f.onclick=function(){var ok=q[2].some(function(a){return nm(a)==nm(w.querySelector('input').value)});r.className='res '+(ok?'ok':'no');r.textContent=ok?'صح!':'مش مظبوط. الإجابة: '+q[2][0];upd(i,ok)};
+  var o=w.querySelector('[data-o]');if(o)o.onclick=function(){r.className='res md';r.textContent='الإجابة النموذجية: '+q[2]}})}
+
+function stepsHTML(){return STEPS.map(function(s,i){return '<section class="step" id="st'+i+'" data-i="'+i+'"><span class="node"></span><div class="panel"><span class="tg">'+s.t+'</span><h2>'+s.h+'</h2><p>'+s.p+'</p>'+(s.d||'')+'<div class="demo" id="demo'+i+'"></div><div class="sn">'+(i?'<button class="g" data-go="'+(i-1)+'">السابق</button>':'<span></span>')+(i<STEPS.length-1?'<button data-go="'+(i+1)+'">التالي</button>':'')+'</div></div></section>'}).join('')}
+var tick=0;
+function stepTarget(){var m=innerWidth<=780,t=m?$('.stagebox').getBoundingClientRect().bottom:0;return t+(innerHeight-t)/2}
+function scrollToStep(i){var e=$('#st'+i);if(!e)return;var r=e.getBoundingClientRect();scrollBy({top:r.top+r.height/2-stepTarget(),behavior:'smooth'})}
+function onScroll(){if(tick)return;tick=requestAnimationFrame(function(){tick=0;var t=stepTarget(),best=0,bd=1e9;document.querySelectorAll('.step').forEach(function(e,k){var r=e.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-t);if(d<bd){bd=d;best=k}});activate(best);var h=document.documentElement;$('#prog i').style.width=Math.min(100,scrollY/Math.max(1,h.scrollHeight-innerHeight)*100)+'%'})}
+
+var CAM={g:{x:0,y:0,w:760},lab:{x:0,y:-40,w:760}};
+var P,cam={x:0,y:0,w:760},CUR=null,cur=-1,raf=0,ready={},TT=0;
+function T0(){return{sc:'garden',g:.3,sun:1,fert:1,food:0,d:0,cov:0,dk:0,wet:1,rain:0,cS:0,cT:0,watered:0,rings:[]}}
+P=T0();
+var AR='٠١٢٣٤٥٦٧٨٩';function ar(n){return String(n).replace(/\d/g,function(d){return AR[d]})}
+/* ---------- drawing ---------- */
+function sunG(id,x,y,s){var r='';for(var i=0;i<12;i++){var a=i*30*Math.PI/180;r+='<line x1="'+Math.cos(a)*64+'" y1="'+Math.sin(a)*64+'" x2="'+Math.cos(a)*88+'" y2="'+Math.sin(a)*88+'" stroke="#f5a300" stroke-width="7" stroke-linecap="round"/>'}
+ return '<g id="'+id+'" transform="translate('+x+' '+y+') scale('+s+')"><circle r="100" fill="#fff3b0" opacity=".55"/>'+r+'<circle r="52" fill="#ffcc33" stroke="#f5a300" stroke-width="5"/><circle cx="-17" cy="-8" r="6" fill="#5a3b00"/><circle cx="17" cy="-8" r="6" fill="#5a3b00"/><path d="M-20 14 Q0 34 20 14" fill="none" stroke="#5a3b00" stroke-width="5" stroke-linecap="round"/></g>'}
+function pot(cx,lab,id){return '<g><path d="M'+(cx-66)+' 482 L'+(cx+66)+' 482 L'+(cx+52)+' 566 L'+(cx-52)+' 566Z" fill="#d9703c" stroke="#a84a1f" stroke-width="4" stroke-linejoin="round"/><rect x="'+(cx-76)+'" y="462" width="152" height="26" rx="8" fill="#e2824f" stroke="#a84a1f" stroke-width="4"/><circle cx="'+cx+'" cy="530" r="19" fill="#fff" stroke="#a84a1f" stroke-width="3"/><text x="'+cx+'" y="539" text-anchor="middle" font-size="26" font-weight="800" font-family="Cairo" fill="#3a2a00">'+lab+'</text></g><ellipse id="soil'+id+'" cx="'+cx+'" cy="466" rx="64" ry="10" fill="#6b4226"/><g class="pel"><circle cx="'+(cx-30)+'" cy="465" r="3.5" fill="#f5efe0"/><circle cx="'+(cx-8)+'" cy="469" r="3.5" fill="#f5efe0"/><circle cx="'+(cx+20)+'" cy="465" r="3.5" fill="#f5efe0"/><circle cx="'+(cx+40)+'" cy="468" r="3.5" fill="#f5efe0"/></g>'}
+function plant(g,h){
+ var H=56+190*g,w=(3+7*g)*(.35+.65*h),ls=(.4+.6*g)*(.55+.45*h),dr=(1-h),dx=dr*34,col=mix('#d8cf6a','#2f9a3f',h),sk=mix('#9c9440','#1d6a2a',h),st=mix('#c8c27a','#4a9a3a',h),ang=38-dr*30;
+ var lv=function(t,side,s){var y=-H*t,x=dx*t*t;return '<g transform="translate('+x+' '+y+') rotate('+(-side*ang)+') scale('+(side*ls*s)+' '+(ls*s)+')"><path d="M0 0 C22 -16 54 -12 68 4 C50 20 20 18 0 0Z" fill="'+col+'" stroke="'+sk+'" stroke-width="3"/><path d="M6 2 L58 3" stroke="'+sk+'" stroke-width="2.5" fill="none"/></g>'};
+ var svg='<path d="M0 0 C0 '+(-H*.35)+' '+(dx*.6)+' '+(-H*.7)+' '+dx+' '+(-H)+'" fill="none" stroke="'+st+'" stroke-width="'+w+'" stroke-linecap="round"/>'+lv(.42,-1,1)+lv(.52,1,1)+lv(.78,-1,.85)+lv(.86,1,.85)+'<ellipse cx="'+dx+'" cy="'+(-H-6)+'" rx="'+(8*ls+3)+'" ry="'+(12*ls+4)+'" fill="'+col+'" stroke="'+sk+'" stroke-width="3"/>';
+ return{svg:svg,H:H,w:w,col:col,dx:dx};
+}
+function SCN(){
+ var gar='<g id="g_garden"><rect x="-100" y="520" width="960" height="400" fill="#8b5e3c"/><rect x="-100" y="506" width="960" height="20" fill="#6cc04a"/><g id="pelG"><circle cx="230" cy="548" r="5" fill="#f5efe0"/><circle cx="300" cy="570" r="5" fill="#f5efe0"/><circle cx="450" cy="552" r="5" fill="#f5efe0"/><circle cx="520" cy="574" r="5" fill="#f5efe0"/><circle cx="360" cy="560" r="5" fill="#f5efe0"/><circle cx="590" cy="545" r="5" fill="#f5efe0"/><circle cx="170" cy="575" r="5" fill="#f5efe0"/></g>'+
+  '<path id="rul" d="M640 520 V250" stroke="#6a7b8a" stroke-width="4"/><path d="M630 520 H650 M630 470 H650 M630 420 H650 M630 370 H650 M630 320 H650 M630 270 H650" stroke="#6a7b8a" stroke-width="4"/>'+sunG('sunG',140,130,1)+'<g id="gpl" transform="translate(380 520)"></g><rect id="dk" x="-100" y="-100" width="960" height="620" fill="#0b1f3a" opacity="0"/></g>';
+ var rays=function(id,x){var o='';[[x-40,330],[x,370],[x+40,420]].forEach(function(p){o+='<line x1="170" y1="150" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#ffcc33" stroke-width="5" stroke-dasharray="14 10" stroke-linecap="round"/>'});return '<g id="'+id+'" opacity="0">'+o+'</g>'};
+ var lab='<g id="g_lab" opacity="0"><rect x="-100" y="566" width="960" height="400" fill="#d2a373"/><rect x="-100" y="566" width="960" height="14" fill="#b88356"/>'+
+  '<g transform="translate(690 330)"><rect x="-9" y="-90" width="18" height="110" rx="9" fill="#fff" stroke="#6a7b8a" stroke-width="4"/><rect x="-4" y="-60" width="8" height="90" fill="#e8584f"/><circle cy="30" r="18" fill="#e8584f" stroke="#a82d26" stroke-width="4"/></g>'+
+  sunG('sunL',120,110,.9)+rays('rA',250)+rays('rB',510)+pot(250,'١','A')+pot(510,'ب','B')+'<g id="plA" transform="translate(250 466)"></g><g id="plB" transform="translate(510 466)"></g>'+
+  '<g id="cmpG"></g><g id="rain" opacity="0"><path d="M200 300 V340 M240 280 V330 M280 300 V350 M310 290 V335 M460 300 V340 M500 280 V330 M540 300 V350 M570 290 V335" stroke="#3b9ad9" stroke-width="6" stroke-linecap="round"/></g>'+
+  '<g id="boxB"><rect x="410" y="240" width="200" height="328" rx="6" fill="#c89a5e" stroke="#8a6236" stroke-width="6"/><path d="M410 274 H610" stroke="#8a6236" stroke-width="4"/><rect x="480" y="296" width="60" height="22" rx="6" fill="#8a6236" opacity=".45"/><text x="510" y="420" text-anchor="middle" font-size="26" font-weight="800" font-family="Cairo" fill="#5a3b12">صندوق</text></g>'+
+  '<text id="dayT" x="380" y="64" text-anchor="middle" font-size="36" font-weight="800" font-family="Cairo" fill="var(--ink)"></text></g>';
+ return '<rect x="-600" y="-600" width="2000" height="2000" fill="var(--stage)"/>'+gar+lab+'<g id="rings"></g>';
+}
+/* ---------- render ---------- */
+function foodDots(pl,H){var o='';for(var k=0;k<10;k++){var t0=[.86,.78,.52,.42,.9][k%5],u=(TT*.00035+k*.1)%1,t=t0*(1-u),x=pl.dx*t*t+(k%2?-5:5)*(1-u),y=-H*t;o+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="#ffd54a" stroke="#c98f00" stroke-width="2.5" opacity="'+(1-u*.6)+'"/>'}return o}
+function render(){
+ var gd=P.sc=='garden',lb=P.sc=='lab';
+ ['garden','lab'].forEach(function(k){var e=$('#g_'+k);e.style.opacity=P.sc==k?1:0;e.style.pointerEvents=P.sc==k?'auto':'none'});
+ if(gd){var hh=.25+.45*P.sun+.3*P.fert,pl=plant(P.g,hh);$('#gpl').innerHTML=pl.svg+(P.food&&P.sun?foodDots(pl,pl.H):'');$('#sunG').style.opacity=.12+.88*P.sun;$('#dk').style.opacity=.42*(1-P.sun);$('#pelG').style.opacity=P.fert}
+ if(lb){var g=P.d/7,hB=1-g*P.dk,pa=plant(g,1),pb=plant(g*(.4+.6*hB),hB);
+  $('#plA').innerHTML=pa.svg;$('#plB').innerHTML=pb.svg;
+  var sc=mix('#b08a62','#6b4226',P.wet);$('#soilA').setAttribute('fill',sc);$('#soilB').setAttribute('fill',sc);
+  $('#boxB').setAttribute('transform','translate(0 '+(-(1-P.cov)*760)+')');$('#rA').style.opacity=P.sun;$('#rB').style.opacity=P.sun*(1-P.cov);$('#sunL').style.opacity=.15+.85*P.sun;
+  $('#rain').style.opacity=P.rain;$('#dayT').textContent=P.d>0?'اليوم '+ar(Math.round(P.d)):'';
+  var c='';if(P.cS){[[250,pa],[510+pb.dx*.3,pb]].forEach(function(q){var y=466-q[1].H*.5,w=q[1].w/2+8;c+='<path d="M'+(q[0]-w)+' '+(y-14)+' V'+(y+14)+' M'+(q[0]+w)+' '+(y-14)+' V'+(y+14)+' M'+(q[0]-w)+' '+y+' H'+(q[0]+w)+'" stroke="#e8584f" stroke-width="4" fill="none"/>'})}
+  if(P.cT){[[250,pa],[510,pb]].forEach(function(q){c+='<circle cx="'+q[0]+'" cy="'+(466-q[1].H-70)+'" r="22" fill="'+q[1].col+'" stroke="#3a2a00" stroke-width="4"/>'})}
+  $('#cmpG').innerHTML=c}
+ $('#rings').innerHTML=P.rings.map(function(r){return '<circle class="pulse" cx="'+r[0]+'" cy="'+r[1]+'" r="'+r[2]+'" fill="none" stroke="#e8584f" stroke-width="5" stroke-dasharray="8 7"/>'}).join('')}
+function tw(obj,to,ms,cb){var f={},t0=null,k;for(k in to)f[k]=obj[k];function s(t){if(!t0)t0=t;var u=Math.min(1,(t-t0)/ms);for(var k in to)obj[k]=f[k]+(to[k]-f[k])*u;render();if(u<1)requestAnimationFrame(s);else if(cb)cb()}requestAnimationFrame(s)}
+(function loop(t){TT=t;if(P.food&&P.sc=='garden')render();requestAnimationFrame(loop)})(0);
+
+/* ---------- games ---------- */
+function btnRow(a){return a.map(function(x,i){return '<button class="opt" data-k="'+i+'">'+x+'</button>'}).join('')}
+function game(box,items,labels,ringsFn){
+ var i=0,sco=0;
+ function show(){
+  if(i>=items.length){P.rings=[];render();box.innerHTML='<div class="res ok">خلّصت! نتيجتك '+sco+' من '+items.length+'.</div><button id="again">ابدأ من الأول</button>';$('#again').onclick=function(){i=0;sco=0;show()};return}
+  var it=items[i];if(ringsFn){P.rings=it[4]||[];render()}
+  box.innerHTML='<div class="qq"><b>'+ar(i+1)+' من '+ar(items.length)+') '+it[0]+'</b></div>'+btnRow(labels)+'<div class="res"></div><button id="nq" style="display:none">اللي بعده</button>';
+  var done=false;box.querySelectorAll('.opt').forEach(function(b,k){b.onclick=function(){if(done)return;var ok=(k==0?'a':'b')==it[1];if(ok){done=true;sco++}else{b.classList.add('bad')}if(ok)b.classList.add('good');var r=box.querySelector('.res');r.className='res '+(ok?'ok':'no');r.innerHTML=ok?'<b>صح!</b> <span class="why">'+it[2]+'</span>':'<b>لأ.</b> <span class="why">'+it[3]+'</span><br><span class="why">جرّب الاختيار التاني.</span>';if(ok){$('#nq').style.display='inline-block';$('#nq').onclick=function(){i++;show()}}}})}
+ show()}
+var CL=[
+['ضوء الشمس','a','ده هو الشرط اللي بنغيّره بنفسنا: الأصيص (١) في الشمس، والأصيص (ب) مغطى بالصندوق. كده نعرف تأثير الضوء لوحده.','ضوء الشمس هو الشرط اللي بنغيّره في التجربة (وجوده أو غيابه)، فهو الشرط المتغير. لو ماغيّرناهوش مش هنقدر نعرف هو بيأثر ولا لأ.',[[120,110,110]]],
+['الماء','b','بنسقي الأصيصين بنفس الكمية، عشان الفرق اللي هنشوفه مايبقاش بسبب الماء.','الماء شرط ثابت: بنسقي الأصيصين بنفس الكمية. لو غيّرنا الماء كمان، مش هنعرف الفرق في النمو سببه الضوء ولا الماء.',[[250,466,72],[510,466,72]]],
+['الهواء','b','الأصيصين في نفس المكان فبياخدوا نفس الهواء.','الهواء شرط ثابت: الأصيصين جنب بعض في نفس المكان، فاتنين بياخدوا نفس الهواء ومبنغيّرهوش.',[[250,380,150],[510,380,150]]],
+['درجة الحرارة','b','الاتنين في نفس الجو والحرارة واحدة.','درجة الحرارة شرط ثابت: بنحافظ عليها زي ما هي للاتنين، عشان تأثير الضوء هو اللي يبان لوحده.',[[690,350,70]]],
+['السماد','b','الأصيصين فيهم نفس السماد.','السماد شرط ثابت: الأصيصين فيهم نفس النوع والكمية، فمايأثرش على المقارنة.',[[250,466,72],[510,466,72]]],
+['نوع النبات','b','الاتنين شتلات فاصوليا متقاربة في الحجم.','نوع النبات شرط ثابت: الاتنين شتلات فاصوليا متقاربة في الحجم، عشان نقارن بينهم صح.',[[250,430,80],[510,430,80]]],
+['نوع التربة','b','الأصيصين فيهم نفس نوع التربة.','نوع التربة شرط ثابت: الأصيصين فيهم نفس التربة، فاللي بيختلف بينهم هو الضوء بس.',[[250,466,72],[510,466,72]]]];
+var SRT=[
+['أوراق خضراء داكنة','a','النبات اللي بياخد ضوء الشمس بيصنع غذاءه كويس، فأوراقه بتبقى خضرا داكنة.','الأوراق الخضرا الداكنة بتبقى للنبات اللي بياخد ضوء الشمس، لأنه بيصنع غذاءه بشكل جيد. أما المحجوب عن الضوء فبتبقى أوراقه صفرا باهتة.'],
+['ساق سميكة وقوية','a','الغذاء اللي بيصنعه النبات بالشمس بيخلي ساقه سميكة وقوية.','الساق السميكة القوية بتبقى للنبات اللي بياخد ضوء الشمس، لأنه بيصنع غذاءه ويكبر بصحة. المحجوب عن الضوء ساقه بتبقى رفيعة وضعيفة.'],
+['أوراق صفراء باهتة','b','من غير ضوء الشمس النبات مابيصنعش غذاء كفاية، فأوراقه بتبقى صفرا باهتة.','الأوراق الصفرا الباهتة بتبقى للنبات المحجوب عن الضوء، لأنه مابيقدرش يصنع غذاءه. النبات اللي بياخد الشمس أوراقه خضرا داكنة.'],
+['ساق رفيعة وضعيفة','b','النبات اللي مايتعرضش للضوء مابيصنعش غذاء كفاية، فساقه بتبقى رفيعة وضعيفة.','الساق الرفيعة الضعيفة بتبقى للنبات المحجوب عن الضوء، لأنه ماصنعش غذاء كفاية. النبات اللي بياخد الشمس ساقه سميكة وقوية.']];
+var QZ=[['mc','تنمو النباتات بشكل جيد وتصنع غذاءها عند:',['وجود الضوء','غياب الضوء'],0],['mc','من العوامل التي تساعد النبات على النمو بعد الإنبات:',['ضوء الشمس والسماد','الظلام','البرودة فقط'],0],['fill','عملية حيوية يزداد فيها حجم النبات وطوله ليصبح نباتًا كاملًا تسمى ___',['النمو']],['mc','يستخدم النبات أشعة الشمس في:',['صنع الغذاء','امتصاص الماء','الإنبات'],0],['mc','الشرط المتغير في تجربة أهمية ضوء الشمس هو:',['وجود ضوء الشمس أو غيابه','كمية الماء','نوع النبات'],0],['mc','أي مما يلي يُعد من الشروط الثابتة في التجربة؟',['الماء','ضوء الشمس'],0],['mc','النبات الذي لا يتعرض لضوء الشمس تكون ساقه:',['سميكة وقوية','رفيعة وضعيفة'],1],['mc','لون أوراق النبات الذي يتعرض لضوء الشمس:',['أخضر داكن','أصفر باهت'],0],
+['open','علل: يُعد ضوء الشمس من العوامل المهمة لنمو النباتات.','لأن النبات يستخدم أشعة الشمس ليصنع غذاءه اللازم لنموه بشكل صحي.'],
+['open','ماذا تستنتج من نشاط أهمية ضوء الشمس لنمو النباتات؟','ضوء الشمس شرط ضروري وأساسي لنمو النبات وصحته؛ لأنه يمكنه من القيام بعملية البناء الضوئي لصنع غذائه لتنمو بصورة جيدة بعد الإنبات.'],
+['open','اذكر الشرط المتغير والشروط الثابتة في هذا النشاط.','الشرط المتغير: وجود ضوء الشمس أو غيابه. الشروط الثابتة: الماء والهواء ودرجة الحرارة والسماد ونوع النبات ونوع التربة.']];
+/* ---------- steps ---------- */
+var STEPS=[
+{t:'لغز',h:'النبات بيصنع أكله إمتى؟',p:'ده نبات صغير في الجنينة. النباتات بتصنع غذاءها بنفسها، بس في ظرف معين. فكّر: إمتى النبات بينمو كويس وبيصنع غذاءه؟',cam:'g',st:{g:.3},bub:['نبات في الجنينة','بيصنع غذاءه إمتى؟','tr',380,330,320],
+        demo: { h: '<b>تنمو النباتات بشكل جيد وتصنع غذاءها عند ...</b><button class="opt">وجود الضوء</button><button class="opt">غياب الضوء</button><div class="res"></div>', b: function (b) { mc(b, 0, 'صح! النبات بيحتاج الضوء. هنشوف ليه في الخطوات الجاية.', 'لأ، من غير ضوء النبات مابيصنعش غذاءه كويس. كمّل وهتعرف ليه.') } }
+    },
+    {
+        t: 'نمو النباتات', h: 'النبات بيكبر: ده اسمه نمو', p: 'بعد ما البذرة تنبت، النبات محتاج حاجات تساعده يكبر كويس. من أهمها ضوء الشمس والسماد. ولما النبات يزيد في الحجم والطول لحد ما يبقى نبات كامل، نقول إنه بينمو. حرّك السلايدر وبصّ على النبات طوله هيتغير ازاي.', d: SPACE + 'تعرفنا في الفصل السابق على شروط الإنبات وهي: الماء والهواء ودرجة الحرارة المناسبة. بعد حدوث عملية الإنبات، يحتاج النبات إلى عوامل تساعده على النمو بشكل جيد، مثل: ١- ضوء الشمس ٢- السماد.</div><div class="def"><b>نمو النبات:</b> عملية حيوية يزداد فيها حجم النبات وطوله ليصبح نباتًا كاملًا.</div>', cam: 'g', st: { g: .1 }, bub: ['النبات بيكبر', 'حجمه وطوله بيزيدوا', 'tr', 380, 330, 320],
+ demo:{h:'<input type="range" id="gs" min="0" max="100" value="10" aria-label="نمو النبات"><button id="b1" class="on">ضوء الشمس</button><button id="b2" class="on">السماد</button><div class="res md" id="gm">حرّك السلايدر وشوف النبات بيكبر.</div>',b:function(){
+  var m=function(){$('#gm').textContent=!P.sun?'من غير ضوء الشمس النبات بيبقى ضعيف وباهت.':!P.fert?'من غير سماد النمو بيبقى أضعف.':'النبات بيكبر: حجمه وطوله بيزيدوا.'};
+  $('#gs').oninput=function(){P.g=this.value/100;render();m()};
+  $('#b1').onclick=function(){P.sun=P.sun?0:1;this.classList.toggle('on',!!P.sun);render();m()};
+            $('#b2').onclick = function () { P.fert = P.fert ? 0 : 1; this.classList.toggle('on', !!P.fert); render(); m() }
+        }
+        }
+    },
+    {
+        t: 'ضوء الشمس والنمو', h: 'الشمس بتصنّع الأكل', p: 'النبات بيستخدم أشعة الشمس عشان يصنع الغذاء اللي محتاجه لنموه. لما الشمس تطلع الأوراق بتصنع غذاء (النقط الصفرا) بيوصل لباقي النبات. اقفل الشمس وشوف إيه اللي بيحصل.', d: SPACE + 'تحتاج النباتات إلى ضوء الشمس لتنمو بشكل صحي بعد إنباتها؛ لأنها تستخدم أشعة الشمس لصنع الغذاء اللازم للنمو.</div>', cam: 'g', st: { g: .75, food: 1 }, bub: ['الأوراق بتصنع الغذاء', 'بأشعة الشمس', 'tr', 380, 300, 320],
+        demo: {
+            h:'<button id="sn" class="on">الشمس طالعة</button><div class="res md" id="sm">الأوراق بتصنع الغذاء (النقط الصفرا).</div><div class="def"><b>علل:</b> يُعد ضوء الشمس من العوامل المهمة لنمو النباتات.</div><button id="an">شوف إجابة علل</button><div class="res" id="ans"></div>',b:function(){
+  $('#sn').onclick=function(){P.sun=P.sun?0:1;this.classList.toggle('on',!!P.sun);this.textContent=P.sun?'الشمس طالعة':'الشمس مش موجودة';$('#sm').textContent=P.sun?'الأوراق بتصنع الغذاء (النقط الصفرا).':'من غير ضوء مفيش غذاء بيتصنع، والنبات بيضعف.';render()};
+  $('#an').onclick=function(){var a=$('#ans');a.className='res md';a.textContent='لأن النبات يستخدم أشعة الشمس ليصنع غذاءه اللازم لنموه بشكل صحي.'}}}},
+    {
+        t: 'نشاط', h: 'أهمية ضوء الشمس لنمو النباتات ', p:'هنجرّب بنفسنا.أول حاجة هنجيب الأدوات: ٢ شتلة من نبات الفاصوليا قريبين في الحجم، وصندوق من الكرتون. <br>الخطوة ١: ضع الأصيص (١) في مكان فيه ضوء شمس مناسب<br>.\n الخطوة ٢: غطِّ الأصيص (ب) بصندوق داكن يحجب الضوء.',cam:'lab',st:{sc:'lab',sun:0},bub:['شتلتين متقاربتين','في الحجم','tr',380,330,320],
+ demo:{h:'<button id="a1">١ حط الأصيص (١) في الشمس</button><button id="a2" disabled>٢ غطّي الأصيص (ب) بالصندوق</button><div class="res md" id="am">ابدأ بالخطوة الأولى.</div>',b:function(){
+  $('#a1').onclick=function(){this.disabled=true;tw(P,{sun:1},800);$('#am').textContent='الأصيص (١) بياخد ضوء الشمس.';$('#a2').disabled=false};
+  $('#a2').onclick=function(){this.disabled=true;P.dk=1;tw(P,{cov:1},1000);$('#am').textContent='الأصيص (ب) اتغطى بالصندوق: الضوء مابيوصلوش.'}}}},
+{t:'نشاط',h:'أهمية ضوء الشمس لنمو النباتات ',p:'الخطوة ٣: سيب الأصيصين لمدة أسبوع تقريبًا، وحافظ على نفس ظروف الماء ودرجة الحرارة للاتنين. حرّك السلايدر وشوف الأيام بتعدّي. تنبيه: لو التربة جفت، متنساش تسقي النباتات بالماء.',cam:'lab',st:{sc:'lab',sun:1,cov:1,dk:1},bub:['الأصيص ١ في الشمس','والأصيص ب مغطى','tl',250,400,320],
+ demo:{h:'<input type="range" id="ds" min="0" max="7" step="0.05" value="0" aria-label="الأيام"><button id="wt">اسقي الأصيصين بنفس الكمية</button><div class="res md" id="dm">حرّك السلايدر عشان الأيام تعدّي.</div>',b:function(){
+  var upd=function(){P.wet=P.watered?1:1-.7*(P.d/7);render();$('#dm').textContent=(!P.watered&&P.wet<.55)?'التربة بدأت تنشف! اسقي الأصيصين بنفس الكمية عشان الماء يفضل شرط ثابت.':'بعد '+ar(Math.round(P.d))+' يوم، لسه الأصيصين بنفس الظروف: ماء وحرارة.'};
+  $('#ds').oninput=function(){P.d=+this.value;upd()};
+            $('#wt').onclick = function () { P.watered = 1; P.rain = 1; P.wet = 1; render(); setTimeout(function () { tw(P, { rain: 0 }, 600) }, 900); $('#dm').textContent = 'سقيت الاتنين بنفس الكمية. الماء فضل ثابت.' }
+        }
+        }
+    },
+    {
+        t: 'نشاط', h: 'أهمية ضوء الشمس لنمو النباتات ', p: 'الخطوة ٤: بعد أسبوع ارفع الصندوق وقارن بين لون الأوراق وسُمك الساق في النباتين. دوس على الأزرار وشوف الفرق.', d: SPACE + '<b>الملاحظة:</b> ينمو النبات في الأصيص (١) بشكل جيد وصحي، وتصبح أوراقه ذات لون أخضر داكن، وساقه سميكة وقوية. ينمو النبات في الأصيص (ب) بشكل ضعيف وهزيل، وتصبح أوراقه ذات لون أخضر شاحب (أو مصفر)، وتكون ساقه رفيعة وضعيفة.</div>', cam: 'lab', st: { sc: 'lab', sun: 1, cov: 1, dk: 1, d: 7 }, bub: ['بعد أسبوع', 'ارفع الصندوق وقارن', 'tl', 250, 400, 320],
+ demo:{h:'<button id="c0">ارفع الصندوق</button><button id="c1" disabled>قارن لون الأوراق</button><button id="c2" disabled>قارن سُمك الساق</button><div class="res md" id="cm">ارفع الصندوق الأول.</div>',b:function(){
+  $('#c0').onclick=function(){this.disabled=true;tw(P,{cov:0},900,function(){$('#c1').disabled=false;$('#c2').disabled=false;bub('الأصيص (١) أحسن','والأصيص (ب) ضعيف','tl',250,330,320)});$('#cm').textContent='الصندوق اتشال. بصّ على النباتين.'};
+  $('#c1').onclick=function(){P.cT=1;render();$('#cm').textContent='الدايرة بتوضح اللون: أخضر داكن في الأصيص (١)، وأخضر شاحب أو مصفر في الأصيص (ب).';bub('لون الأوراق','أخضر داكن / شاحب','tl',250,300,320)};
+            $('#c2').onclick = function () { P.cS = 1; render(); $('#cm').textContent = 'العلامة الحمرا بتوضح السُمك: ساق الأصيص (١) سميكة وقوية، وساق الأصيص (ب) رفيعة وضعيفة.'; bub('سُمك الساق', 'سميكة / رفيعة', 'tl', 250, 360, 320) }
+        }
+        }
+    },
+    {
+        t: 'الاستنتاج', h: 'ضوء الشمس شرط أساسي للنمو', p: 'النبات اللي اتحجب عنه الضوء ماقدرش يصنع غذاءه فضعف. النبات اللي أخد الشمس صنع غذاءه وكبر كويس. يعني ضوء الشمس ضروري للنمو.', d: SPACE + '<b>الاستنتاج:</b> ضوء الشمس شرط ضروري وأساسي لنمو النبات وصحته؛ لأنه يمكنه من القيام بعملية البناء الضوئي لصنع غذائه لتنمو بصورة جيدة بعد الإنبات.</div><div class="def" style="border-color:var(--sun)"><b>تنبيه:</b> إذا جفت التربة فلا تنس ري النباتات بالماء.</div>', cam: 'lab', st: { sc: 'lab', sun: 1, cov: 0, dk: 1, d: 7 },
+ demo:{h:'<b>ليه حجبنا الضوء عن الأصيص (ب) بس؟</b><button class="opt">عشان نعرف تأثير ضوء الشمس لوحده على النمو</button><button class="opt">عشان نقتل النبات</button><button class="opt">عشان نوفر الماء</button><div class="res"></div>',b:function(b){mc(b,0,'صح! غيّرنا الضوء بس، وسبنا الباقي ثابت، فعرفنا إن الفرق بسببه.','لأ، الهدف نعرف تأثير الضوء لوحده. ولو النبات ضعف فده بسبب غياب الضوء، مش لأننا بنوفر ماء ولا بنقتله.')}}},
+{t:'الشروط',h:'الشرط المتغير والشروط الثابتة',p:'في أي تجربة بنغيّر شرط واحد بس، ونخلي باقي الشروط ثابتة. كده نعرف تأثير الشرط الوحيد ده. صنّف كل شرط: متغير ولا ثابت؟',d:SPACE+'<span class="chip g">الشرط المتغير:</span> الشرط الذي نغيره: وجود ضوء الشمس أو غيابه.<br><span class="chip g">الشروط الثابتة:</span> الشروط التي نحافظ عليها ثابتة كما هي: الماء - الهواء - درجة الحرارة - السماد - نوع النبات - نوع التربة.</div>',cam:'lab',st:{sc:'lab',sun:1,cov:0,dk:1,d:7},custom:'cls'},
+{t:'تدريب',h:'نبات في الشمس ولا في الضلمة؟',p:'قدامك صفة، حدّد: النبات ده بيتعرض لضوء الشمس ولا محجوب عنه؟',cam:'lab',st:{sc:'lab',sun:1,cov:0,dk:1,d:7},custom:'srt',d:'<div class="def"><b>النباتات التي تحصل على ضوء الشمس:</b> أوراق خضراء داكنة، وساق سميكة وقوية. <b>النباتات التي لا تتعرض لضوء الشمس:</b> أوراق صفراء باهتة، وساق رفيعة وضعيفة.</div>'},
+{t:'اختبر نفسك',h:'أسئلة على الدرس',p:'جاوب على الأسئلة دي، والمقالي فيه إجابة نموذجية.',cam:'g',st:{g:.8,food:1},custom:'quiz'}];
+function activate(i){
+ if(i<0||i>=STEPS.length||i==cur)return;var S=STEPS[i],prev=cur;CUR=S;P=Object.assign(T0(),S.st);render();
+ STEPS.forEach(function(s2,k){if(k!=i&&!s2.custom)$('#demo'+k).innerHTML=''});
+ var box=$('#demo'+i);
+ if(S.custom=='quiz'){if(!ready[i]){quiz(box);ready[i]=1}}else if(S.custom=='cls')game(box,CL,['الشرط المتغير','شرط ثابت'],1);else if(S.custom=='srt')game(box,SRT,['نبات بيتعرض لضوء الشمس','نبات محجوب عن الضوء']);else if(S.demo){box.innerHTML=S.demo.h;if(S.demo.b)S.demo.b(box)}
+ $('#ov').innerHTML='';var b=S.bub;setCam(CAM[S.cam],Math.abs(i-prev)==1?900:600,function(){if(b)bub(b[0],b[1],b[2],b[3],b[4],b[5])});
+ var lfx=document.getElementById('lfx');if(lfx)lfx.hidden=(i!==STEPS.length-1);cur=i;document.querySelectorAll('.step').forEach(function(e,k){e.classList.toggle('on',k==i);e.classList.toggle('dn',k<i)})}
+$('#scene').innerHTML=SCN();$('#steps').innerHTML=stepsHTML();
+$('#steps').addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g)scrollToStep(+g.dataset.go)});
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key=='ArrowLeft')scrollToStep(cur+1);if(e.key=='ArrowRight')scrollToStep(cur-1)});
+activate(0);onScroll();
+
+/* Lesson feedback: one vote per lesson per browser */
+(function(){
+  var panel=document.getElementById('lfx');
+  if(!panel)return;
+  var lesson=panel.getAttribute('data-lesson');
+  var key='lfx-'+lesson;
+  var thanks=panel.querySelector('.lfx-thanks');
+  function applyVote(v){
+    panel.querySelectorAll('[data-vote]').forEach(function(btn){
+      btn.disabled=true;
+      if(btn.getAttribute('data-vote')===v)btn.classList.add('selected');
+    });
+    thanks.hidden=false;
+  }
+  try{
+    var saved=localStorage.getItem(key);
+    if(saved==='up'||saved==='down')applyVote(saved);
+  }catch(e){}
+  panel.querySelectorAll('[data-vote]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var vote=btn.getAttribute('data-vote');
+      applyVote(vote);
+      try{localStorage.setItem(key,vote);}catch(e){}
+      try{window.parent.postMessage({type:'lfx',lesson:lesson,vote:vote},'*');}catch(e){}
+    });
+  });
+})();
+</script></body></html>

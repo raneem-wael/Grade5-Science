@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ملخص الإنبات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#f9fcf5;--card:#fff;--ink:#1f3d2b;--ink2:#587566;--line:#d6e6cc;--grid:#e8f2de;--acc:#8cc63f;--accd:#4f8a14;--stage:#f1f9e6;--sun:#ffc83d;--red:#e8584f;--ok:#1a9a55;--tint:#edf7de;--h1:#e3f5c8;--h2:#fff1c6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1a12;--card:#13271b;--ink:#e6f2e9;--ink2:#9db8a6;--line:#2b4a36;--grid:#112218;--acc:#9bd84a;--accd:#9bd84a;--stage:#16301f;--tint:#183324;--h1:#16301f;--h2:#24401a;--ok:#5fd18d;--red:#ef6a5e}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.9;font-size:18px}
+.hero{background:linear-gradient(135deg,var(--h1),var(--h2));padding:8px 14px;border-bottom:4px solid var(--acc);display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.hero h1{font-size:1.35rem;margin:0;font-weight:800}
+.tg{display:inline-block;background:var(--sun);color:#3a2a00;font-weight:800;border-radius:8px;padding:0 12px;font-size:.9rem}
+.lesson{max-width:1040px;margin:0 auto;padding:14px 14px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.stagebox{position:sticky;top:10px}
+.stage{position:relative;aspect-ratio:1;border:3px solid var(--line);border-radius:22px;overflow:hidden;background:var(--stage)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+#ov{pointer-events:none}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px}
+.panel h2{font-size:1.45rem;font-weight:800;margin:4px 0 6px;line-height:1.5}.panel p{margin:6px 0}
+.def{background:var(--tint);border-radius:12px;padding:8px 14px;margin:10px 0;border-inline-start:5px solid var(--acc);font-size:.98rem}
+.demo{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}.demo:empty{display:none}
+button{font-family:inherit;font-size:1rem;font-weight:600;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer;margin:4px 3px}
+button:hover:not(:disabled){background:var(--tint)}button.on{background:var(--ink);color:var(--bg)}button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opt{display:block;width:100%;text-align:right;border-radius:12px;margin:5px 0}
+.good{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}.bad{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+.res{margin-top:6px;font-size:.98rem}.res.ok{color:var(--ok);font-weight:700}.res.no{color:var(--red);font-weight:700}.why{font-weight:400;color:var(--ink);display:block;margin-top:4px}.cap{margin-top:10px;background:#2f7a12;color:#fff;border:3px solid #1d5208;border-radius:16px;padding:6px 16px;font-weight:800;font-size:1.08rem;line-height:1.6;box-shadow:0 5px 0 -1px #1d5208}.cap small{display:block;font-weight:600;font-size:.95rem;color:#e6f7cf}.res.md{background:var(--tint);border-radius:10px;padding:6px 12px}
+.in{font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:0 10px;width:8.5em;background:var(--bg);color:var(--ink);margin:0 4px}
+textarea{width:100%;font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink);margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--accd)}
+.qq{border:2px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0}
+.steps{position:relative;padding-inline-start:32px}
+.steps::before{content:"";position:absolute;inset-inline-start:11px;top:30px;bottom:30px;width:4px;background:var(--line);border-radius:2px}
+.step{position:relative;min-height:74vh;display:flex;align-items:center;padding:14px 0}
+.step .node{position:absolute;inset-inline-start:-32px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--card);border:4px solid var(--line);transition:all .3s;z-index:1}
+.step.dn .node{border-color:var(--acc)}.step.on .node{background:var(--acc);border-color:var(--acc);transform:scale(1.25)}
+.step .panel{width:100%;opacity:.5;transition:opacity .4s,box-shadow .4s,border-color .4s}
+.step.on .panel{opacity:1;border-color:var(--acc);box-shadow:0 8px 0 -3px color-mix(in srgb,var(--acc) 45%,transparent)}
+.sn{display:flex;justify-content:space-between;gap:8px;margin-top:14px;border-top:2px dashed var(--line);padding-top:10px}
+.sn button{background:var(--acc);border-color:var(--acc);color:#1c3a00;font-weight:800;padding:4px 22px}.sn button.g{background:var(--card);color:var(--ink);border-color:var(--ink)}
+#prog{position:fixed;top:0;inset-inline:0;height:5px;z-index:40}#prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:0 3px 3px 0;transition:width .15s}
+.sum{max-width:760px;margin:0 auto 60px;padding:0 16px}
+.note{background:#fff7b8;color:#3a3200;border-radius:6px 6px 22px 6px;padding:18px 24px 22px;box-shadow:0 10px 0 -4px rgba(120,100,0,.18);transform:rotate(-1deg);border-top:14px solid #f3dc5b}
+.note h2{margin:0 0 6px;font-size:1.5rem}.note li{margin:4px 0}.note b{color:#4a6e00}
+@keyframes pl{50%{transform:scale(1.3);opacity:.4}}.pulse{animation:pl 1.4s infinite;transform-box:fill-box;transform-origin:center}
+.bub rect,.bub circle{fill:var(--card);stroke:var(--ink2);stroke-width:3}.bub text{fill:var(--ink);font-family:Cairo,sans-serif}.b1{font-size:25px;font-weight:800}.b2{font-size:21px}
+#ov .bub{transition:opacity .4s}
+@media(max-width:780px){.lesson{grid-template-columns:1fr;padding-top:6px}.stagebox{top:0;margin:0 -14px;padding:8px 14px 10px;z-index:20;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border-bottom:4px solid var(--acc);box-shadow:0 10px 16px -8px rgba(31,61,43,.35)}.stage{width:min(100%,42vh);margin:0 auto}.step{min-height:50vh}.steps{padding-inline-start:28px}.step .node{inset-inline-start:-28px;width:22px;height:22px;margin-top:-11px}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.row button{margin:2px}.pri{background:var(--acc);border-color:var(--acc);color:#1c3a00;font-weight:800}.sdt{padding:4px 8px;border-radius:14px}.sdt.sel{outline:3px solid var(--accd);background:var(--tint)}.sdt:disabled{opacity:1}
+.def b{color:var(--accd)}
+
+/* Lesson feedback */
+.lfx{max-width:760px;margin:24px auto 48px;padding:18px 16px;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:18px;color:var(--ink)}
+.lfx-q{font-size:1.12rem;font-weight:800;margin-bottom:8px}
+.lfx-btns{display:flex;justify-content:center;gap:12px}
+.lfx .lfx-b{font-size:1.5rem;line-height:1.3;min-width:64px;padding:7px 18px;margin:3px;border:2px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer}
+.lfx .lfx-b:hover:not(:disabled){background:var(--tint);border-color:var(--acc)}
+.lfx .lfx-b.selected{background:var(--tint);border-color:var(--accd);box-shadow:0 0 0 2px var(--acc) inset}
+.lfx .lfx-b:disabled{opacity:1;cursor:default}
+.lfx-t{margin-top:8px;color:var(--ok);font-weight:700}
+
+</style></head><body>
+<div id="prog"><i></i></div>
+<header class="hero"><span class="tg">الفصل الثالث | الدرس الخامس</span><h1>ملخص الإنبات</h1></header>
+<main class="lesson"><div class="stagebox"><div class="stage"><svg id="scene" viewBox="0 0 760 760" role="img" aria-label="رسم توضيحي لشروط الإنبات والنمو"></svg><svg id="ov" viewBox="0 0 760 760" aria-hidden="true"></svg></div><div id="cap" class="cap" hidden></div></div><div class="steps" id="steps"></div></main>
+<section class="sum"><aside class="note"><h2>الملخص</h2><ul>
+<li><b>من الشروط اللازمة لإنبات البذور:</b> الماء والهواء والدفء (درجة الحرارة المناسبة)، أما البرودة فليست منها.</li>
+<li><b>شروط الإنبات الثلاثة:</b> ١) الماء ٢) الهواء ٣) درجة الحرارة المناسبة (الدفء).</li>
+<li>لا تنبت البذور إلا عند توافر <b>جميع</b> شروط الإنبات، فعند غياب أحد هذه الشروط فلن تنبت البذور.</li>
+<li><b>النمو والإنبات:</b> بعد عملية الإنبات تحتاج النبتة إلى <b>ضوء الشمس</b> و<b>السماد (المغذيات)</b> ليساعداها على النمو بشكل جيد، ولكنهما ليسا من الشروط الضرورية لحدوث الإنبات نفسه.</li>
+<li><b>الفرق بين مرحلة الإنبات ومرحلة النمو:</b></li>
+<li><b>مرحلة الإنبات:</b> تنشق البذرة، وتعتمد على الغذاء المخزن بداخل الفلقة (النشا)، ولا تحتاج إلى ضوء الشمس أو الأسمدة أو التربة (يمكن أن تنبت في الظلام على قطن).</li>
+<li><b>مرحلة النمو:</b> تنمو السيقان والأوراق، وتحتاج إلى ضوء الشمس لصنع الغذاء، وتحتاج إلى التربة والأسمدة (المغذيات) لكي تكبر وتزدهر.</li>
+<li><b>أشكال وألوان بذور النباتات المألوفة:</b> تُعد البذور بداية دورة حياة النبات، وتختلف من نبات لآخر في شكلها وحجمها. ومن أمثلتها بذور: دوار الشمس، القمح، القطن، الحمص، الذرة، النخيل.</li></ul></aside></section>
+<section class="lfx" id="lfx" data-lesson="ch3-l5" hidden aria-label="تقييم الدرس">
+  <div class="lfx-q">الدرس عجبك؟</div>
+  <div class="lfx-btns">
+    <button type="button" class="lfx-b" data-v="up" aria-label="عجبني">👍</button>
+    <button type="button" class="lfx-b" data-v="down" aria-label="مش عجبني">👎</button>
+  </div>
+  <div class="lfx-t" hidden>شكرًا على رأيك! 💚</div>
+</section>
+<script>var $=function(s){return document.querySelector(s)};
+var CAM={full:{x:0,y:0,w:760}};
+function hx(c){return[parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]}
+function mix(a,b,t){a=hx(a);b=hx(b);return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
+function cl(x){return Math.max(0,Math.min(1,x))}
+function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.charAt(d)})}
+/* ===== lesson 4: scene + render ===== */
+CAM.s1={x:100,y:230,w:560};
+function T0(){return{sc:'idea',c1:0,c2:0,c3:0,cg:0,sel:[0,0,0,0],ans:['','','',''],s1:0,dark:0,cot:0,gs:1,gf:1,gh:1,hl:'',seedHL:-1}}
+var P=T0(),cam={x:0,y:0,w:760},CUR=null,cur=-1,raf=0,ready={},CMP={R:[],L:[]};
+function ray8(cx,cy,r1,r2,w){var o='';for(var a=0;a<8;a++){var q=a*Math.PI/4;o+='<line x1="'+(cx+r1*Math.cos(q))+'" y1="'+(cy+r1*Math.sin(q))+'" x2="'+(cx+r2*Math.cos(q))+'" y2="'+(cy+r2*Math.sin(q))+'" stroke="#ffc83d" stroke-width="'+w+'" stroke-linecap="round"/>'}return o}
+var SN=['دوار الشمس','القمح','القطن','الحمص','الذرة','النخيل'];
+var SDESC=['بذور سودا بخطوط فاتحة','حبوب صغيرة لونها دهبي','بذور بنية وسط ألياف بيضا','بذور مدورة لونها بيج','حبوب صفرا','نوى بني محمر مستطيل'];
+function seedG(k,x,y,s,r){var b=[
+ '<ellipse rx="9" ry="16" fill="#2e2e2e"/><path d="M-3 -12V12M3 -12V12" stroke="#d6d6d6" stroke-width="1.6"/>',
+ '<ellipse rx="7" ry="12" fill="#d9a441"/><path d="M0 -9V9" stroke="#a9741c" stroke-width="1.5"/>',
+ '<ellipse rx="12" ry="15" fill="none" stroke="#f3efe6" stroke-width="5" stroke-dasharray="2 3"/><ellipse rx="8" ry="11" fill="#6b5a49"/>',
+ '<circle r="10" fill="#d8b27a" stroke="#b58e55" stroke-width="1.5"/><path d="M5 -9L13 -14L10 -4Z" fill="#c79a5c"/>',
+ '<path d="M-8 -11Q0 -15 8 -11L6 8Q0 14 -6 8Z" fill="#f4c430" stroke="#d99b00" stroke-width="1.5"/>',
+ '<ellipse rx="7" ry="16" fill="#7a3b24"/><path d="M0 -13V13" stroke="#4b1f10" stroke-width="2"/>'][k];
+ return '<g transform="translate('+x+' '+y+') rotate('+r+') scale('+s+')">'+b+'</g>'}
+function plantG(k){return [
+ '<path d="M0 72V0" stroke="#5fa02a" stroke-width="7"/><ellipse cx="-18" cy="48" rx="18" ry="8" fill="#5fa02a" transform="rotate(-30 -18 48)"/><ellipse cx="18" cy="34" rx="18" ry="8" fill="#5fa02a" transform="rotate(30 18 34)"/>'+[0,1,2,3,4,5,6,7,8,9,10,11].map(function(i){return '<ellipse cx="0" cy="-46" rx="7" ry="15" fill="#ffc83d" transform="rotate('+(i*30)+' 0 -18)"/>'}).join('')+'<circle cy="-18" r="19" fill="#6b3d1a"/>',
+ '<path d="M-24 72V-6M0 72V-28M24 72V-6" stroke="#c9a23a" stroke-width="4" fill="none"/>'+[[-24,-6],[0,-28],[24,-6]].map(function(p){var o='';for(var j=0;j<4;j++)o+='<ellipse cx="'+(p[0]+(j%2?5:-5))+'" cy="'+(p[1]-j*13)+'" rx="6" ry="10" fill="#e0b84a" stroke="#b98a22" stroke-width="1"/>';return o}).join(''),
+ '<path d="M0 72V4M0 40L-34 10M0 26L34 0" stroke="#7a6a45" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="-14" cy="56" rx="16" ry="7" fill="#5fa02a" transform="rotate(20 -14 56)"/>'+[[-34,6],[34,-4],[0,-14]].map(function(p){return '<g fill="#fff" stroke="#ddd6c8" stroke-width="2"><circle cx="'+(p[0]-8)+'" cy="'+p[1]+'" r="11"/><circle cx="'+(p[0]+8)+'" cy="'+p[1]+'" r="11"/><circle cx="'+p[0]+'" cy="'+(p[1]-10)+'" r="11"/></g>'}).join(''),
+ '<path d="M0 72V0" stroke="#5fa02a" stroke-width="6"/>'+[[-18,50,-30],[18,38,30],[-18,22,-30],[18,10,30],[-12,-6,-30],[12,-16,30]].map(function(q){return '<ellipse cx="'+q[0]+'" cy="'+q[1]+'" rx="16" ry="7" fill="#6fb53a" transform="rotate('+q[2]+' '+q[0]+' '+q[1]+')"/>'}).join('')+'<ellipse cx="-30" cy="30" rx="7" ry="11" fill="#b9cf6a" stroke="#8aa13a" stroke-width="1.5"/><ellipse cx="32" cy="-8" rx="7" ry="11" fill="#b9cf6a" stroke="#8aa13a" stroke-width="1.5"/>',
+ '<path d="M0 74V-44" stroke="#5fa02a" stroke-width="9" stroke-linecap="round"/><path d="M0 44Q-46 30 -54 -6M0 20Q46 8 52 -26" stroke="#6fb53a" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="14" cy="-2" rx="11" ry="26" fill="#f4c430" stroke="#d99b00" stroke-width="2" transform="rotate(10 14 -2)"/>',
+ '<path d="M-6 74Q4 20 -4 -22" stroke="#8a5a34" stroke-width="12" fill="none" stroke-linecap="round"/>'+[[-46,-60,-68,-14],[-20,-76,-40,-44],[20,-76,34,-46],[46,-58,66,-12],[-4,-80,-4,-60]].map(function(f){return '<path d="M-4 -22Q'+f[0]+' '+f[1]+' '+f[2]+' '+f[3]+'" stroke="#3f8f2a" stroke-width="7" fill="none" stroke-linecap="round"/>'}).join('')+'<circle cx="6" cy="-14" r="6" fill="#8a3b1c"/><circle cx="-6" cy="-8" r="6" fill="#8a3b1c"/><circle cx="12" cy="-4" r="6" fill="#8a3b1c"/>'][k]}
+var LEAF='<path d="M0 0 C-40 -4 -56 -36 -40 -54 C-16 -48 -2 -26 0 0Z" fill="#6fb53a" stroke="#3f7a1a" stroke-width="3"/><path d="M0 0 C36 -10 52 -42 34 -58 C12 -50 0 -28 0 0Z" fill="#94cc4a" stroke="#3f7a1a" stroke-width="3"/>';
+var SDOTS=[[330,450],[320,500],[345,540],[300,480],[430,450],[440,500],[415,540],[460,480]];
+function bean(p,t){var I=function(n){return p?' id="'+p+n+'"':''};
+ return '<path'+I('rt')+' pathLength="100" d="M380 566 C372 610 392 650 380 700" fill="none" stroke="#efe3b0" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+(cl(t/.6)*100)+' 120"/>'
+ +'<path'+I('sh')+' pathLength="100" d="M380 396 C390 360 370 330 380 290" fill="none" stroke="#6fb53a" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+(cl((t-.3)/.5)*100)+' 120"/>'
+ +'<g'+I('lf')+' transform="translate(380 290) scale('+cl((t-.75)/.25)+')">'+LEAF+'</g>'
+ +'<path d="M380 396 C322 396 268 436 268 482 C268 528 322 568 380 568Z" fill="#f2d9a0" stroke="#d8b96a" stroke-width="4"/><path d="M380 396 C438 396 492 436 492 482 C492 528 438 568 380 568Z" fill="#f2d9a0" stroke="#d8b96a" stroke-width="4"/>'
+ +'<g'+I('dt')+' opacity="'+t+'">'+SDOTS.map(function(d){return '<circle cx="'+d[0]+'" cy="'+d[1]+'" r="9" fill="#fffaf0" stroke="#e6cf94" stroke-width="2"/>'}).join('')+'</g>'
+ +'<path'+I('l')+' d="M380 390 A125 90 0 0 0 380 570Z" fill="#c0392b" stroke="#7d1f16" stroke-width="5" transform="translate('+(-70*t)+' 0) rotate('+(-10*t)+' 380 480)"/>'
+ +'<path'+I('r')+' d="M380 390 A125 90 0 0 1 380 570Z" fill="#c0392b" stroke="#7d1f16" stroke-width="5" transform="translate('+(70*t)+' 0) rotate('+(10*t)+' 380 480)"/>'}
+var GX=[377,383,388,382,380],GY=[440,385,330,280,232];
+function SCN(){
+ var tx=function(x,y,t,sz,f){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+sz+'" font-weight="800" font-family="Cairo" fill="'+(f||'#1f3d2b')+'">'+t+'</text>'};
+ var dots=function(a){return a.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="6" fill="#7a4f2f"/>'}).join('')};
+ /* idea */
+ var IT=[['الماء',570],['البرودة',390],['الدفء',210],['الهواء',30]];
+ var ico=[
+  function(x){return '<path d="M0 -60 C30 -20 46 5 46 30 A46 46 0 0 1 -46 30 C-46 5 -30 -20 0 -60Z" transform="translate('+(x+80)+' 165) scale(.95)" fill="#4fb3e8" stroke="#2b82b8" stroke-width="4"/>'},
+  function(x){return '<g transform="translate('+(x+80)+' 150)" stroke="#5aa9d6" stroke-width="7" stroke-linecap="round" fill="none"><path d="M0 -48V48M-42 -24L42 24M-42 24L42 -24"/><path d="M-9 -38L0 -48L9 -38M-9 38L0 48L9 38"/></g>'},
+  function(x){return '<g transform="translate('+(x+80)+' 150)"><circle r="26" fill="#ffc83d"/>'+ray8(0,0,36,52,7)+'</g>'},
+  function(x){return '<g transform="translate('+(x+80)+' 150)" fill="none" stroke="#79b8d6" stroke-width="8" stroke-linecap="round"><path d="M-48 -34 H22 C48 -34 48 -62 24 -62"/><path d="M-48 4 H34 C62 4 62 34 36 34"/><path d="M-30 40 H12 C34 40 34 62 14 62"/></g>'}];
+ var idea='<g id="g_idea">';
+ IT.forEach(function(t,i){var x=t[1];idea+='<g data-fi="'+i+'" style="cursor:pointer"><rect id="ti'+i+'" x="'+x+'" y="60" width="160" height="210" rx="22" fill="#fff" stroke="#c9d6c0" stroke-width="6"/>'+ico[i](x)+tx(x+80,250,t[0],30)+'<text id="tb'+i+'" x="'+(x+80)+'" y="325" text-anchor="middle" font-size="46" font-weight="800" font-family="Cairo"></text></g>'});
+ idea+='<rect x="-100" y="420" width="960" height="400" fill="#9a6a45"/><rect x="-100" y="420" width="960" height="14" fill="#7a4f2f"/>'+dots([[90,520],[250,600],[560,640],[700,540],[180,700],[480,720]])+'<ellipse cx="380" cy="510" rx="48" ry="30" fill="#c0392b" stroke="#7d1f16" stroke-width="5"/><ellipse cx="366" cy="500" rx="14" ry="6" fill="rgba(255,255,255,.35)"/><text class="pulse" x="380" y="395" text-anchor="middle" font-size="64" font-weight="800" font-family="Cairo" fill="#f2a33a">؟</text></g>';
+ /* cond (from lesson 2) */
+ var drop='M0 -60 C30 -20 46 5 46 30 A46 46 0 0 1 -46 30 C-46 5 -30 -20 0 -60Z',rays='';
+ for(var a=0;a<8;a++){var r=a*Math.PI/4;rays+='<line x1="'+(85+36*Math.cos(r))+'" y1="'+(130+36*Math.sin(r))+'" x2="'+(85+48*Math.cos(r))+'" y2="'+(130+48*Math.sin(r))+'" stroke="#ffc83d" stroke-width="6" stroke-linecap="round"/>'}
+ var bd=function(id,x){return '<g id="'+id+'" style="opacity:0"><circle cx="'+x+'" cy="85" r="20" fill="#1a9a55"/><path d="M-9 0 L-2 8 L10 -8" transform="translate('+x+' 85)" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'};
+ var cond='<g id="g_cond" opacity="0">'+
+  '<g id="c1"><rect x="540" y="60" width="200" height="290" rx="24" fill="#fff" stroke="#8fd0f0" stroke-width="5"/><path d="'+drop+'" transform="translate(640 165) scale(1.2)" fill="#4fb3e8" stroke="#2b82b8" stroke-width="4"/><ellipse cx="622" cy="172" rx="8" ry="16" transform="rotate(20 622 172)" fill="rgba(255,255,255,.6)"/>'+tx(640,320,'الماء',30)+'</g>'+
+  '<g id="c2"><rect x="280" y="60" width="200" height="290" rx="24" fill="#fff" stroke="#b7dcec" stroke-width="5"/><g fill="none" stroke="#79b8d6" stroke-width="10" stroke-linecap="round"><path d="M315 120 H430 C462 120 462 84 434 84"/><path d="M315 180 H410 C440 180 440 220 412 220"/><path d="M335 270 H440 C470 270 470 238 444 238"/></g>'+tx(380,320,'الهواء',30)+'</g>'+
+  '<g id="c3"><rect x="20" y="60" width="200" height="290" rx="24" fill="#fff" stroke="#f3d27a" stroke-width="5"/><circle cx="85" cy="130" r="26" fill="#ffc83d"/>'+rays+'<path d="M80 300 V240" stroke="#4f8a14" stroke-width="6" stroke-linecap="round"/><path d="M80 262 C50 258 44 236 56 228 C74 232 80 246 80 262Z" fill="#6fb53a"/><path d="M80 252 C108 248 114 226 102 218 C86 222 80 236 80 252Z" fill="#94cc4a"/><rect x="140" y="100" width="22" height="140" rx="11" fill="#fff" stroke="#666" stroke-width="4"/><rect x="146" y="160" width="10" height="80" fill="#e8584f"/><circle cx="151" cy="254" r="24" fill="#e8584f" stroke="#666" stroke-width="4"/>'+tx(120,326,'درجة حرارة مناسبة',21)+'</g>'+
+  '<text x="250" y="230" text-anchor="middle" font-size="80" font-weight="800" fill="#f2a33a">+</text><text x="510" y="230" text-anchor="middle" font-size="80" font-weight="800" fill="#f2a33a">+</text>'+bd('k1',715)+bd('k2',455)+bd('k3',195)+
+  '<rect x="-100" y="470" width="960" height="400" fill="#9a6a45"/><rect x="-100" y="470" width="960" height="14" fill="#7a4f2f"/><circle cx="120" cy="560" r="6" fill="#7a4f2f"/><circle cx="640" cy="620" r="6" fill="#7a4f2f"/><circle cx="220" cy="700" r="6" fill="#7a4f2f"/><circle cx="560" cy="710" r="6" fill="#7a4f2f"/>'+
+  '<path id="xrt" pathLength="100" d="M380 620 C370 660 392 690 380 735" fill="none" stroke="#efe3b0" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 120"/><ellipse cx="380" cy="600" rx="34" ry="22" fill="#c0392b" stroke="#7d1f16" stroke-width="4"/><ellipse cx="368" cy="592" rx="10" ry="4" fill="rgba(255,255,255,.35)"/>'+
+  '<path id="xsh" pathLength="100" d="M380 582 C392 520 368 460 380 410" fill="none" stroke="#6fb53a" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 120"/>'+
+  '<g id="xlf" transform="translate(380 410) scale(0)"><path d="M0 0 C-50 -6 -72 -44 -52 -66 C-20 -60 -2 -32 0 0Z" fill="#6fb53a" stroke="#3f7a1a" stroke-width="3"/><path d="M0 0 C46 -14 66 -52 44 -72 C16 -62 0 -34 0 0Z" fill="#94cc4a" stroke="#3f7a1a" stroke-width="3"/></g></g>';
+ 
+ /* grow */
+ var gr='<g id="g_grow"><rect x="-100" y="470" width="960" height="400" fill="#9a6a45"/><rect x="-100" y="470" width="960" height="14" fill="#7a4f2f"/>'
+  +'<g stroke="#efe3b0" stroke-width="7" stroke-linecap="round" fill="none"><path d="M380 480 C372 540 392 590 380 640"/><path d="M378 530 C340 550 320 580 300 610"/><path d="M382 540 C420 560 440 590 462 616"/></g>'
+  +'<g id="gdots">'+[[120,540],[200,600],[260,520],[300,680],[460,540],[520,640],[560,520],[640,590],[180,720],[420,700],[600,700],[90,640],[340,600],[500,580]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8" fill="#4a2f1a"/><circle cx="'+(p[0]-2)+'" cy="'+(p[1]-2)+'" r="3" fill="#8fd05a"/>'}).join('')+'</g>'
+  +'<g id="gsack"><path d="M560 450 Q552 408 576 394 L636 394 Q660 408 652 450Z" fill="#d9b36c" stroke="#8a6a30" stroke-width="4"/>'+tx(606,436,'سماد',24,'#4a3510')+'</g>'
+  +'<g id="gsun"><circle cx="130" cy="140" r="44" fill="#ffc83d"/>'+ray8(130,140,56,76,8)+'</g>'
+  +'<g id="gplant"><path id="gst" pathLength="100" d="M380 470 C366 410 396 330 380 230" stroke="#6fb53a" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="0 120"/>'+[0,1,2,3,4].map(function(i){return '<g id="gl'+i+'" transform="translate('+GX[i]+' '+GY[i]+') scale(0)">'+LEAF+'</g>'}).join('')+'</g></g>';
+ /* s1 */
+ var s1='<g id="g_s1"><g id="s1soil"><rect x="-100" y="300" width="960" height="500" fill="#9a6a45"/><rect x="-100" y="300" width="960" height="14" fill="#7a4f2f"/>'+dots([[90,380],[200,640],[600,400],[690,600],[130,520],[640,720],[230,740]])+'</g><g id="s1cot"><rect x="-100" y="300" width="960" height="500" fill="#f4f1ea"/>'+[[120,380],[260,430],[560,370],[680,430],[160,560],[580,600],[650,660],[110,700],[300,730],[470,720]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="44" fill="#fff" stroke="#e3ddd0" stroke-width="3"/>'}).join('')+'</g>'+bean('s1',0)+'<rect id="s1dk" x="-300" y="-300" width="1400" height="1400" fill="#06121f" opacity="0"/><text id="s1mn" x="620" y="150" text-anchor="middle" font-size="84" style="opacity:0"></text></g>';
+ /* cmp */
+ var cm='<g id="g_cmp"><rect x="390" y="90" width="340" height="580" rx="26" fill="#fff" stroke="#8cc63f" stroke-width="6"/><rect x="30" y="90" width="340" height="580" rx="26" fill="#fff" stroke="#f3d27a" stroke-width="6"/>'+tx(560,142,'مرحلة الإنبات',34)+tx(200,142,'مرحلة النمو',34)
+  +'<g transform="translate(560 250) scale(.3) translate(-380 -495)">'+bean('',1)+'</g>'
+  +'<g transform="translate(200 238)"><path d="M0 60 C-6 30 6 0 0 -34" stroke="#6fb53a" stroke-width="8" fill="none" stroke-linecap="round"/><g transform="translate(0 20) scale(.5)">'+LEAF+'</g><g transform="translate(0 -34) scale(.55)">'+LEAF+'</g><circle cx="-84" cy="-34" r="16" fill="#ffc83d"/>'+ray8(-84,-34,22,32,4)+'</g><g id="cmR"></g><g id="cmL"></g></g>';
+ /* seeds */
+ var OFF=[[-22,-14,20],[14,-20,-30],[-4,6,70],[26,8,-10],[-26,22,40],[8,28,100]];
+ var sd='<g id="g_seeds">';
+ for(var k=0;k<6;k++){var x=k%2?30:390,y=40+Math.floor(k/2)*225,bx=x+255,by=y+122;
+  sd+='<g id="sdc'+k+'"><rect id="sdr'+k+'" x="'+x+'" y="'+y+'" width="340" height="205" rx="22" fill="#fff" stroke="#d6e6cc" stroke-width="4"/>'+tx(x+170,y+36,SN[k],28)+'<g transform="translate('+(x+90)+' '+(y+128)+') scale(.85)">'+plantG(k)+'</g><circle cx="'+bx+'" cy="'+by+'" r="60" fill="#b58a5a" stroke="#7a5a30" stroke-width="5"/><circle cx="'+bx+'" cy="'+by+'" r="49" fill="#9a7048" opacity=".6"/>'+OFF.map(function(o){return seedG(k,bx+o[0],by+o[1],1.05,o[2])}).join('')+'</g>'}
+ sd+='</g>';
+ return '<rect x="-600" y="-600" width="2000" height="2000" fill="var(--stage)"/>'+idea+cond+gr+s1+cm+sd;
+}
+function cmLines(arr,x){var y=330,o='';arr.forEach(function(st){st.forEach(function(l,j){o+='<text x="'+x+'" y="'+(y+j*28)+'" text-anchor="middle" font-size="21" font-weight="600" font-family="Cairo" fill="#1f3d2b">'+l+'</text>'});y+=st.length*28+18});return o}
+function render(){
+ ['idea','cond','grow','s1','cmp','seeds'].forEach(function(k){$('#g_'+k).style.opacity=P.sc==k?1:0});
+ var i,n;
+ for(i=0;i<4;i++){var st=P.ans[i],sel=P.sel[i],r=$('#ti'+i),b=$('#tb'+i);
+  r.setAttribute('stroke',st=='ok'?'#1a9a55':st=='bad'?'#e8584f':st=='miss'?'#f2a33a':sel?'#4f8a14':'#c9d6c0');
+  r.setAttribute('fill',st=='ok'?'#d4f2de':st=='bad'?'#ffd9d4':st=='miss'?'#fff0d4':sel?'#e3f5c8':'#fff');
+  b.textContent=st=='ok'?'✓':st=='bad'?'✗':st=='miss'?'!':'';b.setAttribute('fill',st=='ok'?'#1a9a55':st=='bad'?'#e8584f':'#f2a33a')}
+ for(n=1;n<4;n++){$('#c'+n).style.opacity=.3+.7*P['c'+n];$('#k'+n).style.opacity=P['c'+n]}
+ var g=P.cg,rl=cl(g/.5),sl=cl((g-.2)/.6),lf=cl((g-.7)/.3);
+ $('#xrt').setAttribute('stroke-dasharray',(rl*100)+' 120');$('#xsh').setAttribute('stroke-dasharray',(sl*100)+' 120');$('#xlf').setAttribute('transform','translate(380 410) scale('+lf+')');
+ var gh=P.gh,vg=(P.gs+P.gf)/2;
+ $('#gsun').style.opacity=.2+.8*P.gs;$('#gdots').style.opacity=.15+.85*P.gf;$('#gsack').style.opacity=.3+.7*P.gf;
+ $('#gst').setAttribute('stroke-dasharray',(cl(gh)*100)+' 120');$('#gst').setAttribute('stroke',mix('#b5bf72','#5fa02a',vg));
+ for(i=0;i<5;i++){var s=cl((gh-(.12+.2*i))/.22),L=$('#gl'+i);L.setAttribute('transform','translate('+GX[i]+' '+GY[i]+') scale('+(s*1.05)+')');L.children[0].setAttribute('fill',mix('#c8d58a','#6fb53a',vg));L.children[1].setAttribute('fill',mix('#dfe6a4','#94cc4a',vg))}
+ $('#gplant').classList.toggle('pulse',P.hl=='stem');$('#gsun').classList.toggle('pulse',P.hl=='sun');$('#gdots').classList.toggle('pulse',P.hl=='soil');
+ var t=P.s1;
+ $('#s1l').setAttribute('transform','translate('+(-70*t)+' 0) rotate('+(-10*t)+' 380 480)');$('#s1r').setAttribute('transform','translate('+(70*t)+' 0) rotate('+(10*t)+' 380 480)');
+ $('#s1rt').setAttribute('stroke-dasharray',(cl(t/.6)*100)+' 120');$('#s1sh').setAttribute('stroke-dasharray',(cl((t-.3)/.5)*100)+' 120');$('#s1lf').setAttribute('transform','translate(380 290) scale('+cl((t-.75)/.25)+')');$('#s1dt').style.opacity=t;
+ $('#s1dk').setAttribute('opacity',.5*P.dark);$('#s1mn').style.opacity=P.dark;$('#s1cot').style.opacity=P.cot;$('#s1soil').style.opacity=1-P.cot;
+ if(P.sc=='cmp'){$('#cmR').innerHTML=cmLines(CMP.R,560);$('#cmL').innerHTML=cmLines(CMP.L,200)}
+ for(i=0;i<6;i++){var on=P.seedHL==i;$('#sdr'+i).setAttribute('stroke',on?'#4f8a14':'#d6e6cc');$('#sdr'+i).setAttribute('stroke-width',on?9:4);$('#sdc'+i).style.opacity=(P.seedHL<0||on)?1:.35}}
+function selToggle(i){if(P.ans.some(function(x){return x}))return;P.sel[i]=P.sel[i]?0:1;render();var b=document.querySelectorAll('#ib button')[i];if(b)b.classList.toggle('on',!!P.sel[i])}
+function tw(obj,to,ms,cb){var f={},t0=null,k;for(k in to)f[k]=obj[k];function s(t){if(!t0)t0=t;var u=Math.min(1,(t-t0)/ms);for(var k in to)obj[k]=f[k]+(to[k]-f[k])*u;render();if(u<1)requestAnimationFrame(s);else if(cb)cb()}requestAnimationFrame(s)}
+/* ---------- camera + bubbles ---------- */
+function setCam(c,ms,cb){var f={x:cam.x,y:cam.y,w:cam.w},t0=null;cancelAnimationFrame(raf);hideBub();
+ function s(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam={x:f.x+(c.x-f.x)*e,y:f.y+(c.y-f.y)*e,w:f.w+(c.w-f.w)*e};$('#scene').setAttribute('viewBox',cam.x+' '+cam.y+' '+cam.w+' '+cam.w);if(k<1)raf=requestAnimationFrame(s);else if(cb)cb()}raf=requestAnimationFrame(s)}
+function showCap(t1,t2){var c=$('#cap');c.innerHTML='<b>'+t1+'</b>'+(t2?'<small>'+t2+'</small>':'');c.hidden=false}function hideCap(){$('#cap').hidden=true}
+function hideBub(){document.querySelectorAll('#ov g.bub').forEach(function(b){b.style.opacity=0})}
+function bub(t1,t2,pos,tx,ty,w,slot){
+ slot=slot||0;w=w||320;var h=t2?88:60,Q={tl:[14,14],tr:[746-w,14],bl:[14,746-h],br:[746-w,746-h]}[pos]||[14,14];
+ var sx=(tx-cam.x)/cam.w*760,sy=(ty-cam.y)/cam.w*760,top=Q[1]+h/2<sy,ax=Q[0]+w/2,ay=top?Q[1]+h:Q[1],d='';
+ [[.4,9],[.72,6]].forEach(function(q){d+='<circle cx="'+(ax+(sx-ax)*q[0])+'" cy="'+(ay+(sy-ay)*q[0])+'" r="'+q[1]+'"/>'});
+ var old=$('#bs'+slot);if(old)old.remove();
+ $('#ov').insertAdjacentHTML('beforeend','<g id="bs'+slot+'" class="bub"><rect x="'+Q[0]+'" y="'+Q[1]+'" width="'+w+'" height="'+h+'" rx="34"/>'+d+'<text class="b1" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+38)+'" text-anchor="middle">'+t1+'</text>'+(t2?'<text class="b2" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+68)+'" text-anchor="middle">'+t2+'</text>':'')+'</g>');
+ var b=$('#bs'+slot);b.style.opacity=0;requestAnimationFrame(function(){b.style.opacity=1})}
+/* ---------- helpers ---------- */
+function nm(s){return s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim().replace(/^ال/,'')}
+function say(box,ok,t){var r=box.querySelector('.res');r.className='res '+(ok?'ok':'no');r.textContent=t}
+function mc(box,ans,okT,noT){box.querySelectorAll('.opt').forEach(function(b,i){b.onclick=function(){box.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=i==ans;b.classList.add(ok?'good':'bad');say(box,ok,ok?okT:noT)}})}
+function reveal(box){box.querySelectorAll('[data-rv]').forEach(function(b){b.onclick=function(){var r=b.nextElementSibling;r.className='res md';r.textContent='الإجابة النموذجية: '+b.dataset.rv}})}
+/* ===== lesson 4: steps ===== */
+var HD='<div class="def"><b>التعريف:</b> ';
+var CQ=[
+ {s:'R',t:'تنشق البذرة.',l:['تنشق البذرة.'],r:'انشقاق البذرة هو أول خطوة في الإنبات.',w:'انشقاق البذرة هو أول حاجة بتحصل في الإنبات نفسه: الجنين بيكبر ويشق غلاف البذرة ويخرج منها. أما مرحلة النمو فبتبدأ بعد ما النبتة الصغيرة تخرج.'},
+ {s:'R',t:'تعتمد على الغذاء المخزن بداخل الفلقة (النشا).',l:['تعتمد على الغذاء المخزن','بداخل الفلقة (النشا).'],r:'وقت الإنبات الغذاء بييجي من الفلقة.',w:'وقت الإنبات النبتة لسه صغيرة جدًا ومعندهاش أوراق تصنع بيها غذاءها، فبتعتمد على الغذاء المخزن (النشا) جوّه الفلقة. أما في مرحلة النمو فالنبتة بتصنع غذاءها بنفسها بضوء الشمس.'},
+ {s:'R',t:'لا تحتاج إلى ضوء الشمس أو الأسمدة أو التربة (يمكن أن تنبت في الظلام على قطن).',l:['لا تحتاج إلى ضوء الشمس','أو الأسمدة أو التربة','(يمكن أن تنبت في الظلام','على قطن).'],r:'الإنبات بيحتاج الماء والهواء والدفء بس.',w:'البذرة وقت الإنبات بتاخد كل اللي محتاجاه من الغذاء المخزن جواها، وبتحتاج بس الماء والهواء والدفء. عشان كده ممكن تنبت في الظلام على قطن. أما ضوء الشمس والتربة والأسمدة فبتحتاجهم النبتة بعد كده في مرحلة النمو.'},
+ {s:'L',t:'تنمو السيقان والأوراق.',l:['تنمو السيقان والأوراق.'],r:'السيقان والأوراق بتكبر في مرحلة النمو.',w:'نمو السيقان والأوراق بيحصل بعد ما تنبت البذرة وتخرج النبتة الصغيرة، وده اسمه مرحلة النمو. مرحلة الإنبات بتخلص بخروج النبتة الصغيرة من البذرة.'},
+ {s:'L',t:'تحتاج إلى ضوء الشمس لصنع الغذاء.',l:['تحتاج إلى ضوء الشمس','لصنع الغذاء.'],r:'ضوء الشمس بتحتاجه النبتة في مرحلة النمو.',w:'ضوء الشمس بتحتاجه النبتة بعد الإنبات، عشان أوراقها تصنع الغذاء، وده في مرحلة النمو. أما وقت الإنبات فالبذرة بتاخد غذاءها من الفلقة ومش محتاجة شمس.'},
+ {s:'L',t:'تحتاج إلى التربة والأسمدة (المغذيات) لكي تكبر وتزدهر.',l:['تحتاج إلى التربة والأسمدة','(المغذيات) لكي تكبر وتزدهر.'],r:'التربة والأسمدة بتساعد النبتة تكبر في مرحلة النمو.',w:'التربة والأسمدة (المغذيات) محتاجها النبتة عشان تكبر وتزدهر، يعني في مرحلة النمو. أما وقت الإنبات فالبذرة ممكن تنبت من غير تربة ولا أسمدة، حتى على قطن.'}];
+function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
+var STEPS=[
+{t:'فكّر',h:'إيه اللازم عشان البذرة تنبت؟',p:'قدامك بذرة جوه التربة وأربع حاجات. اختار اللي شايف إنه لازم عشان البذرة تنبت (يعني تطلع وتبدأ تكبر)، وبعدين دوس "تأكد". تقدر كمان تدوس على الكروت جوه الرسمة.',cam:'full',st:{sc:'idea'},bub:['٤ حاجات','أيهم شرط للإنبات؟','br',380,510],
+ onCell:function(i){selToggle(i)},
+ demo:{h:'<b>أي مما يلي يُعد من الشروط اللازمة لإنبات البذور؟</b><div id="ib" class="row"><button>الماء</button><button>البرودة</button><button>الدفء</button><button>الهواء</button></div><div class="row"><button id="ick" class="pri">تأكد</button><button id="irs">من الأول</button></div><div class="res md" id="ir">اختار اللي شايفه صح (ممكن أكتر من حاجة).</div>',b:function(b){
+  var OK=[1,0,1,1],NMS=['الماء','البرودة','الدفء','الهواء'];
+  b.querySelectorAll('#ib button').forEach(function(x,i){x.onclick=function(){selToggle(i)}});
+  $('#ick').onclick=function(){if(!P.sel.some(function(x){return x}))return say(b,0,'اختار حاجة الأول.');
+   P.ans=P.sel.map(function(s,i){return OK[i]?(s?'ok':'miss'):(s?'bad':'')});render();
+   var w=[],m=[];P.ans.forEach(function(a,i){if(a=='bad')w.push(NMS[i]);if(a=='miss')m.push(NMS[i])});
+   if(!w.length&&!m.length)say(b,1,'برافو! الماء والهواء والدفء (درجة الحرارة المناسبة) هما شروط الإنبات. والبرودة مش منهم.');
+   else say(b,0,(w.length?'مش من الشروط: '+w.join(' و')+'. ':'')+(m.length?'لسه ناقص: '+m.join(' و')+'. ':'')+'دوس "من الأول" وجرّب تاني.')};
+  $('#irs').onclick=function(){P.sel=[0,0,0,0];P.ans=['','','',''];b.querySelectorAll('#ib button').forEach(function(x){x.classList.remove('on')});render();say(b,0,'');$('#ir').className='res md';$('#ir').textContent='اختار اللي شايفه صح (ممكن أكتر من حاجة).'}}}},
+{t:'شروط الإنبات',h:'٣ شروط لازم يتوفروا مع بعض',p:'من التجارب اللي فاتت عرفنا إن في ٣ شروط ضرورية لإنبات أي بذرة: ① الماء ② الهواء ③ درجة الحرارة المناسبة (يعني الدفء). شغّل كل شرط بالزرار وشوف إيه اللي بيحصل.',d:HD+'تعلمنا من نتائج التجارب السابقة أن هناك ثلاثة شروط ضرورية لإنبات البذور، هي: ١) الماء ٢) الهواء ٣) درجة الحرارة المناسبة (الدفء).</div>',cam:'full',st:{sc:'cond'},bub:['٣ شروط ضرورية','لازم يتوفروا كلهم','bl',380,420],
+ demo:{h:'<div class="row"><button class="sw3" data-n="0">الماء</button><button class="sw3" data-n="1">الهواء</button><button class="sw3" data-n="2">درجة حرارة مناسبة (دفء)</button></div><div class="res md" id="cm">لسه ما شغّلتش أي شرط.</div>',b:function(b){
+  var on=[0,0,0],ks=['c1','c2','c3'],NM=['الماء','الهواء','درجة الحرارة المناسبة'];
+  b.querySelectorAll('.sw3').forEach(function(x){x.onclick=function(){var n=+x.dataset.n;on[n]=on[n]?0:1;x.classList.toggle('on',!!on[n]);var o={};o[ks[n]]=on[n];tw(P,o,500);
+   var all=on[0]&&on[1]&&on[2],miss=NM.filter(function(_,i){return !on[i]});tw(P,{cg:all?1:0},all?1800:600);
+   $('#cm').textContent=all?'كل الشروط التلاتة اتوفرت مع بعض: البذرة نبتت!':(miss.length==3?'لسه ما شغّلتش أي شرط.':'لسه ناقص: '+miss.join(' و')+'. من غير الشروط كلها مفيش إنبات.');
+   if(all)bub('نبتت!','٣ شروط مع بعض','bl',380,420)}})}}},
+{t:'لو ناقص شرط',h:'من غير شرط واحد، مفيش إنبات',p:'البذرة مش بتنبت غير لما الشروط التلاتة تتوفر كلها مع بعض. لو شرط واحد بس غاب، البذرة بتفضل ساكنة زي ما هي. جرّب تشيل شرط كل مرة وشوف.',d:'<div class="def">لا تنبت البذور إلا عند توافر جميع شروط الإنبات، فعند غياب أحد هذه الشروط فلن تنبت البذور.</div>',cam:'full',st:{sc:'cond',c1:1,c2:1,c3:1,cg:1},bub:['لو شلنا شرط؟','البذرة هتفضل تنبت؟','bl',380,420],
+ demo:{h:'<div class="row"><button class="mx">من غير ماء</button><button class="mx">من غير هواء</button><button class="mx">من غير دفء</button><button class="mx">كل الشروط موجودة</button></div><div class="res md">دوس على كل زرار وشوف النتيجة.</div><div class="qq" id="mq"><b>لو غاب شرط واحد بس من شروط الإنبات، البذرة...</b><button class="opt">هتنبت عادي</button><button class="opt">مش هتنبت</button><div class="res"></div></div>',b:function(b){
+  var T=[['من غير ماء',[0,1,1]],['من غير هواء',[1,0,1]],['من غير دفء',[1,1,0]],['كل الشروط موجودة',[1,1,1]]];
+  b.querySelectorAll('.mx').forEach(function(x,i){x.onclick=function(){b.querySelectorAll('.mx').forEach(function(y){y.classList.remove('on')});x.classList.add('on');var v=T[i][1];
+   tw(P,{c1:v[0],c2:v[1],c3:v[2],cg:0},400,function(){if(i==3)tw(P,{cg:1},1800)});
+   say(b,i==3,i==3?'نبتت! لأن الشروط التلاتة كلها موجودة.':'البذرة ما نبتتش: '+T[i][0]+'. غياب شرط واحد كفاية يمنع الإنبات.')}});
+  mc($('#mq'),1,'صح! من غير شرط واحد البذرة مش بتنبت.','لأ. البذرة محتاجة الشروط كلها.')}}},
+{t:'النمو والإنبات',h:'بعد ما تنبت: إيه اللي بيكبّرها؟',p:'لما البذرة تنبت، النبتة الصغيرة محتاجة حاجتين عشان تكبر وتبقى قوية: ضوء الشمس والسماد (المغذيات، يعني أكل النبات اللي في التربة). بس خد بالك: دول مش من شروط الإنبات نفسه! شغّل وطفّي الاتنين وشوف الفرق.',d:'<div class="def">بعد عملية الإنبات تحتاج النبتة إلى <b>ضوء الشمس</b> و<b>السماد (المغذيات)</b> ليساعداها على النمو بشكل جيد، ولكنهما ليسا من الشروط الضرورية لحدوث الإنبات نفسه.</div>',cam:'full',st:{sc:'grow',gs:0,gf:0,gh:.18},bub:['نبتة صغيرة','محتاجة إيه عشان تكبر؟','tr',380,430],
+ demo:{h:'<div class="row"><button id="bs"> ضوء الشمس</button><button id="bf"> السماد (المغذيات)</button></div><div class="res md" id="gm">الاتنين مطفيين: النبتة صغيرة وضعيفة. شغّلهم وشوف!</div><div class="qq" id="mq3"><b>ضوء الشمس والسماد لازمين لـ...</b><button class="opt">إنبات البذرة</button><button class="opt">نمو النبتة بعد الإنبات</button><div class="res"></div></div>',b:function(b){
+  var s=0,f=0;function upd(){var n=s+f;tw(P,{gs:s,gf:f,gh:n==2?1:n==1?.5:.18},900);$('#gm').textContent=n==2?'ضوء + سماد: النبتة طويلة وقوية وأوراقها خضرا.':n==1?'النمو أضعف: ناقص '+(s?'السماد (المغذيات)':'ضوء الشمس')+'.':'من غير ضوء وسماد: النبتة صغيرة وضعيفة. بس البذرة نبتت أصلًا!'}
+  $('#bs').onclick=function(){s=1-s;this.classList.toggle('on',!!s);upd()};$('#bf').onclick=function(){f=1-f;this.classList.toggle('on',!!f);upd()};
+  mc($('#mq3'),1,'صح! دول للنمو، مش للإنبات.','لأ. البذرة بتنبت من غيرهم، هما للنمو بعد الإنبات.')}}},
+{t:'مرحلة الإنبات',h:'الفرق ١: البذرة بتاكل من نفسها',p:'في مرحلة الإنبات البذرة بتنشق (يعني تتفتح) ويطلع منها جذر وساق صغيرين. وهي بتاكل من أكل مخزّن جواها في الفلقة (الجزء اللي جوه البذرة وبيخزّن الأكل، زي نصّي حبة الفاصوليا)، واسمه النشا. عشان كده مش محتاجة ضوء ولا سماد ولا تربة. جرّب: افتح البذرة، وبعدين اطفي الضوء أو شيل التربة وحط قطن!',d:'<div class="def"><b>مرحلة الإنبات:</b><br>• تنشق البذرة.<br>• تعتمد على الغذاء المخزن بداخل الفلقة (النشا).<br>• لا تحتاج إلى ضوء الشمس أو الأسمدة أو التربة (يمكن أن تنبت في الظلام على قطن).</div>',cam:'s1',st:{sc:'s1'},bub:['الفلقة فيها النشا','الغذاء المخزّن','tr',380,480,330],
+ demo:{h:'<div class="row"><button id="so" class="pri">انشق البذرة</button><button id="sd"> ضلمة</button><button id="sc"> قطن بدل التربة</button></div><div class="res md" id="sm">دوس "انشق البذرة" الأول.</div>',b:function(b){
+  var o1=0,od=0,oc=0;function msg(){$('#sm').textContent=!o1?'دوس "انشق البذرة" الأول.':(od||oc)?'برضه نبتت'+(od?' في الضلمة':'')+(oc?' على قطن من غير تربة وسماد':'')+'! لأنها بتاخد أكلها من الفلقة، فمش محتاجة ضوء ولا تربة ولا سماد.':'البذرة انشقت وبتاكل من النشا المخزّن في الفلقة. جرّب تطفي الضوء أو تشيل التربة.'}
+  $('#so').onclick=function(){o1=1-o1;this.textContent=o1?'رجّع البذرة':'انشق البذرة';tw(P,{s1:o1},1400);msg()};
+  $('#sd').onclick=function(){od=1-od;this.classList.toggle('on',!!od);tw(P,{dark:od},600);msg()};
+  $('#sc').onclick=function(){oc=1-oc;this.classList.toggle('on',!!oc);tw(P,{cot:oc},600);msg()}}}},
+{t:'مرحلة النمو',h:'الفرق ٢: النبتة بتاخد من برّه',p:'في مرحلة النمو السيقان والأوراق بتكبر. والنبتة دلوقتي محتاجة ضوء الشمس عشان تصنع أكلها (الغذاء)، ومحتاجة التربة والأسمدة (المغذيات) عشان تكبر وتزدهر (يعني تبقى قوية وصحتها حلوة). دوس على كل حاجة وشوفها في الرسمة.',d:'<div class="def"><b>مرحلة النمو:</b><br>• تنمو السيقان والأوراق.<br>• تحتاج إلى ضوء الشمس لصنع الغذاء.<br>• تحتاج إلى التربة والأسمدة (المغذيات) لكي تكبر وتزدهر.</div>',cam:'full',st:{sc:'grow',gs:1,gf:1,gh:1},
+ demo:{h:'<div class="row"><button id="h1">السيقان والأوراق</button><button id="h2">ضوء الشمس</button><button id="h3">التربة والأسمدة</button></div><div class="res md">دوس على أي زرار.</div>',b:function(b){
+  $('#h1').onclick=function(){P.hl='stem';tw(P,{gh:.15},300,function(){tw(P,{gh:1},1400)});bub('تنمو السيقان والأوراق','','tr',380,330,340)};
+  $('#h2').onclick=function(){P.hl='sun';render();bub('ضوء الشمس','لصنع الغذاء','br',130,140,300)};
+  $('#h3').onclick=function(){P.hl='soil';render();bub('التربة والأسمدة','لكي تكبر وتزدهر','tl',380,640,330)}}}},
+{t:'قارن',h:'إنبات ولا نمو؟',p:'دلوقتي نجمع الفرق في جدول. هتظهرلك جملة، اختار هي بتخص أنهي مرحلة، وهتتحط في مكانها الصح.',cam:'full',st:{sc:'cmp'},bub:['مرحلتين مختلفتين','نرتّب الجمل','tl',380,300],
+ demo:{h:'<div class="qq"><b id="cq"></b></div><div class="row"><button id="cR">مرحلة الإنبات</button><button id="cL">مرحلة النمو</button></div><div class="res md">اختار المرحلة المناسبة للجملة.</div>',b:function(b){
+  CMP.R=[];CMP.L=[];render();var Q=shuf(CQ),i=0;function show(){$('#cq').textContent=i<Q.length?Q[i].t:'خلصت كل الجمل!'}
+  function ans(side){return function(){if(i>=Q.length)return;var q=Q[i];if(q.s==side){CMP[side].push(q.l);i++;render();show();say(b,1,i>=Q.length?'برافو! فرقت بين المرحلتين كويس.':'صح! '+q.r)}else{var r=b.querySelector('.res');r.className='res no';r.innerHTML='<b>لأ، الجملة دي مش بتاعة مرحلة '+(side=='R'?'الإنبات':'النمو')+'.</b><br><span class="why">'+q.w+'</span>'}}}
+  $('#cR').onclick=ans('R');$('#cL').onclick=ans('L');show()}}},
+{t:'بذور مألوفة',h:'كل نبات بذوره بشكل مختلف',p:'البذور هي بداية حياة النبات (دورة حياته)، وكل نبات بذوره مختلفة عن التاني في الشكل والحجم (واللون كمان). دوس على نبات وشوف بذوره من قريب.',d:'<div class="def">تُعد البذور بداية دورة حياة النبات، وتختلف من نبات لآخر في شكلها وحجمها.</div>',cam:'full',st:{sc:'seeds'},bub:['٦ نباتات مألوفة','بذورها مختلفة','tl',380,380],cap:1,
+ demo:{h:'<div class="row" id="sb"></div><div class="res md">الوصف من الصور اللي في الكتاب.</div>',b:function(b){
+  var H=$('#sb');SN.forEach(function(n,k){var x=document.createElement('button');x.textContent=n;x.onclick=function(){P.seedHL=k;render();var X=k%2?30:390,Y=40+Math.floor(k/2)*225;showCap(SN[k],SDESC[k]);setCam({x:X+170-210,y:Y+102-210,w:420},700)};H.appendChild(x)});
+  var a=document.createElement('button');a.textContent='كل النباتات';a.className='pri';a.onclick=function(){P.seedHL=-1;render();showCap('٦ نباتات مألوفة','بذورها مختلفة');setCam(CAM.full,700)};H.appendChild(a)}}},
+{t:'لعبة',h:'وصّل البذرة بنباتها',p:'دوس على بذرة، وبعدها دوس على اسم النبات اللي بذرته دي.',cam:'full',st:{sc:'seeds'},
+ demo:{h:'<div class="row" id="mgs"></div><div class="row" id="mgn"></div><div class="res md" id="mgr">دوس على بذرة الأول.</div>',b:function(b){
+  var sel=-1,done=0,S=$('#mgs'),N=$('#mgn');
+  shuf([0,1,2,3,4,5]).forEach(function(k){var x=document.createElement('button');x.className='sdt';x.dataset.k=k;x.innerHTML='<svg viewBox="-26 -26 52 52" width="60" height="60" aria-label="بذرة">'+seedG(k,0,0,1.5,0)+'</svg>';S.appendChild(x)});
+  shuf([0,1,2,3,4,5]).forEach(function(k){var x=document.createElement('button');x.dataset.k=k;x.textContent=SN[k];N.appendChild(x)});
+  S.onclick=function(e){var x=e.target.closest('.sdt');if(!x||x.disabled)return;S.querySelectorAll('.sdt').forEach(function(y){y.classList.remove('sel')});x.classList.add('sel');sel=+x.dataset.k;say(b,0,'');$('#mgr').className='res md';$('#mgr').textContent='دلوقتي دوس على اسم النبات.'};
+  N.onclick=function(e){var x=e.target.closest('button');if(!x||x.disabled||sel<0)return;
+   if(+x.dataset.k==sel){var t=S.querySelector('.sdt.sel');x.disabled=true;x.classList.add('good');t.disabled=true;t.classList.remove('sel');t.classList.add('good');P.seedHL=sel;render();setTimeout(function(){P.seedHL=-1;render()},1200);done++;sel=-1;
+    say(b,1,done==6?'برافو! وصّلت كل البذور بنباتاتها':'صح! كمّل.')}
+   else{x.classList.add('bad');setTimeout(function(){x.classList.remove('bad')},600);say(b,0,'مش دي. جرّب تاني.')}}}}},
+{t:'اختبر نفسك',h:'مراجعة سريعة',p:'جاوب بنفسك. إجاباتك الصح بتتحسب فوق.',custom:'quiz',cam:'full',st:{sc:'cond',c1:1,c2:1,c3:1,cg:1}}];
+var QZ=[
+ ['mc','أي مما يلي ليس من شروط الإنبات؟',['الماء','الهواء','ضوء الشمس','درجة الحرارة المناسبة'],2],
+ ['fill','شروط الإنبات الثلاثة هي: الماء والهواء و ___.',['درجة الحرارة المناسبة','درجة الحرارة','الدفء','درجة حرارة مناسبة']],
+ ['mc','لو غاب شرط واحد من شروط الإنبات فإن البذرة:',['تنبت عادي','لن تنبت'],1],
+ ['mc','تعتمد البذرة وقت الإنبات على الغذاء المخزن في:',['التربة','الفلقة','ضوء الشمس','السماد'],1],
+ ['fill','الغذاء المخزن داخل الفلقة اسمه ___.',['النشا']],
+ ['mc','ضوء الشمس والسماد (المغذيات) ضروريان لـ:',['إنبات البذرة','نمو النبات بعد الإنبات'],1],
+ ['mc','أي مرحلة يمكن أن تحدث في الظلام على قطن؟',['مرحلة الإنبات','مرحلة النمو'],0],
+ ['open','اذكر فرقين بين مرحلة الإنبات ومرحلة النمو.','في الإنبات: تنشق البذرة وتعتمد على الغذاء المخزن في الفلقة (النشا) ولا تحتاج إلى ضوء الشمس أو الأسمدة أو التربة. في النمو: تنمو السيقان والأوراق وتحتاج إلى ضوء الشمس لصنع الغذاء وإلى التربة والأسمدة (المغذيات) لكي تكبر وتزدهر.'],
+ ['open','اذكر أسماء ثلاثة نباتات من النباتات المألوفة التي درستها بذورها.','دوار الشمس، القمح، القطن، الحمص، الذرة، النخيل (أي ثلاثة منها).']];
+function quiz(box){var h='';QZ.forEach(function(q,i){h+='<div class="qq" data-i="'+i+'"><b>'+ar(i+1)+') '+(q[0]=='fill'?q[1].replace('___','<input class="in">'):q[1])+'</b>';if(q[0]=='mc')q[2].forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+o+'</button>'});else if(q[0]=='fill')h+='<br><button data-f="1">تأكد</button>';else h+='<textarea rows="2" placeholder="اكتب إجابتك"></textarea><button data-o="1">شوف الإجابة النموذجية</button>';h+='<div class="res"></div></div>'});
+ box.innerHTML=h+'<div class="res md" id="qs">إجاباتك الصح: ٠</div>';var done={};function upd(i,ok){if(ok)done[i]=1;else delete done[i];$('#qs').textContent='إجاباتك الصح: '+ar(Object.keys(done).length)}
+ box.querySelectorAll('.qq').forEach(function(w){var i=+w.dataset.i,q=QZ[i],r=w.querySelector('.res');
+  w.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){w.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=+b.dataset.k==q[3];b.classList.add(ok?'good':'bad');r.className='res '+(ok?'ok':'no');r.textContent=ok?'صح!':'جرّب تاني.';upd(i,ok)}});
+  var f=w.querySelector('[data-f]');if(f)f.onclick=function(){var ok=q[2].some(function(a){return nm(a)==nm(w.querySelector('input').value)});r.className='res '+(ok?'ok':'no');r.textContent=ok?'صح!':'مش مظبوط. الإجابة: '+q[2][0];upd(i,ok)};
+  var o=w.querySelector('[data-o]');if(o)o.onclick=function(){r.className='res md';r.textContent='الإجابة النموذجية: '+q[2]}})}
+/* ---------- scroll engine ---------- */
+function stepsHTML(){return STEPS.map(function(s,i){return '<section class="step" id="st'+i+'" data-i="'+i+'"><span class="node"></span><div class="panel"><span class="tg">'+s.t+'</span><h2>'+s.h+'</h2><p>'+s.p+'</p>'+(s.d||'')+'<div class="demo" id="demo'+i+'"></div><div class="sn">'+(i?'<button class="g" data-go="'+(i-1)+'">السابق</button>':'<span></span>')+(i<STEPS.length-1?'<button data-go="'+(i+1)+'">التالي</button>':'')+'</div></div></section>'}).join('')}
+function activate(i){
+ if(i<0||i>=STEPS.length||i==cur)return;
+ var lfx=document.getElementById('lfx');if(lfx)lfx.hidden=(i!==STEPS.length-1);var S=STEPS[i];CUR=S;P=Object.assign(T0(),S.st);render();
+ STEPS.forEach(function(s2,k){if(k!=i&&!s2.custom)$('#demo'+k).innerHTML=''});
+ var box=$('#demo'+i);if(S.custom=='quiz'){if(!ready[i]){quiz(box);ready[i]=1}}else if(S.demo){box.innerHTML=S.demo.h;if(S.demo.b)S.demo.b(box)}
+ $('#ov').innerHTML='';hideCap();var b=S.bub;setCam(CAM[S.cam],500,function(){if(b){if(S.cap)showCap(b[0],b[1]);else bub(b[0],b[1],b[2],b[3],b[4],b[5])}});
+ cur=i;document.querySelectorAll('.step').forEach(function(e,k){e.classList.toggle('on',k==i);e.classList.toggle('dn',k<i)})}
+var tick=0;
+function stepTarget(){var m=innerWidth<=780,t=m?$('.stagebox').getBoundingClientRect().bottom:0;return t+(innerHeight-t)/2}
+function scrollToStep(i){var e=$('#st'+i);if(!e)return;var r=e.getBoundingClientRect();scrollBy({top:r.top+r.height/2-stepTarget(),behavior:'smooth'})}
+function onScroll(){if(tick)return;tick=requestAnimationFrame(function(){tick=0;var t=stepTarget(),best=0,bd=1e9;document.querySelectorAll('.step').forEach(function(e,k){var r=e.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-t);if(d<bd){bd=d;best=k}});activate(best);var h=document.documentElement;$('#prog i').style.width=Math.min(100,scrollY/Math.max(1,h.scrollHeight-innerHeight)*100)+'%'})}
+$('#scene').innerHTML=SCN();$('#steps').innerHTML=stepsHTML();
+$('#steps').addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g)scrollToStep(+g.dataset.go)});
+$('#scene').addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('[data-fi]');if(c&&CUR&&CUR.onCell)CUR.onCell(+c.dataset.fi)});
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key=='ArrowLeft')scrollToStep(cur+1);if(e.key=='ArrowRight')scrollToStep(cur-1)});
+activate(0);onScroll();
+
+/* ---------- lesson feedback ---------- */
+(function(){
+  var box=document.getElementById('lfx');
+  if(!box)return;
+  var lesson=box.dataset.lesson;
+  var key='lfx-'+lesson;
+  var thanks=box.querySelector('.lfx-t');
+  var buttons=box.querySelectorAll('.lfx-b');
+  var saved=null;
+  try{saved=localStorage.getItem(key)}catch(e){}
+  if(saved){
+    buttons.forEach(function(b){
+      b.disabled=true;
+      b.classList.toggle('selected',b.dataset.v===saved);
+    });
+    thanks.hidden=false;
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click',function(){
+      var vote=b.dataset.v;
+      try{localStorage.setItem(key,vote)}catch(e){}
+      buttons.forEach(function(x){
+        x.disabled=true;
+        x.classList.toggle('selected',x===b);
+      });
+      thanks.hidden=false;
+      try{window.parent.postMessage({type:'lfx',lesson:lesson,vote:vote},'*')}catch(e){}
+    });
+  });
+})();
+
+</script></body></html>
