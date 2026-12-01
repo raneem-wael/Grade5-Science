@@ -1,7 +1,7 @@
 var CH = [
     { n: 'العظام والعضلات', c: '#ef6f5e', ic: 'i1', open: 1, lessons: [{ t: 'العظام والعضلات', src: 'lessons/ch1/ch1_lesson1.html' }, { t: 'تركيب العظام', src: 'lessons/ch1/ch1_lesson2.html' }, { t: 'الهيكل العظمي الكامل للإنسان', src: 'lessons/ch1/ch1_lesson3.html' }, { t: 'أجسام الحيوانات', src: 'lessons/ch1/ch1_lesson4.html' }] },
     { n: 'التغيرات في الفصول', c: '#f4b73f', ic: 'i2', open: 1, lessons: [{ t: 'التغيرات خلال السنة', src: 'lessons/ch2/ch2_lesson1.html' }, { t: 'الحيوانات و درجة الحرارة', src: 'lessons/ch2/ch2_lesson2.html' },] },
-    { n: 'شروط الإنبات', c: '#8cc63f', ic: 'i3', open: 1, lessons: [{ t: 'ما بداخل البذرة', src: 'lessons/ch3/ch3_lesson1.html' }, { t: 'الماء و الإنبات', src: 'lessons/ch3/ch3_lesson2.html' }, { t: 'الهواء و الإنبات', src: 'lessons/ch3/ch3_lesson3.html' }, { t: 'درجة الحرارة والإنبات', src: 'lessons/ch3/ch3_lesson4.html' } ] },
+    { n: 'شروط الإنبات', c: '#8cc63f', ic: 'i3', open: 1, lessons: [{ t: 'ما بداخل البذرة', src: 'lessons/ch3/ch3_lesson1.html' }, { t: 'الماء و الإنبات', src: 'lessons/ch3/ch3_lesson2.html' }, { t: 'الهواء و الإنبات', src: 'lessons/ch3/ch3_lesson3.html' }, { t: 'درجة الحرارة والإنبات', src: 'lessons/ch3/ch3_lesson4.html' }, {t: 'ملخص الإنبات', src: 'lessons/ch3/ch3_lesson5.html'} ] },
     { n: 'شروط النمو', c: '#2fb583', ic: 'i4', open: 1, lessons: [{ t: 'ضوء الشمس والنمو', src: 'lessons/ch4/ch4_lesson1.html' }, { t: 'السماد والنمو', src: 'lessons/ch4/ch4_lesson2.html' }] },
     { n: 'من الزهرة إلى الثمرة', c: '#ec6fa4', ic: 'i5', open: 1, lessons: [{ t: 'من الزهرة إلى الثمرة', src: 'lessons/ch5/ch5_lesson1.html' }]},
  {n:'نمو الإنسان والتكاثر',c:'#7b72e0',ic:'i6'},
