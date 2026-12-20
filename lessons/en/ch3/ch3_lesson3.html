@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Air and Germination</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#f9fcf5;--card:#fff;--ink:#1f3d2b;--ink2:#587566;--line:#d6e6cc;--grid:#e8f2de;--acc:#8cc63f;--accd:#4f8a14;--stage:#f1f9e6;--sun:#ffc83d;--red:#e8584f;--ok:#1a9a55;--tint:#edf7de;--h1:#e3f5c8;--h2:#fff1c6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1a12;--card:#13271b;--ink:#e6f2e9;--ink2:#9db8a6;--line:#2b4a36;--grid:#112218;--acc:#9bd84a;--accd:#9bd84a;--stage:#16301f;--tint:#183324;--h1:#16301f;--h2:#24401a;--ok:#5fd18d;--red:#ef6a5e}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.9;font-size:18px}
+.hero{background:linear-gradient(135deg,var(--h1),var(--h2));padding:8px 14px;border-bottom:4px solid var(--acc);display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.hero h1{font-size:1.35rem;margin:0;font-weight:800}
+.tg{display:inline-block;background:var(--sun);color:#3a2a00;font-weight:800;border-radius:8px;padding:0 12px;font-size:.9rem}
+.lesson{max-width:1040px;margin:0 auto;padding:14px 14px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.stagebox{position:sticky;top:10px}
+.stage{position:relative;aspect-ratio:1;border:3px solid var(--line);border-radius:22px;overflow:hidden;background:var(--stage)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+#ov{pointer-events:none}.stage svg{transition:opacity .26s ease}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px}
+.panel h2{font-size:1.45rem;font-weight:800;margin:4px 0 6px;line-height:1.5}.panel p{margin:6px 0}
+.def{background:var(--tint);border-radius:12px;padding:8px 14px;margin:10px 0;border-inline-start:5px solid var(--acc);font-size:.98rem}
+.demo{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}.demo:empty{display:none}
+button{font-family:inherit;font-size:1rem;font-weight:600;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer;margin:4px 3px}
+button:hover:not(:disabled){background:var(--tint)}button.on{background:var(--ink);color:var(--bg)}button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opt{display:block;width:100%;text-align:left;border-radius:12px;margin:5px 0}
+.good{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}.bad{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+.res{margin-top:6px;font-size:.98rem}.res.ok{color:var(--ok);font-weight:700}.res.no{color:var(--red);font-weight:700}.res.md{background:var(--tint);border-radius:10px;padding:6px 12px}
+.in{font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:0 10px;width:8.5em;background:var(--bg);color:var(--ink);margin:0 4px}
+textarea{width:100%;font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink);margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--accd)}
+.qq{border:2px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0}
+.steps{position:relative;padding-inline-start:32px}
+.steps::before{content:"";position:absolute;inset-inline-start:11px;top:30px;bottom:30px;width:4px;background:var(--line);border-radius:2px}
+.step{position:relative;min-height:74vh;display:flex;align-items:center;padding:14px 0}
+.step .node{position:absolute;inset-inline-start:-32px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--card);border:4px solid var(--line);transition:all .3s;z-index:1}
+.step.dn .node{border-color:var(--acc)}.step.on .node{background:var(--acc);border-color:var(--acc);transform:scale(1.25)}
+.step .panel{width:100%;opacity:.5;transition:opacity .4s,box-shadow .4s,border-color .4s}
+.step.on .panel{opacity:1;border-color:var(--acc);box-shadow:0 8px 0 -3px color-mix(in srgb,var(--acc) 45%,transparent)}
+.sn{display:flex;justify-content:space-between;gap:8px;margin-top:14px;border-top:2px dashed var(--line);padding-top:10px}
+.sn button{background:var(--acc);border-color:var(--acc);color:#1c3a00;font-weight:800;padding:4px 22px}.sn button.g{background:var(--card);color:var(--ink);border-color:var(--ink)}
+#prog{position:fixed;top:0;inset-inline:0;height:5px;z-index:40}#prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:0 3px 3px 0;transition:width .15s}
+.sum{max-width:760px;margin:0 auto 60px;padding:0 16px}
+.note{background:#fff7b8;color:#3a3200;border-radius:6px 6px 22px 6px;padding:18px 24px 22px;box-shadow:0 10px 0 -4px rgba(120,100,0,.18);transform:rotate(-1deg);border-top:14px solid #f3dc5b}
+.note h2{margin:0 0 6px;font-size:1.5rem}.note li{margin:4px 0}.note b{color:#4a6e00}
+@keyframes pl{50%{transform:scale(1.3);opacity:.4}}.pulse{animation:pl 1.4s infinite;transform-box:fill-box;transform-origin:center}
+.bub rect,.bub circle{fill:var(--card);stroke:var(--ink2);stroke-width:3}.bub text{fill:var(--ink);font-family:Cairo,sans-serif}.b1{font-size:25px;font-weight:800}.b2{font-size:21px}
+#ov .bub{transition:opacity .4s}
+@media(max-width:780px){.lesson{grid-template-columns:1fr;padding-top:6px}.stagebox{top:0;margin:0 -14px;padding:8px 14px 10px;z-index:20;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border-bottom:4px solid var(--acc);box-shadow:0 10px 16px -8px rgba(31,61,43,.35)}.stage{width:min(100%,42vh);margin:0 auto}.step{min-height:50vh}.steps{padding-inline-start:28px}.step .node{inset-inline-start:-28px;width:22px;height:22px;margin-top:-11px}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.flow{stroke-dasharray:8 9;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-34}}
+.br{animation:br 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes br{50%{transform:scale(1.14)}}
+
+/* Lesson feedback */
+.lfx{max-width:760px;margin:24px auto 48px;padding:18px 16px;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:18px;color:var(--ink)}
+.lfx-q{font-size:1.12rem;font-weight:800;margin-bottom:8px}
+.lfx-btns{display:flex;justify-content:center;gap:12px}
+.lfx .lfx-b{font-size:1.5rem;line-height:1.3;min-width:64px;padding:7px 18px;margin:3px;border:2px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer}
+.lfx .lfx-b:hover:not(:disabled){background:var(--tint);border-color:var(--acc)}
+.lfx .lfx-b.selected{background:var(--tint);border-color:var(--accd);box-shadow:0 0 0 2px var(--acc) inset}
+.lfx .lfx-b:disabled{opacity:1;cursor:default}
+.lfx-t{margin-top:8px;color:var(--ok);font-weight:700}
+
+</style></head><body>
+<div id="prog"><i></i></div>
+<header class="hero"><span class="tg">Chapter 3 | Lesson 3</span><h1>Air and Germination</h1></header>
+<main class="lesson"><div class="stagebox"><div class="stage"><svg id="scene" viewBox="0 0 760 760" role="img" aria-label="Air and germination activity"></svg><svg id="ov" viewBox="0 0 760 760" aria-hidden="true"></svg></div></div><div class="steps" id="steps"></div></main>
+<section class="sum"><aside class="note"><h2>Summary</h2><ul>
+<li>Seeds need <b>air</b> to germinate, just as humans and all living organisms need air to live.</li>
+<li>When studying the importance of air: the <b>condition to change</b> is exposed or not exposed to air, and the <b>conditions to keep the same</b> are temperature – presence of water – light – type of seeds.</li>
+<li><b>Activity:</b> cup (A) has moist cotton with kidney bean seeds on it (exposed to air), and cup (B) has kidney bean seeds completely submerged below the water surface (not exposed to air). Both are placed in the same warm place for several days.</li>
+<li><b>Observation:</b> the kidney bean seeds in cup (A), exposed to air, germinate, while the seeds in cup (B), submerged in water and not exposed to air, do not germinate.</li>
+<li><b>Conclusion:</b> seeds need air to begin germination, because the small plant needs to breathe to start growing.</li></ul></aside></section>
+<section class="lfx" id="lfx" data-lesson="en-ch3-l3" hidden aria-label="Rate this lesson">
+  <div class="lfx-q">Did you like this lesson?</div>
+  <div class="lfx-btns">
+    <button type="button" class="lfx-b" data-v="up" aria-label="I liked it">👍</button>
+    <button type="button" class="lfx-b" data-v="down" aria-label="I didn’t like it">👎</button>
+  </div>
+  <div class="lfx-t" hidden>Thanks for your feedback! 💚</div>
+</section>
+<script>var $=function(s){return document.querySelector(s)};
+var CAM={full:{x:0,y:0,w:760}};
+function hx(c){return[parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]}
+function mix(a,b,t){a=hx(a);b=hx(b);return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
+function cl(x){return Math.max(0,Math.min(1,x))}
+function ar(n){return String(n).replace(/\d/g,function(d){return '0123456789'.charAt(d)})}
+function CS(){return{wet:0,lv:0,g:0,cot:1,sd:1,sk:0,air:0}}
+function CP(o){return Object.assign(CS(),o||{})}
+function T0(){return{sc:'cups',A:CS(),B:CS(),E:CS(),pd:0,pdx:210,capA:'',capB:'',capE:'',dt:''}}
+var P=T0(),cam={x:0,y:0,w:760},CUR=null,cur=-1,raf=0,ready={};
+var XS=[-48,0,48],FF=[1,.82,.93],AX=[-72,-24,24,72];
+/* ---------- scene ---------- */
+function cupSVG(k,cx){
+ var cupP='M-105 380 L-90 610 Q-88 626 -70 626 L70 626 Q88 626 90 610 L105 380Z';
+ var s='<g id="cup'+k+'" transform="translate('+cx+' 0)"><path d="'+cupP+'" fill="rgba(210,235,248,.35)"/>';
+ s+='<path id="ct'+k+'" d="M-90 522 Q-70 498 -46 512 Q-22 494 2 510 Q26 494 50 512 Q72 498 90 522 L90 610 Q88 622 70 622 L-70 622 Q-88 622 -90 610Z" fill="#fff" stroke="#e1e7ea" stroke-width="3"/><g id="sd'+k+'">';
+ XS.forEach(function(x,i){
+  s+='<path id="rt'+k+i+'" pathLength="100" d="M'+x+' 512 C'+(x-8)+' 540 '+(x+8)+' 570 '+(x-3)+' 602" fill="none" stroke="#e4cf7a" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 120"/>';
+ });
+ XS.forEach(function(x,i){
+  s+='<ellipse id="bn'+k+i+'" cx="'+x+'" cy="500" rx="22" ry="14" fill="#c0392b" stroke="#7d1f16" stroke-width="3"/><ellipse cx="'+(x-6)+'" cy="495" rx="7" ry="3" fill="rgba(255,255,255,.35)"/>';
+ });
+ XS.forEach(function(x,i){
+  s+='<g id="sg'+k+i+'" transform="translate('+x+' 488)"><path id="sh'+k+i+'" pathLength="100" d="M0 0 C8 -40 -8 -80 2 -130" fill="none" stroke="#6fb53a" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 120"/><g id="lf'+k+i+'" transform="translate(2 -130) scale(0)"><path d="M0 0 C-40 -4 -56 -36 -40 -54 C-16 -48 -2 -26 0 0Z" fill="#6fb53a" stroke="#3f7a1a" stroke-width="3"/><path d="M0 0 C36 -10 52 -42 34 -58 C12 -50 0 -28 0 0Z" fill="#94cc4a" stroke="#3f7a1a" stroke-width="3"/></g></g>';
+ });
+ s+='</g><clipPath id="cw'+k+'"><path d="'+cupP+'"/></clipPath><rect id="wt'+k+'" x="-110" y="622" width="220" height="0" fill="#4fb3e8" opacity=".5" clip-path="url(#cw'+k+')"/>';
+ s+='<path d="'+cupP+'" fill="none" stroke="#7fa6b8" stroke-width="5" stroke-linejoin="round"/><path d="M-84 400 L-72 590" stroke="rgba(255,255,255,.7)" stroke-width="6" stroke-linecap="round"/>';
+ s+='<g id="ar'+k+'" style="opacity:0"><text x="0" y="296" text-anchor="middle" font-size="26" font-weight="800" font-family="Cairo" fill="#2b82b8" style="paint-order:stroke;stroke:#fff;stroke-width:5px">Air</text>';
+ AX.forEach(function(x,i){s+='<line id="al'+k+i+'" class="flow" x1="'+x+'" y1="316" x2="'+x+'" y2="470" stroke="#5aa9d6" stroke-width="6" stroke-linecap="round"/><path id="ah'+k+i+'" d="M-10 -14 L0 0 L10 -14" transform="translate('+x+' 480)" fill="none" stroke="#5aa9d6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'});
+ s+='<g id="ax'+k+'" transform="translate(0 500)" style="opacity:0"><path d="M-16 -16 L16 16 M16 -16 L-16 16" stroke="#e8584f" stroke-width="8" stroke-linecap="round"/></g></g></g>';
+ return s}
+function SCN(){
+ var tx=function(x,y,t,sz,f){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+sz+'" font-weight="800" font-family="Cairo" fill="'+(f||'#1f3d2b')+'">'+t+'</text>'};
+ var tbl='<rect x="-100" y="526" width="960" height="300" fill="#c79a62"/><rect x="-100" y="526" width="960" height="12" fill="#a87a45"/>';
+ var cups='<g id="g_cups">'+tbl+'<g transform="translate(0 -100)">'+cupSVG('A',210)+cupSVG('B',550)+'</g>'+tx(210,580,'Cup (A)',28,'#3a2a14')+tx(550,580,'Cup (B)',28,'#3a2a14')+
+  '<text id="capA" x="210" y="622" text-anchor="middle" font-size="22" font-weight="700" font-family="Cairo" fill="#3a2a14"></text><text id="capB" x="550" y="622" text-anchor="middle" font-size="22" font-weight="700" font-family="Cairo" fill="#3a2a14"></text></g>';
+ var rays='';for(var a=0;a<8;a++){var r=a*Math.PI/4;rays+='<line x1="'+(640+46*Math.cos(r))+'" y1="'+(150+46*Math.sin(r))+'" x2="'+(640+60*Math.cos(r))+'" y2="'+(150+60*Math.sin(r))+'" stroke="#ffc83d" stroke-width="7" stroke-linecap="round"/>'}
+ var one='<g id="g_one" opacity="0">'+tbl+'<g transform="translate(0 -100)">'+cupSVG('E',380)+'</g><circle cx="640" cy="150" r="34" fill="#ffc83d"/>'+rays+tx(640,246,'Warm place',22)+
+  '<text id="capE" x="380" y="585" text-anchor="middle" font-size="26" font-weight="800" font-family="Cairo" fill="#3a2a14"></text></g>';
+ var lbl='<g id="g_lbl"><text id="dt" x="380" y="715" text-anchor="middle" font-size="26" font-weight="800" font-family="Cairo" fill="#3a2a14"></text><circle id="pdl" r="10" fill="#4fb3e8" style="opacity:0"/></g>';
+ return '<rect x="-600" y="-600" width="2000" height="2000" fill="var(--stage)"/>'+cups+one+lbl;
+}
+/* ---------- render ---------- */
+function renderCup(k,s){
+ var ct=$('#ct'+k);ct.setAttribute('fill',mix('#ffffff','#a9d4f0',s.wet));ct.style.opacity=s.cot;
+ var sd=$('#sd'+k);sd.style.opacity=s.sd;sd.setAttribute('transform','translate(0 '+(98*s.sk)+')');
+ var h=s.lv*240,w=$('#wt'+k);w.setAttribute('y',622-h);w.setAttribute('height',h);
+ var sT=486+98*s.sk,wT=622-h,bl=s.lv>0&&wT<sT,tip=bl?wT:sT-8;
+ var g=s.g,rl=cl(g/.6),sl=cl((g-.2)/.6),lf=cl((g-.65)/.35),sw=Math.max(s.wet,s.lv>0?1:0);
+ for(var i=0;i<3;i++){var f=FF[i];
+  var b=$('#bn'+k+i);b.setAttribute('rx',22+4*sw);b.classList.toggle('br',s.air>.5&&!bl&&g==0&&s.sd>.5);
+  var r=$('#rt'+k+i);r.setAttribute('stroke-dasharray',(rl*100)+' 120');r.style.opacity=rl>0?1:0;
+  var sh=$('#sh'+k+i);sh.setAttribute('stroke-dasharray',(sl*f*100)+' 120');sh.style.opacity=sl>0?1:0;
+  $('#lf'+k+i).setAttribute('transform','translate('+(2*sl*f)+' '+(-130*sl*f)+') scale('+(lf*f)+')')}
+ $('#ar'+k).style.opacity=s.air;
+ for(var j=0;j<4;j++){$('#al'+k+j).setAttribute('y2',tip-14);$('#ah'+k+j).setAttribute('transform','translate('+AX[j]+' '+tip+')')}
+ var ax=$('#ax'+k);ax.setAttribute('transform','translate(0 '+(tip+26)+')');ax.style.opacity=bl?1:0}
+function render(){
+ $('#g_cups').style.opacity=P.sc=='cups'?1:0;$('#g_one').style.opacity=P.sc=='one'?1:0;
+ renderCup('A',P.A);renderCup('B',P.B);renderCup('E',P.E);
+ $('#capA').textContent=P.capA;$('#capB').textContent=P.capB;$('#capE').textContent=P.capE;$('#dt').textContent=P.dt;
+ var pd=P.pd,d=$('#pdl');d.setAttribute('cx',P.pdx);d.setAttribute('cy',150+250*pd);d.style.opacity=(pd>0&&pd<1)?1:0}
+function tw(obj,to,ms,cb){var f={},t0=null,k;for(k in to)f[k]=obj[k];function s(t){if(!t0)t0=t;var u=Math.min(1,(t-t0)/ms);for(var k in to)obj[k]=f[k]+(to[k]-f[k])*u;render();if(u<1)requestAnimationFrame(s);else if(cb)cb()}requestAnimationFrame(s)}
+/* ---------- camera + bubbles ---------- */
+function setCam(c,ms,cb){var f={x:cam.x,y:cam.y,w:cam.w},t0=null;cancelAnimationFrame(raf);hideBub();
+ function s(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam={x:f.x+(c.x-f.x)*e,y:f.y+(c.y-f.y)*e,w:f.w+(c.w-f.w)*e};$('#scene').setAttribute('viewBox',cam.x+' '+cam.y+' '+cam.w+' '+cam.w);if(k<1)raf=requestAnimationFrame(s);else if(cb)cb()}raf=requestAnimationFrame(s)}
+function hideBub(){document.querySelectorAll('#ov g.bub').forEach(function(b){b.style.opacity=0})}
+function bub(t1,t2,pos,tx,ty,w,slot){
+ slot=slot||0;w=w||320;var h=t2?88:60,Q={tl:[14,14],tr:[746-w,14],bl:[14,746-h],br:[746-w,746-h]}[pos]||[14,14];
+ var sx=(tx-cam.x)/cam.w*760,sy=(ty-cam.y)/cam.w*760,top=Q[1]+h/2<sy,ax=Q[0]+w/2,ay=top?Q[1]+h:Q[1],d='';
+ [[.4,9],[.72,6]].forEach(function(q){d+='<circle cx="'+(ax+(sx-ax)*q[0])+'" cy="'+(ay+(sy-ay)*q[0])+'" r="'+q[1]+'"/>'});
+ var old=$('#bs'+slot);if(old)old.remove();
+ $('#ov').insertAdjacentHTML('beforeend','<g id="bs'+slot+'" class="bub"><rect x="'+Q[0]+'" y="'+Q[1]+'" width="'+w+'" height="'+h+'" rx="34"/>'+d+'<text class="b1" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+38)+'" text-anchor="middle">'+t1+'</text>'+(t2?'<text class="b2" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+68)+'" text-anchor="middle">'+t2+'</text>':'')+'</g>');
+ var b=$('#bs'+slot);b.style.opacity=0;requestAnimationFrame(function(){b.style.opacity=1})}
+/* ---------- helpers ---------- */
+function nm(s){return s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().replace(/^(the|a|an) /,'')}
+function say(box,ok,t){var r=box.querySelector('.res');r.className='res '+(ok?'ok':'no');r.textContent=t}
+function mc(box,ans,okT,noT){box.querySelectorAll('.opt').forEach(function(b,i){b.onclick=function(){box.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=i==ans;b.classList.add(ok?'good':'bad');say(box,ok,ok?okT:noT)}})}
+function reveal(box){box.querySelectorAll('[data-rv]').forEach(function(b){b.onclick=function(){var r=b.nextElementSibling;r.className='res md';r.textContent='Model answer: '+b.dataset.rv}})}
+function pour(cx,cb){P.pdx=cx;P.pd=0;tw(P,{pd:1},500,function(){P.pd=0;tw(P,{pd:1},500,function(){P.pd=0;render();if(cb)cb()})})}
+var HD='<div class="def"><b>Definition:</b> ';
+function mq(box,ans,okT,noT){box.querySelectorAll('.opt').forEach(function(b,i){b.onclick=function(){box.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=i==ans;b.classList.add(ok?'good':'bad');say(box,ok,ok?okT:(Array.isArray(noT)?noT[i]:noT))}})}
+function grade(b,sid,n,always){var done={};b.querySelectorAll('.qq').forEach(function(w,i){w.querySelectorAll('button').forEach(function(x){x.onclick=function(){var ok=x.dataset.v==w.dataset.a,r=w.querySelector('.res');r.className='res '+(ok?'ok':'no');r.textContent=(ok?'Correct! ':'Not quite.')+(ok||always?w.dataset.e:' Try again.');if(ok)done[i]=1;else delete done[i];$(sid).textContent='Correct answers: '+ar(Object.keys(done).length)+' of '+ar(n)}})})}
+var QB='<button data-v="m">Change</button><button data-v="c">Keep the same</button><div class="res"></div></div>';
+var JB='<br><button data-v="1">Fair</button><button data-v="0">Unfair</button><div class="res"></div></div>';
+/* ---------- steps ---------- */
+var STEPS=[
+{t:'Puzzle',h:'Seeds in a glass full of water!',p:'A pupil put some plant seeds in a glass completely filled with water and left it in a warm place for several days. Think with us: will these seeds germinate?',cam:'full',st:{sc:'one',E:CP({cot:0,sd:1,sk:1,lv:1}),capE:'A glass full of water'},bub:['Seeds in a full glass','In a warm place','tl',380,480,380],
+ demo:{h:'<b>A pupil put some plant seeds in a glass completely filled with water and left it in a warm place for several days. In your opinion, will these seeds germinate?</b><br><button id="y1">Yes</button><button id="y2">No</button><div class="res"></div><div class="res md" id="ym">Choose your answer and see what happens.</div>',b:function(b){
+  var me=CUR,busy=0;
+  function pick(i){$('#y1').classList.remove('good','bad');$('#y2').classList.remove('good','bad');$(i?'#y2':'#y1').classList.add(i?'good':'bad');
+   say(b,!!i,i?'Correct! These seeds will not germinate. But why? We will find out in this lesson.':'Not quite. Wait and look at the seeds after a few days.');
+   if(busy)return;busy=1;P.dt='Day 0';render();var n=0,iv=setInterval(function(){if(CUR!==me){clearInterval(iv);return}n++;P.dt='Day '+ar(n);render();
+    if(n==5){clearInterval(iv);busy=0;$('#ym').textContent='After 5 days: the seeds are still the same. They did not germinate!';bub('Did not germinate!','The seeds are the same','tl',380,480,340)}},500)}
+  $('#y1').onclick=function(){pick(0)};$('#y2').onclick=function(){pick(1)}}}},
+{t:'Air and Germination',h:'A seed is alive: it needs air',p:'Seeds, like all living organisms, need air. Air is the second of the three necessary conditions we learned (water, air and a suitable temperature). Tap the button to see air reaching the seeds.',d:'<div class="def"><b>Air and germination:</b> seeds need air to germinate, just as humans need air to live.</div>',cam:'full',st:{sc:'one',E:CP({wet:1,cot:1,sd:1,sk:0,lv:0,air:0}),capE:'Seeds on moist cotton'},bub:['Seeds on moist cotton','','tl',380,400,380],
+ demo:{h:'<button id="ab">Show me the air</button><div class="res md" id="am1">Tap to see air reaching the seeds.</div><div class="qq" id="mq1"><b>Seeds, like all living organisms, need ... to germinate.</b><button class="opt">air</button><button class="opt">fertilizer</button><button class="opt">salt</button><div class="res"></div></div>',b:function(b){
+  var on=0;$('#ab').onclick=function(){on=!on;tw(P.E,{air:on?1:0},500);this.textContent=on?'Hide the air':'Show me the air';
+   $('#am1').textContent=on?'Air reaches the seeds, and the seeds breathe so they can germinate.':'Tap to see air reaching the seeds.';
+   if(on)bub('Air reaches the seeds','The seeds breathe','tl',380,400,380);else hideBub()};
+  mq(b.querySelector('#mq1'),0,'Correct! Seeds need air to germinate.','That is not one of the conditions in this lesson. Think of the three conditions.')}}},
+{t:'Air and Germination',h:'Condition to change and conditions to keep the same',p:'To make sure air is important for germination, we pay attention to two things: which condition will we change? And which conditions will we keep the same? Classify the items below.',d:'<div class="def"><b>When studying the importance of air for germination:</b></div><div class="def"><b>Condition to change:</b> exposed or not exposed to air.</div><div class="def"><b>Conditions to keep the same:</b> temperature – presence of water – light – type of seeds.</div>',cam:'full',st:{sc:'cups',A:CP({wet:1,cot:1,sd:1,air:1}),B:CP({cot:0,sd:1,sk:1,lv:.55,air:1}),capA:'Exposed to air',capB:'Submerged in water'},bub:['Condition to change','Exposed or not exposed to air','tl',380,330,380],
+ demo:{h:'<b>Classify each one: condition to change or condition to keep the same?</b><div class="qq" data-a="m" data-e="This is the condition we change: cup (A) is exposed to air and cup (B) is submerged in water."><b>Exposed or not exposed to air</b><br>'+QB+'<div class="qq" data-a="c" data-e="We keep it the same: both cups are in the same warm place."><b>Temperature</b><br>'+QB+'<div class="qq" data-a="c" data-e="Kept the same: there is water in both cups (moist cotton in (A) and submerged seeds in (B))."><b>Presence of water</b><br>'+QB+'<div class="qq" data-a="c" data-e="We keep it the same."><b>Light</b><br>'+QB+'<div class="qq" data-a="c" data-e="Kidney bean seeds in both cups."><b>Type of seeds</b><br>'+QB+'<div class="res md" id="sm">Correct answers: 0 of 5</div>',b:function(b){grade(b,'#sm',5,0)}}},
+{t:'Activity',h:'Do seeds need air to germinate? (1)',p:'To find out the importance of air for seed germination, we do the following activity. Materials and tools: 2 transparent plastic cups – kidney bean seeds – pieces of cotton – water. Tap each tool to get it ready, then follow the steps.',cam:'full',st:{sc:'cups',A:CP({cot:0,sd:0}),B:CP({cot:0,sd:0,sk:1})},bub:['Get the tools ready','2 cups + seeds + cotton','tr',380,330,380],
+ demo:{h:'<div><button class="tool">2 transparent plastic cups</button><button class="tool">Kidney bean seeds</button><button class="tool">Pieces of cotton</button></div><div class="res md" id="tm">Tap each tool to get it ready (0 of 3).</div><button id="a1" disabled>1 Moist cotton in cup (A), seeds on it</button><button id="a2" disabled>2 Seeds in cup (B), submerged in water</button><button id="a3" disabled>3 Leave both cups in the same warm place</button><div class="res md" id="am">Get the tools ready first.</div>',b:function(b){
+  var m=function(t){$('#am').textContent=t},c=0;
+  b.querySelectorAll('.tool').forEach(function(x){x.onclick=function(){if(x.classList.contains('on'))return;x.classList.add('on');c++;$('#tm').textContent='Ready: '+ar(c)+' of 3 tools.';if(c==3){$('#tm').textContent='All the tools are ready!';$('#a1').disabled=false;m('Start with step 1.')}}});
+  $('#a1').onclick=function(){this.disabled=true;m('Putting cotton in cup (A) and moistening it...');tw(P.A,{cot:1},600,function(){pour(210,function(){tw(P.A,{wet:1},700,function(){tw(P.A,{sd:1},600,function(){m('We put some cotton in cup (A), moistened it with a suitable amount of water, and placed some kidney bean seeds on it so that the seeds are exposed to air.');$('#a2').disabled=false})})})})};
+  $('#a2').onclick=function(){this.disabled=true;m('Putting the seeds in cup (B) and pouring water...');tw(P.B,{sd:1},600,function(){pour(550,function(){tw(P.B,{lv:.55},1200,function(){m('We put the same number of seeds in cup (B), then poured water until the seeds were completely submerged below the water surface, so that they are not exposed to air.');$('#a3').disabled=false})})})};
+  $('#a3').onclick=function(){this.disabled=true;P.dt='In the same warm place for several days';render();m('We placed both cups in a warm place so that the temperature and light are the same for both cups. Go to the next step and observe the seeds daily to find out which ones will germinate.');bub('Same warm place','Several days','tl',380,330,340)}}}},
+{t:'Activity',h:'Do seeds need air to germinate? (2)',p:'For several days we observe the seeds daily to find out in which cup the seeds will germinate. Predict first, then move the days slider.',d:'<div class="def"><b>Observation:</b> the kidney bean seeds in cup (A), exposed to air, germinate, while the seeds in cup (B), submerged in water and not exposed to air, do not germinate.</div>',cam:'full',st:{sc:'cups',A:CP({wet:1,cot:1,sd:1,air:1}),B:CP({cot:0,sd:1,sk:1,lv:.55,air:1}),capA:'Exposed to air',capB:'Submerged in water',dt:'Day 0'},
+ demo:{h:'<b>Predict: in which cup will the seeds germinate?</b><button id="p1">(A) exposed to air</button><button id="p2">(B) submerged in water</button><div class="res"></div><input type="range" id="ds" min="0" max="100" value="0" aria-label="Days"><div class="res md" id="dm2">Move the slider to pass the days.</div>',b:function(b){
+  $('#p1').onclick=function(){say(b,1,'Good prediction! Move the slider and see.')};
+  $('#p2').onclick=function(){say(b,0,'Not quite. Move the slider and see for yourself.')};
+  var fl=0;$('#ds').oninput=function(){var v=this.value/100,day=Math.round(v*5);P.A.g=v;P.A.air=cl(1-v*3);P.dt='Day '+ar(day);render();
+   $('#dm2').textContent=day==0?'Day 0: the seeds in both cups are still the same.':v<.5?'A small root starts to appear from the seeds in cup (A), exposed to air, but the seeds in (B) are still the same.':'The small plant came out and grew in cup (A), while the seeds in (B), submerged in water, did not germinate.';
+   var s=v>=.6?1:0;if(s!=fl){fl=s;if(s){bub('Cup (A): germinated','Exposed to air','tl',210,330,330,0);bub('Cup (B): did not','Submerged, not exposed to air','tr',550,480,330,1)}else hideBub()}}}}},
+{t:'Conclusion',h:'What is the conclusion?',p:'The experiment taught us something important. Answer the question, then run the experiment again if you like.',d:'<div class="def"><b>Conclusion:</b> seeds need air to begin germination, because the small plant needs to breathe to start growing.</div>',cam:'full',st:{sc:'cups',A:CP({wet:1,cot:1,sd:1,g:1,air:0}),B:CP({cot:0,sd:1,sk:1,lv:.55,air:1}),capA:'Germinated',capB:'Did not germinate',dt:'Day 5'},bub:['Air is necessary','for germination','tl',380,330,380],
+ demo:{h:'<div class="qq" id="mq2"><b>Why did the seeds in cup (B) not germinate?</b><button class="opt">Because being submerged in water stopped air from reaching them, and the small plant needs to breathe</button><button class="opt">Because the cotton is dry</button><button class="opt">Because cup (B) is in a cold place</button><div class="res"></div></div><button id="rp">Run the experiment again</button>',b:function(b){
+  mq(b.querySelector('#mq2'),0,'Correct! Seeds need air to begin germination; the small plant breathes to start growing.',['','No. There is water in both cups: moist cotton in (A) and submerged seeds in (B).','No. Both cups are in the same warm place. The only condition that changed is exposure to air.']);
+  $('#rp').onclick=function(){hideBub();P.A.g=0;P.A.air=1;P.dt='Day 0';render();tw(P.A,{g:1,air:0},2500,function(){P.dt='Day 5';render()})}}}},
+{t:'Give reasons for',h:'Why?',p:'Think of the answer first and write it, then check the model answer.',cam:'full',st:{sc:'cups',A:CP({wet:1,cot:1,sd:1,g:1}),B:CP({cot:0,sd:1,sk:1,lv:.55,air:1}),capA:'Germinated',capB:'Did not germinate'},
+ demo:{h:'<div class="qq"><b>1) Give reasons for: the kidney bean seeds in cup (B) do not germinate.</b><textarea rows="2" placeholder="Write your answer"></textarea><button data-rv="Because they are submerged in water and not exposed to air.">Show the answer</button><div class="res"></div></div><div class="qq"><b>2) Give reasons for: seeds need air to germinate.</b><textarea rows="2" placeholder="Write your answer"></textarea><button data-rv="Because the small plant needs to breathe to start growing.">Show the answer</button><div class="res"></div></div><div class="qq"><b>3) Give reasons for: in the water experiment, we do not add so much water that the seeds become completely submerged.</b><textarea rows="2" placeholder="Write your answer"></textarea><button data-rv="Because seeds need air to breathe during germination.">Show the answer</button><div class="res"></div></div>',b:function(b){reveal(b)}}},
+{t:'Practice',h:'Experiment judge',p:'Practice what you understood. Read each experiment about the importance of air and decide: fair or unfair?',cam:'full',st:{sc:'cups',A:CP({wet:1,cot:1,sd:1,air:1}),B:CP({cot:0,sd:1,sk:1,lv:.55,air:1}),capA:'Exposed to air',capB:'Submerged in water'},
+ demo:{h:'<div class="qq" data-a="0" data-e="We changed 3 things (type of seeds, exposure to air and temperature), so we won’t know the cause."><b>1) Cup (A): kidney bean seeds on moist cotton in a warm place. Cup (B): lentil seeds submerged in water in a cold place.</b>'+JB+'<div class="qq" data-a="1" data-e="Only exposure to air changed, and the other conditions stay the same."><b>2) Cup (A): kidney bean seeds on moist cotton. Cup (B): kidney bean seeds completely submerged in water. Both cups are in the same warm place with the same light.</b>'+JB+'<div class="qq" data-a="0" data-e="Exposure to air and light changed: two conditions together."><b>3) Cup (A): kidney bean seeds on moist cotton in the light. Cup (B): kidney bean seeds submerged in water in the dark.</b>'+JB+'<div class="res md" id="jm">Correct answers: 0 of 3</div>',b:function(b){grade(b,'#jm',3,1)}}},
+{t:'Link to the last lesson',h:'Too much water blocks air',p:'Remember the caution in the water experiment: do not submerge the seeds completely. Now we know why! Move the water level and see if air reaches the seeds.',cam:'full',st:{sc:'one',E:CP({wet:1,cot:1,sd:1,sk:0,lv:.17,air:1}),capE:'Air reaches the seeds'},bub:['Seeds on the cotton','and air reaches them','tl',380,400,380],
+ demo:{h:'<b>Water level:</b><input type="range" id="wl" min="0" max="100" value="20" aria-label="Water level"><div class="res md" id="wm">The water does not cover the seeds: air reaches them and they breathe, so they can germinate.</div>',b:function(b){
+  var last=0;$('#wl').oninput=function(){var L=this.value/100*.85,sub=L>.567;P.E.lv=L;P.capE=sub?'Seeds completely submerged':'Air reaches the seeds';render();
+   $('#wm').textContent=sub?'The seeds are completely submerged: air can’t reach them, and the small plant needs to breathe, so they won’t germinate. That is why, in the water experiment, we do not submerge the seeds completely.':'The water does not cover the seeds: air reaches them and they breathe, so they can germinate.';
+   if(sub!=last){last=sub;if(sub)bub('The seeds are submerged','No air reaches them','tl',380,480,360);else hideBub()}}}}},
+{t:'Test yourself',h:'Lesson questions',p:'Answer these questions. Written questions have a model answer.',cam:'full',st:{sc:'cups',A:CP({wet:1,cot:1,sd:1,g:1}),B:CP({cot:0,sd:1,sk:1,lv:.55})},custom:'quiz'}];
+var QZ=[['mc','Seeds, like all living organisms, need ... to germinate:',['air','sound','fertilizer'],0],
+['mc','In the experiment on the importance of air, the condition to change is:',['exposed or not exposed to air','temperature','type of seeds'],0],
+['mc','One of the conditions to keep the same in the air experiment:',['exposure to air','light','no exposure to air'],1],
+['mc','In cup (A), the kidney bean seeds were placed on:',['cotton moistened with water','dry cotton','water only'],0],
+['mc','In cup (B), the kidney bean seeds were:',['on dry cotton','completely submerged in water','on moist cotton'],1],
+['fill','Seeds need ___ to begin germination.',['air']],
+['mc','The seeds in cup (B) do not germinate because they are:',['submerged in water and not exposed to air','in a cold place','on dry cotton'],0],
+['mc','The small plant needs air in order to:',['breathe to start growing','change its color','store starch'],0],
+['open','Give reasons for: seeds need air to germinate.','Because the small plant needs to breathe to start growing.'],
+['open','Name the conditions to keep the same in the experiment on the importance of air.','Temperature – presence of water – light – type of seeds.']];
+function quiz(box){var h='';QZ.forEach(function(q,i){h+='<div class="qq" data-i="'+i+'"><b>'+ar(i+1)+') '+(q[0]=='fill'?q[1].replace('___','<input class="in">'):q[1])+'</b>';if(q[0]=='mc')q[2].forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+o+'</button>'});else if(q[0]=='fill')h+='<br><button data-f="1">Check</button>';else h+='<textarea rows="2" placeholder="Write your answer"></textarea><button data-o="1">Show the model answer</button>';h+='<div class="res"></div></div>'});
+ box.innerHTML=h+'<div class="res md" id="qs">Correct answers: 0</div>';var done={};function upd(i,ok){if(ok)done[i]=1;else delete done[i];$('#qs').textContent='Correct answers: '+ar(Object.keys(done).length)}
+ box.querySelectorAll('.qq').forEach(function(w){var i=+w.dataset.i,q=QZ[i],r=w.querySelector('.res');
+  w.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){w.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=+b.dataset.k==q[3];b.classList.add(ok?'good':'bad');r.className='res '+(ok?'ok':'no');r.textContent=ok?'Correct!':'Try again.';upd(i,ok)}});
+  var f=w.querySelector('[data-f]');if(f)f.onclick=function(){var ok=q[2].some(function(a){return nm(a)==nm(w.querySelector('input').value)});r.className='res '+(ok?'ok':'no');r.textContent=ok?'Correct!':'Not quite. The answer: '+q[2][0];upd(i,ok)};
+  var o=w.querySelector('[data-o]');if(o)o.onclick=function(){r.className='res md';r.textContent='Model answer: '+q[2]}})}
+/* ---------- scroll engine ---------- */
+function stepsHTML(){return STEPS.map(function(s,i){return '<section class="step" id="st'+i+'" data-i="'+i+'"><span class="node"></span><div class="panel"><span class="tg">'+s.t+'</span><h2>'+s.h+'</h2><p>'+s.p+'</p>'+(s.d||'')+'<div class="demo" id="demo'+i+'"></div><div class="sn">'+(i?'<button class="g" data-go="'+(i-1)+'">Previous</button>':'<span></span>')+(i<STEPS.length-1?'<button data-go="'+(i+1)+'">Next</button>':'')+'</div></div></section>'}).join('')}
+var FV=0;
+function activate(i){
+ if(i<0||i>=STEPS.length||i==cur)return;
+ var lfx=document.getElementById('lfx');if(lfx)lfx.hidden=(i!==STEPS.length-1);var S=STEPS[i],first=cur<0,my=++FV;CUR=S;
+ function swap(){P=Object.assign(T0(),JSON.parse(JSON.stringify(S.st)));render();$('#ov').innerHTML='';var b=S.bub;setCam(CAM[S.cam],500,function(){if(b)bub(b[0],b[1],b[2],b[3],b[4],b[5])})}
+ STEPS.forEach(function(s2,k){if(k!=i&&!s2.custom)$('#demo'+k).innerHTML=''});
+ var box=$('#demo'+i);if(S.custom=='quiz'){if(!ready[i]){quiz(box);ready[i]=1}}else if(S.demo){box.innerHTML=S.demo.h;if(S.demo.b)S.demo.b(box)}
+ var sv=[$('#scene'),$('#ov')];
+ if(first||matchMedia('(prefers-reduced-motion:reduce)').matches)swap();
+ else{sv.forEach(function(e){e.style.opacity=0});setTimeout(function(){if(my!=FV)return;swap();sv.forEach(function(e){e.style.opacity=1})},260)}
+ cur=i;document.querySelectorAll('.step').forEach(function(e,k){e.classList.toggle('on',k==i);e.classList.toggle('dn',k<i)})}
+var tick=0;
+function stepTarget(){var m=innerWidth<=780,t=m?$('.stagebox').getBoundingClientRect().bottom:0;return t+(innerHeight-t)/2}
+function scrollToStep(i){var e=$('#st'+i);if(!e)return;var r=e.getBoundingClientRect();scrollBy({top:r.top+r.height/2-stepTarget(),behavior:'smooth'})}
+function onScroll(){if(tick)return;tick=requestAnimationFrame(function(){tick=0;var t=stepTarget(),best=0,bd=1e9;document.querySelectorAll('.step').forEach(function(e,k){var r=e.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-t);if(d<bd){bd=d;best=k}});activate(best);var h=document.documentElement;$('#prog i').style.width=Math.min(100,scrollY/Math.max(1,h.scrollHeight-innerHeight)*100)+'%'})}
+$('#scene').innerHTML=SCN();$('#steps').innerHTML=stepsHTML();
+$('#steps').addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g)scrollToStep(+g.dataset.go)});
+$('#scene').addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('[data-fi]');if(c&&CUR&&CUR.onCell)CUR.onCell(+c.dataset.fi)});
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key=='ArrowRight')scrollToStep(cur+1);if(e.key=='ArrowLeft')scrollToStep(cur-1)});
+activate(0);onScroll();
+
+/* ---------- lesson feedback ---------- */
+(function(){
+  var box=document.getElementById('lfx');
+  if(!box)return;
+  var lesson=box.dataset.lesson;
+  var key='lfx-'+lesson;
+  var thanks=box.querySelector('.lfx-t');
+  var buttons=box.querySelectorAll('.lfx-b');
+  var saved=null;
+  try{saved=localStorage.getItem(key)}catch(e){}
+  if(saved){
+    buttons.forEach(function(b){
+      b.disabled=true;
+      b.classList.toggle('selected',b.dataset.v===saved);
+    });
+    thanks.hidden=false;
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click',function(){
+      var vote=b.dataset.v;
+      try{localStorage.setItem(key,vote)}catch(e){}
+      buttons.forEach(function(x){
+        x.disabled=true;
+        x.classList.toggle('selected',x===b);
+      });
+      thanks.hidden=false;
+      try{window.parent.postMessage({type:'lfx',lesson:lesson,vote:vote},'*')}catch(e){}
+    });
+  });
+})();
+
+</script></body></html>

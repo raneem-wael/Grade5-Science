@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inside the Seed</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#f9fcf5;--card:#fff;--ink:#1f3d2b;--ink2:#587566;--line:#d6e6cc;--grid:#e8f2de;--acc:#8cc63f;--accd:#4f8a14;--stage:#f1f9e6;--sun:#ffc83d;--red:#e8584f;--ok:#1a9a55;--tint:#edf7de;--h1:#e3f5c8;--h2:#fff1c6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1a12;--card:#13271b;--ink:#e6f2e9;--ink2:#9db8a6;--line:#2b4a36;--grid:#112218;--acc:#9bd84a;--accd:#9bd84a;--stage:#16301f;--tint:#183324;--h1:#16301f;--h2:#24401a;--ok:#5fd18d;--red:#ef6a5e}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.9;font-size:18px}
+.hero{background:linear-gradient(135deg,var(--h1),var(--h2));padding:8px 14px;border-bottom:4px solid var(--acc);display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.hero h1{font-size:1.35rem;margin:0;font-weight:800}
+.tg{display:inline-block;background:var(--sun);color:#3a2a00;font-weight:800;border-radius:8px;padding:0 12px;font-size:.9rem}
+.lesson{max-width:1040px;margin:0 auto;padding:14px 14px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.stagebox{position:sticky;top:10px}
+.stage{position:relative;aspect-ratio:1;border:3px solid var(--line);border-radius:22px;overflow:hidden;background:var(--stage)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+#ov{pointer-events:none}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px}
+.panel h2{font-size:1.45rem;font-weight:800;margin:4px 0 6px;line-height:1.5}.panel p{margin:6px 0}
+.def{background:var(--tint);border-radius:12px;padding:8px 14px;margin:10px 0;border-inline-start:5px solid var(--acc);font-size:.98rem}
+.demo{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}.demo:empty{display:none}
+button{font-family:inherit;font-size:1rem;font-weight:600;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer;margin:4px 3px}
+button:hover:not(:disabled){background:var(--tint)}button.on{background:var(--ink);color:var(--bg)}button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opt{display:block;width:100%;text-align:left;border-radius:12px;margin:5px 0}
+.good{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}.bad{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+.res{margin-top:6px;font-size:.98rem}.res.ok{color:var(--ok);font-weight:700}.res.no{color:var(--red);font-weight:700}.res.md{background:var(--tint);border-radius:10px;padding:6px 12px}
+.in{font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:0 10px;width:8.5em;background:var(--bg);color:var(--ink);margin:0 4px}
+textarea{width:100%;font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink);margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--accd)}
+.qq{border:2px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0}
+.cp{touch-action:none;cursor:grab}.cp.on{background:var(--ink);color:var(--bg)}
+.steps{position:relative;padding-inline-start:32px}
+.steps::before{content:"";position:absolute;inset-inline-start:11px;top:30px;bottom:30px;width:4px;background:var(--line);border-radius:2px}
+.step{position:relative;min-height:74vh;display:flex;align-items:center;padding:14px 0}
+.step .node{position:absolute;inset-inline-start:-32px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--card);border:4px solid var(--line);transition:all .3s;z-index:1}
+.step.dn .node{border-color:var(--acc)}.step.on .node{background:var(--acc);border-color:var(--acc);transform:scale(1.25)}
+.step .panel{width:100%;opacity:.5;transition:opacity .4s,box-shadow .4s,border-color .4s}
+.step.on .panel{opacity:1;border-color:var(--acc);box-shadow:0 8px 0 -3px color-mix(in srgb,var(--acc) 45%,transparent)}
+.sn{display:flex;justify-content:space-between;gap:8px;margin-top:14px;border-top:2px dashed var(--line);padding-top:10px}
+.sn button{background:var(--acc);border-color:var(--acc);color:#1c3a00;font-weight:800;padding:4px 22px}.sn button.g{background:var(--card);color:var(--ink);border-color:var(--ink)}
+#prog{position:fixed;top:0;inset-inline:0;height:5px;z-index:40}#prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:0 3px 3px 0;transition:width .15s}
+.sum{max-width:760px;margin:0 auto 60px;padding:0 16px}
+.note{background:#fff7b8;color:#3a3200;border-radius:6px 6px 22px 6px;padding:18px 24px 22px;box-shadow:0 10px 0 -4px rgba(120,100,0,.18);transform:rotate(-1deg);border-top:14px solid #f3dc5b}
+.note h2{margin:0 0 6px;font-size:1.5rem}.note li{margin:4px 0}.note b{color:#4a6e00}
+@keyframes pl{50%{transform:scale(1.3);opacity:.4}}.pulse{animation:pl 1.2s infinite;transform-box:fill-box;transform-origin:center}
+.bub rect,.bub circle{fill:var(--card);stroke:var(--ink2);stroke-width:3}.bub text{fill:var(--ink);font-family:Cairo,sans-serif}.b1{font-size:25px;font-weight:800}.b2{font-size:21px}
+#ov .bub{transition:opacity .4s}
+.sw{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:middle;margin-inline-end:6px;border:2px solid var(--ink2)}
+@media(max-width:780px){.lesson{grid-template-columns:1fr;padding-top:6px}.stagebox{top:0;margin:0 -14px;padding:8px 14px 10px;z-index:20;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border-bottom:4px solid var(--acc);box-shadow:0 10px 16px -8px rgba(31,61,43,.35)}.stage{width:min(100%,42vh);margin:0 auto}.step{min-height:50vh}.steps{padding-inline-start:28px}.step .node{inset-inline-start:-28px;width:22px;height:22px;margin-top:-11px}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Lesson feedback */
+.lfx{max-width:760px;margin:24px auto 48px;padding:18px 16px;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:18px;color:var(--ink)}
+.lfx-q{font-size:1.12rem;font-weight:800;margin-bottom:8px}
+.lfx-btns{display:flex;justify-content:center;gap:12px}
+.lfx .lfx-b{font-size:1.5rem;line-height:1.3;min-width:64px;padding:7px 18px;margin:3px;border:2px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer}
+.lfx .lfx-b:hover:not(:disabled){background:var(--tint);border-color:var(--acc)}
+.lfx .lfx-b.selected{background:var(--tint);border-color:var(--accd);box-shadow:0 0 0 2px var(--acc) inset}
+.lfx .lfx-b:disabled{opacity:1;cursor:default}
+.lfx-t{margin-top:8px;color:var(--ok);font-weight:700}
+
+</style></head><body>
+<div id="prog"><i></i></div>
+<header class="hero"><span class="tg">Chapter 3 | Lesson 1</span><h1>Inside the Seed</h1></header>
+<main class="lesson"><div class="stagebox"><div class="stage"><svg id="scene" viewBox="90 140 580 580" role="img" aria-label="A kidney bean seed"></svg><svg id="ov" viewBox="0 0 760 760" aria-hidden="true"></svg></div></div><div class="steps" id="steps"></div></main>
+<section class="sum"><aside class="note"><h2>Summary</h2><ul>
+<li>The seed is covered by the <b>seed coat</b>, and inside it there are two main parts: the <b>embryo</b> and the <b>two cotyledons</b>.</li>
+<li>The <b>embryo</b> is a small part that looks like a small plant. In suitable conditions, it grows to form a new plant.</li>
+<li>The <b>two cotyledons</b> are the largest part of the seed. They act as a store of food (starch) needed for germination.</li>
+<li><b>Germination:</b> the process in which a small plant sprouts from the seed and begins to grow.</li>
+<li><b>Iodine solution</b> is brown, and its color changes into dark blue (blue-black) when it is applied to starch.</li>
+<li>The amount of starch is larger in the ungerminated seed and decreases after germination, because the small plant uses part of it.</li>
+<li>Seeds differ in shape, size and color, but they all contain an embryo and nutrients that help them germinate.</li></ul></aside></section>
+<section class="lfx" id="lfx" data-lesson="en-ch3-l1" hidden aria-label="Rate this lesson">
+  <div class="lfx-q">Did you like this lesson?</div>
+  <div class="lfx-btns">
+    <button type="button" class="lfx-b" data-v="up" aria-label="I liked it">👍</button>
+    <button type="button" class="lfx-b" data-v="down" aria-label="I didn’t like it">👎</button>
+  </div>
+  <div class="lfx-t" hidden>Thanks for your feedback! 💚</div>
+</section>
+<script>var $=function(s){return document.querySelector(s)};
+var IOD='#d9972b',DB='#1d2b7a',LB='#6c84cf',CAM={sC:{x:90,y:140,w:580},sO:{x:20,y:70,w:720},emb:{x:460,y:235,w:200},cmp:{x:0,y:170,w:760},germ:{x:30,y:200,w:700}};
+var BEAN='M170 380 C165 290 250 240 360 238 C470 236 590 280 590 370 C590 450 520 480 460 470 C420 462 400 440 360 445 C320 450 280 495 230 480 C190 468 172 430 170 380Z';
+var BL='M380 237 C340 237 255 248 212 295 C172 340 168 430 228 478 C275 497 322 452 380 444Z',BR='M380 237 C470 236 590 280 590 370 C590 450 520 480 460 470 C425 463 405 446 380 444Z';
+function hx(c){return[parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]}
+function mix(a,b,t){a=hx(a);b=hx(b);return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
+function cl(x){return Math.max(0,Math.min(1,x))}
+function T0(){return{sc:'seed',coat:1,open:0,soak:0,lens:0,g:0,showB:0,A:{r:0,t:0,f:DB},B:{r:0,t:0,f:LB},C:{r:0,t:0,f:DB},D:{r:0,t:0,f:IOD}}}
+var P=T0(),cam={x:90,y:140,w:580},CUR=null,cur=-1,raf=0,ready={};
+/* ---------- scene ---------- */
+function SCN(){
+ var ins=function(cx,cy){return 'translate('+cx+' '+cy+') scale(.86) translate('+(-cx)+' '+(-cy)+')'};
+ var emb='<g id="emb" transform="translate(452 352) scale(.62)"><path d="M-4 4 C-10 24 -6 44 6 56 C16 44 14 22 6 4Z" fill="#cfe58a" stroke="#6e9a2a" stroke-width="3"/><path d="M-4 4 C-26 -10 -30 -40 -12 -58 C4 -44 6 -20 -4 4Z" fill="#6fb53a" stroke="#3f7a1a" stroke-width="3"/><path d="M4 4 C26 -8 34 -34 22 -54 C8 -42 2 -20 4 4Z" fill="#94cc4a" stroke="#3f7a1a" stroke-width="3"/></g>';
+ var half=function(id,d,cx){return '<g id="'+id+'"><path class="coat" d="'+d+'" fill="#a8432f" stroke="#7a2c1d" stroke-width="5" stroke-linejoin="round"/><path class="face" d="'+d+'" transform="'+ins(cx,365)+'" fill="#f6e9b5" stroke="#dcc87a" stroke-width="3"/>'+(id=='hR'?emb:'')+'</g>'};
+ var bean=function(cx,cy,id){return '<path d="'+BEAN+'" transform="translate('+cx+' '+cy+') scale(.55) translate(-380 -366)" fill="#f6e9b5" stroke="#dcc87a" stroke-width="5"/>'};
+ var dish=function(cx,cy,rx){return '<ellipse cx="'+cx+'" cy="'+(cy+8)+'" rx="'+rx+'" ry="48" fill="#dfe9d2"/><ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="46" fill="#fff" stroke="#cfdcc0" stroke-width="5"/>'};
+ var txt=function(x,y,t){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="24" font-weight="800" font-family="Cairo" fill="var(--ink)">'+t+'</text>'};
+ var seed='<g id="g_seed">'+dish(380,478,310)+'<ellipse id="water" cx="380" cy="478" rx="280" ry="38" fill="#7cc4ec" opacity="0"/>'+
+  '<g id="skin" opacity="0"><ellipse cx="96" cy="540" rx="34" ry="10" transform="rotate(-18 96 540)" fill="#a8432f"/><ellipse cx="640" cy="548" rx="30" ry="9" transform="rotate(14 640 548)" fill="#a8432f"/><ellipse cx="610" cy="520" rx="22" ry="7" fill="#8f3624"/></g>'+
+  '<g id="seedG">'+half('hL',BL,280)+half('hR',BR,480)+'</g>'+
+  '<g id="lens" opacity="0"><g transform="translate(560 330)"><circle r="64" fill="rgba(255,255,255,.2)" stroke="#6b5430" stroke-width="9"/><path d="M46 46 L112 112" stroke="#6b5430" stroke-width="16" stroke-linecap="round"/></g></g>'+
+  '<g id="tgt"></g><circle id="hot" cx="560" cy="332" r="38" fill="transparent" style="cursor:pointer;display:none"/></g>';
+ var cmp='<g id="g_cmp" opacity="0">'+dish(200,500,170)+dish(560,500,170)+bean(200,420)+
+  '<clipPath id="cA"><path d="'+BEAN+'" transform="translate(200 420) scale(.55) translate(-380 -366)"/></clipPath><circle id="spA" cx="200" cy="415" r="0" clip-path="url(#cA)"/>'+txt(200,585,'Ungerminated seed')+
+  '<g id="bB">'+bean(560,420)+'<clipPath id="cB"><path d="'+BEAN+'" transform="translate(560 420) scale(.55) translate(-380 -366)"/></clipPath><circle id="spB" cx="560" cy="415" r="0" clip-path="url(#cB)"/>'+txt(560,585,'Germinated seed')+'</g></g>';
+ var st='<g id="g_starch" opacity="0">'+dish(200,500,170)+dish(560,500,170)+
+  '<clipPath id="cC"><path d="M105 488 Q200 372 295 488Z"/></clipPath><path d="M105 488 Q200 372 295 488Z" fill="#fffdf3" stroke="#e0d9b8" stroke-width="4"/><circle cx="170" cy="470" r="3" fill="#e8e0c0"/><circle cx="210" cy="450" r="3" fill="#e8e0c0"/><circle cx="240" cy="475" r="3" fill="#e8e0c0"/><circle cx="195" cy="480" r="3" fill="#e8e0c0"/><circle id="spC" cx="200" cy="455" r="0" clip-path="url(#cC)"/>'+
+  '<clipPath id="cD"><ellipse cx="560" cy="500" rx="130" ry="36"/></clipPath><ellipse cx="560" cy="500" rx="130" ry="36" fill="#cfe9f7" stroke="#8bbfd9" stroke-width="4"/><circle id="spD" cx="560" cy="500" r="0" clip-path="url(#cD)"/>'+txt(200,585,'Has starch')+txt(560,585,'Water (no starch)')+'</g>';
+ var germ='<g id="g_germ" opacity="0"><rect x="-100" y="490" width="960" height="500" fill="#9a6a45"/><rect x="-100" y="490" width="960" height="14" fill="#7a4f2f"/><circle cx="120" cy="600" r="5" fill="#7a4f2f"/><circle cx="560" cy="640" r="6" fill="#7a4f2f"/><circle cx="260" cy="700" r="5" fill="#7a4f2f"/>'+
+  '<path id="rt" pathLength="100" d="M374 490 C366 550 340 590 352 662" fill="none" stroke="#efe3b0" stroke-width="9" stroke-linecap="round"/><path id="rh1" d="M366 548 L334 562" stroke="#efe3b0" stroke-width="4" stroke-linecap="round"/><path id="rh2" d="M356 606 L386 622" stroke="#efe3b0" stroke-width="4" stroke-linecap="round"/>'+
+  '<path id="sh" pathLength="100" d="M392 484 C402 440 384 396 394 344" fill="none" stroke="#6fb53a" stroke-width="11" stroke-linecap="round"/>'+
+  '<g id="lf" transform="translate(394 344) scale(0)"><path d="M0 0 C-50 -6 -72 -44 -52 -66 C-20 -60 -2 -32 0 0Z" fill="#6fb53a" stroke="#3f7a1a" stroke-width="3"/><path d="M0 0 C46 -14 66 -52 44 -72 C16 -62 0 -34 0 0Z" fill="#94cc4a" stroke="#3f7a1a" stroke-width="3"/></g>'+
+  '<g id="gsd"><path id="gsp" d="'+BEAN+'" fill="#a8432f" stroke="#7a2c1d" stroke-width="8"/><path id="crk" d="M300 400 L330 416 L360 396 L392 418 L424 398" fill="none" stroke="#f6e9b5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0"/></g>'+
+  '<g transform="translate(650 240)"><text x="20" y="-18" text-anchor="middle" font-size="18" font-weight="800" font-family="Cairo" fill="var(--ink)">Starch</text><text x="20" y="3" text-anchor="middle" font-size="17" font-weight="700" font-family="Cairo" fill="var(--ink)">amount</text><rect y="16" width="40" height="180" rx="9" fill="#fff" stroke="var(--ink2)" stroke-width="4"/><rect id="gau" x="5" y="20" width="30" height="168" rx="5" fill="#2f4aa8"/><text x="-9" y="39" text-anchor="end" font-size="17" font-weight="700" font-family="Cairo" fill="var(--ink2)">More</text><text x="-9" y="194" text-anchor="end" font-size="17" font-weight="700" font-family="Cairo" fill="var(--ink2)">Less</text></g></g>';
+ var drp='<g id="drp" style="opacity:0;transition:opacity .3s"><ellipse cx="0" cy="-4" rx="16" ry="22" fill="#d94d4d"/><path d="M-8 14 L-8 82 L0 108 L8 82 L8 14Z" fill="#e4f3fa" stroke="#7aa6b8" stroke-width="3"/><path d="M-5 56 L-5 82 L0 100 L5 82 L5 56Z" fill="'+IOD+'"/></g><circle id="dpl" r="9" fill="'+IOD+'" style="opacity:0"/>';
+ return '<defs></defs><rect x="-600" y="-600" width="2000" height="2000" fill="var(--stage)"/>'+seed+cmp+st+germ+drp;
+}
+/* ---------- render ---------- */
+function render(){
+ ['seed','cmp','germ','starch'].forEach(function(k){$('#g_'+k).style.opacity=P.sc==k?1:0});
+ var o=P.open;
+ $('#hL').setAttribute('transform','translate('+(-110*o)+' 0) rotate('+(-6*o)+' 280 420)');$('#hR').setAttribute('transform','translate('+(110*o)+' 0) rotate('+(6*o)+' 480 420)');
+ document.querySelectorAll('.coat').forEach(function(e){e.style.opacity=P.coat});
+ document.querySelectorAll('.face').forEach(function(e){e.style.opacity=Math.max(o,1-P.coat)});
+ $('#emb').style.opacity=o;$('#seedG').setAttribute('transform','translate(380 400) scale('+(1+.1*P.soak)+') translate(-380 -400)');
+ $('#water').style.opacity=.5*P.soak;$('#skin').style.opacity=1-P.coat;$('#lens').style.opacity=P.lens;
+ [['A','spA'],['B','spB'],['C','spC'],['D','spD']].forEach(function(k){var s=P[k[0]],e=$('#'+k[1]);e.setAttribute('r',s.r);e.setAttribute('fill',mix(IOD,s.f,s.t))});
+ $('#bB').style.opacity=P.showB;
+ var g=P.g,rl=cl((g-.2)/.5),sl=cl((g-.45)/.4),lf=cl((g-.7)/.3),sc=.42-.13*g;
+ $('#gsd').setAttribute('transform','translate(380 474) scale('+sc+') translate(-380 -366)');$('#crk').style.opacity=cl((g-.2)*5);
+ $('#rt').setAttribute('stroke-dasharray',(rl*100)+' 120');$('#rt').style.opacity=rl>0?1:0;$('#sh').setAttribute('stroke-dasharray',(sl*100)+' 120');$('#sh').style.opacity=sl>0?1:0;
+ $('#rh1').style.opacity=cl((g-.6)*5);$('#rh2').style.opacity=cl((g-.7)*5);$('#lf').setAttribute('transform','translate(394 344) scale('+lf+')');
+ var v=1-.85*g;$('#gau').setAttribute('y',20+168*(1-v));$('#gau').setAttribute('height',Math.max(2,168*v));
+}
+function tw(obj,to,ms,cb){var f={},t0=null,k;for(k in to)f[k]=obj[k];function s(t){if(!t0)t0=t;var u=Math.min(1,(t-t0)/ms);for(var k in to)obj[k]=f[k]+(to[k]-f[k])*u;render();if(u<1)requestAnimationFrame(s);else if(cb)cb()}requestAnimationFrame(s)}
+/* ---------- camera + bubbles ---------- */
+function setCam(c,ms,cb){var f={x:cam.x,y:cam.y,w:cam.w},t0=null;cancelAnimationFrame(raf);hideBub();
+ function s(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam={x:f.x+(c.x-f.x)*e,y:f.y+(c.y-f.y)*e,w:f.w+(c.w-f.w)*e};$('#scene').setAttribute('viewBox',cam.x+' '+cam.y+' '+cam.w+' '+cam.w);if(k<1)raf=requestAnimationFrame(s);else if(cb)cb()}raf=requestAnimationFrame(s)}
+function hideBub(){document.querySelectorAll('#ov g.bub').forEach(function(b){b.style.opacity=0})}
+function bub(t1,t2,pos,tx,ty,w,slot){
+ slot=slot||0;w=w||320;var h=t2?88:60,Q={tl:[14,14],tr:[746-w,14],bl:[14,746-h],br:[746-w,746-h]}[pos]||[14,14];
+ var sx=(tx-cam.x)/cam.w*760,sy=(ty-cam.y)/cam.w*760,top=Q[1]+h/2<sy,ax=Q[0]+w/2,ay=top?Q[1]+h:Q[1],d='';
+ [[.4,9],[.72,6]].forEach(function(q){d+='<circle cx="'+(ax+(sx-ax)*q[0])+'" cy="'+(ay+(sy-ay)*q[0])+'" r="'+q[1]+'"/>'});
+ var old=$('#bs'+slot);if(old)old.remove();
+ $('#ov').insertAdjacentHTML('beforeend','<g id="bs'+slot+'" class="bub"><rect x="'+Q[0]+'" y="'+Q[1]+'" width="'+w+'" height="'+h+'" rx="34"/>'+d+'<text class="b1" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+38)+'" text-anchor="middle">'+t1+'</text>'+(t2?'<text class="b2" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+68)+'" text-anchor="middle">'+t2+'</text>':'')+'</g>');
+ var b=$('#bs'+slot);b.style.opacity=0;requestAnimationFrame(function(){b.style.opacity=1})}
+/* ---------- dropper ---------- */
+function drop(cx,cy,key,fin,maxr,cb){
+ var d=$('#drp'),dl=$('#dpl'),tip=330,sp=P[key];d.setAttribute('transform','translate('+cx+' '+(tip-108)+')');d.style.opacity=1;dl.setAttribute('cx',cx);
+ setTimeout(function(){var t0=null;dl.style.opacity=1;
+  (function s(t){if(!t0)t0=t;var u=Math.min(1,(t-t0)/650);dl.setAttribute('cy',tip+(cy-tip)*u*u);if(u<1)requestAnimationFrame(s);else{dl.style.opacity=0;sp.t=0;sp.f=fin;tw(sp,{r:maxr},500,function(){tw(sp,{t:1},1200,function(){d.style.opacity=0;if(cb)cb()})})}})(0);
+  requestAnimationFrame(function s2(t){})},500)}
+
+/* ---------- helpers for demos ---------- */
+function nm(s){return s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().replace(/^(the|a|an) /,'')}
+function say(box,ok,t){var r=box.querySelector('.res');r.className='res '+(ok?'ok':'no');r.textContent=t}
+function mc(box,ans,okT,noT){box.querySelectorAll('.opt').forEach(function(b,i){b.onclick=function(){box.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=i==ans;b.classList.add(ok?'good':'bad');say(box,ok,ok?okT:noT)}})}
+function reveal(box){box.querySelectorAll('[data-rv]').forEach(function(b){b.onclick=function(){var r=b.nextElementSibling;r.className='res md';r.textContent='Model answer: '+b.dataset.rv}})}
+var HD='<div class="def"><b>Definition:</b> ';
+/* ---------- steps ---------- */
+var STEPS=[
+{t:'Puzzle',h:'Where does the embryo get its food?',p:'This is a kidney bean seed, like the ones at home. Inside it, a very small plant is hiding. The question: where does this small plant get its food while it is still inside the seed?',cam:'sC',st:{},bub:['A kidney bean seed','A small plant inside','tr',380,330],
+ demo:{h:'<b>The embryo inside the kidney bean seed gets its food from ...</b><button class="opt">the two cotyledons</button><button class="opt">sunlight</button><div class="res"></div>',b:function(b){mc(b,0,'Correct! The two cotyledons are the store of food. Let’s see how.','No. The embryo is inside the seed and sunlight does not reach it. Continue and you will find out.')}}},
+{t:'Seed structure',h:'The seed coat',p:'Most plants begin their life cycle with a small seed. The seed is covered by an outer layer, like a jacket, that protects it. Try removing the coat.',d:HD+'The seed is covered by an outer layer called the seed coat.</div>',cam:'sC',st:{},bub:['The seed coat','Protects the seed','tl',200,380],
+ demo:{h:'<button id="pe">Remove the coat</button><div class="res md" id="pm">The seed still has its coat.</div>',b:function(){var on=0;$('#pe').onclick=function(){on=!on;tw(P,{coat:on?0:1},700);this.textContent=on?'Put the coat back':'Remove the coat';$('#pm').textContent=on?'The coat is removed. See the coat next to the dish; the seed inside is light in color.':'The seed still has its coat.'}}}},
+{t:'Seed structure',h:'Two main parts: the cotyledons and the embryo',p:'When we open the seed, we find two equal halves; each half is called a cotyledon. The two cotyledons are the largest part of the seed, and they contain starch, a stored food the embryo needs to germinate. Open the seed with the slider.',d:HD+'A kidney bean seed consists of three parts: the seed coat, the embryo (a small plant) and the two cotyledons.</div><div class="def"><b>The two cotyledons:</b> the largest part of the seed; it consists of two equal halves, each called a “cotyledon”. They act as a store of food needed by the embryo at the beginning of its growth, especially before the plant produces leaves that help it make its own food.</div>',cam:'sC',st:{coat:0},bub:['The two cotyledons','Largest part, food store','tl',200,380],
+ demo:{h:'<input type="range" id="op" min="0" max="100" value="0" aria-label="Open the seed"><div class="res md" id="om">Move the slider to open the seed.</div>',b:function(){$('#op').oninput=function(){P.open=this.value/100;render();var c=P.open>.5?CAM.sO:CAM.sC;if(P.open>.5!=!!this.oo){this.oo=P.open>.5;setCam(c,600)}$('#om').textContent=P.open>.6?'The seed opened into two halves; each half is a cotyledon, and the embryo is inside.':'Move the slider to open the seed.'}}}},
+{t:'Seed structure',h:'The embryo: a small plant',p:'Between the two cotyledons there is a very small part that looks like a small plant. This is the embryo. In suitable conditions, it grows to form a new plant. Tap it, then zoom in with the magnifying glass.',d:HD+'The embryo: a small part that looks like a small plant. In suitable conditions, it grows to form a new plant with roots, stems and leaves.</div>',cam:'sO',st:{coat:0,open:1},hunt:1,bub:['Tap the embryo','','tl',560,332,300],
+ demo:{h:'<button id="ln">Use the magnifying glass</button><div class="res md" id="lm">Tap the small plant inside the cotyledon.</div>',b:function(){var on=0;$('#ln').onclick=function(){on=!on;tw(P,{lens:on?1:0},500);setCam(on?CAM.emb:CAM.sO,900,function(){if(on)bub('The embryo','A small plant','tl',560,332,300)});this.textContent=on?'Back to the full picture':'Use the magnifying glass'}}}},
+{t:'Practice',h:'Label the parts of the seed',p:'Drag each name to its place on the picture (or tap the name, then tap the circle).',cam:'sO',st:{coat:1,open:1},label:1,
+ demo:{h:'<div id="chips" style="text-align:center"></div><div class="res" id="lr"></div>',b:function(){labelGame()}}},
+{t:'Germination',h:'Germination: the small plant comes out',p:'When conditions are suitable, the embryo grows, sprouts from the seed and begins to grow into a large plant. This process is called germination. Move the slider to see the three stages, and notice that the starch in the cotyledon decreases because the small plant uses it.',d:HD+'Germination: the process in which a small plant sprouts from the seed and begins to grow.</div>',cam:'germ',st:{sc:'germ'},bub:['Ungerminated seed','','tl',380,474,300],
+ demo:{h:'<input type="range" id="gs" min="0" max="100" value="0" aria-label="Time"><div class="res md" id="gm"><b>Ungerminated seed</b> → Germination begins → The plant sprouts</div>',b:function(){var last='';$('#gs').oninput=function(){P.g=this.value/100;render();var n=P.g<.2?'Ungerminated seed':P.g<.6?'Germination begins':'The plant sprouts';if(n!=last){last=n;bub(n,P.g>.6?'and starch decreased':'','tl',380,474,300);$('#gm').innerHTML=['Ungerminated seed','Germination begins','The plant sprouts'].map(function(x){return x==n?'<b>'+x+'</b>':x}).join(' → ')}}}}},
+{t:'Testing for starch',h:'Iodine detects starch',p:'To test for the presence of starch, we use iodine solution, which is brown. When it is applied to starch, its color changes into dark blue. Try it on something that has starch, and on water.',d:HD+'The presence of starch can be confirmed using iodine solution, whose color changes from brown into dark blue (blue-black) when it is applied to starch.</div>',cam:'cmp',st:{sc:'starch'},bub:['Iodine solution','It is brown','tr',560,330,300],
+ demo:{h:'<button id="d1">Add iodine to something with starch</button><button id="d2">Add iodine to water</button><div class="res md" id="dm">Choose a sample and watch the color.</div>',b:function(){$('#d1').onclick=function(){$('#dm').textContent='The iodine turned dark blue: starch is present!';drop(200,452,'C',DB,70)};$('#d2').onclick=function(){$('#dm').textContent='The color stayed brown: no starch.';drop(560,500,'D',IOD,80)}}}},
+{t:'Activity',h:'Let’s open the seed and examine it (1)',p:'Let’s do the activity ourselves. Materials and tools: a kidney bean seed soaked in water overnight, a kidney bean seed germinated for several days, a magnifying glass, iodine solution, a dropper and a small dish. The steps: soak the seed, gently remove the seed coat, split it into two halves, then examine it with the magnifying glass.',cam:'sC',st:{},bub:['Get the tools ready','','tr',380,330],
+ demo:{h:'<button id="a1">1 Soak the seed in water</button><button id="a2" disabled>2 Remove the coat and split it</button><button id="a3" disabled>3 Examine with the magnifier</button><div class="res md" id="am">Start with step 1.</div>',b:function(){
+  var m=function(t){$('#am').textContent=t};
+  $('#a1').onclick=function(){tw(P,{soak:1},900);m('The seed swelled and became soft after soaking.');this.disabled=true;$('#a2').disabled=false};
+  $('#a2').onclick=function(){this.disabled=true;tw(P,{coat:0},700,function(){setCam(CAM.sO,700);tw(P,{open:1},800)});m('The coat is removed and the seed is split into two halves; each half is called a cotyledon.');setTimeout(function(){$('#a3').disabled=false},1300)};
+  $('#a3').onclick=function(){this.disabled=true;tw(P,{lens:1},500);setCam(CAM.emb,900,function(){bub('The embryo','A small plant in the cotyledon','tl',560,332,300)});m('Can you see a very small part that looks like a small plant? That is the embryo.')}}}},
+{t:'Activity',h:'Let’s open the seed and examine it (2)',p:'Step 4: Place half of the ungerminated seed (a cotyledon) in the dish. Add one drop of iodine solution to its inner surface and observe the change in the solution’s color.',cam:'cmp',st:{sc:'cmp'},bub:['Half an ungerminated seed','','tl',200,420,320],
+ demo:{h:'<button id="e1">Add a drop of iodine</button><div class="res md" id="em">Tap to add the drop.</div>',b:function(){$('#e1').onclick=function(){this.disabled=true;$('#em').textContent='Notice: the color turned dark blue.';drop(200,415,'A',DB,70)}}}},
+{t:'Activity',h:'Let’s open the seed and examine it (3)',p:'Step 5: Bring a cotyledon from a germinated kidney bean seed, add one drop of iodine solution to part of it, and observe the change in color. Compare it with the one before.',cam:'cmp',st:{sc:'cmp',showB:1,A:{r:70,t:1,f:DB}},bub:['Cotyledon of germinated seed','','tr',560,420,320],
+ demo:{h:'<button id="f1">Add a drop of iodine</button><div class="res md" id="fm">Tap to add the drop.</div>',b:function(){$('#f1').onclick=function(){this.disabled=true;$('#fm').textContent='The color is blue, but lighter than the first one: the starch decreased.';drop(560,415,'B',LB,70)}}}},
+{t:'Observation and conclusion',h:'What did we observe and conclude?',p:'We observed that the ungerminated seed turned dark blue, and the germinated seed turned a lighter blue. So there was a lot of starch before germination and less after it, because the small plant used part of it while growing.',d:HD+'<b>Observation:</b> When a kidney bean seed is split into two equal halves, the embryo appears between the two cotyledons. Before germination: the color of the iodine solution changes into dark blue. After germination: the blue color appears less dark.</div><div class="def"><b>Conclusion:</b> The seed consists of two main parts inside its coat: the embryo (a small plant) and the two cotyledons. The seed stores nutrients such as starch, which the embryo uses during germination. The amount of starch is larger in the ungerminated seed and then decreases gradually after germination, because the small plant uses part of it while growing.</div>',cam:'cmp',st:{sc:'cmp',showB:1,A:{r:70,t:1,f:DB},B:{r:70,t:1,f:LB}},bub:['The two colors differ','','tl',380,420,300],
+ demo:{h:'<button id="q1">Before germination</button><button id="q2">After germination</button><div class="res md" id="qm"><span class="sw" style="background:#1d2b7a"></span>Dark blue = a lot of starch &nbsp; <span class="sw" style="background:#6c84cf"></span>Lighter blue = less starch</div>',b:function(){$('#q1').onclick=function(){bub('Before germination','Dark blue: a lot of starch','tl',200,420,320)};$('#q2').onclick=function(){bub('After germination','Lighter blue: less starch','tr',560,420,320)}}}},
+{t:'Give reasons for',h:'Why?',p:'Think of the answer first, then check the model answer.',cam:'cmp',st:{sc:'cmp',showB:1,A:{r:70,t:1,f:DB},B:{r:70,t:1,f:LB}},
+ demo:{h:'<div class="qq"><b>1) The color of iodine solution changes into dark blue when it is added to the inner part of an ungerminated seed.</b><textarea rows="2" placeholder="Write your answer"></textarea><button data-rv="Because of the presence of starch stored inside the seed (in the cotyledons).">Show the answer</button><div class="res"></div></div><div class="qq"><b>2) The amount of starch decreases in a germinated seed.</b><textarea rows="2" placeholder="Write your answer"></textarea><button data-rv="Because the small plant (embryo) uses part of it during growth.">Show the answer</button><div class="res"></div></div>',b:function(b){reveal(b)}}},
+{t:'Test yourself',h:'Lesson questions',p:'Answer these questions. Written questions have a model answer.',cam:'sO',st:{coat:1,open:1},custom:'quiz'}];
+var QZ=[['mc','The embryo inside the kidney bean seed gets its food from:',['the two cotyledons','sunlight'],0],['mc','The seed coat is:',['an outer layer that covers the seed','A small plant','the store of food'],0],['fill','The small part inside the seed that looks like a small plant is called the ___',['The embryo']],['mc','The largest part of the seed is:',['The embryo','The two cotyledons','the coat'],1],['fill','The process in which a small plant sprouts from the seed and begins to grow is called ___',['Germination']],['mc','Used to test for the presence of starch:',['Iodine solution','water','salt'],0],['mc','The color of iodine solution when it is added to starch:',['yellow','dark blue','green'],1],['mc','In a germinated seed, the blue color of iodine appears:',['darker','the same','less dark'],2],['open','Name the two main parts inside the seed and the importance of each.','The embryo: a small plant that grows to form a new plant. The two cotyledons: the largest part; they store the food (starch) needed for germination.'],['open','What covers and protects the seed from the outside?','The seed coat.']];
+function quiz(box){var h='';QZ.forEach(function(q,i){h+='<div class="qq" data-i="'+i+'"><b>'+(i+1)+') '+(q[0]=='fill'?q[1].replace('___','<input class="in">'):q[1])+'</b>';if(q[0]=='mc')q[2].forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+o+'</button>'});else if(q[0]=='fill')h+='<br><button data-f="1">Check</button>';else h+='<textarea rows="2" placeholder="Write your answer"></textarea><button data-o="1">Show the model answer</button>';h+='<div class="res"></div></div>'});
+ box.innerHTML=h+'<div class="res md" id="qs">Correct answers: 0</div>';var done={};function upd(i,ok){if(ok)done[i]=1;else delete done[i];$('#qs').textContent='Correct answers: '+Object.keys(done).length}
+ box.querySelectorAll('.qq').forEach(function(w){var i=+w.dataset.i,q=QZ[i],r=w.querySelector('.res');
+  w.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){w.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=+b.dataset.k==q[3];b.classList.add(ok?'good':'bad');r.className='res '+(ok?'ok':'no');r.textContent=ok?'Correct!':'Try again.';upd(i,ok)}});
+  var f=w.querySelector('[data-f]');if(f)f.onclick=function(){var ok=q[2].some(function(a){return nm(a)==nm(w.querySelector('input').value)});r.className='res '+(ok?'ok':'no');r.textContent=ok?'Correct!':'Not quite. The answer: '+q[2][0];upd(i,ok)};
+  var o=w.querySelector('[data-o]');if(o)o.onclick=function(){r.className='res md';r.textContent='Model answer: '+q[2]}})}
+/* labeling game */
+function labelGame(){
+ var T=[['The seed coat',66,372],['Cotyledon',172,365],['The embryo',560,332]],g=$('#tgt'),ch=$('#chips'),lr=$('#lr'),sel=null,cnt=0,done={};
+ g.innerHTML=T.map(function(t,i){return '<circle data-t="'+i+'" cx="'+t[1]+'" cy="'+t[2]+'" r="26" fill="#ffc83d" fill-opacity=".45" stroke="#ffc83d" stroke-width="4" stroke-dasharray="6 5" style="cursor:pointer"/><text x="'+t[1]+'" y="'+(t[2]+8)+'" text-anchor="middle" font-size="24" font-weight="800" font-family="Cairo" fill="#1f3d2b" style="pointer-events:none">'+(i+1)+'</text>'}).join('');
+ [1,2,0].forEach(function(n){ch.insertAdjacentHTML('beforeend','<button class="cp" data-n="'+n+'">'+T[n][0]+'</button>')});
+ function put(n,t){if(done[t])return;if(n!=t){lr.className='res no';lr.textContent='Not this place. Try again.';return}done[t]=1;cnt++;var k=g.querySelector('[data-t="'+t+'"]');k.setAttribute('fill','#1a9a55');k.setAttribute('stroke','#1a9a55');k.removeAttribute('stroke-dasharray');
+  g.insertAdjacentHTML('beforeend','<text x="'+T[t][1]+'" y="'+(T[t][2]-38)+'" text-anchor="middle" font-size="26" font-weight="800" font-family="Cairo" fill="#1f3d2b" style="paint-order:stroke;stroke:#fff;stroke-width:6px">'+T[t][0]+'</text>');ch.querySelector('[data-n="'+n+'"]').style.visibility='hidden';lr.className='res ok';lr.textContent=cnt==3?'Well done! You labeled all the parts.':'Correct! Keep going.'}
+ ch.querySelectorAll('.cp').forEach(function(c){c.addEventListener('pointerdown',function(e){var n=+c.dataset.n,mv=false,cl=c.cloneNode(true);cl.style.cssText='position:fixed;pointer-events:none;z-index:99;margin:0;left:'+(e.clientX-40)+'px;top:'+(e.clientY-20)+'px';document.body.appendChild(cl);
+  function m(ev){mv=true;cl.style.left=(ev.clientX-40)+'px';cl.style.top=(ev.clientY-20)+'px'}
+  function up(ev){document.removeEventListener('pointermove',m);document.removeEventListener('pointerup',up);cl.remove();if(mv){var t=document.elementFromPoint(ev.clientX,ev.clientY);t=t&&t.closest&&t.closest('[data-t]');if(t)put(n,+t.dataset.t)}else{sel=sel===n?null:n;ch.querySelectorAll('.cp').forEach(function(x){x.classList.toggle('on',+x.dataset.n===sel)})}}
+  document.addEventListener('pointermove',m);document.addEventListener('pointerup',up)})});
+ g.onclick=function(e){var t=e.target.closest('[data-t]');if(t&&sel!==null){put(sel,+t.dataset.t);sel=null;ch.querySelectorAll('.cp').forEach(function(x){x.classList.remove('on')})}}}
+/* ---------- scroll engine ---------- */
+function stepsHTML(){return STEPS.map(function(s,i){return '<section class="step" id="st'+i+'" data-i="'+i+'"><span class="node"></span><div class="panel"><span class="tg">'+s.t+'</span><h2>'+s.h+'</h2><p>'+s.p+'</p>'+(s.d||'')+'<div class="demo" id="demo'+i+'"></div><div class="sn">'+(i?'<button class="g" data-go="'+(i-1)+'">Previous</button>':'<span></span>')+(i<STEPS.length-1?'<button data-go="'+(i+1)+'">Next</button>':'')+'</div></div></section>'}).join('')}
+function activate(i){
+ if(i<0||i>=STEPS.length||i==cur)return;
+ var lfx=document.getElementById('lfx');if(lfx)lfx.hidden=(i!==STEPS.length-1);var S=STEPS[i],prev=cur;CUR=S;P=Object.assign(T0(),S.st);render();
+ $('#hot').style.display=S.hunt?'block':'none';$('#tgt').innerHTML='';
+ STEPS.forEach(function(s2,k){if(k!=i&&!s2.custom)$('#demo'+k).innerHTML=''});
+ var box=$('#demo'+i);if(S.custom=='quiz'){if(!ready[i]){quiz(box);ready[i]=1}}else if(S.demo){box.innerHTML=S.demo.h;if(S.demo.b)S.demo.b(box)}
+ $('#ov').innerHTML='';var b=S.bub;setCam(CAM[S.cam],Math.abs(i-prev)==1?1000:700,function(){if(b)bub(b[0],b[1],b[2],b[3],b[4],b[5])});
+ cur=i;document.querySelectorAll('.step').forEach(function(e,k){e.classList.toggle('on',k==i);e.classList.toggle('dn',k<i)})}
+var tick=0;
+function stepTarget(){var m=innerWidth<=780,t=m?$('.stagebox').getBoundingClientRect().bottom:0;return t+(innerHeight-t)/2}
+function scrollToStep(i){var e=$('#st'+i);if(!e)return;var r=e.getBoundingClientRect();scrollBy({top:r.top+r.height/2-stepTarget(),behavior:'smooth'})}
+function onScroll(){if(tick)return;tick=requestAnimationFrame(function(){tick=0;var t=stepTarget(),best=0,bd=1e9;document.querySelectorAll('.step').forEach(function(e,k){var r=e.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-t);if(d<bd){bd=d;best=k}});activate(best);var h=document.documentElement;$('#prog i').style.width=Math.min(100,scrollY/Math.max(1,h.scrollHeight-innerHeight)*100)+'%'})}
+$('#scene').innerHTML=SCN();$('#steps').innerHTML=stepsHTML();
+$('#steps').addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g)scrollToStep(+g.dataset.go)});
+$('#scene').addEventListener('click',function(e){if(CUR&&CUR.hunt&&e.target.id=='hot'){var m=$('#lm');if(m)m.textContent='Well done! That is the embryo, the small plant inside the cotyledon.';bub('The embryo','A small plant','tl',560,332,300)}});
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key=='ArrowRight')scrollToStep(cur+1);if(e.key=='ArrowLeft')scrollToStep(cur-1)});
+activate(0);onScroll();
+
+/* ---------- lesson feedback ---------- */
+(function(){
+  var box=document.getElementById('lfx');
+  if(!box)return;
+  var lesson=box.dataset.lesson;
+  var key='lfx-'+lesson;
+  var thanks=box.querySelector('.lfx-t');
+  var buttons=box.querySelectorAll('.lfx-b');
+  var saved=null;
+  try{saved=localStorage.getItem(key)}catch(e){}
+  if(saved){
+    buttons.forEach(function(b){
+      b.disabled=true;
+      b.classList.toggle('selected',b.dataset.v===saved);
+    });
+    thanks.hidden=false;
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click',function(){
+      var vote=b.dataset.v;
+      try{localStorage.setItem(key,vote)}catch(e){}
+      buttons.forEach(function(x){
+        x.disabled=true;
+        x.classList.toggle('selected',x===b);
+      });
+      thanks.hidden=false;
+      try{window.parent.postMessage({type:'lfx',lesson:lesson,vote:vote},'*')}catch(e){}
+    });
+  });
+})();
+
+</script></body></html>

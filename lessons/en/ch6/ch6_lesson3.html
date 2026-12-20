@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conditions for Healthy Growth</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#f4fbfb;--card:#fff;--ink:#12343a;--ink2:#4f7378;--line:#cfe8e8;--grid:#e3f4f4;--acc:#14b3ac;--accd:#0a7f86;--stage:#fff4e5;--sun:#ffc83d;--red:#e8584f;--ok:#1a9a55;--tint:#e0f6f5;--h1:#c7f0ee;--h2:#ffe9c4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1d20;--card:#112d31;--ink:#e3f4f4;--ink2:#9cc3c6;--line:#215056;--grid:#10272b;--acc:#2fd0c8;--accd:#6fe3dc;--stage:#2a2a22;--tint:#123f43;--h1:#123f43;--h2:#40301a;--ok:#5fd18d;--red:#ef6a5e}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.9;font-size:18px}
+.hero{background:linear-gradient(135deg,var(--h1),var(--h2));padding:8px 14px;border-bottom:4px solid var(--acc);display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.hero h1{font-size:1.35rem;margin:0;font-weight:800}
+.tg{display:inline-block;background:var(--sun);color:#3a2a00;font-weight:800;border-radius:8px;padding:0 12px;font-size:.9rem}
+.lesson{max-width:1040px;margin:0 auto;padding:14px 14px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.stagebox{position:sticky;top:10px}
+.stage{position:relative;aspect-ratio:1;border:3px solid var(--line);border-radius:22px;overflow:hidden;background:var(--stage)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+#ov{pointer-events:none}.stage svg{transition:opacity .26s ease}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px}
+.panel h2{font-size:1.45rem;font-weight:800;margin:4px 0 6px;line-height:1.5}.panel p{margin:6px 0}
+.def{background:var(--tint);border-radius:12px;padding:8px 14px;margin:10px 0;border-inline-start:5px solid var(--acc);font-size:.98rem}
+.demo{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}.demo:empty{display:none}
+button{font-family:inherit;font-size:1rem;font-weight:600;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer;margin:4px 3px}
+button:hover:not(:disabled){background:var(--tint)}button.on{background:var(--ink);color:var(--bg)}button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opt{display:block;width:100%;text-align:left;border-radius:12px;margin:5px 0}
+.good{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}.bad{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+.res{margin-top:6px;font-size:.98rem}.res.ok{color:var(--ok);font-weight:700}.res.no{color:var(--red);font-weight:700}.res.md{background:var(--tint);border-radius:10px;padding:6px 12px}
+.in{font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:0 10px;width:8.5em;background:var(--bg);color:var(--ink);margin:0 4px}
+textarea{width:100%;font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink);margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--accd)}
+.qq{border:2px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0}
+.steps{position:relative;padding-inline-start:32px}
+.steps::before{content:"";position:absolute;inset-inline-start:11px;top:30px;bottom:30px;width:4px;background:var(--line);border-radius:2px}
+.step{position:relative;min-height:74vh;display:flex;align-items:center;padding:14px 0}
+.step .node{position:absolute;inset-inline-start:-32px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--card);border:4px solid var(--line);transition:all .3s;z-index:1}
+.step.dn .node{border-color:var(--acc)}.step.on .node{background:var(--acc);border-color:var(--acc);transform:scale(1.25)}
+.step .panel{width:100%;opacity:.5;transition:opacity .4s,box-shadow .4s,border-color .4s}
+.step.on .panel{opacity:1;border-color:var(--acc);box-shadow:0 8px 0 -3px color-mix(in srgb,var(--acc) 45%,transparent)}
+.sn{display:flex;justify-content:space-between;gap:8px;margin-top:14px;border-top:2px dashed var(--line);padding-top:10px}
+.sn button{background:var(--acc);border-color:var(--acc);color:#06292b;font-weight:800;padding:4px 22px}.sn button.g{background:var(--card);color:var(--ink);border-color:var(--ink)}
+#prog{position:fixed;top:0;inset-inline:0;height:5px;z-index:40}#prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:0 3px 3px 0;transition:width .15s}
+.sum{max-width:760px;margin:0 auto 60px;padding:0 16px}
+.note{background:#fff7b8;color:#3a3200;border-radius:6px 6px 22px 6px;padding:18px 24px 22px;box-shadow:0 10px 0 -4px rgba(120,100,0,.18);transform:rotate(-1deg);border-top:14px solid #f3dc5b}
+.note h2{margin:0 0 6px;font-size:1.5rem}.note li{margin:4px 0}.note b{color:#7a2a96}
+@keyframes pl{50%{transform:scale(1.3);opacity:.4}}.pulse{animation:pl 1.4s infinite;transform-box:fill-box;transform-origin:center}
+.bub rect,.bub circle{fill:var(--card);stroke:var(--ink2);stroke-width:3}.bub text{fill:var(--ink);font-family:Cairo,sans-serif}.b1{font-size:25px;font-weight:800}.b2{font-size:21px}
+#ov .bub{transition:opacity .4s}
+@media(max-width:780px){.lesson{grid-template-columns:1fr;padding-top:6px}.stagebox{top:0;margin:0 -14px;padding:8px 14px 10px;z-index:20;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border-bottom:4px solid var(--acc);box-shadow:0 10px 16px -8px rgba(31,61,43,.35)}.stage{width:min(100%,42vh);margin:0 auto}.step{min-height:50vh}.steps{padding-inline-start:28px}.step .node{inset-inline-start:-28px;width:22px;height:22px;margin-top:-11px}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.flow{stroke-dasharray:8 9;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-34}}
+.br{animation:br 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes br{50%{transform:scale(1.14)}}
+button.on:hover:not(:disabled){background:var(--ink)}
+.hlg ellipse{animation:dsh 1.4s linear infinite}@keyframes dsh{to{stroke-dashoffset:-38}}
+@keyframes fly{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-220px);opacity:0}}
+.flyup{transform-box:fill-box;transform-origin:center;animation:fly 2.2s linear infinite}
+@keyframes dng{0%{transform:translateX(0);opacity:1}60%{transform:translateX(-140px);opacity:1}80%{transform:translateX(-120px);opacity:1}100%{transform:translateX(-120px);opacity:0}}
+.danger{transform-box:fill-box;transform-origin:center;animation:dng 2.4s ease-in infinite}
+.pulse2{transform-box:fill-box;transform-origin:center;animation:pl 1.6s ease-in-out infinite}
+.lbx{transition:opacity .35s}
+.swb{width:44px;height:44px;border-radius:50%;padding:0;border:3px solid var(--ink);margin:4px 5px}
+.cmp{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:.92rem}.cmp th,.cmp td{padding:4px 8px;border:2px solid var(--line);background:var(--card);text-align:center;line-height:1.6}.cmp th{background:var(--tint)}.cmp th.hd{background:var(--acc);color:#06292b;border-color:var(--acc);font-size:.88rem}.cmp tr.rw{cursor:pointer}.cmp tr.on td{border-color:var(--acc);background:var(--tint);font-weight:700}
+
+.lfx{margin-top:16px;padding:14px;border:2px solid var(--line);border-radius:16px;background:var(--tint);text-align:center}.lfx p{margin:0 0 8px;font-weight:800}.lfx-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.lfx-b{min-width:110px;border-color:var(--accd);background:var(--card)}.lfx-b:disabled{opacity:.55}.lfx-thanks{margin-top:8px;font-weight:800;color:var(--ok)}
+</style></head><body>
+<div id="prog"><i></i></div>
+<header class="hero"><span class="tg">Chapter 6 | Lesson 3</span><h1>Conditions for Healthy Growth</h1></header>
+<main class="lesson"><div class="stagebox"><div class="stage"><svg id="scene" viewBox="0 0 760 760" role="img" aria-label="Conditions for Healthy Growth"></svg><svg id="ov" viewBox="0 0 760 760" aria-hidden="true"></svg></div></div><div class="steps" id="steps"></div></main>
+<section class="sum"><aside class="note"><h2>Summary</h2><ul>
+<li>To grow strong and healthy, we need to pay attention to <b>three important conditions</b> every day: 1- eating healthy diet. 2- getting enough sleep. 3- doing physical exercises.</li>
+<li><b>Eating healthy diet:</b> we must eat healthy diet which contains nutrients that the body needs, such as: drinking milk, and eating vegetables and fruits after washing them well.</li>
+<li><b>Getting enough sleep:</b> when we get enough sleep at night, the brain rests and the body is built.</li>
+<li><b>Doing physical exercises:</b> moving the body makes the heart and muscles stronger and keeps the body healthy.</li>
+<li><b>Conditions for healthy growth:</b> healthy diet + enough sleep + physical exercises = a strong, healthy body.</li>
+<li><b>Tips from the teacher and the doctor:</b> 1- eat complete meals every day with different nutrients, such as milk, meat, vegetables and fruits. 2- it is better to go to sleep early, before 10 PM. 3- do physical exercises regularly in your free time.</li>
+<li><b>Note:</b> healthy food contains many nutrients, such as carbohydrates, proteins, fats and vitamins.</li>
+</ul></aside></section>
+<script>var $=function(s){return document.querySelector(s)};
+var CAM={full:{x:0,y:0,w:760}};
+function hx(c){return[parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]}
+function mix(a,b,t){a=hx(a);b=hx(b);return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
+function cl(x){return Math.max(0,Math.min(1,x))}
+function ar(n){return String(n).replace(/\d/g,function(d){return '0123456789'.charAt(d)})}
+function lp(a,b,t){return a+(b-a)*t}
+var SX=[650,515,380,245,110],SY=function(i){return 650-52*i};
+function T0(){return{sc:'think',time:0,zm:0,r0:0,r1:0,r2:0,c0:0,c1:0,c2:0,hc:-1,mk:1,ws:0,ft:0,en:0,wa:0,dk:0,nt:0,hr:20,br:0,gr:0,ex:0,go:0,ph:0,off:0,ms:0,hb:0,hh:0,gdone:0,e0:0,e1:0,e2:0,hero:0,m0:0,m1:0,m2:0,m3:0,mall:0,wd:[0,0,0,0,0,0,0],wt:[0,0,0,0,0,0,0],n0:0,n1:0,n2:0,n3:0,nf:-1,fo:0,oa:0,L:{}}}
+var P=T0(),cam={x:0,y:0,w:760},CUR=null,cur=-1,raf=0,ready={};
+/* trait palettes */
+var EYE=[['Brown','#5a3a1a'],['Blue','#4a90c8'],['Green','#4a9a6a'],['Hazel','#a87a3a']];
+var HAIRC=[['Black','#2a1810'],['Brown','#6b4423'],['Blond','#d9b074'],['Red','#b84a2a']];
+var HAIRS=[['Straight',0],['Curly',1]];
+var SKIN=[['Light','#f5d1b0'],['Medium','#d9a070'],['Wheat','#b07848'],['Dark','#7a4a2a']];
+var TRAITS=[['eye color',EYE,'eye'],['hair color',HAIRC,'hair'],['hair shape',HAIRS,'hs'],['skin color',SKIN,'skin']];
+
+/* draw a stylized head/face */
+function HEAD(o){
+ var x=o.x||0,y=o.y||0,r=o.r||70,sk=o.sk||'#f0bf94',hc=o.hc||'#2a1810',ec=o.ec||'#5a3a1a',hs=o.hs||0,hl=o.hl||'',ad=o.ad||0;
+ var s='<g transform="translate('+x+' '+y+')">';
+ /* ears — drawn first so face oval covers the inner edge */
+ s+='<ellipse cx="'+(-r*.72)+'" cy="'+(r*.1)+'" rx="'+(r*.1)+'" ry="'+(r*.16)+'" fill="'+sk+'" stroke="#000" stroke-width="2"/>';
+ s+='<ellipse cx="'+(r*.72)+'" cy="'+(r*.1)+'" rx="'+(r*.1)+'" ry="'+(r*.16)+'" fill="'+sk+'" stroke="#000" stroke-width="2"/>';
+ /* face oval (bold black outline) */
+ s+='<ellipse cx="0" cy="'+(r*.02)+'" rx="'+(r*.68)+'" ry="'+(r*.88)+'" fill="'+sk+'" stroke="#000" stroke-width="2.5"/>';
+ /* hair — single cap shape covering top of head and sides, with a natural side-swept fringe */
+ if(hs==0){
+  /* straight hair cap */
+  s+='<path d="M '+(-r*.72)+' '+(r*.08)+' Q '+(-r*.95)+' '+(-r*.6)+' '+(-r*.75)+' '+(-r*.95)+' Q '+(-r*.35)+' '+(-r*1.12)+' 0 '+(-r*1.1)+' Q '+(r*.4)+' '+(-r*1.1)+' '+(r*.75)+' '+(-r*.95)+' Q '+(r*.95)+' '+(-r*.6)+' '+(r*.72)+' '+(r*.08)+' L '+(r*.65)+' '+(-r*.15)+' Q '+(r*.3)+' '+(-r*.45)+' '+(-r*.05)+' '+(-r*.25)+' Q '+(-r*.35)+' '+(-r*.1)+' '+(-r*.55)+' '+(-r*.3)+' Q '+(-r*.7)+' '+(-r*.15)+' '+(-r*.72)+' '+(r*.08)+' Z" fill="'+hc+'" stroke="#000" stroke-width="2"/>';
+  var lt2=mix(hc,'#ffffff',.35),sw2=Math.max(1.4,r*.03);
+  s+='<path d="M '+(-r*.45)+' '+(-r*.95)+' Q '+(-r*.1)+' '+(-r*.75)+' '+(r*.3)+' '+(-r*.5)+' M '+(-r*.1)+' '+(-r*1.02)+' Q '+(r*.3)+' '+(-r*.85)+' '+(r*.55)+' '+(-r*.45)+' M '+(-r*.7)+' '+(-r*.6)+' Q '+(-r*.78)+' '+(-r*.3)+' '+(-r*.7)+' '+(-r*.05)+'" fill="none" stroke="'+lt2+'" stroke-width="'+sw2+'" stroke-linecap="round" opacity=".8"/>';
+ } else {
+  /* curly hair — dark base cap + many small coils, each with a light spiral so the curls read clearly */
+  var lt=mix(hc,'#ffffff',.5),sw=Math.max(1.6,r*.035);
+  s+='<path d="M '+(-r*.8)+' '+(r*.15)+' Q '+(-r*1.08)+' '+(-r*.7)+' 0 '+(-r*1.18)+' Q '+(r*1.08)+' '+(-r*.7)+' '+(r*.8)+' '+(r*.15)+' Q '+(r*.6)+' '+(-r*.35)+' 0 '+(-r*.42)+' Q '+(-r*.6)+' '+(-r*.35)+' '+(-r*.8)+' '+(r*.15)+' Z" fill="'+hc+'" stroke="#000" stroke-width="2"/>';
+  var pts=[[-.8,.08],[-.9,-.22],[-.88,-.52],[-.72,-.8],[-.48,-1.0],[-.18,-1.1],[.14,-1.1],[.44,-1.02],[.7,-.82],[.88,-.54],[.9,-.24],[.8,.08],[-.52,-.62],[-.22,-.78],[.1,-.8],[.4,-.66],[-.58,-.34],[-.3,-.46],[0,-.5],[.3,-.46],[.56,-.34]];
+  pts.forEach(function(q){var cx=q[0]*r,cy=q[1]*r,c=r*.17;
+   s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+c+'" fill="'+hc+'" stroke="#000" stroke-width="1.6"/>';
+   s+='<path d="M '+(cx+c*.55)+' '+cy+' A '+(c*.55)+' '+(c*.55)+' 0 1 0 '+cx+' '+(cy+c*.55)+' A '+(c*.3)+' '+(c*.3)+' 0 1 0 '+(cx+c*.18)+' '+(cy-c*.12)+'" fill="none" stroke="'+lt+'" stroke-width="'+sw+'" stroke-linecap="round"/>';
+  });
+ }
+ if(o.cl){s+='<path d="M '+(-r*.4)+' '+(r*.04)+' Q '+(-r*.28)+' '+(r*.14)+' '+(-r*.16)+' '+(r*.04)+' M '+(r*.16)+' '+(r*.04)+' Q '+(r*.28)+' '+(r*.14)+' '+(r*.4)+' '+(r*.04)+'" fill="none" stroke="#000" stroke-width="'+Math.max(2,r*.05)+'" stroke-linecap="round"/>'}else{
+ /* eyes */
+ s+='<ellipse cx="'+(-r*.28)+'" cy="'+(r*.02)+'" rx="'+(r*.14)+'" ry="'+(r*.11)+'" fill="#fff" stroke="#000" stroke-width="1.8"/>';
+ s+='<ellipse cx="'+(r*.28)+'" cy="'+(r*.02)+'" rx="'+(r*.14)+'" ry="'+(r*.11)+'" fill="#fff" stroke="#000" stroke-width="1.8"/>';
+ s+='<circle cx="'+(-r*.28)+'" cy="'+(r*.02)+'" r="'+(r*.09)+'" fill="'+ec+'"/>';
+ s+='<circle cx="'+(r*.28)+'" cy="'+(r*.02)+'" r="'+(r*.09)+'" fill="'+ec+'"/>';
+ s+='<circle cx="'+(-r*.26)+'" cy="0" r="'+(r*.025)+'" fill="#fff"/>';
+ s+='<circle cx="'+(r*.3)+'" cy="0" r="'+(r*.025)+'" fill="#fff"/>';
+ }
+ /* brows */
+ s+='<path d="M '+(-r*.42)+' '+(-r*.2)+' Q '+(-r*.28)+' '+(-r*.28)+' '+(-r*.14)+' '+(-r*.2)+'" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>';
+ s+='<path d="M '+(r*.14)+' '+(-r*.2)+' Q '+(r*.28)+' '+(-r*.28)+' '+(r*.42)+' '+(-r*.2)+'" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>';
+ /* nose */
+ s+='<path d="M '+(-r*.04)+' '+(r*.15)+' Q '+(r*.08)+' '+(r*.33)+' 0 '+(r*.4)+'" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" opacity=".7"/>';
+ /* mustache (adult male) + mouth below */
+ if(ad==1){
+  s+='<path d="M '+(-r*.28)+' '+(r*.52)+' Q '+(-r*.16)+' '+(r*.45)+' '+(-r*.05)+' '+(r*.5)+' L '+(r*.05)+' '+(r*.5)+' Q '+(r*.16)+' '+(r*.45)+' '+(r*.28)+' '+(r*.52)+' Q '+(r*.18)+' '+(r*.6)+' '+(r*.08)+' '+(r*.58)+' L '+(-r*.08)+' '+(r*.58)+' Q '+(-r*.18)+' '+(r*.6)+' '+(-r*.28)+' '+(r*.52)+' Z" fill="'+hc+'" stroke="#000" stroke-width="1.8" stroke-linejoin="round"/>';
+  s+='<path d="M '+(-r*.14)+' '+(r*.67)+' Q 0 '+(r*.72)+' '+(r*.14)+' '+(r*.67)+'" fill="none" stroke="#a03a2a" stroke-width="2.6" stroke-linecap="round"/>';
+ } else {
+  s+='<path d="M '+(-r*.18)+' '+(r*.57)+' Q 0 '+(r*.66)+' '+(r*.18)+' '+(r*.57)+'" fill="none" stroke="#a03a2a" stroke-width="2.6" stroke-linecap="round"/>';
+ }
+ /* cheeks */
+ s+='<circle cx="'+(-r*.45)+'" cy="'+(r*.35)+'" r="'+(r*.08)+'" fill="#f08a7a" opacity=".4"/>';
+ s+='<circle cx="'+(r*.45)+'" cy="'+(r*.35)+'" r="'+(r*.08)+'" fill="#f08a7a" opacity=".4"/>';
+ /* highlight ring — drawn LAST so it sits on top of everything */
+ if(hl){
+  var H={eye:[0,r*.02,r*.72,r*.22],hair:[0,-r*.5,r*1.02,r*.7],skin:[0,r*.25,r*.82,r*.55],hs:[0,-r*.3,r*1.1,r*.95]};
+  var q=H[hl]; if(q) s+='<ellipse cx="'+q[0]+'" cy="'+q[1]+'" rx="'+q[2]+'" ry="'+q[3]+'" fill="none" stroke="#ff9a1f" stroke-width="5" stroke-dasharray="8 6"/>';
+ }
+ return s+'</g>';
+}
+
+/* small body under head (just torso + arms for a bust look) */
+function BUST(x,y,r,col,sk){col=col||'#2f6fd8';sk=sk||'#f0bf94';return '<g transform="translate('+x+' '+(y+r*.88)+')"><rect x="'+(-r*.13)+'" y="'+(-r*.08)+'" width="'+(r*.26)+'" height="'+(r*.2)+'" fill="'+sk+'"/><path d="M '+(-r*.9)+' '+(r*.85)+' Q '+(-r*.95)+' '+(r*.5)+' '+(-r*.7)+' '+(r*.3)+' Q '+(-r*.35)+' '+(r*.12)+' '+(-r*.14)+' '+(r*.1)+' L '+(r*.14)+' '+(r*.1)+' Q '+(r*.35)+' '+(r*.12)+' '+(r*.7)+' '+(r*.3)+' Q '+(r*.95)+' '+(r*.5)+' '+(r*.9)+' '+(r*.85)+' Z" fill="'+col+'" stroke="rgba(0,0,0,.2)" stroke-width="2"/><path d="M '+(-r*.14)+' '+(r*.1)+' L 0 '+(r*.35)+' L '+(r*.14)+' '+(r*.1)+'" fill="'+sk+'" stroke="rgba(0,0,0,.15)" stroke-width="1"/></g>';}
+
+/* person figure (reused from template, simplified) */
+function PS(o){
+ var a=o.a,k=o.k||2,g=o.g||'m',x=o.x||0,y=o.y||0,sw=o.sw||0;
+ function L(A,V){if(a<=A[0])return V[0];for(var i=1;i<A.length;i++)if(a<=A[i])return V[i-1]+(V[i]-V[i-1])*(a-A[i-1])/(A[i]-A[i-1]);return V[V.length-1]}
+ var cm=L([0,1,5,10,15,20,60,80],[52,75,110,138,166,176,174,166]);if(g=='f')cm*=.94;
+ var H=cm*k;
+ var hd=H*L([0,1,5,10,15,20,80],[.26,.24,.2,.18,.17,.17,.17]);
+ var neck=H*.035;
+ var leg=H*L([0,1,5,10,15,20,80],[.32,.36,.42,.44,.46,.48,.48]);
+ var tl=H-hd-neck-leg;
+ var tw=H*L([0,5,15,20,60,80],[.42,.3,.25,.24,.26,.26]);if(g=='f')tw*=.92;
+ var lw=tw*.34,aw=tw*.22;
+ var sk=o.sk||'#f0bf94',hc=o.hc||'#2a1810';
+ var sh=o.shc||(a<2?'#9fd8f2':a<12?'#e8584f':a<20?'#3fae6a':(g=='f'?'#d94f8f':'#2f6fd8'));
+ var pn=o.pnc||(g=='f'&&a>=2?sh:'#3b4a6b');
+ var yHip=-leg,yShoulder=yHip-tl,yNeckTop=yShoulder-neck,yHeadCenter=yNeckTop-hd/2;
+ var s='<g transform="translate('+x+' '+y+')">';
+ /* cape (behind everything) */
+ if(o.cape){var wv=Math.sin((o.wv||0)*4)*tw*.12;
+  s+='<path d="M '+(-tw*.45)+' '+(yShoulder+4)+' L '+(tw*.45)+' '+(yShoulder+4)+' Q '+(tw*.9+wv)+' '+(yHip+leg*.2)+' '+(tw*1.05+wv)+' '+(yHip+leg*.55)+' Q 0 '+(yHip+leg*.72)+' '+(-tw*1.05-wv)+' '+(yHip+leg*.55)+' Q '+(-tw*.9-wv)+' '+(yHip+leg*.2)+' '+(-tw*.45)+' '+(yShoulder+4)+' Z" fill="'+o.cape+'" stroke="#000" stroke-width="2.2" stroke-linejoin="round"/>';}
+ /* legs — each rotates around the hip for running */
+ [-1,1].forEach(function(d){var lx=d*tw*.2;
+  s+='<g transform="rotate('+(-d*sw)+' '+lx+' '+yHip+')">';
+  s+='<rect x="'+(lx-lw/2)+'" y="'+yHip+'" width="'+lw+'" height="'+(leg-lw*.25)+'" rx="'+(lw*.3)+'" fill="'+(a<2?sk:pn)+'" stroke="#000" stroke-width="2"/>';
+  s+='<ellipse cx="'+(lx+d*lw*.08)+'" cy="'+(-lw*.1)+'" rx="'+(lw*.7)+'" ry="'+(lw*.3)+'" fill="#222" stroke="#000" stroke-width="2"/>';
+  s+='</g>';
+ });
+ if(g=='f'&&a>=2) s+='<path d="M '+(-tw*.6)+' '+(yHip+leg*.1)+' L '+(-tw*.4)+' '+yHip+' L '+(tw*.4)+' '+yHip+' L '+(tw*.6)+' '+(yHip+leg*.1)+' Z" fill="'+sh+'" stroke="#000" stroke-width="2.2"/>';
+ if(a<2) s+='<rect x="'+(-tw*.55)+'" y="'+(yHip-lw*.1)+'" width="'+(tw*1.1)+'" height="'+(leg*.6)+'" rx="'+(tw*.2)+'" fill="#fff" stroke="#000" stroke-width="2"/>';
+ /* arms — swing while running, or raised up (flex) */
+ var yArmTop=yShoulder+tw*.08,armL=tl*.85;
+ [-1,1].forEach(function(d){var ax=d*(tw*.5+aw*.5),ang=o.up?-d*150:d*sw*.9;
+  s+='<g transform="rotate('+ang+' '+ax+' '+(yArmTop+aw*.3)+')">';
+  s+='<rect x="'+(ax-aw/2)+'" y="'+yArmTop+'" width="'+aw+'" height="'+armL+'" rx="'+(aw*.4)+'" fill="'+sh+'" stroke="#000" stroke-width="2"/>';
+  s+='<circle cx="'+ax+'" cy="'+(yArmTop+armL+aw*.3)+'" r="'+(aw*.55)+'" fill="'+sk+'" stroke="#000" stroke-width="2"/>';
+  s+='</g>';
+ });
+ /* torso with V-neck */
+ var vTop=yShoulder-neck*.3,vBottom=yShoulder+tw*.3;
+ s+='<path d="M '+(-tw*.55)+' '+yShoulder+' Q '+(-tw*.58)+' '+((yShoulder+yHip)/2)+' '+(-tw*.5)+' '+yHip+' L '+(tw*.5)+' '+yHip+' Q '+(tw*.58)+' '+((yShoulder+yHip)/2)+' '+(tw*.55)+' '+yShoulder+' Q '+(tw*.32)+' '+vTop+' '+(tw*.12)+' '+vTop+' L 0 '+vBottom+' L '+(-tw*.12)+' '+vTop+' Q '+(-tw*.32)+' '+vTop+' '+(-tw*.55)+' '+yShoulder+' Z" fill="'+sh+'" stroke="#000" stroke-width="2.2" stroke-linejoin="round"/>';
+ if(o.emb) s+='<g transform="translate(0 '+(yShoulder+tl*.5)+') scale('+(tw/60)+')"><circle r="16" fill="#fff" stroke="#000" stroke-width="2"/>'+STAR(0,1,.75,'#3fae6a')+'</g>';
+ s+='<rect x="'+(-hd*.14)+'" y="'+yNeckTop+'" width="'+(hd*.28)+'" height="'+(neck+2)+'" fill="'+sk+'" stroke="#000" stroke-width="2"/>';
+ s+=HEAD({x:0,y:yHeadCenter,r:hd*.5,sk:sk,hc:hc,ec:o.ec||'#5a3a1a',hs:o.hs||0,ad:(a>=22&&a<60&&g=='m')?1:0,hl:o.hl||'',cl:o.cl});
+ return s+'</g>';
+}
+
+function pill(x,y,t,w,c){w=w||150;return '<g><rect x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="42" rx="21" fill="var(--card)" stroke="'+(c||'var(--accd)')+'" stroke-width="3"/><text x="'+x+'" y="'+(y+29)+'" text-anchor="middle" font-size="22" font-weight="800" font-family="Cairo" fill="var(--ink)">'+t+'</text></g>'}
+function BB(x,y,t,w,c){w=w||200;return '<g><rect x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="46" rx="23" fill="var(--card)" stroke="'+(c||'var(--accd)')+'" stroke-width="3.5"/><path d="M'+(x-10)+' '+(y+45)+' L'+x+' '+(y+62)+' L'+(x+12)+' '+(y+45)+'" fill="var(--card)" stroke="'+(c||'var(--accd)')+'" stroke-width="3.5"/><rect x="'+(x-14)+'" y="'+(y+42)+'" width="28" height="7" fill="var(--card)"/><text x="'+x+'" y="'+(y+31)+'" text-anchor="middle" font-size="22" font-weight="800" font-family="Cairo" fill="var(--ink)">'+t+'</text></g>'}
+function HEART(x,y,s){return '<path transform="translate('+x+' '+y+') scale('+s+')" d="M0 8 C-14 -4 -14 -18 -2 -18 C4 -18 0 -10 0 -10 C0 -10 -4 -18 2 -18 C14 -18 14 -4 0 8Z" fill="#e8584f"/>'}
+function SHIELD(x,y,s){s=s||1;return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 -40 L35 -28 L35 10 Q35 42 0 56 Q-35 42 -35 10 L-35 -28 Z" fill="#3fae6a" stroke="#1f6a3a" stroke-width="3.5"/><path d="M-14 4 L-4 18 L18 -14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>'}
+function STAR(x,y,s,c){s=s||1;c=c||'#f2c200';return '<path transform="translate('+x+' '+y+') scale('+s+')" d="M0 -18 L5 -6 L18 -4 L9 5 L12 18 L0 11 L-12 18 L-9 5 L-18 -4 L-5 -6 Z" fill="'+c+'"/>'}
+function ARROW(x1,y1,x2,y2,c){c=c||'var(--accd)';var dx=x2-x1,dy=y2-y1,L=Math.sqrt(dx*dx+dy*dy),ux=dx/L,uy=dy/L,hx=x2-ux*16,hy=y2-uy*16,px=-uy*10,py=ux*10;return '<path d="M '+x1+' '+y1+' L '+x2+' '+y2+'" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/><path d="M '+x2+' '+y2+' L '+(hx+px)+' '+(hy+py)+' L '+(hx-px)+' '+(hy-py)+' Z" fill="'+c+'"/>'}
+
+/* close-up: parent + child faces side by side, big enough to compare eyes/hair/skin */
+function CLOSE(pa,ch,mid,cap){
+ var s='';
+ [[200,360,160,pa,'Father',1],[565,380,140,ch,'Son',0]].forEach(function(q,i){
+  s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+q[2]+'" fill="var(--card)" stroke="var(--accd)" stroke-width="6"/>';
+  s+=HEAD(Object.assign({},q[3],{x:q[0],y:q[1]+q[2]*.12,r:q[2]*.62,ad:q[5]}));
+  s+=pill(q[0],q[1]+q[2]+18,q[4],130);
+  if(cap&&cap[i]) s+='<text x="'+q[0]+'" y="'+(q[1]+q[2]+96)+'" text-anchor="middle" font-size="22" font-weight="800" font-family="Cairo" fill="var(--ink)">'+cap[i]+'</text>';
+ });
+ s+='<text x="385" y="395" text-anchor="middle" font-size="64" font-weight="800" font-family="Cairo" fill="var(--accd)">'+(mid||'=')+'</text>';
+ return s;
+}
+
+/* ================ SCENES ================ */
+function BK(v){v=cl(v);var c1=1.70158,c3=c1+1;return 1+c3*Math.pow(v-1,3)+c1*Math.pow(v-1,2)}
+function TX(x,y,t,sz,col,w){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+(sz||22)+'" font-weight="'+(w||800)+'" font-family="Cairo" fill="'+(col||'var(--ink)')+'">'+t+'</text>'}
+function TITLE(t){return '<rect x="70" y="16" width="620" height="54" rx="27" fill="var(--card)" stroke="var(--accd)" stroke-width="3"/>'+TX(380,52,t,25)}
+function BAR(x,y,w,lab,v,col){v=cl(v);return '<g>'+'<text x="'+(x+w)+'" y="'+(y-8)+'" text-anchor="start" font-size="19" font-weight="800" font-family="Cairo" fill="var(--ink)">'+lab+'</text><rect x="'+x+'" y="'+y+'" width="'+w+'" height="26" rx="13" fill="var(--bg)" stroke="var(--ink2)" stroke-width="2.5"/><rect x="'+(x+3+(w-6)*(1-v))+'" y="'+(y+3)+'" width="'+Math.max(0,(w-6)*v)+'" height="20" rx="10" fill="'+col+'"/></g>'}
+function PANEL(y){return '<rect x="14" y="'+y+'" width="732" height="'+(752-y)+'" rx="20" fill="var(--card)" stroke="var(--line)" stroke-width="3"/>'}
+function G(x,y,s,inner){return '<g transform="translate('+x+' '+y+') scale('+(s||1)+')">'+inner+'</g>'}
+function DIRT(d){return d>0?'<g opacity="'+d+'" fill="#7a5a2a"><circle cx="8" cy="2" r="4"/><circle cx="-7" cy="10" r="3"/><circle cx="13" cy="-10" r="2.6"/><circle cx="-14" cy="-3" r="2.6"/></g>':''}
+function APPLE(x,y,s,d){return G(x,y,s,'<path d="M0 -20 C-6 -26 -26 -26 -26 -6 C-26 14 -10 26 0 20 C10 26 26 14 26 -6 C26 -26 6 -26 0 -20Z" fill="#e8403a" stroke="#000" stroke-width="2.5"/><path d="M0 -20 Q2 -30 6 -34" stroke="#6b4423" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M4 -28 Q16 -36 20 -26 Q10 -22 4 -28Z" fill="#4caf50" stroke="#000" stroke-width="1.5"/><ellipse cx="-11" cy="-8" rx="5" ry="8" fill="#fff" opacity=".45"/>'+DIRT(d))}
+function BANANA(x,y,s,d){return G(x,y,s,'<path d="M-30 -8 Q0 28 32 -14 Q34 -20 30 -22 Q4 8 -26 -14 Z" fill="#ffd93b" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 -22 L34 -30" stroke="#6b4423" stroke-width="4" stroke-linecap="round"/>'+DIRT(d))}
+function CARROT(x,y,s,d){return G(x,y,s,'<path d="M0 -22 Q-10 -38 -14 -40 M0 -22 Q0 -40 2 -46 M0 -22 Q10 -36 14 -40" stroke="#3fae3f" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M-10 -22 L10 -22 L2 28 Q0 32 -2 28 Z" fill="#ff8c1a" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/><path d="M-6 -10 L1 -10 M-3 3 L4 3 M-2 15 L2 15" stroke="#b85a00" stroke-width="2"/>'+DIRT(d))}
+function BROC(x,y,s,d){return G(x,y,s,'<path d="M-6 30 L-4 0 L4 0 L6 30 Z" fill="#9ccc65" stroke="#000" stroke-width="2.5"/><g fill="#2e7d32" stroke="#000" stroke-width="2"><circle cx="-14" cy="-6" r="12"/><circle cx="14" cy="-6" r="12"/><circle cx="0" cy="-16" r="14"/><circle cx="0" cy="-2" r="10"/></g>'+DIRT(d))}
+function MEAT(x,y,s){return G(x,y,s,'<path d="M8 8 L24 24" stroke="#000" stroke-width="12" stroke-linecap="round"/><path d="M8 8 L24 24" stroke="#f5f0e0" stroke-width="7" stroke-linecap="round"/><circle cx="27" cy="21" r="6" fill="#f5f0e0" stroke="#000" stroke-width="2"/><circle cx="22" cy="28" r="6" fill="#f5f0e0" stroke="#000" stroke-width="2"/><path d="M-26 4 C-32 -18 -6 -32 10 -18 C22 -6 16 14 -2 16 C-10 18 -22 16 -26 4Z" fill="#b5651d" stroke="#000" stroke-width="2.5"/><path d="M-16 -8 Q-8 -16 2 -12" stroke="#e0a060" stroke-width="3" fill="none" stroke-linecap="round"/>')}
+function GLASS(x,y,s,lv){var f=cl(lv);return G(x,y,s,'<path d="M'+(-(17+5*f*.92))+' '+(-70*f*.92)+' L'+(17+5*f*.92)+' '+(-70*f*.92)+' L17 -2 L-17 -2 Z" fill="#fff"/><path d="M-22 -70 L22 -70 L17 0 L-17 0 Z" fill="rgba(200,230,255,.35)" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/><path d="M-14 -60 L-11 -10" stroke="#fff" stroke-width="3" opacity=".8" stroke-linecap="round"/>')}
+function PLATE(x,y,s){return G(x,y,s,'<ellipse cx="0" cy="14" rx="64" ry="22" fill="#e9eef2" stroke="#000" stroke-width="2.5"/><ellipse cx="0" cy="10" rx="50" ry="15" fill="#fff" stroke="#c9d3da" stroke-width="2"/>'+BROC(-28,-4,.6)+APPLE(4,-6,.65)+CARROT(30,-2,.55))}
+function BEDI(x,y,s){return G(x,y,s,'<rect x="-54" y="-36" width="11" height="60" rx="3" fill="#8a5a35" stroke="#000" stroke-width="2.5"/><rect x="-45" y="-4" width="96" height="22" rx="4" fill="#fff" stroke="#000" stroke-width="2.5"/><rect x="-42" y="-18" width="28" height="15" rx="7" fill="#fff" stroke="#000" stroke-width="2"/><path d="M-12 -12 Q20 -18 52 -10 L52 10 L-12 10 Z" fill="#6c8cd5" stroke="#000" stroke-width="2.5"/><rect x="48" y="-16" width="9" height="40" rx="3" fill="#8a5a35" stroke="#000" stroke-width="2.5"/>'+TX(16,-30,'z z',20,'#6c8cd5'))}
+function SHOE(x,y,s){return G(x,y,s,'<path d="M-40 10 L-40 -14 Q-38 -26 -24 -24 L-6 -20 Q2 -12 14 -10 L34 -6 Q44 -4 44 6 L44 10 Z" fill="#e8403a" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/><rect x="-42" y="8" width="88" height="10" rx="4" fill="#fff" stroke="#000" stroke-width="2.5"/><path d="M-20 -20 L-12 -8 M-12 -22 L-4 -10 M-4 -18 L4 -8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M14 -5 Q24 -1 32 -3" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>')}
+function BRAIN(x,y,s){return G(x,y,s,'<path d="M-26 6 C-34 -6 -26 -24 -12 -22 C-8 -32 8 -32 12 -22 C26 -24 34 -6 26 6 C30 18 16 26 6 20 C0 26 -10 26 -14 20 C-26 24 -32 14 -26 6Z" fill="#f7a8c0" stroke="#000" stroke-width="2.5"/><path d="M0 -26 L0 20 M-16 -12 Q-8 -6 -16 2 M16 -12 Q8 -6 16 2 M-18 12 Q-10 8 -6 14 M18 12 Q10 8 6 14" stroke="#c2608a" stroke-width="2.2" fill="none" stroke-linecap="round"/>')}
+function BALL(x,y,r,rot){var p='',l='';for(var i=0;i<5;i++){var an=(-90+72*i)*Math.PI/180;p+=(i?' L':'M')+(Math.cos(an)*r*.38)+' '+(Math.sin(an)*r*.38);l+='M'+(Math.cos(an)*r*.38)+' '+(Math.sin(an)*r*.38)+' L'+(Math.cos(an)*r*.95)+' '+(Math.sin(an)*r*.95)+' '}
+ return '<g transform="translate('+x+' '+y+') rotate('+(rot||0)+')"><circle r="'+r+'" fill="#fff" stroke="#000" stroke-width="2.5"/><path d="'+l+'" stroke="#000" stroke-width="2"/><path d="'+p+'Z" fill="#222"/></g>'}
+function SUN(x,y,r,t){var s='<g transform="translate('+x+' '+y+') rotate('+(t*30)+')">';for(var i=0;i<8;i++)s+='<path d="M0 '+(-r*1.35)+' L0 '+(-r*1.75)+'" stroke="#ffb000" stroke-width="'+(r*.22)+'" stroke-linecap="round" transform="rotate('+(i*45)+')"/>';return s+'<circle r="'+r+'" fill="#ffc83d" stroke="#e09a00" stroke-width="2"/></g>'}
+function MOON(x,y,r){return '<path d="M'+x+' '+(y-r)+' A'+r+' '+r+' 0 1 0 '+x+' '+(y+r)+' A'+(r*.72)+' '+r+' 0 1 1 '+x+' '+(y-r)+'Z" fill="#ffe680" stroke="#c9a800" stroke-width="2"/>'}
+function CLOCK(x,y,R,hr){var s='<g transform="translate('+x+' '+y+')"><circle r="'+R+'" fill="#fff" stroke="#000" stroke-width="4"/>';
+ for(var i=0;i<12;i++)s+='<path d="M0 '+(-R*.86)+' L0 '+(-R*(i%3?.78:.7))+'" stroke="#000" stroke-width="'+(i%3?2:4)+'" transform="rotate('+(i*30)+')"/>';
+ [[12,0,-R*.5],[3,R*.52,8],[6,0,R*.62],[9,-R*.52,8]].forEach(function(q){s+=TX(q[1],q[2],ar(q[0]),R*.22,'#000')});
+ var h=((hr%12)+12)%12;s+='<path d="M0 0 L0 '+(-R*.45)+'" stroke="#000" stroke-width="7" stroke-linecap="round" transform="rotate('+(h*30)+')"/><path d="M0 0 L0 '+(-R*.7)+'" stroke="#e8584f" stroke-width="4" stroke-linecap="round" transform="rotate('+((hr%1)*360)+')"/><circle r="6" fill="#000"/></g>';return s}
+function fmtH(h){h=((h%24)+24)%24;var hh=Math.floor(h),mm=Math.round((h-hh)*60);if(mm==60){hh=(hh+1)%24;mm=0}var h12=hh%12||12;return ar(h12)+':'+ar(mm<10?'0'+mm:mm)+(hh>=12?' PM':' AM')}
+var KS={sk:'#f0c8a0',hc:'#3a2a1e',ec:'#5a3a1a'};
+
+var SCENES=['think','three','food','sleep','gym','eq','meal','week','nut'];
+function SCN(){return '<rect x="-600" y="-600" width="2000" height="2000" fill="var(--stage)"/>'+SCENES.map(function(k){return '<g id="g_'+k+'" opacity="0"><g id="'+k+'_fig"></g></g>'}).join('')+'<g id="tgt"></g>'}
+
+/* Think: kid thinking, 3 bubbles reveal the conditions */
+function rThink(){var t=P.time,s='';
+ s+='<line x1="40" y1="700" x2="720" y2="700" stroke="var(--ink2)" stroke-width="3"/>';
+ var bob=Math.abs(Math.sin(t*2.2))*6;
+ s+='<g transform="translate(0 '+(-bob)+')">'+PS(Object.assign({a:7,k:2.5,x:380,y:700},KS))+'</g>';
+ var B=[[620,260,'Healthy diet',PLATE],[380,190,'Enough sleep',BEDI],[140,260,'Physical exercises',SHOE]];
+ B.forEach(function(q,i){var by=q[1]+Math.sin(t*1.6+i*2)*8,r=P['r'+i];
+  s+='<circle cx="'+lp(q[0],380,.55)+'" cy="'+lp(by+82,392,.55)+'" r="9" fill="var(--card)" stroke="var(--accd)" stroke-width="3"/><circle cx="'+lp(q[0],380,.8)+'" cy="'+lp(by+82,392,.8)+'" r="6" fill="var(--card)" stroke="var(--accd)" stroke-width="3"/>';
+  s+='<circle cx="'+q[0]+'" cy="'+by+'" r="84" fill="var(--card)" stroke="var(--accd)" stroke-width="4"/>';
+  if(r>0)s+='<g transform="translate('+q[0]+' '+(by-10)+') scale('+BK(r)+')">'+q[3](0,0,1.1)+'</g><g opacity="'+cl(r)+'">'+TX(q[0],by+58,q[2],19)+'</g>';
+  else s+=TX(q[0],by+26+Math.sin(t*4+i)*3,'?',72,'var(--accd)');
+ });
+ s+=TITLE('What does a child’s body need every day?');
+ $('#think_fig').innerHTML=s}
+
+/* the three conditions as cards (RTL: 1 on the right) */
+var CC=[['1- Eating healthy diet','#3fae6a',PLATE],['2- Getting enough sleep','#8a5ac0',BEDI],['3- Doing physical exercises','#f28c28',SHOE]];
+function rThree(){var t=P.time,s='';
+ CC.forEach(function(q,i){var v=P['c'+i];if(v<=0)return;var x=625-i*245,hl=P.hc===i,pul=hl?1+.05*Math.sin(t*7):1;
+  s+='<g transform="translate('+x+' 320) scale('+(BK(v)*pul)+')">';
+  s+='<rect x="-110" y="-170" width="220" height="330" rx="24" fill="var(--card)" stroke="'+(hl?'#ff9a1f':q[1])+'" stroke-width="'+(hl?8:4)+'"/>';
+  s+='<path d="M-110 -110 L-110 -146 Q-110 -170 -86 -170 L86 -170 Q110 -170 110 -146 L110 -110 Z" fill="'+q[1]+'"/>'+TX(0,-130,q[0],22,'#fff');
+  s+='<g transform="translate(0 '+(30+Math.sin(t*2.2+i*1.5)*9)+')">'+q[2](0,0,1.55)+'</g></g>';
+ });
+ s+='<g opacity="'+cl(P.c2)+'"><rect x="100" y="540" width="560" height="80" rx="40" fill="var(--tint)" stroke="var(--accd)" stroke-width="3"/>'+SUN(600,580,20,t)+TX(360,592,'We need them every day',27)+'</g>';
+ s+=TITLE('Conditions for Healthy Growth');
+ $('#three_fig').innerHTML=s}
+
+/* healthy food: milk + wash fruits/veg + eat */
+function rFood(){var t=P.time,s='';
+ s+='<rect x="0" y="520" width="760" height="260" fill="rgba(160,110,60,.12)"/>';
+ var chew=P.dk||(P.ft>0&&P.ft<1)?Math.abs(Math.sin(t*9))*4:0;
+ s+='<g transform="translate(0 '+(-chew)+')">'+PS(Object.assign({a:7,k:2.2,x:380,y:640,shc:'#e8584f'},KS))+'</g>';
+ /* faucet + water while washing */
+ if(P.wa>0){s+='<g opacity="'+P.wa+'"><path d="M600 120 L600 200 Q600 220 580 220 L556 220" fill="none" stroke="#9aa4b0" stroke-width="18" stroke-linecap="round"/><path d="M600 120 L600 200 Q600 220 580 220 L556 220" fill="none" stroke="#000" stroke-width="2" opacity=".3"/><rect x="545" y="218" width="22" height="16" rx="4" fill="#7d868f" stroke="#000" stroke-width="2"/>';
+  s+='<rect x="549" y="234" width="14" height="230" fill="#8fd0f5" opacity=".55"/>';
+  for(var i=0;i<8;i++){var f=(t*1.4+i/8)%1;s+='<ellipse cx="'+(556+Math.sin(i*2.3)*16)+'" cy="'+(240+f*230)+'" rx="5" ry="8" fill="#4aa8e0" opacity="'+(1-f*.5)+'"/>'}
+  for(var j=0;j<5;j++){var g2=(t*2+j/5)%1;s+='<circle cx="'+(556+(j-2)*22*g2)+'" cy="'+(462-Math.sin(g2*Math.PI)*28)+'" r="4" fill="#8fd0f5"/>'}
+  s+='</g>'}
+ /* table with cloth */
+ s+='<rect x="30" y="520" width="700" height="24" rx="8" fill="#c4935e" stroke="#000" stroke-width="2.5"/><rect x="40" y="544" width="680" height="96" fill="#bfe6f2" stroke="#000" stroke-width="2.5"/>';
+ for(var c=0;c<8;c++)s+='<rect x="'+(40+c*85)+'" y="544" width="42" height="96" fill="#8fd0f5" opacity=".5"/>';
+ /* milk glass */
+ s+=GLASS(170,520,1.35,P.mk);
+ if(P.dk)for(var m=0;m<5;m++){var fm=(t*1.1+m/5)%1;s+=TX(lp(175,380,fm),lp(420,410,fm)-Math.sin(fm*Math.PI)*60,'+',26,'#2f9bd6')}
+ /* fruit & veg bowl */
+ var it=1-P.ft;if(it>0.02){var d=1-P.ws;s+='<g transform="translate(580 470) scale('+it+')">'+CARROT(-56,-8,.95,d)+APPLE(-18,-14,1,d)+BANANA(26,-18,.95,d)+BROC(60,-14,.85,d)+APPLE(10,6,.85,d)+'</g>'}
+ if(P.ft>0&&P.ft<1)for(var e=0;e<5;e++){var fe=(t*1.1+e/5)%1;s+=TX(lp(570,385,fe),lp(440,410,fe)-Math.sin(fe*Math.PI)*70,'+',26,'#3fae6a')}
+ s+='<path d="M490 470 Q494 524 580 526 Q666 524 670 470 Z" fill="#fff" stroke="#000" stroke-width="2.5"/><path d="M490 470 L670 470" stroke="#000" stroke-width="2.5"/>';
+ s+='<rect x="14" y="84" width="732" height="74" rx="20" fill="var(--card)" stroke="var(--line)" stroke-width="3"/>';
+ s+=BAR(60,124,640,'Nutrients his body got',P.en,'#3fae6a');
+ s+=TITLE('1- Eating healthy diet');
+ $('#food_fig').innerHTML=s}
+
+/* sleep: room turns to night, clock spins, zzz, bars fill */
+function rSleep(){var t=P.time,nt=P.nt,s='';
+ s+='<rect x="0" y="0" width="760" height="760" fill="'+mix('#fff4e5','#2e335c',nt)+'"/><rect x="0" y="600" width="760" height="160" fill="'+mix('#e8d3b5','#20243f',nt)+'"/>';
+ /* window */
+ s+='<rect x="60" y="100" width="250" height="200" rx="10" fill="'+mix('#9fd8f2','#0b1440',nt)+'" stroke="#000" stroke-width="5"/>';
+ s+='<g opacity="'+(1-nt)+'">'+SUN(130,165,22,t)+'</g><g opacity="'+nt+'">'+MOON(250,160,26);
+ [[100,130],[150,250],[200,140],[280,240],[120,210],[230,200]].forEach(function(q,i){s+=STAR(q[0],q[1],.45+.15*Math.sin(t*3+i),'#fff6b0')});s+='</g>';
+ s+='<path d="M185 100 L185 300 M60 200 L310 200" stroke="#000" stroke-width="5"/>';
+ /* clock */
+ s+=CLOCK(620,190,70,P.hr)+'<rect x="530" y="272" width="180" height="40" rx="20" fill="var(--card)" stroke="#000" stroke-width="2"/>'+TX(620,300,fmtH(P.hr),20);
+ /* bed */
+ s+='<rect x="140" y="410" width="34" height="230" rx="8" fill="#8a5a35" stroke="#000" stroke-width="3"/><rect x="150" y="560" width="540" height="56" rx="8" fill="#a0693e" stroke="#000" stroke-width="3"/><rect x="666" y="500" width="26" height="140" rx="7" fill="#8a5a35" stroke="#000" stroke-width="3"/>';
+ s+='<rect x="172" y="520" width="500" height="44" rx="10" fill="#fff" stroke="#000" stroke-width="2.5"/>';
+ s+='<ellipse cx="250" cy="508" rx="68" ry="28" fill="#fff" stroke="#000" stroke-width="2.5"/>';
+ var asleep=nt>.5,br=asleep?Math.sin(t*2)*4:0;
+ s+='<g transform="translate(252 470) rotate(-18)">'+HEAD(Object.assign({x:0,y:0,r:50,cl:asleep},KS))+'</g>';
+ s+='<path d="M290 '+(500-br)+' Q300 '+(470-br)+' 340 '+(472-br)+' L600 '+(478-br*.5)+' Q650 '+(480-br*.5)+' 664 520 L664 566 L290 566 Z" fill="#6c8cd5" stroke="#000" stroke-width="2.5"/>';
+ for(var i=0;i<5;i++)s+='<circle cx="'+(350+i*60)+'" cy="'+(520-br*.6)+'" r="9" fill="#fff" opacity=".45"/>';
+ if(asleep)for(var z=0;z<3;z++){var f=(t*.45+z/3)%1;s+='<g opacity="'+(Math.sin(f*Math.PI)*nt)+'">'+TX(300+f*70,420-f*170,'Z',24+f*26,'#ffe680')+'</g>'}
+ s+=PANEL(648);
+ s+=BRAIN(56,708,.8)+BAR(90,700,270,'The brain rests',P.br,'#f7a8c0');
+ s+='<g transform="translate(420 708)"><path d="M0 18 L0 -14 M-12 -2 L0 -16 L12 -2" stroke="#3fae6a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'+BAR(450,700,280,'The body is built',P.gr,'#3fae6a');
+ s+=TITLE('2- Getting enough sleep');
+ $('#sleep_fig').innerHTML=s}
+
+/* exercise: run / football / swim, heart beats, bars fill */
+function rGym(){var t=P.time,s='',go=P.go,ph=P.ph,off=P.off;
+ if(P.ex<2){
+  s+='<rect x="0" y="0" width="760" height="560" fill="#cdeefc"/><rect x="0" y="540" width="760" height="220" fill="#7cc46a"/>';
+  for(var c=0;c<3;c++){var cx=((c*300-off*.25)%1000+1000)%1000-120;s+='<g transform="translate('+cx+' '+(150+c*40)+')"><ellipse rx="60" ry="24" fill="#fff"/><ellipse cx="-30" cy="-12" rx="30" ry="22" fill="#fff"/><ellipse cx="25" cy="-14" rx="34" ry="24" fill="#fff"/></g>'}
+  for(var b=0;b<6;b++){var bx=((b*160-off*.6)%960+960)%960-100;s+='<ellipse cx="'+bx+'" cy="540" rx="70" ry="34" fill="#5aa84a" stroke="#000" stroke-width="2"/>'}
+  s+='<rect x="0" y="540" width="760" height="220" fill="#7cc46a"/>';
+  for(var g=0;g<10;g++){var gx=((g*90-off)%900+900)%900-60;s+='<path d="M'+gx+' 600 l8 -14 l8 14 M'+(gx+40)+' 680 l8 -14 l8 14" stroke="#4f9a3f" stroke-width="3" fill="none"/>'}
+  var sw=go?Math.sin(ph)*34:0,bob=go?Math.abs(Math.sin(ph))*10:0;
+  if(go)for(var l=0;l<4;l++)s+='<path d="M'+(170-l*8)+' '+(420+l*40)+' L'+(110-l*8)+' '+(420+l*40)+'" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>';
+  s+='<g transform="translate(0 '+(-bob)+')">'+PS(Object.assign({a:9,k:2.2,x:300,y:640,sw:sw,shc:'#2f9bd6',pnc:'#1f3a6b'},KS))+'</g>';
+  if(P.ex==1){var by=616-(go?Math.abs(Math.sin(ph*.5))*40:0);s+='<ellipse cx="430" cy="642" rx="22" ry="6" fill="rgba(0,0,0,.2)"/>'+BALL(430,by,26,off*1.6)}
+ } else {
+  s+='<rect x="0" y="0" width="760" height="440" fill="#e3f4fb"/>';
+  for(var tx_=0;tx_<760;tx_+=60)for(var ty=80;ty<440;ty+=60)s+='<rect x="'+tx_+'" y="'+ty+'" width="60" height="60" fill="none" stroke="#bfe0ee" stroke-width="2"/>';
+  s+='<rect x="0" y="430" width="760" height="330" fill="#4aa8e0"/>';
+  var wv='M0 440';for(var w=0;w<=760;w+=20)wv+=' L'+w+' '+(440+Math.sin(w/40+t*3)*7);s+='<path d="'+wv+' L760 760 L0 760 Z" fill="#3b95cf"/>';
+  s+='<path d="M0 560 L760 560" stroke="#ff5a5a" stroke-width="6" stroke-dasharray="14 10"/>';
+  var sp=go?ph:0,hx=330+(go?Math.sin(ph*.3)*10:0);
+  [0,Math.PI].forEach(function(o2){var an=sp+o2,up=Math.cos(an)<0;var ax=hx+Math.sin(an)*70,ay=470+Math.cos(an)*55;
+   s+='<path d="M'+hx+' 478 L'+ax+' '+ay+'" stroke="#f0c8a0" stroke-width="20" stroke-linecap="round" opacity="'+(up?1:.35)+'"/><path d="M'+hx+' 478 L'+ax+' '+ay+'" stroke="#000" stroke-width="2" opacity="'+(up?.5:.15)+'"/>';
+   if(go&&!up)s+='<circle cx="'+ax+'" cy="452" r="'+(6+Math.random()*4)+'" fill="#fff" opacity=".8"/>'});
+  s+='<path d="M'+(hx+40)+' 470 Q'+(hx+90)+' 480 '+(hx+150)+' 468" stroke="#3b95cf" stroke-width="40" stroke-linecap="round"/>';
+  s+=HEAD(Object.assign({x:hx,y:440,r:46},KS,{hc:'#e8584f'}));
+  if(go)for(var sp2=0;sp2<6;sp2++){var fs=(t*1.5+sp2/6)%1;s+='<circle cx="'+(hx-60-fs*80)+'" cy="'+(450-Math.sin(fs*Math.PI)*30)+'" r="5" fill="#fff" opacity="'+(1-fs)+'"/>'}
+ }
+ /* heart */
+ var beat=Math.pow(Math.max(0,Math.sin(t*(go?9:4))),6),hs=3.4*(1+.18*beat);
+ s+='<rect x="560" y="90" width="180" height="170" rx="24" fill="var(--card)" stroke="var(--line)" stroke-width="3"/><g transform="translate(650 180) scale('+hs+')"><path d="M0 8 C-14 -4 -14 -18 -2 -18 C4 -18 0 -10 0 -10 C0 -10 -4 -18 2 -18 C14 -18 14 -4 0 8Z" fill="#e8403a" stroke="#000" stroke-width=".7"/></g>'+TX(650,244,go?'The heart is working!':'Heart',19);
+ s+=PANEL(652);
+ s+=BAR(500,700,226,'Stronger heart',P.hb,'#e8403a')+BAR(262,700,226,'Stronger muscles',P.ms,'#f28c28')+BAR(26,700,226,'Healthy body',P.hh,'#3fae6a');
+ s+=TITLE('3- Doing physical exercises');
+ $('#gym_fig').innerHTML=s}
+
+/* equation: food + sleep + exercise = strong healthy body */
+var EQ=[[630,'Healthy diet','#3fae6a',PLATE],[380,'Enough sleep','#8a5ac0',BEDI],[130,'Physical exercises','#f28c28',SHOE]];
+function rEq(){var t=P.time,s='';
+ EQ.forEach(function(q,i){var v=P['e'+i],y=200;
+  s+='<circle cx="'+q[0]+'" cy="'+y+'" r="88" fill="var(--card)" stroke="'+(v>0?q[2]:'var(--ink2)')+'" stroke-width="5" '+(v>0?'':'stroke-dasharray="12 9"')+'/>';
+  if(v>0)s+='<g transform="translate('+q[0]+' '+(y-6+Math.sin(t*2.2+i)*6)+') scale('+BK(v)+')">'+q[3](0,0,1.2)+'</g>';
+  else s+=TX(q[0],y+24,'?',64,'var(--ink2)');
+  s+=TX(q[0],y+122,q[1],21,v>0?q[2]:'var(--ink2)');
+ });
+ s+=TX(505,222,'+',64,'var(--accd)')+TX(255,222,'+',64,'var(--accd)')+TX(380,392,'=',72,'var(--accd)');
+ var hv=P.hero;
+ if(hv>0){
+  for(var i=0;i<6;i++){var an=t*1.4+i*Math.PI/3;s+=STAR(380+Math.cos(an)*165,600+Math.sin(an)*95,(.9+.3*Math.sin(t*5+i))*cl(hv),'#ffc83d')}
+  s+='<g transform="translate(380 712) scale('+BK(hv)+') translate(-380 -712)">'+PS(Object.assign({a:8,k:1.75,x:380,y:712,shc:'#fff',pnc:'#2f6fd8',cape:'#3fae6a',up:1,emb:1,wv:t},KS))+'</g>';
+ } else s+='<circle cx="380" cy="590" r="90" fill="none" stroke="var(--ink2)" stroke-width="4" stroke-dasharray="12 9"/>'+TX(380,614,'?',64,'var(--ink2)');
+ s+=pill(380,712,'A strong, healthy body',230);
+ s+=TITLE('Conditions for healthy growth');
+ $('#eq_fig').innerHTML=s}
+
+/* tip 1: complete meal plate (4 parts) */
+var ML=[['Milk','#9fd8f2',function(){return GLASS(0,34,1.2,1)}],['Meat','#f2b48a',function(){return MEAT(0,0,1.7)}],['Vegetables','#b9e3a0',function(){return CARROT(-26,0,1.2)+BROC(26,4,1.2)}],['Fruits','#ffd6d6',function(){return APPLE(-24,4,1.2)+BANANA(26,0,1.1)}]];
+function rMeal(){var t=P.time,s='',cx=380,cy=410;
+ s+='<circle cx="'+cx+'" cy="'+cy+'" r="285" fill="#dfe6ea" stroke="#000" stroke-width="4"/><circle cx="'+cx+'" cy="'+cy+'" r="255" fill="#fff" stroke="#b8c4cc" stroke-width="3"/>';
+ var Q=[[1,-1],[-1,-1],[1,1],[-1,1]];
+ ML.forEach(function(m,i){var v=P['m'+i],qx=cx+Q[i][0]*125,qy=cy+Q[i][1]*118;
+  var a0=[-90,180,0,90][i],p0=a0*Math.PI/180,p1=(a0+90)*Math.PI/180;
+  if(v>0)s+='<path d="M'+cx+' '+cy+' L'+(cx+Math.cos(p0)*250)+' '+(cy+Math.sin(p0)*250)+' A250 250 0 0 1 '+(cx+Math.cos(p1)*250)+' '+(cy+Math.sin(p1)*250)+' Z" fill="'+m[1]+'" opacity="'+(.7*cl(v))+'"/>';
+  if(v>0)s+='<g transform="translate('+qx+' '+(qy-14+Math.sin(t*2+i)*5)+') scale('+BK(v)+')">'+m[2]()+'</g>'+TX(qx,qy+72,m[0],24,'#222');
+  else s+=TX(qx,qy+10,'?',60,'#b8c4cc')+TX(qx,qy+72,m[0],22,'#b8c4cc');
+ });
+ s+='<path d="M'+cx+' '+(cy-255)+' L'+cx+' '+(cy+255)+' M'+(cx-255)+' '+cy+' L'+(cx+255)+' '+cy+'" stroke="#b8c4cc" stroke-width="3"/>';
+ if(P.mall>0){s+='<g transform="translate('+cx+' '+cy+') scale('+BK(P.mall)+')"><circle r="62" fill="#3fae6a" stroke="#000" stroke-width="3"/>'+TX(0,-4,'Complete',22,'#fff')+TX(0,24,'meal ✓',22,'#fff')+'</g>';
+  for(var i=0;i<8;i++){var an=t*1.2+i*Math.PI/4;s+=STAR(cx+Math.cos(an)*300,cy+Math.sin(an)*300,.8,'#ffc83d')}}
+ s+=TITLE('Tip 1: complete meals');
+ $('#meal_fig').innerHTML=s}
+
+/* tip 3: sport in free time across the week */
+var DAYS=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'];
+function rWeek(){var t=P.time,s='',n=0;
+ DAYS.forEach(function(d,i){var x=698-i*106,on=P.wd[i];if(on)n++;
+  s+='<rect x="'+(x-48)+'" y="96" width="96" height="160" rx="16" fill="'+(on?'var(--tint)':'var(--card)')+'" stroke="'+(on?'var(--accd)':'var(--line)')+'" stroke-width="3"/>'+TX(x,128,d,17);
+  if(on){var pp=BK(cl((t-P.wt[i])*2.5));var ic=[BALL(0,0,26,t*90),SHOE(0,0,.6),'<path d="M-30 6 Q-15 -6 0 6 Q15 18 30 6 M-30 20 Q-15 8 0 20 Q15 32 30 20" stroke="#2f9bd6" stroke-width="5" fill="none" stroke-linecap="round"/>'+HEAD(Object.assign({x:0,y:-14,r:18},KS))][i%3];
+   s+='<g transform="translate('+x+' 192) scale('+pp+')">'+ic+'</g>'+TX(x,244,['Football','Running','Swimming'][i%3],16,'var(--accd)');}
+  else s+=TX(x,196,'Free',18,'var(--ink2)',600)+TX(x,222,'time',18,'var(--ink2)',600);
+ });
+ s+=BAR(40,300,680,'Regular physical exercise',n/7,'#f28c28');
+ s+='<line x1="40" y1="710" x2="720" y2="710" stroke="var(--ink2)" stroke-width="3"/>';
+ var sp=Math.min(1,n/3),sw=Math.sin(t*9)*30*sp,bob=Math.abs(Math.sin(t*9))*8*sp;
+ s+='<g transform="translate(0 '+(-bob)+')">'+PS(Object.assign({a:9,k:2.05,x:380,y:710,sw:sw,shc:'#f28c28',pnc:'#1f3a6b',up:n==7&&Math.sin(t*3)>0},KS))+'</g>';
+ if(n==7)for(var i=0;i<6;i++){var an=t*1.4+i*Math.PI/3;s+=STAR(380+Math.cos(an)*150,560+Math.sin(an)*90,.8,'#ffc83d')}
+ s+=TITLE('Tip 3: exercise in free time');
+ $('#week_fig').innerHTML=s}
+
+/* food icons for nutrient examples */
+function BREAD(x,y,s){return G(x,y,s,'<path d="M-34 10 L-34 -8 Q-34 -26 -14 -26 Q0 -32 14 -26 Q34 -26 34 -8 L34 10 Q34 16 28 16 L-28 16 Q-34 16 -34 10Z" fill="#e0a45c" stroke="#000" stroke-width="2.5"/><path d="M-18 -18 L-12 -6 M-2 -20 L4 -8 M14 -18 L20 -6" stroke="#a86a2a" stroke-width="3" stroke-linecap="round"/>')}
+function RICE(x,y,s){var g='';[[-16,-14],[-4,-18],[8,-15],[18,-10],[-22,-6],[-8,-8],[4,-6],[14,-4],[-14,-2],[0,-12]].forEach(function(q,i){g+='<ellipse cx="'+q[0]+'" cy="'+q[1]+'" rx="4" ry="2" transform="rotate('+(i*37)+' '+q[0]+' '+q[1]+')" fill="#ddd"/>'});
+ return G(x,y,s,'<path d="M-32 -4 Q-26 -28 0 -28 Q26 -28 32 -4 Z" fill="#fff" stroke="#000" stroke-width="2.5"/>'+g+'<path d="M-36 -4 Q-32 26 0 26 Q32 26 36 -4 Z" fill="#6c8cd5" stroke="#000" stroke-width="2.5"/>')}
+function POTATO(x,y,s){return G(x,y,s,'<path d="M-32 4 Q-34 -18 -8 -20 Q20 -24 32 -6 Q38 16 10 20 Q-26 26 -32 4Z" fill="#c9a06a" stroke="#000" stroke-width="2.5"/><g fill="#8a6a3a"><circle cx="-14" cy="-6" r="2.5"/><circle cx="8" cy="-10" r="2.5"/><circle cx="16" cy="6" r="2.5"/><circle cx="-6" cy="10" r="2.5"/></g>')}
+function EGG(x,y,s){return G(x,y,s,'<path d="M-34 4 Q-36 -16 -14 -18 Q2 -28 18 -18 Q36 -14 34 6 Q30 24 4 22 Q-30 26 -34 4Z" fill="#fff" stroke="#000" stroke-width="2.5"/><circle cx="2" cy="0" r="12" fill="#ffc83d" stroke="#e09a00" stroke-width="2"/><circle cx="-2" cy="-4" r="3.5" fill="#fff" opacity=".7"/>')}
+function FISH(x,y,s){return G(x,y,s,'<path d="M20 0 L36 -14 L36 14 Z" fill="#5a9fd6" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/><path d="M-32 0 Q-6 -24 22 0 Q-6 24 -32 0Z" fill="#7ab8e6" stroke="#000" stroke-width="2.5"/><path d="M-6 -10 Q0 0 -6 10 M4 -9 Q10 0 4 9" stroke="#3d7fb8" stroke-width="2" fill="none"/><circle cx="-20" cy="-3" r="3" fill="#000"/>')}
+function BUTTER(x,y,s){return G(x,y,s,'<path d="M-30 -6 L-18 -18 L32 -18 L20 -6 Z" fill="#fff3a0" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/><rect x="-30" y="-6" width="50" height="24" fill="#ffe680" stroke="#000" stroke-width="2.5"/><path d="M20 -6 L32 -18 L32 6 L20 18 Z" fill="#f2d24a" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>')}
+function OIL(x,y,s){return G(x,y,s,'<rect x="-15" y="-12" width="30" height="44" rx="8" fill="#f2c94c" stroke="#000" stroke-width="2.5"/><path d="M-8 -12 L-6 -26 L6 -26 L8 -12Z" fill="#f2c94c" stroke="#000" stroke-width="2.5"/><rect x="-7" y="-34" width="14" height="9" rx="2" fill="#3fae6a" stroke="#000" stroke-width="2"/><rect x="-11" y="2" width="22" height="14" rx="2" fill="#fff" stroke="#000" stroke-width="1.5"/><circle cx="0" cy="9" r="4" fill="#3fae6a"/>')}
+function NUTS(x,y,s){var n='';[[-16,4,-30],[4,-6,20],[16,10,-10]].forEach(function(q){n+='<g transform="translate('+q[0]+' '+q[1]+') rotate('+q[2]+')"><path d="M0 -16 Q14 -6 10 8 Q4 18 0 18 Q-4 18 -10 8 Q-14 -6 0 -16Z" fill="#b5793a" stroke="#000" stroke-width="2.2"/><path d="M0 -10 Q4 0 0 12" stroke="#8a5420" stroke-width="2" fill="none"/></g>'});return G(x,y,s,n)}
+function ORANGE(x,y,s){return G(x,y,s,'<circle cx="0" cy="2" r="24" fill="#ff9a1f" stroke="#000" stroke-width="2.5"/><path d="M0 -22 Q10 -34 20 -28 Q10 -20 0 -22Z" fill="#4caf50" stroke="#000" stroke-width="1.5"/><g fill="#e07a00"><circle cx="-8" cy="-4" r="1.8"/><circle cx="6" cy="8" r="1.8"/><circle cx="10" cy="-6" r="1.8"/><circle cx="-6" cy="12" r="1.8"/></g><ellipse cx="-9" cy="-6" rx="5" ry="7" fill="#fff" opacity=".35"/>')}
+
+/* note: nutrients orbit the plate; each shows example foods; tap one to see it big */
+var NUT=[['Carbohydrates','#ffcf6b',[['Bread',BREAD],['Rice',RICE],['Potatoes',POTATO]]],['Proteins','#f2a07a',[['Meat',MEAT],['Eggs',EGG],['Fish',FISH]]],['Fats','#ffe9a8',[['Butter',BUTTER],['Oil',OIL],['Nuts',NUTS]]],['Vitamins','#9be3a8',[['Oranges',ORANGE],['Apples',APPLE],['Carrots',CARROT]]]];
+function rNut(){var t=P.time,s='',cx=380,cy=430,sp=P.nf>=0?.12:.35;
+ if(!P.oa)P.oa=0;
+ NUT.forEach(function(q,i){var an=P.oa+i*Math.PI/2,x=cx+Math.cos(an)*250,y=cy+Math.sin(an)*215;s+='<path d="M'+cx+' '+cy+' L'+x+' '+y+'" stroke="var(--ink2)" stroke-width="3" stroke-dasharray="6 8"/>'});
+ s+='<g transform="translate(0 '+(Math.sin(t*2)*6)+')">'+PLATE(cx,cy,2.3)+'</g>';
+ NUT.forEach(function(q,i){var an=P.oa+i*Math.PI/2,x=cx+Math.cos(an)*250,y=cy+Math.sin(an)*215,v=P['n'+i];
+  s+='<g transform="translate('+x+' '+y+') scale('+(v>0?BK(v):1)+')"><circle r="86" fill="'+(v>0?q[1]:'var(--card)')+'" stroke="#000" stroke-width="3"/>';
+  if(v>0){s+=TX(0,-30,q[0],19,'#222');q[2].forEach(function(f,k){s+=f[1]((k-1)*44,22+(k==1?-6:0),.62)})}
+  else s+=TX(0,22,'?',60,'var(--ink2)');
+  s+='</g>'});
+ /* focus card */
+ if(P.nf>=0){var q=NUT[P.nf],f=BK(P.fo);
+  s+='<rect x="0" y="0" width="760" height="760" fill="rgba(0,0,0,'+(.35*cl(P.fo))+')"/>';
+  s+='<g transform="translate(380 420) scale('+f+')"><rect x="-300" y="-230" width="600" height="440" rx="30" fill="var(--card)" stroke="'+q[1]+'" stroke-width="8"/>';
+  s+='<rect x="-170" y="-260" width="340" height="62" rx="31" fill="'+q[1]+'" stroke="#000" stroke-width="3"/>'+TX(0,-218,q[0],30,'#222');
+  s+=TX(0,-150,'Examples of food with '+q[0]+':',22);
+  q[2].forEach(function(fd,k){var fx=(1-k)*180,fy=-10+Math.sin(t*2.4+k*1.3)*8;
+   s+='<circle cx="'+fx+'" cy="'+fy+'" r="78" fill="'+mix(q[1],'#ffffff',.55)+'" stroke="'+q[1]+'" stroke-width="4"/>'+fd[1](fx,fy,1.5)+TX(fx,fy+118,fd[0],26)});
+  s+='</g>'}
+ s+=TITLE('Note: nutrients');
+ $('#nut_fig').innerHTML=s}
+
+var RND={think:rThink,three:rThree,food:rFood,sleep:rSleep,gym:rGym,eq:rEq,meal:rMeal,week:rWeek,nut:rNut};
+function render(){SCENES.forEach(function(k){var g=$('#g_'+k);g.style.opacity=P.sc==k?1:0;g.style.pointerEvents=P.sc==k?'auto':'none'});if(RND[P.sc])RND[P.sc]()}
+/* continuous animation loop */
+var LT=0;function loop(ts){var dt=LT?Math.min(.05,(ts-LT)/1000):0;LT=ts;P.time=ts/1000;
+ if(P.sc=='gym'&&P.go){P.ph+=dt*9;P.off+=dt*240;P.ms=Math.min(1,P.ms+dt*.12);P.hb=Math.min(1,P.hb+dt*.14);P.hh=Math.min(1,P.hh+dt*.1);
+  if(P.ms>=1&&!P.gdone){P.gdone=1;fm('#ggm',1,'Well done! Exercise made the heart and muscles stronger and kept the body healthy.')}}
+ if(P.sc=='nut')P.oa=(P.oa||0)+dt*(P.nf>=0?.08:.35);
+ render();requestAnimationFrame(loop)}
+function fm(id,k,t){var e=$(id);if(!e)return;e.className='res '+(k===1?'ok':k===0?'no':'md');e.textContent=t}
+function popSeq(keys,i,cb){i=i||0;if(i>=keys.length){if(cb)cb();return}var o={};o[keys[i]]=1;tw(P,o,450,function(){popSeq(keys,i+1,cb)})}
+
+function tw(obj,to,ms,cb){var f={},t0=null,k;for(k in to)f[k]=obj[k];function s(t){if(!t0)t0=t;var u=Math.min(1,(t-t0)/ms);for(var k in to)obj[k]=f[k]+(to[k]-f[k])*u;render();if(u<1)requestAnimationFrame(s);else if(cb)cb()}requestAnimationFrame(s)}
+
+function setCam(c,ms,cb){var f={x:cam.x,y:cam.y,w:cam.w},t0=null;cancelAnimationFrame(raf);hideBub();
+ function s(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam={x:f.x+(c.x-f.x)*e,y:f.y+(c.y-f.y)*e,w:f.w+(c.w-f.w)*e};$('#scene').setAttribute('viewBox',cam.x+' '+cam.y+' '+cam.w+' '+cam.w);if(k<1)raf=requestAnimationFrame(s);else if(cb)cb()}raf=requestAnimationFrame(s)}
+function hideBub(){document.querySelectorAll('#ov g.bub').forEach(function(b){b.style.opacity=0})}
+function bub(t1,t2,pos,tx,ty,w,slot){
+ slot=slot||0;w=w||320;var h=t2?88:60,Q={tl:[14,14],tr:[746-w,14],bl:[14,746-h],br:[746-w,746-h]}[pos]||[14,14];
+ var sx=(tx-cam.x)/cam.w*760,sy=(ty-cam.y)/cam.w*760,top=Q[1]+h/2<sy,ax=Q[0]+w/2,ay=top?Q[1]+h:Q[1],d='';
+ [[.4,9],[.72,6]].forEach(function(q){d+='<circle cx="'+(ax+(sx-ax)*q[0])+'" cy="'+(ay+(sy-ay)*q[0])+'" r="'+q[1]+'"/>'});
+ var old=$('#bs'+slot);if(old)old.remove();
+ $('#ov').insertAdjacentHTML('beforeend','<g id="bs'+slot+'" class="bub"><rect x="'+Q[0]+'" y="'+Q[1]+'" width="'+w+'" height="'+h+'" rx="34"/>'+d+'<text class="b1" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+38)+'" text-anchor="middle">'+t1+'</text>'+(t2?'<text class="b2" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+68)+'" text-anchor="middle">'+t2+'</text>':'')+'</g>');
+ var b=$('#bs'+slot);b.style.opacity=0;requestAnimationFrame(function(){b.style.opacity=1})}
+
+/* helpers kept from template */
+function nm(s){return s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().replace(/^(the|a|an) /,'')}
+function say(box,ok,t){var r=box.querySelector('.res');r.className='res '+(ok?'ok':'no');r.textContent=t}
+function mq(box,ans,okT,noT){box.querySelectorAll('.opt').forEach(function(b,i){b.onclick=function(){box.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=i==ans;b.classList.add(ok?'good':'bad');say(box,ok,ok?okT:(Array.isArray(noT)?noT[i]:noT))}})}
+function on(id){var e=$(id);if(e)e.disabled=false}
+function tx(id,t){var e=$(id);if(e)e.textContent=t}
+function mcq(q,opts,id){return '<div class="qq" id="'+id+'"><b>'+q+'</b>'+opts.map(function(o){return '<button class="opt">'+o+'</button>'}).join('')+'<div class="res"></div></div>'}
+
+/* ================ STEPS ================ */
+var DEF=function(h){return '<div class="def">'+h+'</div>'};
+var STEPS=[
+{t:'Think',h:'What does the body need to grow and become stronger?',p:'This child wants to grow healthy and become stronger every day. Think first: what does he need every day? Then reveal the answer bubble by bubble.',d:DEF('<b>Think:</b> for a child’s body to grow healthy and become stronger every day, what are the basic things he needs regularly?'),cam:'full',st:{sc:'think'},
+ demo:{h:'<button id="rv">Reveal a condition ✨</button><button id="rva">Reveal all</button><div class="res md" id="rvm">Think first... then tap "Reveal a condition".</div>',b:function(){
+  var N=['Healthy diet','Enough sleep','Physical exercises'];
+  $('#rv').onclick=function(){for(var i=0;i<3;i++)if(!(P['r'+i]>0)){var o={};o['r'+i]=1;tw(P,o,500);fm('#rvm',i==2?1:2,i==2?'These are the three: eating healthy diet, getting enough sleep and doing physical exercises!':'Condition number '+ar(i+1)+': '+N[i]+'. Keep going...');return}fm('#rvm',1,'You revealed all three conditions!')};
+  $('#rva').onclick=function(){popSeq(['r0','r1','r2'],0,function(){fm('#rvm',1,'These are the three: eating healthy diet, getting enough sleep and doing physical exercises!')})}}}},
+{t:'Conditions for Healthy Growth',h:'3 important conditions',p:'To grow strong and healthy, there are 3 important things we must do every day, not just once.',d:DEF('To grow strong and healthy, we need to pay attention to <b>three important conditions</b>, which are: 1- eating healthy diet. 2- getting enough sleep. 3- doing physical exercises.'),cam:'full',st:{sc:'three'},
+ demo:{h:'<button id="c3">Show the conditions again ▶</button>'+mcq('How many important conditions are there for healthy growth?',['three','two','five'],'mq1'),b:function(b){
+  setTimeout(function(){if(P.sc=='three'&&!(P.c0>0))popSeq(['c0','c1','c2'])},350);
+  $('#c3').onclick=function(){P.c0=P.c1=P.c2=0;popSeq(['c0','c1','c2'])};
+  mq(b.querySelector('#mq1'),0,'Correct! Three conditions we pay attention to every day.','No, there are three important conditions.')}}},
+{t:'Condition 1',h:'1- Eating healthy diet',p:'Your body gets the nutrients it needs from food. Help the child: drink milk, wash the fruits and vegetables well, then eat them. Try eating before washing and see!',d:DEF('<b>1- Eating healthy diet:</b> we must eat healthy diet which contains nutrients that the body needs, such as:<br>- drinking milk.<br>- eating vegetables and fruits (after washing them well).'),cam:'full',st:{sc:'food'},
+ demo:{h:'<button id="fd1">🥛 Drink milk</button><button id="fd2">🚿 Wash fruits and vegetables</button><button id="fd3">🍎 Eat fruits and vegetables</button><button id="fd0">Start again</button><div class="res md" id="fdm">Help the child get nutrients.</div>'+mcq('Before eating fruits and vegetables, we must:',['wash them well','only put them in the fridge','peel all of them'],'mq2'),b:function(b){
+  function done(){if(P.en>=.99)fm('#fdm',1,'Well done! His body got nutrients from milk, fruits and vegetables.')}
+  $('#fd1').onclick=function(){if(P.mk<=0){fm('#fdm',2,'The glass is empty!');return}P.dk=1;fm('#fdm',2,'Drinking milk... 🥛');tw(P,{mk:0,en:Math.min(1,P.en+.5)},2000,function(){P.dk=0;fm('#fdm',1,'He drank the milk! It gives the body nutrients.');done()})};
+  $('#fd2').onclick=function(){if(P.ws>=1){fm('#fdm',2,'They are already clean.');return}P.wa=1;fm('#fdm',2,'Washing them well with water... 🚿');tw(P,{ws:1},1800,function(){P.wa=0;fm('#fdm',1,'Washed well! Now they are ready to eat.')})};
+  $('#fd3').onclick=function(){if(P.ws<1){fm('#fdm',0,'Wait! We must wash fruits and vegetables well first. Can you see the dirt on them?');return}if(P.ft>=1){fm('#fdm',2,'He finished them!');return}fm('#fdm',2,'Eating... 😋');tw(P,{ft:1,en:Math.min(1,P.en+.5)},1800,function(){fm('#fdm',1,'He ate the fruits and vegetables after washing them.');done()})};
+  $('#fd0').onclick=function(){Object.assign(P,{mk:1,ws:0,ft:0,en:0,wa:0,dk:0});fm('#fdm',2,'Back to the start.')};
+  mq(b.querySelector('#mq2'),0,'Correct! We wash them well before eating.','No, we must wash them well before eating them.')}}},
+{t:'Condition 2',h:'2- Getting enough sleep',p:'At night your body needs enough sleep. Tap "Good night" and watch: it gets dark, the clock turns until morning, the brain rests and the body is built.',d:DEF('<b>2- Getting enough sleep:</b> when we get enough sleep at night:<br>- the brain rests.<br>- the body is built.'),cam:'full',st:{sc:'sleep',hr:20.5},
+ demo:{h:'<button id="sl1">🌙 Good night</button><button id="sl0">Start again</button><div class="res md" id="slm">It is '+fmtH(20.5)+'... bedtime.</div>'+mcq('Getting enough sleep at night is important because:',['the brain rests and the body is built','it makes us hungry','it only makes the heart stronger'],'mq3'),b:function(b){
+  $('#sl1').onclick=function(){var me=this;me.disabled=true;fm('#slm',2,'Sleeping... 😴');tw(P,{nt:1},1200,function(){fm('#slm',2,'All night: the brain rests and the body is being built...');tw(P,{br:1,gr:1,hr:31},4000,function(){tw(P,{nt:0},1000,function(){me.disabled=false;fm('#slm',1,'Good morning! He got enough sleep: his brain rested and his body grew.')})})})};
+  $('#sl0').onclick=function(){Object.assign(P,{nt:0,br:0,gr:0,hr:20.5});fm('#slm',2,'Back to bedtime.')};
+  mq(b.querySelector('#mq3'),0,'Correct!','No, sleep lets the brain rest and helps build the body.')}}},
+{t:'Condition 3',h:'3- Doing physical exercises',p:'Choose an exercise and tap "Start". Watch the heart beat faster and the bars fill: the heart and muscles get stronger, and the body stays healthy.',d:DEF('<b>3- Doing physical exercises:</b> moving the body:<br>- makes the heart and muscles stronger.<br>- keeps the body healthy.'),cam:'full',st:{sc:'gym'},
+ demo:{h:'<button class="gm on" data-m="0">🏃 Running</button><button class="gm" data-m="1">⚽ Football</button><button class="gm" data-m="2">🏊 Swimming</button><br><button id="gg">▶ Start exercising</button><div class="res md" id="ggm">Choose an exercise and tap Start.</div>'+mcq('Doing physical exercises is very important because it:',['makes the heart and muscles stronger and keeps the body healthy','only rests the brain','replaces food'],'mq4'),b:function(b){
+  b.querySelectorAll('.gm').forEach(function(x){x.onclick=function(){b.querySelectorAll('.gm').forEach(function(y){y.classList.remove('on')});x.classList.add('on');P.ex=+x.dataset.m}});
+  $('#gg').onclick=function(){P.go=P.go?0:1;this.textContent=P.go?'⏸ Rest':'▶ Keep exercising';if(!P.gdone)fm('#ggm',2,P.go?'Exercising... watch the heart and the bars!':'Resting. Tap Keep exercising to fill the bars.')};
+  mq(b.querySelector('#mq4'),0,'Correct!','No, exercise makes the heart and muscles stronger and keeps the body healthy.')}}},
+{t:'Summary',h:'The magic equation',p:'Add the three conditions one by one, and see the result when they are all together!',d:DEF('<b>Conditions for healthy growth:</b> healthy diet + enough sleep + physical exercises = a strong, healthy body.'),cam:'full',st:{sc:'eq'},
+ demo:{h:'<button class="eqb" data-i="0">+ Healthy diet</button><button class="eqb" data-i="1">+ Enough sleep</button><button class="eqb" data-i="2">+ Physical exercises</button><button id="eqx">Start again</button><div class="res md" id="eqm">Add the three conditions.</div>'+mcq('Healthy diet + enough sleep + physical exercises =',['A strong, healthy body','a weak body','a tired body'],'mq5'),b:function(b){
+  var N=['Healthy diet','Enough sleep','Physical exercises'];
+  b.querySelectorAll('.eqb').forEach(function(x){x.onclick=function(){var i=+x.dataset.i,o={};x.disabled=true;o['e'+i]=1;tw(P,o,500,function(){var miss=[0,1,2].filter(function(k){return !(P['e'+k]>=1)});
+   if(!miss.length){tw(P,{hero:1},900);fm('#eqm',1,'A strong, healthy body! 💪 All three conditions together.')}else fm('#eqm',2,'Still missing: '+miss.map(function(k){return N[k]}).join(' and '))})}});
+  $('#eqx').onclick=function(){Object.assign(P,{e0:0,e1:0,e2:0,hero:0});b.querySelectorAll('.eqb').forEach(function(x){x.disabled=false});fm('#eqm',2,'Add the three conditions.')};
+  mq(b.querySelector('#mq5'),0,'Correct!','No, the result is a strong, healthy body.')}}},
+{t:'Tips from the teacher and the doctor',h:'Tip 1: a complete meal',p:'Every day your meal should have different kinds of food. Fill the plate with the four kinds.',d:DEF('<b>Some tips from the teacher and the doctor to grow healthy and strong:</b><br>1- eat complete meals every day with different nutrients, such as milk, meat, vegetables and fruits.'),cam:'full',st:{sc:'meal'},
+ demo:{h:'<button class="ml" data-i="0">🥛 Milk</button><button class="ml" data-i="1">🍗 Meat</button><button class="ml" data-i="2">🥕 Vegetables</button><button class="ml" data-i="3">🍎 Fruits</button><button id="ml0">Start again</button><div class="res md" id="mlm">Put the four kinds on the plate.</div>',b:function(b){
+  b.querySelectorAll('.ml').forEach(function(x){x.onclick=function(){var i=+x.dataset.i,o={};x.disabled=true;o['m'+i]=1;tw(P,o,500,function(){var n=[0,1,2,3].filter(function(k){return P['m'+k]>=1}).length;
+   if(n==4){tw(P,{mall:1},700);fm('#mlm',1,'This is a complete meal: it has different nutrients!')}else fm('#mlm',2,'You added '+ar(n)+' of 4... keep going.')})}});
+  $('#ml0').onclick=function(){Object.assign(P,{m0:0,m1:0,m2:0,m3:0,mall:0});b.querySelectorAll('.ml').forEach(function(x){x.disabled=false});fm('#mlm',2,'Put the four kinds on the plate.')}}}},
+{t:'Tips from the teacher and the doctor',h:'Tip 2: sleep early',p:'Choose your bedtime with the slider, and tap "Sleep". If you sleep before 10 PM, you will get enough sleep.',d:DEF('2- it is better to go to sleep early, before 10 PM.'),cam:'full',st:{sc:'sleep',hr:20},
+ demo:{h:'<b>What time will you sleep?</b><input type="range" id="hs" min="19" max="24" step="0.5" value="20" aria-label="Bedtime"><div class="res md" id="hsm">You will sleep at '+fmtH(20)+'</div><button id="hsg">🌙 Sleep</button><button id="hs0">Start again</button>',b:function(b){
+  $('#hs').oninput=function(){var v=+this.value;Object.assign(P,{hr:v,nt:cl((v-19)/3)*.6,br:0,gr:0});fm('#hsm',2,'You will sleep at '+fmtH(v)+(v<22?' — before 10 ✓':' — after 10 ✗'))};
+  $('#hsg').onclick=function(){var me=this,early=P.hr<22,amt=early?1:Math.max(.2,1-(P.hr-21.5)*.3);var hsE=$('#hs');me.disabled=true;hsE.disabled=true;
+   tw(P,{nt:1},900,function(){tw(P,{br:amt,gr:amt,hr:31},3500,function(){tw(P,{nt:0},900,function(){me.disabled=false;hsE.disabled=false;
+    if(early)fm('#hsm',1,'He slept early: he got enough sleep, so his brain rested and his body grew well.');else fm('#hsm',0,'He slept late: it was not enough sleep, and the bars did not fill! It is better to sleep before 10 PM.')})})})};
+  $('#hs0').onclick=function(){$('#hs').value=20;Object.assign(P,{hr:20,nt:0,br:0,gr:0});fm('#hsm',2,'You will sleep at '+fmtH(20))}}}},
+{t:'Tips from the teacher and the doctor',h:'Tip 3: exercise in free time',p:'Exercise is not just once; it must be regular. Fill the free time of every day with exercise, and watch the child move more each time.',d:DEF('3- do physical exercises regularly in your free time.'),cam:'full',st:{sc:'week'},
+ demo:{h:DAYS.map(function(d,i){return '<button class="wk" data-i="'+i+'">'+d+'</button>'}).join('')+'<br><button id="wkall">Fill the whole week</button><button id="wk0">Start again</button><div class="res md" id="wkm">Tap a day to exercise on it.</div>',b:function(b){
+  function add(i){if(P.wd[i])return;P.wd[i]=1;P.wt[i]=P.time;var n=P.wd.filter(Boolean).length;var wb=b.querySelector('.wk[data-i="'+i+'"]');if(wb)wb.disabled=true;
+   if(n==7)fm('#wkm',1,'Well done! Now you exercise regularly in your free time.');else fm('#wkm',2,ar(n)+' of 7 days... being regular is what matters.')}
+  b.querySelectorAll('.wk').forEach(function(x){x.onclick=function(){add(+x.dataset.i)}});
+  $('#wkall').onclick=function(){var k=0;(function nx(){if(k<7){add(k++);setTimeout(nx,220)}})()};
+  $('#wk0').onclick=function(){P.wd=[0,0,0,0,0,0,0];b.querySelectorAll('.wk').forEach(function(x){x.disabled=false});fm('#wkm',2,'Tap a day to exercise on it.')}}}},
+{t:'Note',h:'Nutrients',p:'Healthy food contains many nutrients. Tap each nutrient to see examples of food that contain it.',d:DEF('<b>Note:</b> healthy food contains many nutrients, such as carbohydrates, proteins, fats and vitamins.'),cam:'full',st:{sc:'nut'},
+ demo:{h:'<button class="nb" data-i="0">🍞 Carbohydrates</button><button class="nb" data-i="1">🥚 Proteins</button><button class="nb" data-i="2">🧈 Fats</button><button class="nb" data-i="3">🍊 Vitamins</button><button id="nbx">Back to the plate</button><div class="res md" id="num">Tap any nutrient to see examples.</div>'+mcq('Some of the nutrients in healthy food:',['carbohydrates, proteins, fats and vitamins','sand and stones','plastic'],'mq9'),b:function(b){
+  b.querySelectorAll('.nb').forEach(function(x){x.onclick=function(){var i=+x.dataset.i,o={fo:1};o['n'+i]=1;P.nf=i;P.fo=0;tw(P,o,550);
+   fm('#num',2,NUT[i][0]+': like '+NUT[i][2].map(function(f){return f[0]}).join(' and ')+'.')}});
+  $('#nbx').onclick=function(){tw(P,{fo:0},350,function(){P.nf=-1});fm('#num',2,'Tap any nutrient to see examples.')};
+  mq(b.querySelector('#mq9'),0,'Correct!','No, check the note.')}}},
+{t:'Practice',h:'What is in this food?',p:'Which nutrient is in each food? Choose, and the card will open to show you.',cam:'full',st:{sc:'nut',n0:1,n1:1,n2:1,n3:1},
+ demo:{h:'<div class="res md" id="fq" style="font-size:1.05rem;font-weight:700"></div><button class="fb" data-k="0">Carbohydrates</button><button class="fb" data-k="1">Proteins</button><button class="fb" data-k="2">Fats</button><button class="fb" data-k="3">Vitamins</button><div class="res md" id="fr">Choose.</div>',b:function(b){
+  var it=[['🍞 Bread',0],['🥩 Meat',1],['🧈 Butter',2],['🍊 Oranges',3],['🍚 Rice',0],['🥚 Eggs',1],['🫒 Oil',2],['🥕 Carrots',3],['🐟 Fish',1],['🥔 Potatoes',0],['🥜 Nuts',2],['🍎 Apples',3]],i=0,sc=0;
+  function show(){tx('#fq',i<it.length?ar(i+1)+') '+it[i][0]:'Finished! Your score: '+ar(sc)+' of '+ar(it.length)+'.')}
+  b.querySelectorAll('.fb').forEach(function(x){x.onclick=function(){if(i>=it.length)return;var k=+x.dataset.k,c=it[i][1],ok=k==c;if(ok)sc++;P.nf=c;P.fo=0;tw(P,{fo:1},500);
+   fm('#fr',ok?1:0,(ok?'Correct! ':'No. ')+it[i][0].slice(3)+' contains '+NUT[c][0]+'.');i++;show()}});show()}}},
+{t:'Practice',h:'Which condition is it?',p:'Read each sentence and say which of the three conditions it belongs to. The right card will light up.',cam:'full',st:{sc:'three',c0:1,c1:1,c2:1},
+ demo:{h:'<div class="res md" id="cq" style="font-size:1.05rem;font-weight:700"></div><button class="cb" data-k="0">Healthy diet</button><button class="cb" data-k="1">Enough sleep</button><button class="cb" data-k="2">Physical exercises</button><div class="res md" id="cr">Choose.</div>',b:function(b){
+  var it=[['Drinking milk',0],['The brain rests',1],['Makes the heart and muscles stronger',2],['Eating fruits and vegetables after washing them well',0],['The body is built',1],['Keeps the body healthy',2],['Going to sleep before 10 PM',1],['Exercising in free time',2],['Complete meals with milk, meat, vegetables and fruits',0]],i=0,sc=0,N=['Healthy diet','Enough sleep','Physical exercises'];
+  function show(){tx('#cq',i<it.length?ar(i+1)+') '+it[i][0]:'Finished! Your score: '+ar(sc)+' of '+ar(it.length)+'.')}
+  b.querySelectorAll('.cb').forEach(function(x){x.onclick=function(){if(i>=it.length)return;var k=+x.dataset.k,ok=k==it[i][1];if(ok)sc++;P.hc=it[i][1];fm('#cr',ok?1:0,ok?'Correct! It belongs to '+N[it[i][1]]+'.':'No, it belongs to '+N[it[i][1]]+'.');i++;show()}});show()}}},
+{t:'Practice',h:'True or false?',p:'Decide for each sentence.',cam:'full',st:{sc:'eq',e0:1,e1:1,e2:1,hero:1},
+ demo:{h:'<div class="res md" id="tq" style="font-size:1.05rem;font-weight:700"></div><button id="ty">✓ True</button><button id="tn">✗ False</button><div class="res md" id="tr2">Decide.</div>',b:function(){
+  var it=[['Moving the body makes the heart and muscles stronger.',1,'True.'],['We eat fruits and vegetables without washing them.',0,'False: we must wash them well before eating.'],['When we get enough sleep, the brain rests.',1,'True.'],['It is better to sleep after 12 midnight.',0,'False: it is better to sleep before 10 PM.'],['Proteins and vitamins are nutrients.',1,'True.'],['One condition is enough for the body to grow healthy.',0,'False: there are 3 important conditions we pay attention to every day.'],['Healthy diet + enough sleep + physical exercises = a strong, healthy body.',1,'True.']],i=0,sc=0;
+  function show(){tx('#tq',i<it.length?ar(i+1)+') '+it[i][0]:'Finished! Your score: '+ar(sc)+' of '+ar(it.length)+'.')}
+  function ans(v){if(i>=it.length)return;var ok=it[i][1]==v;if(ok)sc++;fm('#tr2',ok?1:0,(ok?'Your answer is correct! ':'Your answer is wrong. ')+it[i][2]);i++;show()}
+  show();$('#ty').onclick=function(){ans(1)};$('#tn').onclick=function(){ans(0)}}}}];
+
+var QZ=[
+['mc','The number of important conditions for healthy growth:',['three','two','five'],0],
+['mc','The body gets the nutrients it needs by:',['drinking milk and eating fruits and vegetables after washing them well','sleeping only','playing only'],0],
+['fill','We eat fruits and vegetables after ___ them well.',['washing','washing','cleaning']],
+['mc','When we get enough sleep:',['the brain rests and the body is built','only the muscles get stronger','we feel hungry'],0],
+['mc','Doing physical exercises is very important because it:',['makes the heart and muscles stronger and keeps the body healthy','only rests the brain','replaces food'],0],
+['fill','Healthy diet + enough sleep + physical exercises = a strong and ___ body.',['healthy']],
+['mc','It is better to go to sleep early, before:',['10 PM','12 midnight','1 AM'],0],
+['mc','Complete meals contain different nutrients, such as:',['milk, meat, vegetables and fruits','sweets only','water only'],0],
+['mc','We do physical exercises regularly in our:',['free time','Bedtime','meal time'],0],
+['mc','Some of the nutrients in healthy food:',['carbohydrates, proteins, fats and vitamins','sand and stones','plastic'],0],
+['open','Name the conditions for healthy growth.','1- Eating healthy diet. 2- Getting enough sleep. 3- Doing physical exercises.'],
+['open','Why must we get enough sleep at night?','Because when we get enough sleep, the brain rests and the body is built.'],
+['open','Give some tips from the teacher and the doctor to grow healthy and strong.','1- Eat complete meals every day with different nutrients, such as milk, meat, vegetables and fruits. 2- Go to sleep early, before 10 PM. 3- Do physical exercises regularly in your free time.']];
+
+STEPS.push({t:'Test yourself',h:'Lesson questions',p:'Answer these questions. Written questions have a model answer.',cam:'full',st:{sc:'eq',e0:1,e1:1,e2:1,hero:1},custom:'quiz'});
+$('#scene').addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('[data-h]');if(h&&CUR&&CUR.onHot)CUR.onHot(h.dataset.h)});
+function quiz(box){var h='';QZ.forEach(function(q,i){h+='<div class="qq" data-i="'+i+'"><b>'+ar(i+1)+') '+(q[0]=='fill'?q[1].replace('___','<input class="in">'):q[1])+'</b>';if(q[0]=='mc')q[2].forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+o+'</button>'});else if(q[0]=='fill')h+='<br><button data-f="1">Check</button>';else h+='<textarea rows="2" placeholder="Write your answer"></textarea><button data-o="1">Show the model answer</button>';h+='<div class="res"></div></div>'});
+ box.innerHTML=h+'<div class="res md" id="qs">Correct answers: 0</div>';var done={};function upd(i,ok){if(ok)done[i]=1;else delete done[i];$('#qs').textContent='Correct answers: '+ar(Object.keys(done).length)}
+ box.querySelectorAll('.qq').forEach(function(w){var i=+w.dataset.i,q=QZ[i],r=w.querySelector('.res');
+  w.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){w.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=+b.dataset.k==q[3];b.classList.add(ok?'good':'bad');r.className='res '+(ok?'ok':'no');r.textContent=ok?'Correct!':'Try again.';upd(i,ok)}});
+  var f=w.querySelector('[data-f]');if(f)f.onclick=function(){var ok=q[2].some(function(a){return nm(a)==nm(w.querySelector('input').value)});r.className='res '+(ok?'ok':'no');r.textContent=ok?'Correct!':'Not quite. The answer: '+q[2][0];upd(i,ok)};
+  var o=w.querySelector('[data-o]');if(o)o.onclick=function(){r.className='res md';r.textContent='Model answer: '+q[2]}})}
+/* ---------- scroll engine ---------- */
+function stepsHTML(){return STEPS.map(function(s,i){return '<section class="step" id="st'+i+'" data-i="'+i+'"><span class="node"></span><div class="panel"><span class="tg">'+s.t+'</span><h2>'+s.h+'</h2><p>'+s.p+'</p>'+(s.d||'')+'<div class="demo" id="demo'+i+'"></div><div class="sn">'+(i?'<button class="g" data-go="'+(i-1)+'">Previous</button>':'<span></span>')+(i<STEPS.length-1?'<button data-go="'+(i+1)+'">Next</button>':'')+'</div>'+(i===STEPS.length-1?'<section class="lfx" id="lfx" data-lesson="en-ch6-l3"><p>Did you like this lesson?</p><div class="lfx-actions"><button class="lfx-b" data-vote="up">👍</button><button class="lfx-b" data-vote="down">👎</button></div><div class="lfx-thanks" aria-live="polite"></div></section>':'')+'</div></section>'}).join('')}
+var FV=0;
+function activate(i){
+ if(i<0||i>=STEPS.length||i==cur)return;var S=STEPS[i],first=cur<0,my=++FV;CUR=S;window.__tg=null;
+ function swap(){P=Object.assign(T0(),JSON.parse(JSON.stringify(S.st)));render();$('#ov').innerHTML='';$('#tgt').innerHTML='';if(window.__tg){window.__tg();window.__tg=null}var b=S.bub;setCam(CAM[S.cam],500,function(){if(b)bub(b[0],b[1],b[2],b[3],b[4],b[5])})}
+ STEPS.forEach(function(s2,k){if(k!=i&&!s2.custom)$('#demo'+k).innerHTML=''});
+ var box=$('#demo'+i);if(S.custom=='quiz'){if(!ready[i]){quiz(box);ready[i]=1}}else if(S.demo){box.innerHTML=S.demo.h;if(S.demo.b)S.demo.b(box)}
+ var sv=[$('#scene'),$('#ov')];
+ if(first||matchMedia('(prefers-reduced-motion:reduce)').matches)swap();
+ else{sv.forEach(function(e){e.style.opacity=0});setTimeout(function(){if(my!=FV)return;swap();sv.forEach(function(e){e.style.opacity=1})},260)}
+ cur=i;document.querySelectorAll('.step').forEach(function(e,k){e.classList.toggle('on',k==i);e.classList.toggle('dn',k<i)})}
+var tick=0;
+function stepTarget(){var m=innerWidth<=780,t=m?$('.stagebox').getBoundingClientRect().bottom:0;return t+(innerHeight-t)/2}
+function scrollToStep(i){var e=$('#st'+i);if(!e)return;var r=e.getBoundingClientRect();scrollBy({top:r.top+r.height/2-stepTarget(),behavior:'smooth'})}
+function onScroll(){if(tick)return;tick=requestAnimationFrame(function(){tick=0;var t=stepTarget(),best=0,bd=1e9;document.querySelectorAll('.step').forEach(function(e,k){var r=e.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-t);if(d<bd){bd=d;best=k}});activate(best);var h=document.documentElement;$('#prog i').style.width=Math.min(100,scrollY/Math.max(1,h.scrollHeight-innerHeight)*100)+'%'})}
+$('#scene').innerHTML=SCN();$('#steps').innerHTML=stepsHTML();
+$('#steps').addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g)scrollToStep(+g.dataset.go)});
+$('#scene').addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('[data-fi]');if(c&&CUR&&CUR.onCell)CUR.onCell(+c.dataset.fi)});
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key=='ArrowRight')scrollToStep(cur+1);if(e.key=='ArrowLeft')scrollToStep(cur-1)});
+activate(0);onScroll();requestAnimationFrame(loop);
+/* ---------- GOAT lesson feedback ---------- */
+var FEEDBACK_ID='ch6-l3';
+var feedbackBox=document.getElementById('lfx');
+if(feedbackBox){
+ var savedVote=localStorage.getItem('lfx-'+FEEDBACK_ID);
+ if(savedVote){feedbackBox.querySelectorAll('[data-vote]').forEach(function(b){b.disabled=true});feedbackBox.querySelector('.lfx-thanks').textContent='Thanks for your feedback!'}
+ feedbackBox.addEventListener('click',function(e){var b=e.target.closest('[data-vote]');if(!b||localStorage.getItem('lfx-'+FEEDBACK_ID))return;var vote=b.dataset.vote;localStorage.setItem('lfx-'+FEEDBACK_ID,vote);feedbackBox.querySelectorAll('[data-vote]').forEach(function(x){x.disabled=true});feedbackBox.querySelector('.lfx-thanks').textContent='Thanks for your feedback!';parent.postMessage({type:'lfx',lesson:FEEDBACK_ID,vote:vote},'*')});
+}
+</script></body></html>

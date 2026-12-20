@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مراحل نمو الإنسان</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#f4fbfb;--card:#fff;--ink:#12343a;--ink2:#4f7378;--line:#cfe8e8;--grid:#e3f4f4;--acc:#14b3ac;--accd:#0a7f86;--stage:#fff4e5;--sun:#ffc83d;--red:#e8584f;--ok:#1a9a55;--tint:#e0f6f5;--h1:#c7f0ee;--h2:#ffe9c4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1d20;--card:#112d31;--ink:#e3f4f4;--ink2:#9cc3c6;--line:#215056;--grid:#10272b;--acc:#2fd0c8;--accd:#6fe3dc;--stage:#2a2a22;--tint:#123f43;--h1:#123f43;--h2:#40301a;--ok:#5fd18d;--red:#ef6a5e}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.9;font-size:18px}
+.hero{background:linear-gradient(135deg,var(--h1),var(--h2));padding:8px 14px;border-bottom:4px solid var(--acc);display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.hero h1{font-size:1.35rem;margin:0;font-weight:800}
+.tg{display:inline-block;background:var(--sun);color:#3a2a00;font-weight:800;border-radius:8px;padding:0 12px;font-size:.9rem}
+.lesson{max-width:1040px;margin:0 auto;padding:14px 14px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.stagebox{position:sticky;top:10px}
+.stage{position:relative;aspect-ratio:1;border:3px solid var(--line);border-radius:22px;overflow:hidden;background:var(--stage)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+#ov{pointer-events:none}.stage svg{transition:opacity .26s ease}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px}
+.panel h2{font-size:1.45rem;font-weight:800;margin:4px 0 6px;line-height:1.5}.panel p{margin:6px 0}
+.def{background:var(--tint);border-radius:12px;padding:8px 14px;margin:10px 0;border-inline-start:5px solid var(--acc);font-size:.98rem}
+.demo{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}.demo:empty{display:none}
+button{font-family:inherit;font-size:1rem;font-weight:600;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer;margin:4px 3px}
+button:hover:not(:disabled){background:var(--tint)}button.on{background:var(--ink);color:var(--bg)}button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opt{display:block;width:100%;text-align:right;border-radius:12px;margin:5px 0}
+.good{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}.bad{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+.res{margin-top:6px;font-size:.98rem}.res.ok{color:var(--ok);font-weight:700}.res.no{color:var(--red);font-weight:700}.res.md{background:var(--tint);border-radius:10px;padding:6px 12px}
+.in{font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:0 10px;width:8.5em;background:var(--bg);color:var(--ink);margin:0 4px}
+textarea{width:100%;font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink);margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--accd)}
+.qq{border:2px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0}
+.steps{position:relative;padding-inline-start:32px}
+.steps::before{content:"";position:absolute;inset-inline-start:11px;top:30px;bottom:30px;width:4px;background:var(--line);border-radius:2px}
+.step{position:relative;min-height:74vh;display:flex;align-items:center;padding:14px 0}
+.step .node{position:absolute;inset-inline-start:-32px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--card);border:4px solid var(--line);transition:all .3s;z-index:1}
+.step.dn .node{border-color:var(--acc)}.step.on .node{background:var(--acc);border-color:var(--acc);transform:scale(1.25)}
+.step .panel{width:100%;opacity:.5;transition:opacity .4s,box-shadow .4s,border-color .4s}
+.step.on .panel{opacity:1;border-color:var(--acc);box-shadow:0 8px 0 -3px color-mix(in srgb,var(--acc) 45%,transparent)}
+.sn{display:flex;justify-content:space-between;gap:8px;margin-top:14px;border-top:2px dashed var(--line);padding-top:10px}
+.sn button{background:var(--acc);border-color:var(--acc);color:#06292b;font-weight:800;padding:4px 22px}.sn button.g{background:var(--card);color:var(--ink);border-color:var(--ink)}
+#prog{position:fixed;top:0;inset-inline:0;height:5px;z-index:40}#prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:0 3px 3px 0;transition:width .15s}
+.sum{max-width:760px;margin:0 auto 60px;padding:0 16px}
+.note{background:#fff7b8;color:#3a3200;border-radius:6px 6px 22px 6px;padding:18px 24px 22px;box-shadow:0 10px 0 -4px rgba(120,100,0,.18);transform:rotate(-1deg);border-top:14px solid #f3dc5b}
+.note h2{margin:0 0 6px;font-size:1.5rem}.note li{margin:4px 0}.note b{color:#7a2a96}
+@keyframes pl{50%{transform:scale(1.3);opacity:.4}}.pulse{animation:pl 1.4s infinite;transform-box:fill-box;transform-origin:center}
+.bub rect,.bub circle{fill:var(--card);stroke:var(--ink2);stroke-width:3}.bub text{fill:var(--ink);font-family:Cairo,sans-serif}.b1{font-size:25px;font-weight:800}.b2{font-size:21px}
+#ov .bub{transition:opacity .4s}
+@media(max-width:780px){.lesson{grid-template-columns:1fr;padding-top:6px}.stagebox{top:0;margin:0 -14px;padding:8px 14px 10px;z-index:20;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border-bottom:4px solid var(--acc);box-shadow:0 10px 16px -8px rgba(31,61,43,.35)}.stage{width:min(100%,42vh);margin:0 auto}.step{min-height:50vh}.steps{padding-inline-start:28px}.step .node{inset-inline-start:-28px;width:22px;height:22px;margin-top:-11px}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.flow{stroke-dasharray:8 9;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-34}}
+.br{animation:br 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes br{50%{transform:scale(1.14)}}
+button.on:hover:not(:disabled){background:var(--ink)}
+.hlg ellipse{animation:dsh 1.4s linear infinite}@keyframes dsh{to{stroke-dashoffset:-38}}
+.lbx{transition:opacity .35s}
+.swb{width:44px;height:44px;border-radius:50%;padding:0;border:3px solid var(--ink);margin:4px 5px}
+.cmp{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:.92rem}.cmp th,.cmp td{padding:4px 8px;border:2px solid var(--line);background:var(--card);text-align:center;line-height:1.6}.cmp th{background:var(--tint)}.cmp th.hd{background:var(--acc);color:#06292b;border-color:var(--acc);font-size:.88rem}.cmp tr.rw{cursor:pointer}.cmp tr.on td{border-color:var(--acc);background:var(--tint);font-weight:700}
+
+.lfx{margin-top:16px;padding:14px;border:2px solid var(--line);border-radius:16px;background:var(--tint);text-align:center}.lfx p{margin:0 0 8px;font-weight:800}.lfx-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.lfx-b{min-width:110px;border-color:var(--accd);background:var(--card)}.lfx-b:disabled{opacity:.55}.lfx-thanks{margin-top:8px;font-weight:800;color:var(--ok)}
+</style></head><body>
+<div id="prog"><i></i></div>
+<header class="hero"><span class="tg">الفصل السادس | الدرس الأول</span><h1>مراحل نمو الإنسان</h1></header>
+<main class="lesson"><div class="stagebox"><div class="stage"><svg id="scene" viewBox="0 0 760 760" role="img" aria-label="مراحل نمو الإنسان"></svg><svg id="ov" viewBox="0 0 760 760" aria-hidden="true"></svg></div></div><div class="steps" id="steps"></div></main>
+<section class="sum"><aside class="note"><h2>الملخص</h2><ul>
+<li><b>التكاثر</b> أحد الطرق التي تساعد الكائنات الحية على استمرار الحياة والحفاظ على نوعها. يبقى الإنسان على سطح الأرض وتستمر الحياة عبر الأجيال من خلال عملية التكاثر.</li>
+<li>ينتج عن التكاثر أفراد جديدة يتغير شكل أجسامها وحجمها مع مرور الوقت من خلال عملية <b>النمو</b>.</li>
+<li><b>النمو:</b> تغير يحدث في الكائنات الحية بمرور الوقت لتصبح أجسامها أكبر وأقوى وأكثر تعقيدًا. تنمو جميع الكائنات الحية (الإنسان، الحيوان، النبات).</li>
+<li><b>مظاهر النمو:</b> يصبح الجسم ١- أكبر حجمًا وأقوى. ٢- أكثر تعقيدًا في تركيب الجسم.</li>
+<li>يولد الإنسان بعد قضاء الجنين حوالي ٩ أشهر داخل جسم الأم.</li>
+<li><b>مراحل النمو:</b> ١ الرضاعة: تبدأ حياة الإنسان رضيعًا ويعتمد على الآخرين في تلبية احتياجاته. ٢ الطفولة: تنمو قدراته ويبدأ في التعلم واكتشاف العالم من حوله. ٣ المراهقة: تحدث تغيرات جسدية وعقلية ويزداد الشعور بالمسئولية. ٤ الشباب: يصل إلى مرحلة النضج ويعمل لبناء مستقبله وتحقيق طموحاته. ٥ الشيخوخة: تقل القدرة على العمل وتزداد الحاجة إلى الراحة والرعاية.</li>
+<li><b>الرضاعة:</b> تبدأ مباشرة بعد الولادة. خصائصها: ١- الرضيع صغير جدًا. ٢- يعتمد اعتمادًا كاملًا على الأم في الغذاء (حليب الأم) والرعاية والحماية. ٣- لا يستطيع الاعتماد على نفسه.</li>
+<li><b>الطفولة:</b> يكبر الرضيع ليصبح طفلًا. خصائصها: ١- المشي والكلام واللعب. ٢- الذهاب إلى المدرسة والتعلم. ٣- تصبح العظام والعضلات أقوى.</li>
+<li>بعد الطفولة يستمر نمو الإنسان خلال مرحلة المراهقة (مراهق)، ثم الشباب (شاب)، ثم الشيخوخة (كبير السن).</li></ul></aside></section>
+<script>var $=function(s){return document.querySelector(s)};
+var CAM={full:{x:0,y:0,w:760}};
+function hx(c){return[parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]}
+function mix(a,b,t){a=hx(a);b=hx(b);return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
+function cl(x){return Math.max(0,Math.min(1,x))}
+function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.charAt(d)})}
+function lp(a,b,t){return a+(b-a)*t}
+var SX=[650,515,380,245,110],SY=function(i){return 650-52*i};
+function T0(){return{ss:0,ia:0,px:0,sc:'age',v:0,fv:0,fb:0,g0:0,g1:0,g2:0,t:0,mo:1,bars:0,sf:-1,nb:0,L:{}}}
+var P=T0(),cam={x:0,y:0,w:760},CUR=null,cur=-1,raf=0,ready={};
+for(var _i=0;_i<5;_i++){var _w=[260,300,340,370,400][_i];CAM['s'+_i]={x:SX[_i]-_w/2,y:SY(_i)-_w*.74,w:_w}}
+/* ---------- characters ---------- */
+function PS(o){var a=o.a,k=o.k||2,g=o.g||'m',x=o.x||0,y=o.y||0;
+ function L(A,V){if(a<=A[0])return V[0];for(var i=1;i<A.length;i++)if(a<=A[i])return V[i-1]+(V[i]-V[i-1])*(a-A[i-1])/(A[i]-A[i-1]);return V[V.length-1]}
+ var cm=L([0,1,5,10,15,20,60,80],[52,75,110,138,166,176,174,166]);if(g=='f')cm*=.94;
+ var H=cm*k,hr=L([0,1,5,10,15,20,80],[.25,.22,.17,.15,.138,.13,.134]),hd=H*hr,leg=H*L([0,5,15,20],[.27,.38,.455,.47]),neck=H*.02,tl=H-hd-leg-neck;
+ var tw=H*L([0,5,15,20,60,80],[.42,.3,.25,.245,.27,.27]);if(g=='f')tw*=.9;
+ var old=a>=55,stoop=old?cl((a-55)/20)*9:0,sk=o.sk||'#f0bf94',hc=old?mix('#3a2a1e','#e6e6ee',cl((a-50)/12)):'#3a2a1e';
+ var sh=a<2?'#9fd8f2':a<12?'#e8584f':a<20?'#3fae6a':a<60?(g=='f'?'#d94f8f':'#2f6fd8'):(g=='f'?'#8a5ac0':'#a8693a'),pn=g=='f'&&a>=2?sh:'#3b4a6b',sp='#222';
+ var lw=tw*.36,rx=hd*.46,ry=hd*.5,cy=-tl-neck-hd/2,aw=Math.max(5,tw*.2),s='<g transform="translate('+x+' '+y+')">';
+ if(a>=4&&a<15)s+='<g transform="translate(0 '+(-leg)+')"><rect x="'+(-tw*.62)+'" y="'+(-tl*.92)+'" width="'+(tw*1.24)+'" height="'+(tl*.8)+'" rx="'+(tw*.2)+'" fill="#2f6fd8" stroke="#1c4a9a" stroke-width="2"/></g>';
+ [-1,1].forEach(function(d){s+='<rect x="'+(d*tw*.2-lw/2)+'" y="'+(-leg)+'" width="'+lw+'" height="'+(leg-lw*.3)+'" rx="'+(lw*.3)+'" fill="'+(a<2?sk:pn)+'"/><ellipse cx="'+(d*tw*.2+d*lw*.1)+'" cy="'+(-lw*.12)+'" rx="'+(lw*.78)+'" ry="'+(lw*.36)+'" fill="'+sp+'"/>'});
+ if(g=='f'&&a>=2)s+='<path d="M'+(-tw*.55)+' '+(-leg*.0-leg*.05)+' L'+(-tw*.4)+' '+(-leg)+' L'+(tw*.4)+' '+(-leg)+' L'+(tw*.55)+' '+(-leg*.05)+'Z" fill="'+sh+'" stroke="rgba(0,0,0,.2)" stroke-width="1.5"/>';
+ if(a<2)s+='<rect x="'+(-tw*.55)+'" y="'+(-leg-lw*.1)+'" width="'+(tw*1.1)+'" height="'+(leg*.55)+'" rx="'+(tw*.2)+'" fill="#fff" stroke="#c9d3da" stroke-width="2"/>';
+ s+='<g transform="translate(0 '+(-leg)+') rotate('+stoop+')">';
+ if(g=='f'&&a>=15&&a<62)s+='<path d="M'+(-rx*1.1)+' '+cy+' Q'+(-rx*1.3)+' '+(cy+ry+tl*.55)+' '+(-tw*.55)+' '+(-tl*.35)+' L'+(tw*.55)+' '+(-tl*.35)+' Q'+(rx*1.3)+' '+(cy+ry+tl*.55)+' '+(rx*1.1)+' '+cy+'Z" fill="'+hc+'"/>';
+ s+='<rect x="'+(-tw/2)+'" y="'+(-tl)+'" width="'+tw+'" height="'+(tl+2)+'" rx="'+(tw*.3)+'" fill="'+sh+'" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/>';
+ if(a>=12&&a<60)s+='<path d="M'+(-hd*.16)+' '+(-tl)+' L0 '+(-tl+tw*.2)+' L'+(hd*.16)+' '+(-tl)+'Z" fill="#fff" stroke="rgba(0,0,0,.2)" stroke-width="1.5"/>';if(a>=22&&a<60&&g=='m')s+='<path d="M-4 '+(-tl+tw*.18)+' L4 '+(-tl+tw*.18)+' L7 '+(-tl*.55)+' L0 '+(-tl*.5)+' L-7 '+(-tl*.55)+'Z" fill="#d33"/>';if(a>=60)s+='<path d="M0 '+(-tl)+' L0 2" stroke="rgba(0,0,0,.3)" stroke-width="2"/><circle cx="4" cy="'+(-tl*.7)+'" r="3" fill="#e8d2a8"/><circle cx="4" cy="'+(-tl*.45)+'" r="3" fill="#e8d2a8"/><circle cx="4" cy="'+(-tl*.2)+'" r="3" fill="#e8d2a8"/>';
+ [-1,1].forEach(function(d){var sx=d*tw*.5,sy=-tl+tw*.2,ex=d*(tw*.5+tl*.06),ey=-tl*.34;s+='<path d="M'+sx+' '+sy+' L'+ex+' '+ey+'" stroke="'+sh+'" stroke-width="'+aw+'" stroke-linecap="round"/><circle cx="'+ex+'" cy="'+ey+'" r="'+(aw*.62)+'" fill="'+sk+'"/>'});
+ s+='<rect x="'+(-hd*.15)+'" y="'+(-tl-neck-2)+'" width="'+(hd*.3)+'" height="'+(neck+4)+'" fill="'+sk+'"/>';
+ s+='<ellipse cx="'+(-rx)+'" cy="'+(cy+ry*.1)+'" rx="'+(hd*.07)+'" ry="'+(hd*.1)+'" fill="'+sk+'"/><ellipse cx="'+rx+'" cy="'+(cy+ry*.1)+'" rx="'+(hd*.07)+'" ry="'+(hd*.1)+'" fill="'+sk+'"/>';
+ if(g=='f'&&a>=2&&a<15)[-1,1].forEach(function(d){s+='<circle cx="'+(d*rx*1.05)+'" cy="'+(cy-ry*.25)+'" r="'+(hd*.2)+'" fill="'+hc+'"/><circle cx="'+(d*rx*.9)+'" cy="'+(cy-ry*.55)+'" r="'+(hd*.07)+'" fill="#e8584f"/>'});s+='<ellipse cx="0" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="'+sk+'" stroke="rgba(0,0,0,.15)" stroke-width="1.5"/>';
+ if(a>=1.5)s+='<path d="M'+(-rx*.97)+' '+(cy-ry*.1)+' Q'+(-rx*1.05)+' '+(cy-ry*1.12)+' 0 '+(cy-ry*1.08)+' Q'+(rx*1.05)+' '+(cy-ry*1.12)+' '+(rx*.97)+' '+(cy-ry*.1)+' Q'+(rx*.6)+' '+(cy-ry*.62)+' 0 '+(cy-ry*.6)+' Q'+(-rx*.6)+' '+(cy-ry*.62)+' '+(-rx*.97)+' '+(cy-ry*.1)+'Z" fill="'+hc+'"/>';
+ else s+='<path d="M-'+(rx*.2)+' '+(cy-ry*.98)+' Q0 '+(cy-ry*1.35)+' '+(rx*.25)+' '+(cy-ry*.98)+'" fill="none" stroke="'+hc+'" stroke-width="'+(hd*.05)+'" stroke-linecap="round"/>';
+ s+='<path d="M'+(-rx*.62)+' '+(cy-ry*.2)+' Q'+(-rx*.42)+' '+(cy-ry*.34)+' '+(-rx*.2)+' '+(cy-ry*.22)+' M'+(rx*.2)+' '+(cy-ry*.22)+' Q'+(rx*.42)+' '+(cy-ry*.34)+' '+(rx*.62)+' '+(cy-ry*.2)+'" fill="none" stroke="'+(a<1.5?'#b08a62':hc)+'" stroke-width="'+Math.max(1.4,hd*.03)+'" stroke-linecap="round"/><path d="M0 '+(cy+ry*.12)+' Q'+(rx*.1)+' '+(cy+ry*.27)+' 0 '+(cy+ry*.3)+'" fill="none" stroke="#c98f66" stroke-width="'+Math.max(1.2,hd*.025)+'" stroke-linecap="round"/>';var er=Math.max(1.8,hd*.045);s+='<circle cx="'+(-rx*.4)+'" cy="'+(cy+ry*.05)+'" r="'+er+'" fill="#222"/><circle cx="'+(rx*.4)+'" cy="'+(cy+ry*.05)+'" r="'+er+'" fill="#222"/><path d="M'+(-rx*.3)+' '+(cy+ry*.4)+' Q0 '+(cy+ry*.62)+' '+(rx*.3)+' '+(cy+ry*.4)+'" fill="none" stroke="#a03a2a" stroke-width="'+Math.max(1.6,hd*.03)+'" stroke-linecap="round"/><circle cx="'+(-rx*.62)+'" cy="'+(cy+ry*.3)+'" r="'+(hd*.06)+'" fill="#f08a7a" opacity=".5"/><circle cx="'+(rx*.62)+'" cy="'+(cy+ry*.3)+'" r="'+(hd*.06)+'" fill="#f08a7a" opacity=".5"/>';
+ if(old)s+='<g fill="none" stroke="#333" stroke-width="'+Math.max(1.5,hd*.03)+'"><circle cx="'+(-rx*.4)+'" cy="'+(cy+ry*.05)+'" r="'+(hd*.12)+'"/><circle cx="'+(rx*.4)+'" cy="'+(cy+ry*.05)+'" r="'+(hd*.12)+'"/><path d="M'+(-rx*.4+hd*.12)+' '+(cy+ry*.05)+' L'+(rx*.4-hd*.12)+' '+(cy+ry*.05)+'"/></g>';
+ if(a>=22&&a<62&&g=='m')s+='<path d="M'+(-rx*.6)+' '+(cy+ry*.55)+' Q0 '+(cy+ry*1.1)+' '+(rx*.6)+' '+(cy+ry*.55)+' Q0 '+(cy+ry*.78)+' '+(-rx*.6)+' '+(cy+ry*.55)+'Z" fill="'+hc+'" opacity=".85"/>';
+ s+='</g>';
+ if(a>=65)s+='<path d="M'+(tw*.78)+' '+(-leg*.62)+' Q'+(tw*.78)+' '+(-leg*.62-tl*.16)+' '+(tw*.95)+' '+(-leg*.62-tl*.16)+' M'+(tw*.78)+' '+(-leg*.62)+' L'+(tw*.78)+' 0" fill="none" stroke="#6b4a2a" stroke-width="'+Math.max(3,tw*.06)+'" stroke-linecap="round"/>';
+ return s+'</g>'}
+function LION(t,x,y){var ry=lp(26,62,t),rx=lp(40,112,t),ll=lp(24,86,t),lw=lp(10,26,t),by=-(ll+ry*.85),hr=lp(24,46,t),m=cl((t-.35)/.65);
+ var s='<g transform="translate('+x+' '+y+')">';
+ s+='<path d="M'+rx*.9+' '+(by-ry*.1)+' Q'+(rx*1.45)+' '+(by+ry*.2)+' '+(rx*1.3)+' '+(by+ry*1.5)+'" fill="none" stroke="#c9903f" stroke-width="'+lp(5,11,t)+'" stroke-linecap="round"/><circle cx="'+(rx*1.3)+'" cy="'+(by+ry*1.5)+'" r="'+lp(6,16,t)+'" fill="#7a4a1a"/>';
+ [[.62,1],[.38,0],[-.45,1],[-.68,0]].forEach(function(q){s+='<rect x="'+(q[0]*rx-lw/2)+'" y="'+(by+ry*.4)+'" width="'+lw+'" height="'+(ll+ry*.5)+'" rx="'+(lw*.4)+'" fill="'+(q[1]?'#d9a65c':'#c9903f')+'"/><ellipse cx="'+(q[0]*rx)+'" cy="-2" rx="'+(lw*.7)+'" ry="'+(lw*.3)+'" fill="#b8832f"/>'});
+ s+='<ellipse cx="0" cy="'+by+'" rx="'+rx+'" ry="'+ry+'" fill="#d9a65c" stroke="#a87530" stroke-width="2.5"/><ellipse cx="0" cy="'+(by+ry*.45)+'" rx="'+(rx*.75)+'" ry="'+(ry*.4)+'" fill="#f0cf94" opacity=".7"/>';
+ var hx_=-rx*.92,hy=by-ry*.35;
+ if(m>0)s+='<circle cx="'+hx_+'" cy="'+hy+'" r="'+(hr*(1+.9*m))+'" fill="#9a5a22" stroke="#6b3a12" stroke-width="3"/>';
+ s+='<circle cx="'+(hx_-hr*.2)+'" cy="'+(hy-hr*.8)+'" r="'+(hr*.28)+'" fill="#d9a65c" stroke="#a87530" stroke-width="2"/><circle cx="'+(hx_+hr*.5)+'" cy="'+(hy-hr*.85)+'" r="'+(hr*.28)+'" fill="#d9a65c" stroke="#a87530" stroke-width="2"/><circle cx="'+hx_+'" cy="'+hy+'" r="'+hr+'" fill="#e3b46a" stroke="#a87530" stroke-width="2.5"/><ellipse cx="'+(hx_-hr*.25)+'" cy="'+(hy+hr*.3)+'" rx="'+(hr*.55)+'" ry="'+(hr*.4)+'" fill="#f4dcae"/><path d="M'+(hx_-hr*.38)+' '+(hy+hr*.08)+' l'+(hr*.26)+' 0 l-'+(hr*.13)+' '+(hr*.2)+'Z" fill="#3a2418"/><circle cx="'+(hx_-hr*.38)+'" cy="'+(hy-hr*.2)+'" r="'+(hr*.1)+'" fill="#222"/><circle cx="'+(hx_+hr*.3)+'" cy="'+(hy-hr*.2)+'" r="'+(hr*.1)+'" fill="#222"/>';
+ if(t<.4)s+='<g fill="#a87530" opacity=".55"><circle cx="'+(-rx*.2)+'" cy="'+(by-ry*.2)+'" r="3"/><circle cx="'+(rx*.2)+'" cy="'+(by+ry*.1)+'" r="3"/><circle cx="'+(rx*.5)+'" cy="'+(by-ry*.3)+'" r="3"/></g>';
+ return s+'</g>'}
+function TREE(t,x,y){var u=cl((t-.2)/.8),tr=lp(8,230,u),w=lp(4,32,u),s='<g transform="translate('+x+' '+y+')">';
+ s+='<ellipse cx="0" cy="2" rx="'+lp(30,90,t)+'" ry="'+lp(6,14,t)+'" fill="#8a5a35"/>';
+ if(t<.2){var q=t/.2;s+='<path d="M0 0 L0 '+(-26-q*30)+'" stroke="#4f9a2b" stroke-width="5" stroke-linecap="round"/><path d="M0 '+(-26-q*30)+' C-30 '+(-34-q*30)+' -40 '+(-60-q*30)+' -26 '+(-66-q*30)+' C-10 '+(-60-q*30)+' -2 '+(-46-q*30)+' 0 '+(-26-q*30)+'Z" fill="#6fb53a" stroke="#3f7a1a" stroke-width="2"/><path d="M0 '+(-26-q*30)+' C30 '+(-34-q*30)+' 40 '+(-60-q*30)+' 26 '+(-66-q*30)+' C10 '+(-60-q*30)+' 2 '+(-46-q*30)+' 0 '+(-26-q*30)+'Z" fill="#7fc243" stroke="#3f7a1a" stroke-width="2"/>';return s+'</g>'}
+ s+='<path d="M'+(-w)+' 0 Q'+(-w*.5)+' '+(-tr*.5)+' '+(-w*.6)+' '+(-tr)+' L'+(w*.6)+' '+(-tr)+' Q'+(w*.5)+' '+(-tr*.5)+' '+w+' 0Z" fill="#8a5a35" stroke="#5d3a1f" stroke-width="3"/>';
+ if(u>.3)s+='<path d="M0 '+(-tr*.6)+' L'+(-tr*.28)+' '+(-tr*.85)+' M0 '+(-tr*.5)+' L'+(tr*.26)+' '+(-tr*.78)+'" stroke="#6b4426" stroke-width="'+(w*.3)+'" stroke-linecap="round" fill="none"/>';
+ var R=lp(26,112,u);[[0,-.1,1],[-.6,.2,.8],[.6,.2,.8],[-.3,-.5,.7],[.3,-.5,.7]].forEach(function(c){s+='<circle cx="'+(c[0]*R)+'" cy="'+(-tr-R*.35+c[1]*R)+'" r="'+(R*c[2]*.8)+'" fill="'+(c[2]>.9?'#4aa23a':'#5db84a')+'" stroke="#2f7a2a" stroke-width="2.5"/>'});
+ return s+'</g>'}
+var STG=[['الرضاعة','#9b6bd6'],['الطفولة','#2f9bd6'],['المراهقة','#3fae6a'],['الشباب','#f2a000'],['الشيخوخة','#8a6a4a']];
+function stOf(a){return a<2?0:a<12?1:a<20?2:a<60?3:4}
+function pill(x,y,t,w,c){w=w||150;return '<g><rect x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="42" rx="21" fill="var(--card)" stroke="'+(c||'var(--accd)')+'" stroke-width="3"/><text x="'+x+'" y="'+(y+29)+'" text-anchor="middle" font-size="22" font-weight="800" font-family="Cairo" fill="var(--ink)">'+t+'</text></g>'}
+function SCN(){var st='';
+ var ages=[.4,7,15,32,72],gs=['m','f','m','f','m'];
+ for(var i=0;i<5;i++){var x=SX[i],y=SY(i);st+='<g id="stb'+i+'"><rect x="'+(x-66)+'" y="'+y+'" width="132" height="'+(780-y)+'" rx="10" fill="'+STG[i][1]+'" opacity=".88" stroke="rgba(0,0,0,.25)" stroke-width="3"/><circle cx="'+x+'" cy="'+(y+30)+'" r="22" fill="#fff" stroke="rgba(0,0,0,.3)" stroke-width="2"/><text x="'+x+'" y="'+(y+38)+'" text-anchor="middle" font-size="26" font-weight="800" font-family="Cairo" fill="'+STG[i][1]+'">'+ar(i+1)+'</text><text x="'+x+'" y="'+(y+80)+'" text-anchor="middle" font-size="24" font-weight="800" font-family="Cairo" fill="#fff" style="paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:4px">'+STG[i][0]+'</text></g>'}
+ var fg='';for(var i=0;i<5;i++)fg+='<g id="fg'+i+'" data-h="'+i+'" style="cursor:pointer">'+PS({a:ages[i],g:gs[i],k:1.25,x:SX[i],y:SY(i)})+'<rect x="'+(SX[i]-60)+'" y="'+(SY(i)-290)+'" width="120" height="290" fill="transparent"/></g>';
+ var arr='';for(var i=0;i<4;i++)arr+='<path d="M'+(SX[i]-30)+' '+(SY(i)-120)+' Q'+((SX[i]+SX[i+1])/2)+' '+(SY(i)-210)+' '+(SX[i+1]+30)+' '+(SY(i+1)-150)+'" fill="none" stroke="var(--ink2)" stroke-width="4" stroke-dasharray="3 10" stroke-linecap="round"/>';
+ return '<rect x="-600" y="-600" width="2000" height="2000" fill="var(--stage)"/><g id="g_age" opacity="0"><g id="ag_fig"></g></g><g id="g_fam" opacity="0"><g id="fm_fig"></g></g><g id="g_gen" opacity="0"><g id="gn_fig"></g></g><g id="g_three" opacity="0"><g id="th_fig"></g></g><g id="g_womb" opacity="0"><g id="wb_fig"></g></g><g id="g_stg" opacity="0"><g id="sg_fig"></g></g><g id="g_stairs" opacity="0">'+arr+st+fg+'</g><g id="tgt"></g>'}
+function rAge(){var a=P.v*80,k=2.1,gy=650,s='<line x1="40" y1="'+gy+'" x2="720" y2="'+gy+'" stroke="var(--ink2)" stroke-width="4" stroke-linecap="round"/><g stroke="var(--ink2)" stroke-width="3">';
+ for(var c=30;c<=180;c+=30)s+='<line x1="64" y1="'+(gy-c*k)+'" x2="'+(c%90?84:98)+'" y2="'+(gy-c*k)+'"/>';
+ s+='<line x1="64" y1="'+gy+'" x2="64" y2="'+(gy-180*k)+'"/></g><text x="80" y="'+(gy-180*k-14)+'" font-size="22" font-weight="800" font-family="Cairo" fill="var(--ink2)">الطول</text>';
+ var cm=0,A=[0,1,5,10,15,20,60,80],V=[52,75,110,138,166,176,174,166];for(var i=1;i<A.length;i++)if(a<=A[i]){cm=V[i-1]+(V[i]-V[i-1])*(a-A[i-1])/(A[i]-A[i-1]);break}
+ s+='<line x1="64" y1="'+(gy-cm*k)+'" x2="'+(380+80)+'" y2="'+(gy-cm*k)+'" stroke="var(--accd)" stroke-width="3" stroke-dasharray="8 8"/><circle cx="64" cy="'+(gy-cm*k)+'" r="8" fill="var(--accd)"/>';
+ s+=PS({a:a,g:P.fv?'f':'m',k:k,x:380,y:gy});var q=stOf(a);
+ s+='<g><rect x="470" y="40" width="250" height="56" rx="28" fill="'+STG[q][1]+'" stroke="rgba(0,0,0,.25)" stroke-width="3"/><text x="595" y="78" text-anchor="middle" font-size="30" font-weight="800" font-family="Cairo" fill="#fff" style="paint-order:stroke;stroke:rgba(0,0,0,.3);stroke-width:4px">'+ar(q+1)+' - '+STG[q][0]+'</text></g>';
+ $('#ag_fig').innerHTML=s;P.stg=q}
+function rFam(){var s='',fb=P.fb,v=P.fv;
+ s+='<line x1="40" y1="620" x2="720" y2="620" stroke="var(--ink2)" stroke-width="4" stroke-linecap="round"/>'+PS({a:34,g:'m',k:1.55,x:170,y:620})+PS({a:32,g:'f',k:1.55,x:590,y:620})+pill(170,650,'الأب',130)+pill(590,650,'الأم',130);
+ s+='<g opacity="'+v+'">'+PS({a:fb*14+.3,g:'m',k:1.55,x:380,y:620})+pill(380,650,fb>.05?'الطفل بيكبر':'فرد جديد',200)+'<text x="380" y="'+(420-fb*150)+'" text-anchor="middle" font-size="64" fill="#e8584f">♥</text></g>';
+ $('#fm_fig').innerHTML=s}
+function rGen(){var s='<line x1="40" y1="100" x2="40" y2="100"/>',row=function(y,o,a1,a2,t,k){return '<g opacity="'+o+'">'+PS({a:a1,g:'m',k:k,x:300,y:y})+PS({a:a2,g:'f',k:k,x:470,y:y})+pill(660,y-160,t,150)+'</g>'};
+ s+=row(270,P.g0,72,68,'الجيل الأول',.95)+row(470,P.g1,36,34,'الجيل الثاني',.95)+row(690,P.g2,7,5,'الجيل الثالث',.95);
+ s+='<g opacity="'+P.g1+'"><text x="385" y="330" text-anchor="middle" font-size="26" font-weight="800" font-family="Cairo" fill="var(--accd)">↓ تكاثر ↓</text></g><g opacity="'+P.g2+'"><text x="385" y="500" text-anchor="middle" font-size="26" font-weight="800" font-family="Cairo" fill="var(--accd)">↓ تكاثر ↓</text></g>';
+ $('#gn_fig').innerHTML=s}
+function rThree(){var t=P.t,gy=600,s='<line x1="30" y1="'+gy+'" x2="730" y2="'+gy+'" stroke="var(--ink2)" stroke-width="4" stroke-linecap="round"/>';
+ s+=PS({a:t*22,g:'m',k:1.55,x:150,y:gy})+LION(t,400,gy)+TREE(t,620,gy)+pill(150,gy+30,'إنسان',130)+pill(400,gy+30,'حيوان',130)+pill(620,gy+30,'نبات',130);
+ var B=[['الحجم',t],['القوة',t],['تعقيد تركيب الجسم',cl(t*1.1)]];
+ s+='<g opacity="'+P.bars+'">';B.forEach(function(b,i){var y=30+i*52;s+='<text x="740" y="'+(y+26)+'" text-anchor="start" font-size="22" font-weight="800" font-family="Cairo" fill="var(--ink)">'+b[0]+'</text><rect x="260" y="'+y+'" width="250" height="34" rx="17" fill="var(--card)" stroke="var(--ink2)" stroke-width="3"/><rect x="263" y="'+(y+3)+'" width="'+Math.max(4,244*b[1])+'" height="28" rx="14" fill="var(--acc)"/>'});s+='</g>';
+ $('#th_fig').innerHTML=s}
+function rWomb(){var m=P.mo,s_=.2+.8*(m-1)/8,sk='#f0bf94',s='<circle cx="380" cy="380" r="300" fill="#ffd8d0" stroke="#e89a8a" stroke-width="6" opacity="'+(1-P.nb)+'"/><circle cx="380" cy="380" r="276" fill="#ffe9e4" opacity="'+(1-P.nb)+'"/>';
+ s+='<g opacity="'+(1-P.nb)+'"><path d="M390 400 Q360 520 400 600 Q430 650 380 690" fill="none" stroke="#e0a090" stroke-width="'+(8+14*s_)+'" stroke-linecap="round"/><g transform="translate(380 370) scale('+s_*2.6+') translate(-20 0)"><ellipse cx="30" cy="30" rx="50" ry="36" transform="rotate(-15 30 30)" fill="'+sk+'" stroke="#c98f66" stroke-width="2"/><circle cx="-24" cy="-6" r="34" fill="'+sk+'" stroke="#c98f66" stroke-width="2"/><circle cx="-34" cy="-10" r="3" fill="#222"/><path d="M-44 0 Q-34 8 -26 2" fill="none" stroke="#a03a2a" stroke-width="2.5"/><path d="M-6 28 Q10 60 -4 70 M-8 22 Q20 50 8 66" stroke="'+sk+'" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M70 40 Q96 36 98 58 M64 52 Q88 66 78 84" stroke="'+sk+'" stroke-width="13" stroke-linecap="round" fill="none"/></g></g>';
+ s+='<g opacity="'+(1-P.nb)+'"><rect x="250" y="20" width="260" height="56" rx="28" fill="var(--card)" stroke="var(--accd)" stroke-width="3"/><text x="380" y="58" text-anchor="middle" font-size="30" font-weight="800" font-family="Cairo" fill="var(--ink)">الشهر '+ar(m)+'</text></g>';
+ s+='<g opacity="'+P.nb+'">'+PS({a:.2,g:'m',k:3.4,x:380,y:620})+pill(380,640,'مولود جديد!',240)+'</g>';
+ $('#wb_fig').innerHTML=s}
+function rStairs(){for(var i=0;i<5;i++){var o=P.sf<0||P.sf==i?1:.3;$('#fg'+i).style.opacity=o;$('#stb'+i).style.opacity=o}}
+function render(){['age','fam','gen','three','womb','stairs','stg'].forEach(function(k){var g=$('#g_'+k);g.style.opacity=P.sc==k?1:0;g.style.pointerEvents=P.sc==k?'auto':'none'});
+ if(P.sc=='age')rAge();else if(P.sc=='fam')rFam();else if(P.sc=='gen')rGen();else if(P.sc=='three')rThree();else if(P.sc=='womb')rWomb();else if(P.sc=='stg')rStg();else rStairs()}
+function tw(obj,to,ms,cb){var f={},t0=null,k;for(k in to)f[k]=obj[k];function s(t){if(!t0)t0=t;var u=Math.min(1,(t-t0)/ms);for(var k in to)obj[k]=f[k]+(to[k]-f[k])*u;render();if(u<1)requestAnimationFrame(s);else if(cb)cb()}requestAnimationFrame(s)}
+function BB(x,y,t,w,c){w=w||200;return '<g><rect x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="46" rx="23" fill="var(--card)" stroke="'+(c||'var(--accd)')+'" stroke-width="3.5"/><path d="M'+(x-10)+' '+(y+45)+' L'+x+' '+(y+62)+' L'+(x+12)+' '+(y+45)+'" fill="var(--card)" stroke="'+(c||'var(--accd)')+'" stroke-width="3.5"/><rect x="'+(x-14)+'" y="'+(y+42)+'" width="28" height="7" fill="var(--card)"/><text x="'+x+'" y="'+(y+31)+'" text-anchor="middle" font-size="22" font-weight="800" font-family="Cairo" fill="var(--ink)">'+t+'</text></g>'}
+function NO(x,y){return '<g><circle cx="'+x+'" cy="'+y+'" r="26" fill="#e8584f" stroke="#fff" stroke-width="4"/><path d="M'+(x-11)+' '+(y-11)+' L'+(x+11)+' '+(y+11)+' M'+(x+11)+' '+(y-11)+' L'+(x-11)+' '+(y+11)+'" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>'}
+function HEART(x,y,s){return '<path transform="translate('+x+' '+y+') scale('+s+')" d="M0 8 C-14 -4 -14 -18 -2 -18 C4 -18 0 -10 0 -10 C0 -10 -4 -18 2 -18 C14 -18 14 -4 0 8Z" fill="#e8584f"/>'}
+function BOTTLE(x,y,r){return '<g transform="translate('+x+' '+y+') rotate('+r+')"><rect x="-17" y="-48" width="34" height="86" rx="12" fill="#fff" stroke="#6aa" stroke-width="3"/><rect x="-13" y="-6" width="26" height="40" rx="8" fill="#fdf6e3"/><path d="M-8 -48 Q0 -76 8 -48Z" fill="#f4b6a0" stroke="#c98f66" stroke-width="2.5"/><rect x="-19" y="-52" width="38" height="10" rx="4" fill="#9cd0e8" stroke="#6aa" stroke-width="2.5"/></g>'}
+function BALL(x,y){return '<g transform="translate('+x+' '+y+')"><circle r="22" fill="#fff" stroke="#222" stroke-width="3"/><path d="M0 -9 L9 -3 L5 8 L-5 8 L-9 -3Z" fill="#222"/></g>'}
+function BONE(x,y,w,c){return '<g transform="translate('+x+' '+y+')"><rect x="'+(-w/2)+'" y="-9" width="'+w+'" height="18" rx="9" fill="'+c+'" stroke="#8a7a60" stroke-width="3"/><circle cx="'+(-w/2)+'" cy="-9" r="12" fill="'+c+'" stroke="#8a7a60" stroke-width="3"/><circle cx="'+(-w/2)+'" cy="9" r="12" fill="'+c+'" stroke="#8a7a60" stroke-width="3"/><circle cx="'+(w/2)+'" cy="-9" r="12" fill="'+c+'" stroke="#8a7a60" stroke-width="3"/><circle cx="'+(w/2)+'" cy="9" r="12" fill="'+c+'" stroke="#8a7a60" stroke-width="3"/></g>'}
+function HOUSE(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-50" y="-40" width="100" height="70" fill="#f2d9a0" stroke="#8a6a3a" stroke-width="4"/><path d="M-62 -40 L0 -92 L62 -40Z" fill="#e8584f" stroke="#8a2a2a" stroke-width="4" stroke-linejoin="round"/><rect x="-14" y="-6" width="28" height="36" fill="#8a6a3a"/><rect x="-42" y="-26" width="22" height="22" fill="#bfe6f2" stroke="#6aa" stroke-width="3"/><rect x="20" y="-26" width="22" height="22" fill="#bfe6f2" stroke="#6aa" stroke-width="3"/></g>'}
+function CHAIR(x,y){return '<g transform="translate('+x+' '+y+')"><rect x="-70" y="-140" width="140" height="120" rx="26" fill="#b4623a" stroke="#6b3a1f" stroke-width="4"/><rect x="-90" y="-80" width="36" height="70" rx="16" fill="#9a4f2c" stroke="#6b3a1f" stroke-width="4"/><rect x="54" y="-80" width="36" height="70" rx="16" fill="#9a4f2c" stroke="#6b3a1f" stroke-width="4"/><rect x="-64" y="-52" width="128" height="36" rx="12" fill="#c9773f" stroke="#6b3a1f" stroke-width="4"/><rect x="-60" y="-16" width="14" height="20" fill="#6b3a1f"/><rect x="46" y="-16" width="14" height="20" fill="#6b3a1f"/></g>'}
+function rStg(){var ss=P.ss,ia=P.ia,gy=640,s='<rect x="0" y="'+gy+'" width="760" height="120" fill="rgba(120,160,120,.25)"/><line x1="0" y1="'+gy+'" x2="760" y2="'+gy+'" stroke="var(--ink2)" stroke-width="4"/>';
+ var tt=function(t){return '<g><rect x="30" y="24" width="250" height="52" rx="26" fill="'+STG[ss][1]+'" stroke="rgba(0,0,0,.25)" stroke-width="3"/><text x="155" y="60" text-anchor="middle" font-size="28" font-weight="800" font-family="Cairo" fill="#fff" style="paint-order:stroke;stroke:rgba(0,0,0,.3);stroke-width:4px">'+ar(ss+1)+' - '+t+'</text></g>'};
+ s+=tt(STG[ss][0]);
+ if(ss==0){s+='<ellipse cx="300" cy="640" rx="260" ry="22" fill="#f7c9d4"/>'+PS({a:.3,g:'m',k:3.4,x:230,y:630})+PS({a:30,g:'f',k:2.05,x:560,y:640})+pill(230,660,'الرضيع',150)+pill(560,660,'الأم',130)+'<path d="M430 480 Q380 420 340 460" fill="none" stroke="var(--accd)" stroke-width="4" stroke-dasharray="3 10" stroke-linecap="round" opacity=".6"/>';
+  if(ia==1)s+=BOTTLE(380,500,62)+BB(230,230,'أنا جعان!',190)+pill(470,350,'حليب الأم = غذاؤه',250)+HEART(500,430,1.4)+HEART(330,420,1);
+  if(ia==2)s+='<path d="M120 640 Q230 520 340 640Z" fill="#9fd8f2" stroke="#5aa8c8" stroke-width="4" opacity=".92"/>'+HEART(230,560,2)+pill(380,170,'رعاية وحماية',230)+'<path d="M380 100 L330 118 L330 150 Q330 178 380 196 Q430 178 430 150 L430 118Z" fill="#2f9bd6" stroke="#fff" stroke-width="4" transform="translate(0 100) scale(1 .01)" opacity="0"/>';
+  if(ia==3)s+='<g opacity=".9"><ellipse cx="420" cy="620" rx="22" ry="12" fill="#c9a07a"/><ellipse cx="460" cy="600" rx="22" ry="12" fill="#c9a07a"/><ellipse cx="500" cy="620" rx="22" ry="12" fill="#c9a07a"/></g>'+NO(460,500)+BB(230,230,'مش قادر أمشي',210,'#e8584f');
+  if(ia==4)s+=BB(230,230,'غا غا .. أأأ',200,'#e8584f')+NO(330,360)+pill(470,350,'لا يستطيع الكلام',240)}
+ else if(ss==1){var px=P.px,cx=lp(110,380,px);s+='<g><rect x="520" y="380" width="200" height="260" fill="#e8b04a" stroke="#8a6a3a" stroke-width="4"/><path d="M505 380 L620 310 L735 380Z" fill="#c8523a" stroke="#7a2a1a" stroke-width="4" stroke-linejoin="round"/><rect x="590" y="520" width="60" height="120" fill="#7a4a2a"/><rect x="545" y="420" width="40" height="40" fill="#bfe6f2" stroke="#6aa" stroke-width="3"/><rect x="655" y="420" width="40" height="40" fill="#bfe6f2" stroke="#6aa" stroke-width="3"/><path d="M620 310 L620 250 L670 266 L620 282" fill="#e8584f" stroke="#7a2a1a" stroke-width="3"/></g>'+pill(620,660,'المدرسة',150);
+  if(ia==3)cx=170;s+=PS({a:7,g:'m',k:2.3,x:cx,y:640});
+  if(ia==1)s+='<g fill="#c9a07a" opacity=".6">'+[0,1,2,3,4].map(function(i){return '<ellipse cx="'+(120+i*62)+'" cy="656" rx="14" ry="6"/>'}).join('')+'</g>'+BB(cx,150,'بمشي لوحدي!',210);
+  if(ia==2)s+=BB(cx,170,'صباح الخير يا ماما',270)+pill(230,660,'الكلام',130);
+  if(ia==3)s+=PS({a:8,g:'f',k:2.3,x:440,y:640})+BALL(305,615)+BB(440,170,'تعال نلعب!',190)+pill(305,665,'اللعب',110);
+  if(ia==4)s+='<g transform="translate(410 520)"><rect x="-44" y="-30" width="88" height="62" rx="6" fill="#fff" stroke="#2f6fd8" stroke-width="4"/><path d="M0 -30 L0 32" stroke="#2f6fd8" stroke-width="3"/><path d="M-30 -14 L-8 -14 M-30 0 L-8 0 M8 -14 L30 -14 M8 0 L30 0" stroke="#9ab" stroke-width="3"/></g>'+pill(410,570,'التعلم',130)+BB(cx,150,'رايح المدرسة أتعلم',250);
+  if(ia==5)s+='<g transform="translate(190 300)"><circle r="150" fill="var(--card)" stroke="var(--accd)" stroke-width="5"/><path d="M-90 40 C-90 -20 -40 -50 20 -40 C70 -30 90 10 70 50 C50 70 -20 60 -90 40Z" fill="#f0bf94" stroke="#a87a4a" stroke-width="4"/><path d="M-110 50 L100 20" stroke="#ecdcbc" stroke-width="22" stroke-linecap="round" opacity="0"/><text y="-86" text-anchor="middle" font-size="28" font-weight="800" font-family="Cairo" fill="var(--ink)">عضلات وعظام أقوى</text></g>'+BONE(190,400,140,'#f4ecd8')}
+ else if(ss==2){s+=PS({a:15,g:'m',k:2.2,x:380,y:640})+pill(380,660,'المراهق',150);
+  if(ia==1)s+='<g opacity=".45">'+PS({a:7,g:'m',k:2.2,x:190,y:640})+'</g><line x1="120" y1="'+(640-138*2.2)+'" x2="330" y2="'+(640-138*2.2)+'" stroke="#e8584f" stroke-width="3" stroke-dasharray="8 8"/><line x1="120" y1="'+(640-166*2.2)+'" x2="330" y2="'+(640-166*2.2)+'" stroke="var(--accd)" stroke-width="3" stroke-dasharray="8 8"/><path d="M110 '+(640-138*2.2)+' L110 '+(640-166*2.2)+'" stroke="var(--accd)" stroke-width="5" marker-end="none"/>'+pill(520,330,'الجسم بيطول ويتغير',280);
+  if(ia==2)s+='<g><circle cx="500" cy="190" r="14" fill="var(--card)" stroke="var(--accd)" stroke-width="3"/><circle cx="470" cy="236" r="9" fill="var(--card)" stroke="var(--accd)" stroke-width="3"/><ellipse cx="560" cy="140" rx="150" ry="80" fill="var(--card)" stroke="var(--accd)" stroke-width="4"/><text x="560" y="130" text-anchor="middle" font-size="24" font-weight="800" font-family="Cairo" fill="var(--ink)">بيفكّر بشكل</text><text x="560" y="162" text-anchor="middle" font-size="24" font-weight="800" font-family="Cairo" fill="var(--ink)">أعمق وأنضج</text></g>';
+  if(ia==3)s+='<g transform="translate(580 300)"><rect x="-130" y="-20" width="260" height="210" rx="18" fill="var(--card)" stroke="var(--accd)" stroke-width="4"/><text x="0" y="22" text-anchor="middle" font-size="24" font-weight="800" font-family="Cairo" fill="var(--accd)">مسئوليته</text><text x="0" y="68" text-anchor="middle" font-size="21" font-family="Cairo" fill="var(--ink)">✔ يذاكر بنفسه</text><text x="0" y="104" text-anchor="middle" font-size="21" font-family="Cairo" fill="var(--ink)">✔ يساعد في البيت</text><text x="0" y="140" text-anchor="middle" font-size="21" font-family="Cairo" fill="var(--ink)">✔ يتحمل نتيجة قراراته</text></g>'}
+ else if(ss==3){s+=PS({a:30,g:'m',k:2.2,x:250,y:640})+pill(250,660,'الشاب',130);
+  if(ia==1||ia==0)s+='<g transform="translate(540 640)"><rect x="-110" y="-120" width="220" height="14" rx="4" fill="#8a5a35" stroke="#5d3a1f" stroke-width="3"/><rect x="-96" y="-106" width="14" height="106" fill="#8a5a35"/><rect x="82" y="-106" width="14" height="106" fill="#8a5a35"/><rect x="-40" y="-190" width="90" height="62" rx="5" fill="#2a3a4a" stroke="#111" stroke-width="3"/><rect x="-32" y="-182" width="74" height="46" fill="#bfe6f2"/><rect x="-52" y="-128" width="114" height="8" rx="3" fill="#9aa"/></g>';
+  if(ia==1)s+=BB(250,170,'بشتغل',150);
+  if(ia==2)s+=HOUSE(560,360,1.5)+'<path d="M330 420 Q430 380 480 400" fill="none" stroke="var(--accd)" stroke-width="4" stroke-dasharray="3 10" stroke-linecap="round"/>'+pill(560,470,'بيبني مستقبله',220);
+  if(ia==3)s+='<path d="M380 640 L520 420 L660 640Z" fill="#8aa07a" stroke="#4f6a40" stroke-width="4" stroke-linejoin="round"/><path d="M520 420 L520 350" stroke="#6b4a2a" stroke-width="5"/><path d="M520 350 L580 366 L520 384" fill="#e8584f" stroke="#7a2a1a" stroke-width="3"/><text x="600" y="330" font-size="60" fill="#f2c200" text-anchor="middle">★</text>'+pill(540,660,'بيحقق طموحاته',230)}
+ else{s+=PS({a:76,g:'m',k:2.2,x:300,y:640})+pill(300,660,'كبير السن',150);
+  if(ia==1)s+='<g transform="translate(520 640)"><rect x="-60" y="-80" width="120" height="80" rx="6" fill="#c8913a" stroke="#6b4a1a" stroke-width="4"/><path d="M-60 -50 L60 -50" stroke="#6b4a1a" stroke-width="3"/><text y="-30" text-anchor="middle" font-size="26" font-weight="800" font-family="Cairo" fill="#fff">ثقيل</text></g>'+BB(300,170,'تعبت من الشغل',230,'#e8584f');
+  if(ia==2)s+=CHAIR(560,640)+BB(300,170,'محتاج أرتاح',200)+pill(560,660,'الراحة',130);
+  if(ia==3)s+=PS({a:28,g:'f',k:2.1,x:470,y:640})+HEART(390,330,1.6)+HEART(430,290,1.1)+'<g transform="translate(640 540)"><ellipse cx="0" cy="40" rx="60" ry="14" fill="#c8913a"/><rect x="-44" y="10" width="88" height="30" rx="8" fill="#fff" stroke="#6aa" stroke-width="3"/><circle cx="-14" cy="0" r="14" fill="#e8584f"/><circle cx="16" cy="2" r="12" fill="#6fb53a"/></g>'+pill(640,600,'رعاية واهتمام',210)}
+ $('#sg_fig').innerHTML=s}
+/* ---------- camera + bubbles ---------- */
+function setCam(c,ms,cb){var f={x:cam.x,y:cam.y,w:cam.w},t0=null;cancelAnimationFrame(raf);hideBub();
+ function s(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam={x:f.x+(c.x-f.x)*e,y:f.y+(c.y-f.y)*e,w:f.w+(c.w-f.w)*e};$('#scene').setAttribute('viewBox',cam.x+' '+cam.y+' '+cam.w+' '+cam.w);if(k<1)raf=requestAnimationFrame(s);else if(cb)cb()}raf=requestAnimationFrame(s)}
+function hideBub(){document.querySelectorAll('#ov g.bub').forEach(function(b){b.style.opacity=0})}
+function bub(t1,t2,pos,tx,ty,w,slot){
+ slot=slot||0;w=w||320;var h=t2?88:60,Q={tl:[14,14],tr:[746-w,14],bl:[14,746-h],br:[746-w,746-h]}[pos]||[14,14];
+ var sx=(tx-cam.x)/cam.w*760,sy=(ty-cam.y)/cam.w*760,top=Q[1]+h/2<sy,ax=Q[0]+w/2,ay=top?Q[1]+h:Q[1],d='';
+ [[.4,9],[.72,6]].forEach(function(q){d+='<circle cx="'+(ax+(sx-ax)*q[0])+'" cy="'+(ay+(sy-ay)*q[0])+'" r="'+q[1]+'"/>'});
+ var old=$('#bs'+slot);if(old)old.remove();
+ $('#ov').insertAdjacentHTML('beforeend','<g id="bs'+slot+'" class="bub"><rect x="'+Q[0]+'" y="'+Q[1]+'" width="'+w+'" height="'+h+'" rx="34"/>'+d+'<text class="b1" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+38)+'" text-anchor="middle">'+t1+'</text>'+(t2?'<text class="b2" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+68)+'" text-anchor="middle">'+t2+'</text>':'')+'</g>');
+ var b=$('#bs'+slot);b.style.opacity=0;requestAnimationFrame(function(){b.style.opacity=1})}
+/* ---------- helpers ---------- */
+function nm(s){return s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim().replace(/^ال/,'')}
+function say(box,ok,t){var r=box.querySelector('.res');r.className='res '+(ok?'ok':'no');r.textContent=t}
+function mc(box,ans,okT,noT){box.querySelectorAll('.opt').forEach(function(b,i){b.onclick=function(){box.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=i==ans;b.classList.add(ok?'good':'bad');say(box,ok,ok?okT:noT)}})}
+function reveal(box){box.querySelectorAll('[data-rv]').forEach(function(b){b.onclick=function(){var r=b.nextElementSibling;r.className='res md';r.textContent='الإجابة النموذجية: '+b.dataset.rv}})}
+function pour(cx,cb){P.pdx=cx;P.pd=0;tw(P,{pd:1},500,function(){P.pd=0;tw(P,{pd:1},500,function(){P.pd=0;render();if(cb)cb()})})}
+var HD='<div class="def"><b>التعريف:</b> ';
+function mq(box,ans,okT,noT){box.querySelectorAll('.opt').forEach(function(b,i){b.onclick=function(){box.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=i==ans;b.classList.add(ok?'good':'bad');say(box,ok,ok?okT:(Array.isArray(noT)?noT[i]:noT))}})}
+function on(id){var e=$(id);if(e)e.disabled=false}
+function tx(id,t){var e=$(id);if(e)e.textContent=t}
+function mcq(q,opts,id){return '<div class="qq" id="'+id+'"><b>'+q+'</b>'+opts.map(function(o){return '<button class="opt">'+o+'</button>'}).join('')+'<div class="res"></div></div>'}
+function labelGame(T,R){R=R||26;
+ var g=$('#tgt'),ch=$('#chips'),lr=$('#lr'),sel=null,cnt=0,done={},n=T.length;
+ window.__tg=function(){g.innerHTML=T.map(function(t,i){return '<circle data-t="'+i+'" cx="'+t[1]+'" cy="'+t[2]+'" r="'+R+'" fill="#ffc83d" fill-opacity=".55" stroke="#ffc83d" stroke-width="4" stroke-dasharray="6 5" style="cursor:pointer"/><text x="'+t[1]+'" y="'+(t[2]+8)+'" text-anchor="middle" font-size="24" font-weight="800" font-family="Cairo" fill="#3a2a00" style="pointer-events:none">'+ar(i+1)+'</text>'}).join('')};
+ T.map(function(_,i){return i}).sort(function(){return Math.random()-.5}).forEach(function(k){ch.insertAdjacentHTML('beforeend','<button class="cp" data-n="'+k+'">'+T[k][0]+'</button>')});
+ function put(k,t){if(done[t])return;if(k!=t){lr.className='res no';lr.textContent='مش المكان ده. جرّب تاني.';return}done[t]=1;cnt++;var c=g.querySelector('[data-t="'+t+'"]');c.setAttribute('fill','#1a9a55');c.setAttribute('stroke','#1a9a55');c.removeAttribute('stroke-dasharray');
+  ch.querySelector('[data-n="'+k+'"]').style.visibility='hidden';lr.className='res ok';lr.textContent=cnt==n?'برافو! سمّيت كل الأجزاء.':'صح! كمّل. ('+ar(cnt)+' من '+ar(n)+')'}
+ ch.querySelectorAll('.cp').forEach(function(c){c.addEventListener('pointerdown',function(e){var k=+c.dataset.n,mv=false,cc=c.cloneNode(true);cc.style.cssText='position:fixed;pointer-events:none;z-index:99;margin:0;left:'+(e.clientX-40)+'px;top:'+(e.clientY-20)+'px';document.body.appendChild(cc);
+  function m(ev){mv=true;cc.style.left=(ev.clientX-40)+'px';cc.style.top=(ev.clientY-20)+'px'}
+  function up(ev){document.removeEventListener('pointermove',m);document.removeEventListener('pointerup',up);cc.remove();if(mv){var t=document.elementFromPoint(ev.clientX,ev.clientY);t=t&&t.closest&&t.closest('[data-t]');if(t)put(k,+t.dataset.t)}else{sel=sel===k?null:k;ch.querySelectorAll('.cp').forEach(function(x){x.classList.toggle('on',+x.dataset.n===sel)})}}
+  document.addEventListener('pointermove',m);document.addEventListener('pointerup',up)})});
+ g.onclick=function(e){var t=e.target.closest('[data-t]');if(t&&sel!==null){put(sel,+t.dataset.t);sel=null;ch.querySelectorAll('.cp').forEach(function(x){x.classList.remove('on')})}}}
+var LGH='<div id="chips" style="text-align:center"></div><div class="res" id="lr"></div>';
+function RVB(a){return '<button data-rv="'+a+'">شوف الإجابة</button><div class="res"></div>'}
+var STX=['تبدأ حياة الإنسان رضيعًا، ويعتمد على الآخرين في تلبية احتياجاته.','تنمو قدراته، ويبدأ في التعلم واكتشاف العالم من حوله.','تحدث تغيرات جسدية وعقلية ويزداد الشعور بالمسئولية.','يصل إلى مرحلة النضج، ويعمل لبناء مستقبله وتحقيق طموحاته.','تقل القدرة على العمل وتزداد الحاجة إلى الراحة والرعاية.'];
+function SL(id,lab,fn,max){return '<b>'+lab+'</b><input type="range" id="'+id+'" min="0" max="'+(max||100)+'" value="0" aria-label="'+lab+'">'}
+function cls(items){return {h:'<div class="res md" id="cq" style="font-size:1.05rem;font-weight:700"></div><button id="cyes">من خصائصها ✓</button><button id="cno">مش من خصائصها ✗</button><div class="res md" id="cr">قرر لكل جملة.</div>',b:function(){var i=0,sc=0;function show(){tx('#cq',i<items.length?items[i][0]:'خلصت! نتيجتك '+ar(sc)+' من '+ar(items.length)+'.')}function ans(v){if(i>=items.length)return;var ok=items[i][1]==v;if(ok)sc++;tx('#cr',(ok?'صح! ':'لأ. ')+items[i][2]);i++;show()}show();$('#cyes').onclick=function(){ans(1)};$('#cno').onclick=function(){ans(0)}}}}
+function stg(i,body,d,btns,q){return {t:'مراحل النمو',h:'المرحلة '+ar(i+1)+': '+STG[i][0],p:body,d:d,cam:'full',st:{sc:'stg',ss:i,ia:0,px:0},
+ demo:{h:btns.map(function(x,k){return '<button class="ia" data-k="'+(k+1)+'">'+x[0]+'</button>'}).join('')+'<div class="res md" id="iam">دوس على الأزرار وشوف الرسمة والشرح.</div>'+mcq(q[0],q[1],'mqs'),b:function(b){
+  b.querySelectorAll('.ia').forEach(function(x){x.onclick=function(){var k=+x.dataset.k;P.ia=k;if(i==1&&k==1){P.px=0;tw(P,{px:1},2200)}else{if(i==1&&k>1)P.px=1;render()}tx('#iam',btns[k-1][1])}});
+  mq(b.querySelector('#mqs'),0,q[2],q[3])}}}}
+var STEPS=[
+{t:'فكّر',h:'إيه اللي بيغيّر جسم الإنسان؟',p:'جسم الإنسان مبيفضلش صغير، بيتغير ويكبر باستمرار. دوس على الزرار وشوف، وبعدين جاوب.',d:'<div class="def"><b>فكّر:</b> جسم الإنسان لا يظل صغيرًا، بل يتغير ويكبر باستمرار نتيجة عملية ........</div>',cam:'full',st:{sc:'age'},
+ demo:{h:'<button id="pl">شوف جسم الإنسان وهو بيتغير ▶</button>'+mcq('جسم الإنسان يتغير ويكبر باستمرار نتيجة عملية:',['النمو','الحركة'],'mq0'),b:function(b){$('#pl').onclick=function(){P.v=0;tw(P,{v:1},6000)};mq(b.querySelector('#mq0'),0,'صح! النمو. وهنفهمه خطوة خطوة.','لأ، الحركة مش بتكبّر الجسم. اللي بيغيّره ويكبّره هو النمو.')}}},
+{t:'التكاثر والنمو',h:'التكاثر',p:'تخيّل لو الناس ما بتخلفش: الحياة هتقف! التكاثر هو اللي بيخلي النوع يفضل موجود. دوس على الخطوات وشوف.',d:'<div class="def"><b>التكاثر:</b> أحد الطرق التي تساعد الكائنات الحية على استمرار الحياة والحفاظ على نوعها.</div><div class="def">يبقى الإنسان على سطح الأرض، وتستمر الحياة عبر الأجيال من خلال عملية التكاثر.</div>',cam:'full',st:{sc:'fam'},
+ demo:{h:'<button id="f1">١ تكاثر: فرد جديد</button><button id="f2" disabled>٢ الفرد الجديد بيكبر</button><div class="res md" id="fm">دوس على الخطوة الأولى.</div>'+mcq('التكاثر يساعد الكائنات الحية على:',['استمرار الحياة والحفاظ على نوعها','أن تصبح أصغر','أن تتوقف عن النمو'],'mq1'),b:function(b){
+  $('#f1').onclick=function(){this.disabled=true;tw(P,{fv:1},700,function(){on('#f2')});tx('#fm','نتج عن التكاثر فرد جديد (طفل صغير).')};
+  $('#f2').onclick=function(){this.disabled=true;tw(P,{fb:1},4000,function(){tx('#fm','كبر الطفل: شكله وحجمه اتغيروا مع الوقت، وده اسمه نمو.')});tx('#fm','الطفل بيكبر مع مرور الوقت...')};
+  mq(b.querySelector('#mq1'),0,'صح!','لأ، التكاثر بيحافظ على استمرار الحياة والنوع.')}}},
+{t:'التكاثر والنمو',h:'الحياة عبر الأجيال',p:'كل جيل بيخلّف الجيل اللي بعده، فالإنسان فاضل على الأرض. دوس وشوف الأجيال.',d:'<div class="def">يبقى الإنسان على سطح الأرض، وتستمر الحياة عبر الأجيال من خلال عملية التكاثر.</div>',cam:'full',st:{sc:'gen'},
+ demo:{h:'<button id="gg1">الجيل الأول</button><button id="gg2" disabled>تكاثر ← الجيل الثاني</button><button id="gg3" disabled>تكاثر ← الجيل الثالث</button><div class="res md" id="gm">ابدأ.</div>',b:function(b){
+  $('#gg1').onclick=function(){this.disabled=true;tw(P,{g0:1},600);on('#gg2')};
+  $('#gg2').onclick=function(){this.disabled=true;tw(P,{g1:1},800);tx('#gm','التكاثر أنتج جيل جديد.');on('#gg3')};
+  $('#gg3').onclick=function(){this.disabled=true;tw(P,{g2:1},800);tx('#gm','والتكاثر مستمر: الحياة بتكمل عبر الأجيال.')}}}},
+{t:'التكاثر والنمو',h:'النمو',p:'الفرد الجديد مش بيفضل زي ما هو، بيتغير شكله وحجمه مع الوقت. حرّك السلايدر وشوف جسم الإنسان بيتغير.',d:'<div class="def">ينتج عن عملية التكاثر أفراد جديدة يتغير شكل أجسامها وحجمها مع مرور الوقت من خلال عملية <b>النمو</b>.</div><div class="def"><b>النمو:</b> تغير يحدث في الكائنات الحية بمرور الوقت لتصبح أجسامها أكبر وأقوى وأكثر تعقيدًا.</div>',cam:'full',st:{sc:'age'},
+ demo:{h:SL('ag','الزمن')+'<div class="res md" id="agm">حرّك السلايدر.</div>'+mcq('النمو هو تغير يحدث في الكائنات الحية بمرور الوقت لتصبح أجسامها:',['أكبر وأقوى وأكثر تعقيدًا','أصغر وأضعف'],'mq3'),b:function(b){$('#ag').oninput=function(){P.v=this.value/100;render();tx('#agm','الجسم بيكبر ويقوى ويتغير مع الوقت: ده النمو.')};mq(b.querySelector('#mq3'),0,'صح! تعريف النمو.','لأ، النمو بيخلي الجسم أكبر وأقوى وأكثر تعقيدًا.')}}},
+{t:'التكاثر والنمو',h:'كل الكائنات الحية تنمو',p:'مش الإنسان بس! الأسد والشجرة كمان بينموا. حرّك السلايدر وشوف التلاتة.',d:'<div class="def">تنمو جميع الكائنات الحية (الإنسان، الحيوان، النبات) بمرور الوقت، ويزداد حجمها وتتغير أجسامها حتى تصبح أكبر وأقوى.</div>',cam:'full',st:{sc:'three'},
+ demo:{h:SL('tt','الزمن')+'<div class="res md" id="tm">حرّك السلايدر.</div>'+mcq('أي من التالي ينمو؟',['الإنسان والحيوان والنبات','الإنسان فقط','الحيوان فقط'],'mq4'),b:function(b){$('#tt').oninput=function(){P.t=this.value/100;render();tx('#tm',P.t<.2?'كلهم صغيرين: رضيع، شبل، وبادرة صغيرة.':'كلهم كبروا وقووا: إنسان، أسد، وشجرة!')};mq(b.querySelector('#mq4'),0,'صح! جميع الكائنات الحية تنمو.','لأ، جميع الكائنات الحية (إنسان وحيوان ونبات) بتنمو.')}}},
+{t:'التكاثر والنمو',h:'مظاهر النمو',p:'بنعرف إن الكائن نما من تغيرين: يبقى أكبر وأقوى، ويبقى تركيب جسمه أعقد. حرّك السلايدر وبص على الشرائط.',d:'<div class="def"><b>مظاهر نمو الكائنات الحية:</b> يتغير جسم الكائن الحي أثناء النمو ليصبح: ١- أكبر حجمًا وأقوى. ٢- أكثر تعقيدًا في تركيب الجسم.</div>',cam:'full',st:{sc:'three',bars:1},
+ demo:{h:SL('tb','الزمن')+'<div class="res md" id="bm">حرّك السلايدر.</div>'+mcq('من مظاهر النمو أن يصبح الجسم:',['أكبر حجمًا وأقوى','أصغر حجمًا','أقل تعقيدًا'],'mq5'),b:function(b){$('#tb').oninput=function(){P.t=this.value/100;render();tx('#bm','الحجم والقوة وتعقيد التركيب كلهم بيزيدوا مع النمو.')};mq(b.querySelector('#mq5'),0,'صح!','لأ، النمو بيخلي الجسم أكبر وأقوى وأعقد.')}}},
+{t:'مراحل النمو',h:'الولادة',p:'قبل ما الإنسان يتولد بيقضي فترة داخل جسم الأم، وبينمو فيها. حرّك السلايدر وشوف الجنين شهر بشهر.',d:'<div class="def">يولد الإنسان بعد قضاء الجنين حوالي ٩ أشهر داخل جسم الأم.</div>',cam:'full',st:{sc:'womb',mo:1},
+ demo:{h:'<b>الشهور:</b><input type="range" id="mo" min="1" max="9" value="1" aria-label="الشهور"><div class="res md" id="mm">حرّك السلايدر لحد الشهر التاسع.</div><button id="bn" disabled>الولادة 👶</button>',b:function(b){$('#mo').oninput=function(){P.mo=+this.value;P.nb=0;render();tx('#mm',P.mo<9?'الجنين بينمو داخل جسم الأم... الشهر '+ar(P.mo)+'.':'اكتملت حوالي ٩ أشهر: يولد الإنسان.');$('#bn').disabled=P.mo<9};$('#bn').onclick=function(){tw(P,{nb:1},900);tx('#mm','ولد الطفل! وده بداية مرحلة الرضاعة.')}}}},
+{t:'مراحل النمو',h:'المراحل الخمس',p:'جسم الإنسان مبيفضلش صغير: بيمر بخمس مراحل واضحة. دوس على كل شخص في السلم وشوف المرحلة.',d:'<div class="def">لا يظل جسم الإنسان صغيرًا، بل يستمر في التغير من خلال مراحل محددة بوضوح كالتالي: ١ الرضاعة ٢ الطفولة ٣ المراهقة ٤ الشباب ٥ الشيخوخة.</div>',cam:'full',st:{sc:'stairs'},
+ onHot:function(k){k=+k;P.sf=k;render();tx('#sm',ar(k+1)+' - '+STG[k][0]+': '+STX[k]);bub(STG[k][0],'','tl',SX[k],SY(k)-170,260,1)},
+ demo:{h:'<div class="res md" id="sm">دوس على أي شخص في السلم.</div>'+mcq('كم عدد مراحل نمو الإنسان؟',['٥ مراحل','٣ مراحل','٧ مراحل'],'mq6'),b:function(b){mq(b.querySelector('#mq6'),0,'صح! خمس مراحل.','لأ، المراحل خمسة: رضاعة، طفولة، مراهقة، شباب، شيخوخة.')}}},
+stg(0,'أول ما الطفل بيتولد بيبقى صغير جدًا. مش بيعرف ياكل لوحده ولا يمشي ولا يتكلم، فبيعتمد على أمه في كل حاجة: لبنها (حليب الأم) هو غذاؤه، وهي اللي بترعاه وبتحميه.','<div class="def"><b>الرضاعة:</b> تبدأ حياة الإنسان رضيعًا، ويعتمد على الآخرين في تلبية احتياجاته.</div><div class="def">تبدأ هذه المرحلة مباشرة بعد الولادة. <b>خصائصها:</b> ١- يكون الرضيع صغيرًا جدًا. ٢- يعتمد اعتمادًا كاملًا على الأم في الغذاء (حليب الأم) والرعاية والحماية. ٣- لا يستطيع الاعتماد على نفسه.</div>',[['🍼 هو بياكل إيه؟','الرضيع غذاؤه الكامل هو حليب الأم. مابياكلش أكل زي الكبار.'],['🛡️ مين بيحميه؟','أمه بترعاه وتحميه، لأنه مايقدرش يحمي نفسه.'],['🚶 يقدر يمشي؟','لأ! عظامه وعضلاته لسه ضعيفة، فمش بيعرف يمشي.'],['🗣️ يقدر يتكلم؟','لأ! لسه مابيعرفش يتكلم، بيعبّر بالعياط والأصوات.']],['الرضيع محتاج أمه في الغذاء والرعاية والحماية لأنه:',['لا يستطيع الاعتماد على نفسه','يحب اللعب فقط'],'صح! لا يستطيع الاعتماد على نفسه.','لأ، السبب إنه مش قادر يعتمد على نفسه.']),
+stg(1,'الرضيع كبر وبقى طفل! دلوقتي بيمشي ويتكلم ويلعب مع صحابه، وبيروح المدرسة يتعلم، وعظامه وعضلاته بتقوى. يعني بقى يعتمد على نفسه أكتر من زمان.','<div class="def"><b>الطفولة:</b> تنمو قدراته، ويبدأ في التعلم واكتشاف العالم من حوله.</div><div class="def">يكبر الرضيع ليصبح طفلًا. <b>خصائصها:</b> ١- المشي والكلام واللعب. ٢- الذهاب إلى المدرسة والتعلم. ٣- تصبح العظام والعضلات أقوى.</div>',[['🚶 المشي','الطفل بقى بيمشي لوحده.'],['🗣️ الكلام','بقى بيتكلم ويعبّر عن اللي عايزه بالكلام.'],['⚽ اللعب','بيلعب مع أصحابه.'],['🏫 المدرسة','بيروح المدرسة ويتعلم ويكتشف العالم من حوله.'],['💪 عظام وعضلات','عظامه وعضلاته بقت أقوى من الرضاعة.']],['من خصائص مرحلة الطفولة:',['المشي والكلام واللعب والذهاب إلى المدرسة','الاعتماد الكامل على حليب الأم'],'صح!','لأ، الاعتماد الكامل على حليب الأم من خصائص الرضاعة.']),
+stg(2,'بعد الطفولة بيبدأ الطفل يبقى مراهق: جسمه بيتغير ويكبر، وتفكيره بيتطور، وبيحس بمسئولية أكبر.','<div class="def"><b>المراهقة:</b> تحدث تغيرات جسدية وعقلية ويزداد الشعور بالمسئولية.</div><div class="def">بعد مرحلة الطفولة يستمر نمو الإنسان خلال مرحلة المراهقة (مراهق)، ثم مرحلة الشباب (شاب)، ثم مرحلة الشيخوخة (كبير السن).</div>',[['🧍 تغيرات جسدية','جسمه بيطول ويتغير.'],['🧠 تغيرات عقلية','تفكيره بيبقى أعمق وأنضج.'],['✅ مسئولية','بيحس بمسئولية أكبر: بيعتمد على نفسه وبيساعد غيره.']],['من التغيرات في مرحلة المراهقة:',['تغيرات جسدية وعقلية وزيادة الشعور بالمسئولية','الاعتماد على الأم في الغذاء'],'صح!','لأ، دي تغيرات المراهقة: جسدية وعقلية ومسئولية.']),
+stg(3,'الشاب وصل لمرحلة النضج، فبيشتغل عشان يبني مستقبله ويحقق طموحاته.','<div class="def"><b>الشباب:</b> يصل إلى مرحلة النضج، ويعمل لبناء مستقبله وتحقيق طموحاته.</div>',[['💼 بيشتغل','بيشتغل ويعتمد على نفسه.'],['🏠 يبني مستقبله','بيخطط لمستقبله، زي بيت وحياة مستقرة.'],['⭐ يحقق طموحاته','بيشتغل ويتعب عشان يوصل لأحلامه.']],['في مرحلة الشباب يصل الإنسان إلى:',['النضج ويعمل لبناء مستقبله','مرحلة الرضاعة'],'صح!','لأ، في الشباب يصل الإنسان إلى النضج.']),
+stg(4,'مع الوقت بتقل قوة الإنسان وقدرته على العمل، فبيحتاج راحة أكتر، ورعاية من اللي حواليه.','<div class="def"><b>الشيخوخة:</b> تقل القدرة على العمل وتزداد الحاجة إلى الراحة والرعاية.</div>',[['📉 القدرة على العمل','بتقل قدرته على العمل ويتعب بسرعة.'],['🛋️ الراحة','بيحتاج راحة أكتر.'],['❤️ الرعاية','بيحتاج رعاية واهتمام من اللي حواليه.']],['في مرحلة الشيخوخة (كبير السن):',['تقل القدرة على العمل وتزداد الحاجة إلى الراحة والرعاية','يعتمد على الأم في الغذاء'],'صح!','لأ، في الشيخوخة تقل القدرة على العمل وتزيد الحاجة للراحة والرعاية.']),
+{t:'تدريب',h:'رضاعة ولا طفولة؟',p:'اقرأ كل جملة وحدد هي من خصائص أنهي مرحلة.',cam:'full',st:{sc:'stg',ss:0,ia:0},
+ demo:{h:'<div class="res md" id="cq" style="font-size:1.05rem;font-weight:700"></div><button id="c1">رضاعة</button><button id="c2">طفولة</button><div class="res md" id="cr">قرر لكل جملة.</div>',b:function(){var it=[['يكون صغيرًا جدًا',1],['المشي والكلام واللعب',2],['يعتمد اعتمادًا كاملًا على حليب الأم',1],['الذهاب إلى المدرسة والتعلم',2],['لا يستطيع الاعتماد على نفسه',1],['تصبح العظام والعضلات أقوى',2]],i=0,sc=0;function show(){tx('#cq',i<it.length?it[i][0]:'خلصت! نتيجتك '+ar(sc)+' من '+ar(it.length)+'.');P.ss=i<it.length?(it[i][1]==1?0:1):P.ss;render()}function ans(v){if(i>=it.length)return;var ok=it[i][1]==v;if(ok)sc++;tx('#cr',ok?'صح!':'لأ، دي من '+(it[i][1]==1?'الرضاعة':'الطفولة')+'.');i++;show()}show();$('#c1').onclick=function(){ans(1)};$('#c2').onclick=function(){ans(2)}}}},
+{t:'تدريب',h:'سافر عبر الزمن',p:'حرّك السلايدر وشوف الإنسان بيمر بالمراحل الخمس. اقرأ وصف كل مرحلة.',cam:'full',st:{sc:'age'},
+ demo:{h:SL('ag2','الزمن')+'<div class="res md" id="ag2m">حرّك السلايدر.</div>',b:function(b){$('#ag2').oninput=function(){P.v=this.value/100;render();tx('#ag2m',STG[P.stg][0]+': '+STX[P.stg])}}}},
+{t:'تدريب',h:'رتّب المراحل',p:'دوس على المراحل بالترتيب من الأولى للأخيرة.',cam:'full',st:{sc:'stairs'},
+ demo:{h:'<button class="pr" data-k="3">الشباب</button><button class="pr" data-k="1">الرضاعة</button><button class="pr" data-k="5">الشيخوخة</button><button class="pr" data-k="2">الطفولة</button><button class="pr" data-k="4">المراهقة</button><div class="res md" id="prm">اختار المرحلة الأولى.</div>',b:function(b){var nx=1;b.querySelectorAll('.pr').forEach(function(x){x.onclick=function(){if(+x.dataset.k==nx){x.disabled=true;P.sf=nx-1;render();nx++;tx('#prm',nx>5?'برافو! ترتيب المراحل صح.':'صح! والمرحلة اللي بعدها؟')}else tx('#prm','مش دي دلوقتي. فكّر في الترتيب.')}})}}},
+{t:'تدريب',h:'مين أنا؟',p:'اقرأ الوصف وحدد المرحلة.',cam:'full',st:{sc:'stairs'},
+ demo:{h:mcq('أعتمد كليًا على أمي في الغذاء (حليب الأم) والرعاية والحماية:',['الرضاعة','الطفولة','الشباب'],'w1')+mcq('أمشي وأتكلم وألعب وأذهب إلى المدرسة:',['الرضاعة','الطفولة','الشيخوخة'],'w2')+mcq('أبني مستقبلي وأحقق طموحاتي:',['الشباب','المراهقة','الشيخوخة'],'w3'),b:function(b){mq(b.querySelector('#w1'),0,'صح!','لأ، دي الرضاعة.');mq(b.querySelector('#w2'),1,'صح!','لأ، دي الطفولة.');mq(b.querySelector('#w3'),0,'صح!','لأ، دي الشباب.')}}}];
+var QZ=[['mc','جسم الإنسان يتغير ويكبر باستمرار نتيجة عملية:',['النمو','الحركة','التبريد'],0],
+['mc','أحد الطرق التي تساعد الكائنات الحية على استمرار الحياة والحفاظ على نوعها:',['التكاثر','الحركة','النوم'],0],
+['mc','تغير يحدث في الكائنات الحية بمرور الوقت لتصبح أجسامها أكبر وأقوى وأكثر تعقيدًا:',['النمو','التكاثر','الولادة'],0],
+['fill','تنمو جميع الكائنات الحية: الإنسان و___ والنبات.',['الحيوان','حيوان']],
+['mc','يولد الإنسان بعد قضاء الجنين حوالي ... داخل جسم الأم:',['٩ أشهر','٣ أشهر','سنة'],0],
+['mc','المرحلة التي يعتمد فيها الإنسان اعتمادًا كاملًا على الأم في الغذاء:',['الرضاعة','الطفولة','المراهقة'],0],
+['mc','من خصائص مرحلة الطفولة:',['المشي والكلام واللعب والذهاب إلى المدرسة','الاعتماد الكامل على حليب الأم','قلة القدرة على العمل'],0],
+['mc','تحدث تغيرات جسدية وعقلية ويزداد الشعور بالمسئولية في مرحلة:',['المراهقة','الرضاعة','الشيخوخة'],0],
+['mc','يصل الإنسان إلى مرحلة النضج في مرحلة:',['الشباب','الطفولة','الرضاعة'],0],
+['fill','تقل القدرة على العمل وتزداد الحاجة إلى الراحة والرعاية في مرحلة ___.',['الشيخوخة','شيخوخة']],
+['open','اذكر مظاهر نمو الكائنات الحية.','يصبح جسم الكائن الحي: ١- أكبر حجمًا وأقوى. ٢- أكثر تعقيدًا في تركيب الجسم.'],
+['open','رتّب مراحل نمو الإنسان.','الرضاعة، ثم الطفولة، ثم المراهقة، ثم الشباب، ثم الشيخوخة.'],
+['open','اذكر ثلاث خصائص لمرحلة الرضاعة.','١- يكون الرضيع صغيرًا جدًا. ٢- يعتمد اعتمادًا كاملًا على الأم في الغذاء (حليب الأم) والرعاية والحماية. ٣- لا يستطيع الاعتماد على نفسه.']];
+STEPS.push({t:'اختبر نفسك',h:'أسئلة على الدرس',p:'جاوب على الأسئلة دي، والمقالي فيه إجابة نموذجية.',cam:'full',st:{sc:'stairs'},custom:'quiz'});
+$('#scene').addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('[data-h]');if(h&&CUR&&CUR.onHot)CUR.onHot(h.dataset.h)});
+function quiz(box){var h='';QZ.forEach(function(q,i){h+='<div class="qq" data-i="'+i+'"><b>'+ar(i+1)+') '+(q[0]=='fill'?q[1].replace('___','<input class="in">'):q[1])+'</b>';if(q[0]=='mc')q[2].forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+o+'</button>'});else if(q[0]=='fill')h+='<br><button data-f="1">تأكد</button>';else h+='<textarea rows="2" placeholder="اكتب إجابتك"></textarea><button data-o="1">شوف الإجابة النموذجية</button>';h+='<div class="res"></div></div>'});
+ box.innerHTML=h+'<div class="res md" id="qs">إجاباتك الصح: ٠</div>';var done={};function upd(i,ok){if(ok)done[i]=1;else delete done[i];$('#qs').textContent='إجاباتك الصح: '+ar(Object.keys(done).length)}
+ box.querySelectorAll('.qq').forEach(function(w){var i=+w.dataset.i,q=QZ[i],r=w.querySelector('.res');
+  w.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){w.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=+b.dataset.k==q[3];b.classList.add(ok?'good':'bad');r.className='res '+(ok?'ok':'no');r.textContent=ok?'صح!':'جرّب تاني.';upd(i,ok)}});
+  var f=w.querySelector('[data-f]');if(f)f.onclick=function(){var ok=q[2].some(function(a){return nm(a)==nm(w.querySelector('input').value)});r.className='res '+(ok?'ok':'no');r.textContent=ok?'صح!':'مش مظبوط. الإجابة: '+q[2][0];upd(i,ok)};
+  var o=w.querySelector('[data-o]');if(o)o.onclick=function(){r.className='res md';r.textContent='الإجابة النموذجية: '+q[2]}})}
+/* ---------- scroll engine ---------- */
+function stepsHTML(){return STEPS.map(function(s,i){return '<section class="step" id="st'+i+'" data-i="'+i+'"><span class="node"></span><div class="panel"><span class="tg">'+s.t+'</span><h2>'+s.h+'</h2><p>'+s.p+'</p>'+(s.d||'')+'<div class="demo" id="demo'+i+'"></div><div class="sn">'+(i?'<button class="g" data-go="'+(i-1)+'">السابق</button>':'<span></span>')+(i<STEPS.length-1?'<button data-go="'+(i+1)+'">التالي</button>':'')+'</div>'+(i===STEPS.length-1?'<section class="lfx" id="lfx" data-lesson="ch6-l1"><p>إيه رأيك في الدرس؟</p><div class="lfx-actions"><button class="lfx-b" data-vote="up">👍 عجبني</button><button class="lfx-b" data-vote="down">👎 محتاج تحسين</button></div><div class="lfx-thanks" aria-live="polite"></div></section>':'')+'</div></section>'}).join('')}
+var FV=0;
+function activate(i){
+ if(i<0||i>=STEPS.length||i==cur)return;var S=STEPS[i],first=cur<0,my=++FV;CUR=S;window.__tg=null;
+ function swap(){P=Object.assign(T0(),JSON.parse(JSON.stringify(S.st)));render();$('#ov').innerHTML='';$('#tgt').innerHTML='';if(window.__tg){window.__tg();window.__tg=null}var b=S.bub;setCam(CAM[S.cam],500,function(){if(b)bub(b[0],b[1],b[2],b[3],b[4],b[5])})}
+ STEPS.forEach(function(s2,k){if(k!=i&&!s2.custom)$('#demo'+k).innerHTML=''});
+ var box=$('#demo'+i);if(S.custom=='quiz'){if(!ready[i]){quiz(box);ready[i]=1}}else if(S.demo){box.innerHTML=S.demo.h;if(S.demo.b)S.demo.b(box)}
+ var sv=[$('#scene'),$('#ov')];
+ if(first||matchMedia('(prefers-reduced-motion:reduce)').matches)swap();
+ else{sv.forEach(function(e){e.style.opacity=0});setTimeout(function(){if(my!=FV)return;swap();sv.forEach(function(e){e.style.opacity=1})},260)}
+ cur=i;document.querySelectorAll('.step').forEach(function(e,k){e.classList.toggle('on',k==i);e.classList.toggle('dn',k<i)})}
+var tick=0;
+function stepTarget(){var m=innerWidth<=780,t=m?$('.stagebox').getBoundingClientRect().bottom:0;return t+(innerHeight-t)/2}
+function scrollToStep(i){var e=$('#st'+i);if(!e)return;var r=e.getBoundingClientRect();scrollBy({top:r.top+r.height/2-stepTarget(),behavior:'smooth'})}
+function onScroll(){if(tick)return;tick=requestAnimationFrame(function(){tick=0;var t=stepTarget(),best=0,bd=1e9;document.querySelectorAll('.step').forEach(function(e,k){var r=e.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-t);if(d<bd){bd=d;best=k}});activate(best);var h=document.documentElement;$('#prog i').style.width=Math.min(100,scrollY/Math.max(1,h.scrollHeight-innerHeight)*100)+'%'})}
+$('#scene').innerHTML=SCN();$('#steps').innerHTML=stepsHTML();
+$('#steps').addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g)scrollToStep(+g.dataset.go)});
+$('#scene').addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('[data-fi]');if(c&&CUR&&CUR.onCell)CUR.onCell(+c.dataset.fi)});
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key=='ArrowLeft')scrollToStep(cur+1);if(e.key=='ArrowRight')scrollToStep(cur-1)});
+activate(0);onScroll();
+/* ---------- GOAT lesson feedback ---------- */
+var FEEDBACK_ID='ch6-l1';
+var feedbackBox=document.getElementById('lfx');
+if(feedbackBox){
+ var savedVote=localStorage.getItem('lfx-'+FEEDBACK_ID);
+ if(savedVote){feedbackBox.querySelectorAll('[data-vote]').forEach(function(b){b.disabled=true});feedbackBox.querySelector('.lfx-thanks').textContent='شكرًا لمشاركتك رأيك!'}
+ feedbackBox.addEventListener('click',function(e){var b=e.target.closest('[data-vote]');if(!b||localStorage.getItem('lfx-'+FEEDBACK_ID))return;var vote=b.dataset.vote;localStorage.setItem('lfx-'+FEEDBACK_ID,vote);feedbackBox.querySelectorAll('[data-vote]').forEach(function(x){x.disabled=true});feedbackBox.querySelector('.lfx-thanks').textContent='شكرًا لمشاركتك رأيك!';parent.postMessage({type:'lfx',lesson:FEEDBACK_ID,vote:vote},'*')});
+}
+</script></body></html>

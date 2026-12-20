@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clouds and Weather</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#f6fafe;--card:#fff;--ink:#1d3350;--ink2:#56708f;--line:#cfe0f2;--grid:#e4eef9;--acc:#4aa3e8;--accd:#1f6fb2;--stage:#e6f2fc;--sun:#ffc83d;--red:#e8584f;--ok:#1a9a55;--tint:#e2effb;--h1:#d6eafb;--h2:#fff1c6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1522;--card:#122036;--ink:#e4eefa;--ink2:#9fb4cc;--line:#2a3f5c;--grid:#101c2d;--acc:#6db8f2;--accd:#8cc8f5;--stage:#14253c;--tint:#17293f;--h1:#14253c;--h2:#2a3550;--ok:#5fd18d;--red:#ef6a5e}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.9;font-size:18px}
+.hero{background:linear-gradient(135deg,var(--h1),var(--h2));padding:8px 14px;border-bottom:4px solid var(--acc);display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.hero h1{font-size:1.35rem;margin:0;font-weight:800}
+.tg{display:inline-block;background:var(--sun);color:#3a2a00;font-weight:800;border-radius:8px;padding:0 12px;font-size:.9rem}
+.lesson{max-width:1040px;margin:0 auto;padding:14px 14px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.stagebox{position:sticky;top:10px}
+.stage{position:relative;aspect-ratio:1;border:3px solid var(--line);border-radius:22px;overflow:hidden;background:var(--stage)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+#ov{pointer-events:none}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px}
+.panel h2{font-size:1.45rem;font-weight:800;margin:4px 0 6px;line-height:1.5}.panel p{margin:6px 0}
+.def{background:var(--tint);border-radius:12px;padding:8px 14px;margin:10px 0;border-inline-start:5px solid var(--acc);font-size:.98rem}
+.demo{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}.demo:empty{display:none}
+button{font-family:inherit;font-size:1rem;font-weight:600;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer;margin:4px 3px}
+button:hover:not(:disabled){background:var(--tint)}button.on{background:var(--ink);color:var(--bg)}button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opt{display:block;width:100%;text-align:left;border-radius:12px;margin:5px 0}
+.good{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}.bad{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+.res{margin-top:6px;font-size:.98rem}.res.ok{color:var(--ok);font-weight:700}.res.no{color:var(--red);font-weight:700}.res.md{background:var(--tint);border-radius:10px;padding:6px 12px}
+.in{font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:0 10px;width:8.5em;background:var(--bg);color:var(--ink);margin:0 4px}
+textarea{width:100%;font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink);margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--accd)}
+.qq{border:2px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0}
+.cp{touch-action:none;cursor:grab}.cp.on{background:var(--ink);color:var(--bg)}
+.steps{position:relative;padding-inline-start:32px}
+.steps::before{content:"";position:absolute;inset-inline-start:11px;top:30px;bottom:30px;width:4px;background:var(--line);border-radius:2px}
+.step{position:relative;min-height:74vh;display:flex;align-items:center;padding:14px 0}
+.step .node{position:absolute;inset-inline-start:-32px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--card);border:4px solid var(--line);transition:all .3s;z-index:1}
+.step.dn .node{border-color:var(--acc)}.step.on .node{background:var(--acc);border-color:var(--acc);transform:scale(1.25)}
+.step .panel{width:100%;opacity:.5;transition:opacity .4s,box-shadow .4s,border-color .4s}
+.step.on .panel{opacity:1;border-color:var(--acc);box-shadow:0 8px 0 -3px color-mix(in srgb,var(--acc) 45%,transparent)}
+.sn{display:flex;justify-content:space-between;gap:8px;margin-top:14px;border-top:2px dashed var(--line);padding-top:10px}
+.sn button{background:var(--acc);border-color:var(--acc);color:#1c3a00;font-weight:800;padding:4px 22px}.sn button.g{background:var(--card);color:var(--ink);border-color:var(--ink)}
+#prog{position:fixed;top:0;inset-inline:0;height:5px;z-index:40}#prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:0 3px 3px 0;transition:width .15s}
+.sum{max-width:760px;margin:0 auto 60px;padding:0 16px}
+.note{background:#fff7b8;color:#3a3200;border-radius:6px 6px 22px 6px;padding:18px 24px 22px;box-shadow:0 10px 0 -4px rgba(120,100,0,.18);transform:rotate(-1deg);border-top:14px solid #f3dc5b}
+.note h2{margin:0 0 6px;font-size:1.5rem}.note li{margin:4px 0}.note b{color:#4a6e00}
+@keyframes pl{50%{transform:scale(1.3);opacity:.4}}.pulse{animation:pl 1.2s infinite;transform-box:fill-box;transform-origin:center}
+.bub rect,.bub circle{fill:var(--card);stroke:var(--ink2);stroke-width:3}.bub text{fill:var(--ink);font-family:Cairo,sans-serif}.b1{font-size:25px;font-weight:800}.b2{font-size:21px}
+#ov .bub{transition:opacity .4s}
+.chip{display:inline-block;border-radius:999px;padding:0 12px;font-weight:700;font-size:.92rem;margin:2px}.chip.g{background:var(--acc);color:#04301f}.sw{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:middle;margin-inline-end:6px;border:2px solid var(--ink2)}
+@media(max-width:780px){.lesson{grid-template-columns:1fr;padding-top:6px}.stagebox{top:0;margin:0 -14px;padding:8px 14px 10px;z-index:20;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border-bottom:4px solid var(--acc);box-shadow:0 10px 16px -8px rgba(31,61,43,.35)}.stage{width:min(100%,42vh);margin:0 auto}.step{min-height:50vh}.steps{padding-inline-start:28px}.step .node{inset-inline-start:-28px;width:22px;height:22px;margin-top:-11px}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Lesson feedback counter */
+.lfx{max-width:760px;margin:0 auto 36px;padding:18px 20px;background:var(--card);border:2px solid var(--line);border-radius:18px;text-align:center;color:var(--ink)}
+.lfx[hidden]{display:none}
+.lfx p{margin:0 0 8px;font-weight:800;font-size:1.15rem}
+.lfx .lfx-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.lfx button{font-size:1.35rem;min-width:64px;padding:5px 18px}
+.lfx button:disabled{opacity:.75;cursor:default}
+.lfx button.selected{background:var(--acc);border-color:var(--acc);color:#17351f;opacity:1}
+.lfx .lfx-thanks{margin-top:8px;color:var(--accd);font-weight:800}
+
+</style></head><body>
+<div id="prog"><i></i></div>
+<header class="hero"><span class="tg">Chapter 8 | Lesson 1</span><h1>Clouds and Weather</h1></header>
+<main class="lesson"><div class="stagebox"><div class="stage"><svg id="scene" viewBox="0 0 760 760" role="img" aria-label="The sky divided into 8 blocks with clouds"></svg><svg id="ov" viewBox="0 0 760 760" aria-hidden="true"></svg></div></div><div class="steps" id="steps"></div></main>
+<section class="sum"><aside class="note"><h2>Summary</h2><ul>
+<li><b>Weather:</b> the condition of the atmosphere around us over a short period of time.</li>
+<li>Weather includes several elements, such as: clouds, wind, rain, humidity and temperature.</li>
+<li><b>Cloud cover:</b> the proportion (part) of the sky covered by clouds. We divide the sky into 8 equal blocks.</li>
+<li>0 – 6 blocks → <b>sunny</b> (or clear). 7 – 8 blocks → <b>cloudy</b>.</li>
+<li>When snowflakes fall, the weather is <b>snowy</b>. When raindrops fall, the weather is <b>rainy</b>.</li>
+<li>Cloud colors change according to their density and the amount of light that passes through them: bright white on a sunny day, dark gray on a rainy or stormy day.</li>
+</ul></aside></section>
+<section class="lfx" id="lfx" data-lesson="en-ch8-l1" hidden aria-label="Rate this lesson">
+  <p>Did you like this lesson?</p>
+  <div class="lfx-actions">
+    <button type="button" data-vote="up" aria-label="I liked it">👍</button>
+    <button type="button" data-vote="down" aria-label="I didn’t like it">👎</button>
+  </div>
+  <div class="lfx-thanks" hidden>Thanks for your feedback! 💚</div>
+</section>
+<script>var $=function(s){return document.querySelector(s)};
+function hx(c){return[parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]}
+function mix(a,b,t){a=hx(a);b=hx(b);return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
+function cl(x){return Math.max(0,Math.min(1,x))}
+/* ---------- camera + bubbles ---------- */
+function setCam(c,ms,cb){var f={x:cam.x,y:cam.y,w:cam.w},t0=null;cancelAnimationFrame(raf);hideBub();
+ function s(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam={x:f.x+(c.x-f.x)*e,y:f.y+(c.y-f.y)*e,w:f.w+(c.w-f.w)*e};$('#scene').setAttribute('viewBox',cam.x+' '+cam.y+' '+cam.w+' '+cam.w);if(k<1)raf=requestAnimationFrame(s);else if(cb)cb()}raf=requestAnimationFrame(s)}
+function hideBub(){document.querySelectorAll('#ov g.bub').forEach(function(b){b.style.opacity=0})}
+function bub(t1,t2,pos,tx,ty,w,slot){
+ slot=slot||0;w=w||320;var h=t2?88:60,Q={tl:[14,14],tr:[746-w,14],bl:[14,746-h],br:[746-w,746-h]}[pos]||[14,14];
+ var sx=(tx-cam.x)/cam.w*760,sy=(ty-cam.y)/cam.w*760,top=Q[1]+h/2<sy,ax=Q[0]+w/2,ay=top?Q[1]+h:Q[1],d='';
+ [[.4,9],[.72,6]].forEach(function(q){d+='<circle cx="'+(ax+(sx-ax)*q[0])+'" cy="'+(ay+(sy-ay)*q[0])+'" r="'+q[1]+'"/>'});
+ var old=$('#bs'+slot);if(old)old.remove();
+ $('#ov').insertAdjacentHTML('beforeend','<g id="bs'+slot+'" class="bub"><rect x="'+Q[0]+'" y="'+Q[1]+'" width="'+w+'" height="'+h+'" rx="34"/>'+d+'<text class="b1" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+38)+'" text-anchor="middle">'+t1+'</text>'+(t2?'<text class="b2" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+68)+'" text-anchor="middle">'+t2+'</text>':'')+'</g>');
+ var b=$('#bs'+slot);b.style.opacity=0;requestAnimationFrame(function(){b.style.opacity=1})}
+function nm(s){return s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().replace(/^(the|a|an) /,'')}
+function say(box,ok,t){var r=box.querySelector('.res');r.className='res '+(ok?'ok':'no');r.textContent=t}
+function mc(box,ans,okT,noT){box.querySelectorAll('.opt').forEach(function(b,i){b.onclick=function(){box.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=i==ans;b.classList.add(ok?'good':'bad');say(box,ok,ok?okT:noT)}})}
+function reveal(box){box.querySelectorAll('[data-rv]').forEach(function(b){b.onclick=function(){var r=b.nextElementSibling;r.className='res md';r.textContent='Model answer: '+b.dataset.rv}})}
+var HD = '<div class="def"><b>Definition:</b> ';
+var SPACE = '<div class="def"><b></b> ';
+
+function quiz(box){var h='';QZ.forEach(function(q,i){h+='<div class="qq" data-i="'+i+'"><b>'+(i+1)+') '+(q[0]=='fill'?q[1].replace('___','<input class="in">'):q[1])+'</b>';if(q[0]=='mc')q[2].forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+o+'</button>'});else if(q[0]=='fill')h+='<br><button data-f="1">Check</button>';else h+='<textarea rows="2" placeholder="Write your answer"></textarea><button data-o="1">Show the model answer</button>';h+='<div class="res"></div></div>'});
+ box.innerHTML=h+'<div class="res md" id="qs">Correct answers: 0</div>';var done={};function upd(i,ok){if(ok)done[i]=1;else delete done[i];$('#qs').textContent='Correct answers: '+Object.keys(done).length}
+ box.querySelectorAll('.qq').forEach(function(w){var i=+w.dataset.i,q=QZ[i],r=w.querySelector('.res');
+  w.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){w.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=+b.dataset.k==q[3];b.classList.add(ok?'good':'bad');r.className='res '+(ok?'ok':'no');r.textContent=ok?'Correct!':'Try again.';upd(i,ok)}});
+  var f=w.querySelector('[data-f]');if(f)f.onclick=function(){var ok=q[2].some(function(a){return nm(a)==nm(w.querySelector('input').value)});r.className='res '+(ok?'ok':'no');r.textContent=ok?'Correct!':'Not quite. The answer: '+q[2][0];upd(i,ok)};
+  var o=w.querySelector('[data-o]');if(o)o.onclick=function(){r.className='res md';r.textContent='Model answer: '+q[2]}})}
+
+function stepsHTML(){return STEPS.map(function(s,i){return '<section class="step" id="st'+i+'" data-i="'+i+'"><span class="node"></span><div class="panel"><span class="tg">'+s.t+'</span><h2>'+s.h+'</h2><p>'+s.p+'</p>'+(s.d||'')+'<div class="demo" id="demo'+i+'"></div><div class="sn">'+(i?'<button class="g" data-go="'+(i-1)+'">Previous</button>':'<span></span>')+(i<STEPS.length-1?'<button data-go="'+(i+1)+'">Next</button>':'')+'</div></div></section>'}).join('')}
+var tick=0;
+function stepTarget(){var m=innerWidth<=780,t=m?$('.stagebox').getBoundingClientRect().bottom:0;return t+(innerHeight-t)/2}
+function scrollToStep(i){var e=$('#st'+i);if(!e)return;var r=e.getBoundingClientRect();scrollBy({top:r.top+r.height/2-stepTarget(),behavior:'smooth'})}
+function onScroll(){if(tick)return;tick=requestAnimationFrame(function(){tick=0;var t=stepTarget(),best=0,bd=1e9;document.querySelectorAll('.step').forEach(function(e,k){var r=e.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-t);if(d<bd){bd=d;best=k}});activate(best);var h=document.documentElement;$('#prog i').style.width=Math.min(100,scrollY/Math.max(1,h.scrollHeight-innerHeight)*100)+'%'})}
+
+var cam={x:0,y:0,w:760},CUR=null,cur=-1,raf=0,ready={},TT=0;
+function ar(n){return String(n)}
+function tw(obj,to,ms,cb){var f={},t0=null,k;for(k in to)f[k]=obj[k];var me=P;function s(t){if(me!==P)return;if(!t0)t0=t;var u=Math.min(1,(t-t0)/ms);for(var k in to)obj[k]=f[k]+(to[k]-f[k])*u;render();if(u<1)requestAnimationFrame(s);else if(cb)cb()}requestAnimationFrame(s)}
+function mcq(q,o,id){return '<div'+(id?' id="'+id+'"':'')+'><b>'+q+'</b>'+o.map(function(x){return '<button class="opt">'+x+'</button>'}).join('')+'<div class="res"></div></div>'}
+function game(box,items,labels){var i=0,sco=0;
+ function show(){
+  if(i>=items.length){box.innerHTML='<div class="res ok">Done! Your score: '+ar(sco)+' out of '+ar(items.length)+'.</div><button id="again">Start again</button>';$('#again').onclick=function(){i=0;sco=0;show()};return}
+  var it=items[i];if(it[4]){Object.assign(P,it[4]);render()}
+  var lb=it[5]||labels;
+  box.innerHTML='<div class="qq"><b>'+ar(i+1)+' of '+ar(items.length)+') '+it[0]+'</b></div>'+lb.map(function(x,k){return '<button class="opt" data-k="'+k+'">'+x+'</button>'}).join('')+'<div class="res"></div><button id="nq" style="display:none">Next one</button>';
+  var done=false,miss=false;box.querySelectorAll('.opt').forEach(function(b,k){b.onclick=function(){if(done)return;var ok=k==it[1];if(ok){done=true;if(!miss)sco++}else{miss=true;b.classList.add('bad')}if(ok)b.classList.add('good');var r=box.querySelector('.res');r.className='res '+(ok?'ok':'no');r.innerHTML=ok?'<b>Correct!</b> '+it[2]:'<b>No.</b> '+it[3]+'<br>Try another choice.';if(ok){$('#nq').style.display='inline-block';$('#nq').onclick=function(){i++;show()}}}})}
+ show()}
+function order(box,items,okT){var pos=[],sh=items.map(function(x,i){return i}).sort(function(a,b){return ((a*7+3)%items.length)-((b*7+3)%items.length)});
+ box.innerHTML='<div class="res md" id="ordT">Tap the steps in the correct order.</div>'+sh.map(function(k){return '<button class="opt" data-k="'+k+'">'+items[k]+'</button>'}).join('')+'<button id="ordR">Start again</button><div class="res"></div>';
+ box.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){if(b.classList.contains('good'))return;var k=+b.dataset.k,r=box.querySelector('.res');if(k==pos.length){pos.push(k);b.classList.add('good');b.textContent=ar(pos.length)+') '+items[k];r.className='res';r.textContent='';if(pos.length==items.length){r.className='res ok';r.textContent=okT}}else{b.classList.add('bad');setTimeout(function(){b.classList.remove('bad')},600);r.className='res no';r.textContent='That’s not the next step. Think: what happens first?'}}});
+ $('#ordR').onclick=function(){order(box,items,okT)}}
+function activate(i){
+ if(i<0||i>=STEPS.length||i==cur)return;var S=STEPS[i],prev=cur;CUR=S;P=Object.assign(T0(),S.st);render();
+ STEPS.forEach(function(s2,k){if(k!=i&&!s2.custom)$('#demo'+k).innerHTML=''});
+ var box=$('#demo'+i);
+ if(S.custom=='quiz'){if(!ready[i]){quiz(box);ready[i]=1}}else if(S.game)game(box,S.game[0],S.game[1]);else if(S.demo){box.innerHTML=S.demo.h;if(S.demo.b)S.demo.b(box)}
+ $('#ov').innerHTML='';var b=S.bub;setCam(CAM[S.cam||'f'],Math.abs(i-prev)==1?900:600,function(){if(b)bub(b[0],b[1],b[2],b[3],b[4],b[5])});
+ var lfx=document.getElementById('lfx');if(lfx)lfx.hidden=(i!==STEPS.length-1);cur=i;document.querySelectorAll('.step').forEach(function(e,k){e.classList.toggle('on',k==i);e.classList.toggle('dn',k<i)})}
+/* ---------- shared drawings ---------- */
+function sunD(x,y,s,id){var r='';for(var i=0;i<12;i++){var a=i*30*Math.PI/180;r+='<line x1="'+(Math.cos(a)*60).toFixed(1)+'" y1="'+(Math.sin(a)*60).toFixed(1)+'" x2="'+(Math.cos(a)*84).toFixed(1)+'" y2="'+(Math.sin(a)*84).toFixed(1)+'"/>'}
+ return '<g'+(id?' id="'+id+'"':'')+' transform="translate('+x+' '+y+') scale('+s+')"><circle r="100" fill="#fff3b0" opacity=".5"/><g stroke="#ffb020" stroke-width="9" stroke-linecap="round">'+r+'</g><circle r="50" fill="#ffcc33" stroke="#f0a000" stroke-width="5"/></g>'}
+function cloudD(x,y,s,f,st,id){f=f||'#fff';st=st||'#9fb3c8';var c='<circle cx="-42" cy="8" r="30"/><circle cx="-6" cy="-14" r="40"/><circle cx="38" cy="4" r="32"/><rect x="-72" y="8" width="144" height="32" rx="16"/>';
+ return '<g'+(id?' id="'+id+'"':'')+' transform="translate('+x+' '+y+') scale('+s+')"><g fill="'+st+'" stroke="'+st+'" stroke-width="7">'+c+'</g><g fill="'+f+'">'+c+'</g><ellipse cx="-18" cy="-24" rx="16" ry="8" fill="#fff" opacity=".55"/></g>'}
+function kidD(x,y,s,pose,id,shirt){shirt=shirt||'#fff';var arm=pose==1?'<path d="M18 -96 L40 -150 L46 -178" stroke="#f1c27d" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M18 -96 L36 -138" stroke="'+shirt+'" stroke-width="20" stroke-linecap="round"/>':pose==2?'<path d="M18 -96 L58 -116 L84 -112" stroke="#f1c27d" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M18 -96 L48 -112" stroke="'+shirt+'" stroke-width="20" stroke-linecap="round"/>':'<path d="M20 -96 L30 -40" stroke="#f1c27d" stroke-width="15" stroke-linecap="round"/><path d="M20 -96 L27 -62" stroke="'+shirt+'" stroke-width="20" stroke-linecap="round"/>';
+ return '<g'+(id?' id="'+id+'"':'')+' transform="translate('+x+' '+y+') scale('+s+')"><path d="M-12 -20 L-14 0 M12 -20 L14 0" stroke="#2f4f7f" stroke-width="16" stroke-linecap="round"/><path d="M-14 0 h-14 M14 0 h14" stroke="#333" stroke-width="10" stroke-linecap="round"/><path d="M-22 -26 L-20 -66 L20 -66 L22 -26Z" fill="#2f4f7f"/><path d="M-26 -60 L-24 -104 Q0 -112 24 -104 L26 -60Z" fill="'+shirt+'" stroke="#9aa8b6" stroke-width="3"/><path d="M-20 -96 L-30 -40" stroke="#f1c27d" stroke-width="15" stroke-linecap="round"/><path d="M-20 -96 L-27 -62" stroke="'+shirt+'" stroke-width="20" stroke-linecap="round"/>'+arm+'<rect x="-8" y="-118" width="16" height="16" fill="#e8b06a"/><circle cy="-140" r="30" fill="#f1c27d"/><path d="M-31 -142 Q-32 -176 0 -176 Q32 -176 31 -142 Q26 -160 0 -162 Q-24 -160 -31 -142Z" fill="#3a2a1a"/><circle cx="-10" cy="-142" r="3.5" fill="#222"/><circle cx="10" cy="-142" r="3.5" fill="#222"/><path d="M-8 -126 Q0 -120 8 -126" stroke="#a0522d" stroke-width="3" fill="none" stroke-linecap="round"/></g>'}
+function palmD(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 0 Q-6 -60 4 -120" stroke="#8a6a3c" stroke-width="12" fill="none" stroke-linecap="round"/><g fill="#3f9a3a"><path d="M4 -120 Q-40 -140 -70 -110 Q-36 -124 4 -116Z"/><path d="M4 -120 Q44 -146 76 -112 Q40 -126 4 -116Z"/><path d="M4 -120 Q-20 -160 -50 -160 Q-20 -146 2 -118Z"/><path d="M4 -120 Q30 -162 60 -158 Q30 -146 6 -118Z"/></g></g>'}
+function houseD(x,y,w,h,c){return '<g transform="translate('+x+' '+y+')"><rect x="0" y="'+(-h)+'" width="'+w+'" height="'+h+'" fill="'+(c||'#e6c48f')+'" stroke="#b08a52" stroke-width="3"/><rect x="'+(w*.2)+'" y="'+(-h*.75)+'" width="'+(w*.2)+'" height="'+(h*.25)+'" fill="#7aa7c7"/><rect x="'+(w*.6)+'" y="'+(-h*.75)+'" width="'+(w*.2)+'" height="'+(h*.25)+'" fill="#7aa7c7"/><rect x="'+(w*.4)+'" y="'+(-h*.35)+'" width="'+(w*.2)+'" height="'+(h*.35)+'" fill="#9a6a3a"/></g>'}
+function rainD(x0,x1,y0,y1,n,col){var o='';for(var i=0;i<n;i++){var x=x0+(x1-x0)*((i*37%n)/n),y=y0+(y1-y0)*((i*53%n)/n);o+='<path d="M'+x.toFixed(0)+' '+y.toFixed(0)+' l-6 22" stroke="'+(col||'#3d8fe0')+'" stroke-width="5" stroke-linecap="round"/>'}return o}
+function snowD(x0,x1,y0,y1,n){var o='';for(var i=0;i<n;i++){var x=x0+(x1-x0)*((i*37%n)/n),y=y0+(y1-y0)*((i*53%n)/n);o+='<g transform="translate('+x.toFixed(0)+' '+y.toFixed(0)+')" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M-9 0H9M0 -9V9M-6 -6L6 6M-6 6L6 -6"/></g>'}return o}
+function pill(x,y,t,w,f,c){w=w||140;return '<g><rect x="'+(x-w/2)+'" y="'+(y-22)+'" width="'+w+'" height="44" rx="22" fill="'+(f||'var(--card)')+'" stroke="'+(c||'var(--ink2)')+'" stroke-width="3"/><text x="'+x+'" y="'+(y+9)+'" text-anchor="middle" font-size="24" font-weight="800" font-family="Cairo" fill="'+(c&&c!='var(--ink2)'?c:'var(--ink)')+'">'+t+'</text></g>'}
+function txt(x,y,t,s,c,a){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'" font-size="'+(s||24)+'" font-weight="800" font-family="Cairo" fill="'+(c||'var(--ink)')+'">'+t+'</text>'}
+
+
+var CAM={f:{x:0,y:0,w:760},top:{x:40,y:0,w:680}};
+var P;function T0(){return{cc:0,grid:0,num:0,rain:0,snow:0,dark:0,lab:0}}
+function SCN(){
+ var g='<g id="gridG"><rect x="90" y="60" width="580" height="320" rx="14" fill="none" stroke="#fff" stroke-width="5"/>';
+ for(var k=0;k<8;k++){var c=k%4,r=Math.floor(k/4),x=90+c*145,y=60+r*160;
+  if(c)g+='';g+='<g id="cb'+k+'">'+cloudD(x+72,y+92,1.05,'#fff','#9fb3c8')+'</g>'}
+ g+='<path d="M235 60V380M380 60V380M525 60V380M90 220H670" stroke="#fff" stroke-width="5" id="gl"/>';
+ var n='<g id="numG">';for(var k=0;k<8;k++){var c=k%4,r=Math.floor(k/4),x=90+c*145,y=60+r*160;n+='<circle cx="'+(x+26)+'" cy="'+(y+28)+'" r="19" fill="#ffd54f" stroke="#c98f00" stroke-width="3"/>'+txt(x+26,y+37,ar(k+1),22,'#3a2a00')}n+='</g>';
+ var gr='<g><path d="M-50 560 Q200 540 380 556 T810 552 V800 H-50Z" fill="#9bc96a"/><rect id="snowG" x="-50" y="548" width="860" height="260" fill="#f4f8fc" opacity="0"/>'+houseD(40,600,110,90,'#e9cf9c')+houseD(560,604,150,110,'#e2c08a')+palmD(190,612,1)+palmD(520,616,.85)+palmD(735,610,.9)+'</g>';
+ return '<rect x="-600" y="-600" width="2000" height="2000" fill="var(--stage)"/><rect id="skyR" x="-50" y="-50" width="860" height="660" fill="#8fd0ff"/>'+sunD(640,120,.85,'sunG')+g+'</g>'+n+'<g id="rainG">'+rainD(80,700,100,560,60)+'</g><g id="snowF">'+snowD(70,710,90,560,46)+'</g>'+gr+kidD(380,740,1.15,1,'kid')+'<g id="labG"></g>'}
+function wx(){if(P.snow>.5)return 'Snowy ❄️';if(P.rain>.5)return 'Rainy 🌧️';return Math.round(P.cc)<=6?'Sunny ☀️':'Cloudy ☁️'}
+function render(){
+ for(var k=0;k<8;k++){var e=$('#cb'+k);e.style.opacity=cl(P.cc-k);}
+ var d=Math.max(P.dark,P.rain*.6,P.snow*.5,cl((P.cc-6)/2)*.35);
+ document.querySelectorAll('#gridG g[id^=cb] > g > g:nth-child(2)').forEach(function(e){e.setAttribute('fill',mix('#ffffff','#6f7b88',P.dark))});
+ $('#skyR').setAttribute('fill',mix('#8fd0ff','#9aa6b2',d));
+ $('#sunG').style.opacity=Math.max(0,1-cl((P.cc-6)/2)-P.rain-P.snow-P.dark);
+ $('#gridG rect').style.opacity=P.grid;$('#gl').style.opacity=P.grid;$('#numG').style.opacity=P.num;
+ $('#rainG').style.opacity=P.rain;$('#snowF').style.opacity=P.snow;$('#snowG').style.opacity=P.snow*.9;
+ $('#labG').innerHTML=P.lab?'<g>'+pill(380,440,'Cloud cover = '+ar(Math.round(P.cc))+'  →  '+wx(),470,'var(--card)','var(--accd)')+'</g>':''}
+var MCQ0=mcq('Look at the cloud in the sky. What do you expect the weather to be?',['Sunny','Rainy']);
+var QZ=[
+['mc','The condition of the atmosphere around us over a short period of time is called:',['weather','cloud cover','compass'],0],
+['fill','The proportion (part) of the sky covered by clouds is called ___',['cloud cover','cloud cover','cloud-cover']],
+['mc','To determine cloud cover, we divide the sky into:',['4 equal blocks','8 equal blocks','10 equal blocks'],1],
+['mc','If clouds cover 1 block of the sky, the weather is:',['cloudy','sunny','rainy'],1],
+['mc','If clouds cover 8 out of 8 parts of the sky, the weather is:',['sunny','cloudy','clear'],1],
+['mc','The weather is sunny when the cloud cover is:',['0 – 6 blocks','7 – 8 blocks'],0],
+['mc','If the cloud cover is 3 and raindrops are falling, the weather is:',['sunny','rainy','cloudy'],1],
+['mc','If the cloud cover is 8 and snowflakes are falling, the weather is:',['cloudy','snowy','sunny'],1],
+['mc','When the weather changes, the cloud cover:',['always stays the same','may increase or decrease'],1],
+['mc','Cross out the odd word: Weather – Stars – Wind – Rain',['Stars','Wind','Rain'],0],
+['mc','Clouds appear ___ when rain falls due to the large number of water droplets in them.',['light','dark'],1],
+['fill','We use the ___ to determine the weather condition.',['cloud cover','cloud-cover']],
+['open','Give a reason: the weather is sunny when clouds cover 0 – 6 blocks.','Because the Sun is still visible and its rays reach us despite some clouds.'],
+['open','What happens if clouds cover 7 parts or more of the sky?','The weather is cloudy, because clouds cover a large part of the sky.']];
+var STEPS=[
+{t:'Think',h:'What does this cloud tell us?',p:'Look at the sky. There is one small white cloud and the Sun is shining. What do you expect the weather to be?',cam:'f',st:{cc:1},bub:['One small white cloud','','tr',160,150,320],
+ demo:{h:MCQ0,b:function(b){mc(b,0,'Correct! There is only one cloud and the Sun is visible, so the weather is sunny.','Think again: the cloud is small and white, the Sun is shining and no rain is falling.')}}},
+{t:'Weather',h:'The sky changes from time to time',p:'When we look at the sky, we may notice some scattered clouds. These clouds make us describe the day as sunny or cloudy. Try the buttons and watch the sky change.',d:'<div class="def"><b>Weather:</b> The condition of the atmosphere around us over a short period of time.</div>',cam:'f',st:{cc:0},
+ demo:{h:'<button id="s0">Clear sky</button><button id="s1">Some clouds</button><button id="s2">Full of clouds</button><div class="res md" id="sm">Choose how the sky looks.</div>',b:function(){
+  var go=function(v,t){tw(P,{cc:v},900);$('#sm').textContent=t};
+  $('#s0').onclick=function(){go(0,'The sky is clear and the Sun is shining.')};
+  $('#s1').onclick=function(){go(4,'Some clouds appear in the sky.')};
+  $('#s2').onclick=function(){go(8,'The sky is completely full of clouds.')}}}},
+{t:'Weather elements',h:'Weather includes several elements',p:'Clouds are only one part of the weather. Weather includes several elements. Tap each element to learn its name.',d:'<div class="def"><b>Weather includes several elements, such as:</b> clouds – wind – rain – humidity – temperature.</div>',cam:'f',st:{cc:3},
+ demo:{h:'<button id="e0">☁️ Clouds</button><button id="e1">🌬️ Wind</button><button id="e2">🌧️ Rain</button><button id="e3">💧 Humidity</button><button id="e4">🌡️ Temperature</button>'+mcq('Cross out the odd word: Weather – Stars – Wind – Rain',['Stars','Wind','Rain'],'oq'),b:function(b){
+  var E=[['Clouds','',{cc:4,rain:0}],['Wind','moves the clouds',{cc:3,rain:0}],['Rain','falls from clouds',{cc:7,rain:1}],['Humidity','water vapor in the air',{cc:5,rain:0}],['Temperature','hot or cold',{cc:1,rain:0}]];
+  E.forEach(function(x,i){$('#e'+i).onclick=function(){Object.assign(P,x[2]);render();bub(x[0],x[1],'tl',380,300,320)}});
+  mc(b.querySelector('#oq'),0,'Correct! Stars are not an element of weather.','Not this one. Wind and rain are elements of weather.')}}},
+{t:'Cloud cover',h:'We divide the sky into 8 equal blocks',p:'We can predict the weather simply by looking at the sky using a method called <b>“cloud cover”</b>. We divide the sky into 8 equal blocks, then count how many blocks are covered by clouds. Tap the buttons in order.',d:'<div class="def"><b>What is meant by cloud cover?</b> The proportion (part) of the sky covered by clouds.<br>We use cloud cover to determine the weather: we divide the sky into 8 equal blocks.</div>',cam:'f',st:{cc:3},
+ demo:{h:'<button id="g1">1 Divide the sky</button><button id="g2" disabled>2 Number the blocks</button><button id="g3" disabled>3 Count the cloudy blocks</button><div class="res md" id="gm">Start with step 1.</div>',b:function(){
+  $('#g1').onclick=function(){this.disabled=true;tw(P,{grid:1},700);$('#g2').disabled=false;$('#gm').textContent='The sky is now divided into 8 equal blocks.'};
+  $('#g2').onclick=function(){this.disabled=true;tw(P,{num:1},600);$('#g3').disabled=false;$('#gm').textContent='Each block has a number from 1 to 8.'};
+  $('#g3').onclick=function(){this.disabled=true;P.lab=1;render();$('#gm').textContent='Clouds cover 3 out of 8 blocks, so the cloud cover is 3.';bub('Cloud cover = 3','','tl',380,300,300)}}}},
+{t:'The rule',h:'Sunny or cloudy? The number tells us',p:'Move the slider to add clouds. Notice: from 0 to 6 blocks the weather is sunny, and from 7 to 8 blocks it is cloudy.',d:'<div class="def">• <b>0 – 6 blocks:</b> sunny or clear, because the Sun is still visible and its rays reach us despite some clouds.<br>• <b>7 – 8 blocks:</b> cloudy, because clouds cover a large part of the sky.</div>',cam:'f',st:{cc:1,grid:1,num:1,lab:1},
+ demo:{h:'<input type="range" id="cs" min="0" max="8" step="1" value="1" aria-label="Cloud cover"><div class="res md" id="cm"></div>',b:function(){
+  var u=function(){var v=+$('#cs').value;P.cc=v;render();$('#cm').textContent=v<=6?'Cloud cover = '+ar(v)+': the Sun is still visible, so the weather is sunny.':'Cloud cover = '+ar(v)+': clouds cover a large part of the sky, so the weather is cloudy.'};
+  $('#cs').oninput=u;u()}}},
+{t:'Practice',h:'You determine the weather',p:'Count the blocks covered by clouds in each sky, then choose the weather.',cam:'f',st:{cc:1,grid:1,num:1},
+ game:[[
+  ['How many blocks are covered? What is the weather?',0,'Cloud cover = 2, which is between 0 and 6: sunny.','Count again: only 2 blocks are covered.',{cc:2}],
+  ['And this sky?',1,'Cloud cover = 7: cloudy.','7 blocks are covered. That is more than 6.',{cc:7}],
+  ['And this sky?',0,'Cloud cover = 6: still sunny.','Only 6 blocks. The rule says 0 – 6 is sunny.',{cc:6}],
+  ['And this sky?',1,'Cloud cover = 8: the sky is almost fully covered, so it is cloudy.','All the blocks are covered!',{cc:8}],
+  ['And this sky?',0,'Cloud cover = 0: the sky is clear and sunny.','There are no clouds at all!',{cc:0}]],
+  ['Sunny ☀️','Cloudy ☁️']]},
+{t:'Rain and snow',h:'When raindrops or snowflakes fall',p:'Sometimes the number of cloudy blocks is not enough. When raindrops or snowflakes fall, we name the weather by what is falling. Try both cases.',d:'<div class="def"><b>When the following falls:</b><br>• Raindrops → the weather is <b>rainy</b>.<br>• Snowflakes → the weather is <b>snowy</b>.</div>',cam:'f',st:{cc:3,grid:1,lab:1},
+ demo:{h:'<button id="r1">Cover 3 + rain</button><button id="r2">Cover 8 + snow</button><div class="res md" id="rm">Choose a case.</div>',b:function(){
+  $('#r1').onclick=function(){P.snow=0;P.cc=3;P.rain=0;tw(P,{rain:1},700);$('#rm').textContent='The cloud cover is only 3, but rain is falling, so the weather is rainy, not sunny.'};
+  $('#r2').onclick=function(){P.rain=0;P.cc=8;P.snow=0;tw(P,{snow:1},700);$('#rm').textContent='The cloud cover is 8, but snow is falling, so the weather is snowy, not cloudy.'}}}},
+{t:'Practice',h:'Sunny, cloudy, rainy or snowy?',p:'Look at the cloud cover, and also check: is anything falling from the sky?',cam:'f',st:{grid:1,lab:0},
+ game:[[
+  ['Cloud cover 5, nothing is falling.',0,'5 is between 0 and 6, so it is sunny.','No rain or snow, so use the rule: 5 means sunny.',{cc:5,rain:0,snow:0}],
+  ['Cloud cover 2, raindrops are falling.',2,'Rain is falling, so the weather is rainy whatever the cloud cover is.','Look: rain is falling!',{cc:2,rain:1,snow:0}],
+  ['Cloud cover 8, nothing is falling.',1,'8 blocks are covered: cloudy.','No rain or snow, and 8 is more than 6.',{cc:8,rain:0,snow:0}],
+  ['Cloud cover 7, snowflakes are falling.',3,'Snow is falling, so the weather is snowy.','Look at the sky and the ground: that is snow!',{cc:7,rain:0,snow:1}]],
+  ['Sunny ☀️','Cloudy ☁️','Rainy 🌧️','Snowy ❄️']]},
+{t:'Activity',h:'Observe the sky and determine the weather',p:'In this activity, you will learn how to determine the weather by observing the amount of clouds in the sky. Follow the steps.',cam:'f',st:{cc:0},
+ demo:{h:'<button id="a1">1 Look up at the sky</button><button id="a2" disabled>2 Imagine 8 equal blocks</button><button id="a3" disabled>3 Estimate the cloudy blocks</button><button id="a4" disabled>4 Determine the weather</button><div class="res md" id="am">Start with step 1.</div>',b:function(){
+  $('#a1').onclick=function(){this.disabled=true;tw(P,{cc:7},1200);$('#a2').disabled=false;$('#am').textContent='Clouds are moving across the sky.'};
+  $('#a2').onclick=function(){this.disabled=true;tw(P,{grid:1,num:1},700);$('#a3').disabled=false};
+  $('#a3').onclick=function(){this.disabled=true;$('#a4').disabled=false;$('#am').textContent='Clouds cover about 7 blocks.'};
+  $('#a4').onclick=function(){this.disabled=true;P.lab=1;render();$('#am').textContent='7 – 8 blocks → the weather is cloudy.'}}}},
+{t:'Cloud colors',h:'Discover the secret of cloud colors',p:'When we look at the sky on different days, we notice that clouds do not always appear in one color. Their colors change according to their density and the amount of light that passes through them.',d:'<div class="def">• <b>On a sunny day:</b> clouds are light and allow sunlight to pass through; bright white and fluffy.<br>• <b>Before rain falls:</b> clouds fill with a large amount of water droplets, making them denser, so less sunlight passes through them; they turn dark.<br>• <b>On a rainy or stormy day:</b> clouds are very dense, so less sunlight passes through them; dark gray.</div>',cam:'f',st:{cc:1},
+ demo:{h:'<button id="k0">On a sunny day</button><button id="k1">Before rain falls</button><button id="k2">On a rainy or stormy day</button><div class="res md" id="km"></div>',b:function(){
+  $('#k0').onclick=function(){tw(P,{cc:1,dark:0,rain:0},900);$('#km').textContent='Light, bright white and fluffy clouds.'};
+  $('#k1').onclick=function(){tw(P,{cc:8,dark:0.5,rain:0},900);$('#km').textContent='Denser clouds full of water droplets turn dark.'};
+  $('#k2').onclick=function(){tw(P,{cc:8,dark:1,rain:1},900);$('#km').textContent='Very dense, dark gray clouds: less sunlight passes through them.'};}}},
+{t:'Check yourself',h:'Lesson questions',p:'Answer these questions. The written ones have a model answer.',cam:'f',st:{cc:2,grid:1},custom:'quiz'}];
+
+document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key=='ArrowRight')scrollToStep(cur+1);if(e.key=='ArrowLeft')scrollToStep(cur-1)});
+$('#scene').innerHTML=SCN();$('#steps').innerHTML=stepsHTML();
+$('#steps').addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g)scrollToStep(+g.dataset.go)});
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+activate(0);onScroll();
+
+/* Lesson feedback: one vote per lesson per browser */
+(function(){
+  var panel=document.getElementById('lfx');
+  if(!panel)return;
+  var lesson=panel.getAttribute('data-lesson');
+  var key='lfx-'+lesson;
+  var thanks=panel.querySelector('.lfx-thanks');
+  function applyVote(v){
+    panel.querySelectorAll('[data-vote]').forEach(function(btn){
+      btn.disabled=true;
+      if(btn.getAttribute('data-vote')===v)btn.classList.add('selected');
+    });
+    thanks.hidden=false;
+  }
+  try{
+    var saved=localStorage.getItem(key);
+    if(saved==='up'||saved==='down')applyVote(saved);
+  }catch(e){}
+  panel.querySelectorAll('[data-vote]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var vote=btn.getAttribute('data-vote');
+      applyVote(vote);
+      try{localStorage.setItem(key,vote);}catch(e){}
+      try{window.parent.postMessage({type:'lfx',lesson:lesson,vote:vote},'*');}catch(e){}
+    });
+  });
+})();
+</script></body></html>

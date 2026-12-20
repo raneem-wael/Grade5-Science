@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Water Evaporation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#f5fcfd;--card:#fff;--ink:#143d42;--ink2:#4f7c80;--line:#c8e9ec;--grid:#e0f4f6;--acc:#1ec0cf;--accd:#0e8792;--stage:#e3f6f8;--sun:#ffc83d;--red:#e8584f;--ok:#1a9a55;--tint:#ddf3f5;--h1:#d2f1f4;--h2:#fff1c6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1a1c;--card:#11272a;--ink:#e2f6f7;--ink2:#97bfc2;--line:#24474b;--grid:#0f2124;--acc:#4fd6e2;--accd:#7fe3ec;--stage:#12302f;--tint:#153235;--h1:#12302f;--h2:#2a3a2a;--ok:#5fd18d;--red:#ef6a5e}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.9;font-size:18px}
+.hero{background:linear-gradient(135deg,var(--h1),var(--h2));padding:8px 14px;border-bottom:4px solid var(--acc);display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.hero h1{font-size:1.35rem;margin:0;font-weight:800}
+.tg{display:inline-block;background:var(--sun);color:#3a2a00;font-weight:800;border-radius:8px;padding:0 12px;font-size:.9rem}
+.lesson{max-width:1040px;margin:0 auto;padding:14px 14px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.stagebox{position:sticky;top:10px}
+.stage{position:relative;aspect-ratio:1;border:3px solid var(--line);border-radius:22px;overflow:hidden;background:var(--stage)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+#ov{pointer-events:none}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px}
+.panel h2{font-size:1.45rem;font-weight:800;margin:4px 0 6px;line-height:1.5}.panel p{margin:6px 0}
+.def{background:var(--tint);border-radius:12px;padding:8px 14px;margin:10px 0;border-inline-start:5px solid var(--acc);font-size:.98rem}
+.demo{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}.demo:empty{display:none}
+button{font-family:inherit;font-size:1rem;font-weight:600;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer;margin:4px 3px}
+button:hover:not(:disabled){background:var(--tint)}button.on{background:var(--ink);color:var(--bg)}button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opt{display:block;width:100%;text-align:left;border-radius:12px;margin:5px 0}
+.good{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}.bad{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+.res{margin-top:6px;font-size:.98rem}.res.ok{color:var(--ok);font-weight:700}.res.no{color:var(--red);font-weight:700}.res.md{background:var(--tint);border-radius:10px;padding:6px 12px}
+.in{font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:0 10px;width:8.5em;background:var(--bg);color:var(--ink);margin:0 4px}
+textarea{width:100%;font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink);margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--accd)}
+.qq{border:2px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0}
+.cp{touch-action:none;cursor:grab}.cp.on{background:var(--ink);color:var(--bg)}
+.steps{position:relative;padding-inline-start:32px}
+.steps::before{content:"";position:absolute;inset-inline-start:11px;top:30px;bottom:30px;width:4px;background:var(--line);border-radius:2px}
+.step{position:relative;min-height:74vh;display:flex;align-items:center;padding:14px 0}
+.step .node{position:absolute;inset-inline-start:-32px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--card);border:4px solid var(--line);transition:all .3s;z-index:1}
+.step.dn .node{border-color:var(--acc)}.step.on .node{background:var(--acc);border-color:var(--acc);transform:scale(1.25)}
+.step .panel{width:100%;opacity:.5;transition:opacity .4s,box-shadow .4s,border-color .4s}
+.step.on .panel{opacity:1;border-color:var(--acc);box-shadow:0 8px 0 -3px color-mix(in srgb,var(--acc) 45%,transparent)}
+.sn{display:flex;justify-content:space-between;gap:8px;margin-top:14px;border-top:2px dashed var(--line);padding-top:10px}
+.sn button{background:var(--acc);border-color:var(--acc);color:#1c3a00;font-weight:800;padding:4px 22px}.sn button.g{background:var(--card);color:var(--ink);border-color:var(--ink)}
+#prog{position:fixed;top:0;inset-inline:0;height:5px;z-index:40}#prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:0 3px 3px 0;transition:width .15s}
+.sum{max-width:760px;margin:0 auto 60px;padding:0 16px}
+.note{background:#fff7b8;color:#3a3200;border-radius:6px 6px 22px 6px;padding:18px 24px 22px;box-shadow:0 10px 0 -4px rgba(120,100,0,.18);transform:rotate(-1deg);border-top:14px solid #f3dc5b}
+.note h2{margin:0 0 6px;font-size:1.5rem}.note li{margin:4px 0}.note b{color:#4a6e00}
+@keyframes pl{50%{transform:scale(1.3);opacity:.4}}.pulse{animation:pl 1.2s infinite;transform-box:fill-box;transform-origin:center}
+.bub rect,.bub circle{fill:var(--card);stroke:var(--ink2);stroke-width:3}.bub text{fill:var(--ink);font-family:Cairo,sans-serif}.b1{font-size:25px;font-weight:800}.b2{font-size:21px}
+#ov .bub{transition:opacity .4s}
+.chip{display:inline-block;border-radius:999px;padding:0 12px;font-weight:700;font-size:.92rem;margin:2px}.chip.g{background:var(--acc);color:#04301f}.sw{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:middle;margin-inline-end:6px;border:2px solid var(--ink2)}
+@media(max-width:780px){.lesson{grid-template-columns:1fr;padding-top:6px}.stagebox{top:0;margin:0 -14px;padding:8px 14px 10px;z-index:20;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border-bottom:4px solid var(--acc);box-shadow:0 10px 16px -8px rgba(31,61,43,.35)}.stage{width:min(100%,42vh);margin:0 auto}.step{min-height:50vh}.steps{padding-inline-start:28px}.step .node{inset-inline-start:-28px;width:22px;height:22px;margin-top:-11px}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Lesson feedback counter */
+.lfx{max-width:760px;margin:0 auto 36px;padding:18px 20px;background:var(--card);border:2px solid var(--line);border-radius:18px;text-align:center;color:var(--ink)}
+.lfx[hidden]{display:none}
+.lfx p{margin:0 0 8px;font-weight:800;font-size:1.15rem}
+.lfx .lfx-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.lfx button{font-size:1.35rem;min-width:64px;padding:5px 18px}
+.lfx button:disabled{opacity:.75;cursor:default}
+.lfx button.selected{background:var(--acc);border-color:var(--acc);color:#17351f;opacity:1}
+.lfx .lfx-thanks{margin-top:8px;color:var(--accd);font-weight:800}
+
+</style></head><body>
+<div id="prog"><i></i></div>
+<header class="hero"><span class="tg">Chapter 9 | Lesson 1</span><h1>Water Evaporation</h1></header>
+<main class="lesson"><div class="stagebox"><div class="stage"><svg id="scene" viewBox="0 0 760 760" role="img" aria-label="Wet clothes and a puddle in the sunlight"></svg><svg id="ov" viewBox="0 0 760 760" aria-hidden="true"></svg></div></div><div class="steps" id="steps"></div></main>
+<section class="sum"><aside class="note"><h2>Summary</h2><ul>
+<li>Water exists in nature in three states: <b>solid</b> (ice cubes), <b>liquid</b> (water) and <b>gaseous</b> (water vapor).</li>
+<li>When the temperature of liquid water rises, it changes into invisible water vapor that spreads through the air. This process is called <b>evaporation</b>.</li>
+<li><b>Evaporation:</b> the process by which liquid water changes into water vapor.</li>
+<li>Water evaporates faster in <b>hot weather</b> (temperature is high) and in the <b>presence of winds</b>, because both the Sun’s heat and the presence of wind help water change into water vapor more quickly.</li>
+<li>Puddles in the streets dry up when the Sun appears after rainfall, and clothes hanging on lines dry faster in sunlight, because sunlight changes liquid water into water vapor that spreads through the air.</li>
+<li>Activity: the amount of water in the open cup became less than in the covered cup, and water droplets collected on the inside surface of the plastic wrap.</li>
+</ul></aside></section>
+<section class="lfx" id="lfx" data-lesson="en-ch9-l1" hidden aria-label="Rate this lesson">
+  <p>Did you like this lesson?</p>
+  <div class="lfx-actions">
+    <button type="button" data-vote="up" aria-label="I liked it">👍</button>
+    <button type="button" data-vote="down" aria-label="I didn’t like it">👎</button>
+  </div>
+  <div class="lfx-thanks" hidden>Thanks for your feedback! 💚</div>
+</section>
+<script>var $=function(s){return document.querySelector(s)};
+function hx(c){return[parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]}
+function mix(a,b,t){a=hx(a);b=hx(b);return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
+function cl(x){return Math.max(0,Math.min(1,x))}
+/* ---------- camera + bubbles ---------- */
+function setCam(c,ms,cb){var f={x:cam.x,y:cam.y,w:cam.w},t0=null;cancelAnimationFrame(raf);hideBub();
+ function s(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam={x:f.x+(c.x-f.x)*e,y:f.y+(c.y-f.y)*e,w:f.w+(c.w-f.w)*e};$('#scene').setAttribute('viewBox',cam.x+' '+cam.y+' '+cam.w+' '+cam.w);if(k<1)raf=requestAnimationFrame(s);else if(cb)cb()}raf=requestAnimationFrame(s)}
+function hideBub(){document.querySelectorAll('#ov g.bub').forEach(function(b){b.style.opacity=0})}
+function bub(t1,t2,pos,tx,ty,w,slot){
+ slot=slot||0;w=w||320;var h=t2?88:60,Q={tl:[14,14],tr:[746-w,14],bl:[14,746-h],br:[746-w,746-h]}[pos]||[14,14];
+ var sx=(tx-cam.x)/cam.w*760,sy=(ty-cam.y)/cam.w*760,top=Q[1]+h/2<sy,ax=Q[0]+w/2,ay=top?Q[1]+h:Q[1],d='';
+ [[.4,9],[.72,6]].forEach(function(q){d+='<circle cx="'+(ax+(sx-ax)*q[0])+'" cy="'+(ay+(sy-ay)*q[0])+'" r="'+q[1]+'"/>'});
+ var old=$('#bs'+slot);if(old)old.remove();
+ $('#ov').insertAdjacentHTML('beforeend','<g id="bs'+slot+'" class="bub"><rect x="'+Q[0]+'" y="'+Q[1]+'" width="'+w+'" height="'+h+'" rx="34"/>'+d+'<text class="b1" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+38)+'" text-anchor="middle">'+t1+'</text>'+(t2?'<text class="b2" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+68)+'" text-anchor="middle">'+t2+'</text>':'')+'</g>');
+ var b=$('#bs'+slot);b.style.opacity=0;requestAnimationFrame(function(){b.style.opacity=1})}
+function nm(s){return s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().replace(/^(the|a|an) /,'')}
+function say(box,ok,t){var r=box.querySelector('.res');r.className='res '+(ok?'ok':'no');r.textContent=t}
+function mc(box,ans,okT,noT){box.querySelectorAll('.opt').forEach(function(b,i){b.onclick=function(){box.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=i==ans;b.classList.add(ok?'good':'bad');say(box,ok,ok?okT:noT)}})}
+function reveal(box){box.querySelectorAll('[data-rv]').forEach(function(b){b.onclick=function(){var r=b.nextElementSibling;r.className='res md';r.textContent='Model answer: '+b.dataset.rv}})}
+var HD = '<div class="def"><b>Definition:</b> ';
+var SPACE = '<div class="def"><b></b> ';
+
+function quiz(box){var h='';QZ.forEach(function(q,i){h+='<div class="qq" data-i="'+i+'"><b>'+(i+1)+') '+(q[0]=='fill'?q[1].replace('___','<input class="in">'):q[1])+'</b>';if(q[0]=='mc')q[2].forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+o+'</button>'});else if(q[0]=='fill')h+='<br><button data-f="1">Check</button>';else h+='<textarea rows="2" placeholder="Write your answer"></textarea><button data-o="1">Show the model answer</button>';h+='<div class="res"></div></div>'});
+ box.innerHTML=h+'<div class="res md" id="qs">Correct answers: 0</div>';var done={};function upd(i,ok){if(ok)done[i]=1;else delete done[i];$('#qs').textContent='Correct answers: '+Object.keys(done).length}
+ box.querySelectorAll('.qq').forEach(function(w){var i=+w.dataset.i,q=QZ[i],r=w.querySelector('.res');
+  w.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){w.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=+b.dataset.k==q[3];b.classList.add(ok?'good':'bad');r.className='res '+(ok?'ok':'no');r.textContent=ok?'Correct!':'Try again.';upd(i,ok)}});
+  var f=w.querySelector('[data-f]');if(f)f.onclick=function(){var ok=q[2].some(function(a){return nm(a)==nm(w.querySelector('input').value)});r.className='res '+(ok?'ok':'no');r.textContent=ok?'Correct!':'Not quite. The answer: '+q[2][0];upd(i,ok)};
+  var o=w.querySelector('[data-o]');if(o)o.onclick=function(){r.className='res md';r.textContent='Model answer: '+q[2]}})}
+
+function stepsHTML(){return STEPS.map(function(s,i){return '<section class="step" id="st'+i+'" data-i="'+i+'"><span class="node"></span><div class="panel"><span class="tg">'+s.t+'</span><h2>'+s.h+'</h2><p>'+s.p+'</p>'+(s.d||'')+'<div class="demo" id="demo'+i+'"></div><div class="sn">'+(i?'<button class="g" data-go="'+(i-1)+'">Previous</button>':'<span></span>')+(i<STEPS.length-1?'<button data-go="'+(i+1)+'">Next</button>':'')+'</div></div></section>'}).join('')}
+var tick=0;
+function stepTarget(){var m=innerWidth<=780,t=m?$('.stagebox').getBoundingClientRect().bottom:0;return t+(innerHeight-t)/2}
+function scrollToStep(i){var e=$('#st'+i);if(!e)return;var r=e.getBoundingClientRect();scrollBy({top:r.top+r.height/2-stepTarget(),behavior:'smooth'})}
+function onScroll(){if(tick)return;tick=requestAnimationFrame(function(){tick=0;var t=stepTarget(),best=0,bd=1e9;document.querySelectorAll('.step').forEach(function(e,k){var r=e.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-t);if(d<bd){bd=d;best=k}});activate(best);var h=document.documentElement;$('#prog i').style.width=Math.min(100,scrollY/Math.max(1,h.scrollHeight-innerHeight)*100)+'%'})}
+
+var cam={x:0,y:0,w:760},CUR=null,cur=-1,raf=0,ready={},TT=0;
+function ar(n){return String(n)}
+function tw(obj,to,ms,cb){var f={},t0=null,k;for(k in to)f[k]=obj[k];var me=P;function s(t){if(me!==P)return;if(!t0)t0=t;var u=Math.min(1,(t-t0)/ms);for(var k in to)obj[k]=f[k]+(to[k]-f[k])*u;render();if(u<1)requestAnimationFrame(s);else if(cb)cb()}requestAnimationFrame(s)}
+function mcq(q,o,id){return '<div'+(id?' id="'+id+'"':'')+'><b>'+q+'</b>'+o.map(function(x){return '<button class="opt">'+x+'</button>'}).join('')+'<div class="res"></div></div>'}
+function game(box,items,labels){var i=0,sco=0;
+ function show(){
+  if(i>=items.length){box.innerHTML='<div class="res ok">Done! Your score: '+ar(sco)+' out of '+ar(items.length)+'.</div><button id="again">Start again</button>';$('#again').onclick=function(){i=0;sco=0;show()};return}
+  var it=items[i];if(it[4]){Object.assign(P,it[4]);render()}
+  var lb=it[5]||labels;
+  box.innerHTML='<div class="qq"><b>'+ar(i+1)+' of '+ar(items.length)+') '+it[0]+'</b></div>'+lb.map(function(x,k){return '<button class="opt" data-k="'+k+'">'+x+'</button>'}).join('')+'<div class="res"></div><button id="nq" style="display:none">Next one</button>';
+  var done=false,miss=false;box.querySelectorAll('.opt').forEach(function(b,k){b.onclick=function(){if(done)return;var ok=k==it[1];if(ok){done=true;if(!miss)sco++}else{miss=true;b.classList.add('bad')}if(ok)b.classList.add('good');var r=box.querySelector('.res');r.className='res '+(ok?'ok':'no');r.innerHTML=ok?'<b>Correct!</b> '+it[2]:'<b>No.</b> '+it[3]+'<br>Try another choice.';if(ok){$('#nq').style.display='inline-block';$('#nq').onclick=function(){i++;show()}}}})}
+ show()}
+function order(box,items,okT){var pos=[],sh=items.map(function(x,i){return i}).sort(function(a,b){return ((a*7+3)%items.length)-((b*7+3)%items.length)});
+ box.innerHTML='<div class="res md" id="ordT">Tap the steps in the correct order.</div>'+sh.map(function(k){return '<button class="opt" data-k="'+k+'">'+items[k]+'</button>'}).join('')+'<button id="ordR">Start again</button><div class="res"></div>';
+ box.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){if(b.classList.contains('good'))return;var k=+b.dataset.k,r=box.querySelector('.res');if(k==pos.length){pos.push(k);b.classList.add('good');b.textContent=ar(pos.length)+') '+items[k];r.className='res';r.textContent='';if(pos.length==items.length){r.className='res ok';r.textContent=okT}}else{b.classList.add('bad');setTimeout(function(){b.classList.remove('bad')},600);r.className='res no';r.textContent='That’s not the next step. Think: what happens first?'}}});
+ $('#ordR').onclick=function(){order(box,items,okT)}}
+function activate(i){
+ if(i<0||i>=STEPS.length||i==cur)return;var S=STEPS[i],prev=cur;CUR=S;P=Object.assign(T0(),S.st);render();
+ STEPS.forEach(function(s2,k){if(k!=i&&!s2.custom)$('#demo'+k).innerHTML=''});
+ var box=$('#demo'+i);
+ if(S.custom=='quiz'){if(!ready[i]){quiz(box);ready[i]=1}}else if(S.game)game(box,S.game[0],S.game[1]);else if(S.demo){box.innerHTML=S.demo.h;if(S.demo.b)S.demo.b(box)}
+ $('#ov').innerHTML='';var b=S.bub;setCam(CAM[S.cam||'f'],Math.abs(i-prev)==1?900:600,function(){if(b)bub(b[0],b[1],b[2],b[3],b[4],b[5])});
+ var lfx=document.getElementById('lfx');if(lfx)lfx.hidden=(i!==STEPS.length-1);cur=i;document.querySelectorAll('.step').forEach(function(e,k){e.classList.toggle('on',k==i);e.classList.toggle('dn',k<i)})}
+/* ---------- shared drawings ---------- */
+function sunD(x,y,s,id){var r='';for(var i=0;i<12;i++){var a=i*30*Math.PI/180;r+='<line x1="'+(Math.cos(a)*60).toFixed(1)+'" y1="'+(Math.sin(a)*60).toFixed(1)+'" x2="'+(Math.cos(a)*84).toFixed(1)+'" y2="'+(Math.sin(a)*84).toFixed(1)+'"/>'}
+ return '<g'+(id?' id="'+id+'"':'')+' transform="translate('+x+' '+y+') scale('+s+')"><circle r="100" fill="#fff3b0" opacity=".5"/><g stroke="#ffb020" stroke-width="9" stroke-linecap="round">'+r+'</g><circle r="50" fill="#ffcc33" stroke="#f0a000" stroke-width="5"/></g>'}
+function cloudD(x,y,s,f,st,id){f=f||'#fff';st=st||'#9fb3c8';var c='<circle cx="-42" cy="8" r="30"/><circle cx="-6" cy="-14" r="40"/><circle cx="38" cy="4" r="32"/><rect x="-72" y="8" width="144" height="32" rx="16"/>';
+ return '<g'+(id?' id="'+id+'"':'')+' transform="translate('+x+' '+y+') scale('+s+')"><g fill="'+st+'" stroke="'+st+'" stroke-width="7">'+c+'</g><g fill="'+f+'">'+c+'</g><ellipse cx="-18" cy="-24" rx="16" ry="8" fill="#fff" opacity=".55"/></g>'}
+function kidD(x,y,s,pose,id,shirt){shirt=shirt||'#fff';var arm=pose==1?'<path d="M18 -96 L40 -150 L46 -178" stroke="#f1c27d" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M18 -96 L36 -138" stroke="'+shirt+'" stroke-width="20" stroke-linecap="round"/>':pose==2?'<path d="M18 -96 L58 -116 L84 -112" stroke="#f1c27d" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M18 -96 L48 -112" stroke="'+shirt+'" stroke-width="20" stroke-linecap="round"/>':'<path d="M20 -96 L30 -40" stroke="#f1c27d" stroke-width="15" stroke-linecap="round"/><path d="M20 -96 L27 -62" stroke="'+shirt+'" stroke-width="20" stroke-linecap="round"/>';
+ return '<g'+(id?' id="'+id+'"':'')+' transform="translate('+x+' '+y+') scale('+s+')"><path d="M-12 -20 L-14 0 M12 -20 L14 0" stroke="#2f4f7f" stroke-width="16" stroke-linecap="round"/><path d="M-14 0 h-14 M14 0 h14" stroke="#333" stroke-width="10" stroke-linecap="round"/><path d="M-22 -26 L-20 -66 L20 -66 L22 -26Z" fill="#2f4f7f"/><path d="M-26 -60 L-24 -104 Q0 -112 24 -104 L26 -60Z" fill="'+shirt+'" stroke="#9aa8b6" stroke-width="3"/><path d="M-20 -96 L-30 -40" stroke="#f1c27d" stroke-width="15" stroke-linecap="round"/><path d="M-20 -96 L-27 -62" stroke="'+shirt+'" stroke-width="20" stroke-linecap="round"/>'+arm+'<rect x="-8" y="-118" width="16" height="16" fill="#e8b06a"/><circle cy="-140" r="30" fill="#f1c27d"/><path d="M-31 -142 Q-32 -176 0 -176 Q32 -176 31 -142 Q26 -160 0 -162 Q-24 -160 -31 -142Z" fill="#3a2a1a"/><circle cx="-10" cy="-142" r="3.5" fill="#222"/><circle cx="10" cy="-142" r="3.5" fill="#222"/><path d="M-8 -126 Q0 -120 8 -126" stroke="#a0522d" stroke-width="3" fill="none" stroke-linecap="round"/></g>'}
+function palmD(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 0 Q-6 -60 4 -120" stroke="#8a6a3c" stroke-width="12" fill="none" stroke-linecap="round"/><g fill="#3f9a3a"><path d="M4 -120 Q-40 -140 -70 -110 Q-36 -124 4 -116Z"/><path d="M4 -120 Q44 -146 76 -112 Q40 -126 4 -116Z"/><path d="M4 -120 Q-20 -160 -50 -160 Q-20 -146 2 -118Z"/><path d="M4 -120 Q30 -162 60 -158 Q30 -146 6 -118Z"/></g></g>'}
+function houseD(x,y,w,h,c){return '<g transform="translate('+x+' '+y+')"><rect x="0" y="'+(-h)+'" width="'+w+'" height="'+h+'" fill="'+(c||'#e6c48f')+'" stroke="#b08a52" stroke-width="3"/><rect x="'+(w*.2)+'" y="'+(-h*.75)+'" width="'+(w*.2)+'" height="'+(h*.25)+'" fill="#7aa7c7"/><rect x="'+(w*.6)+'" y="'+(-h*.75)+'" width="'+(w*.2)+'" height="'+(h*.25)+'" fill="#7aa7c7"/><rect x="'+(w*.4)+'" y="'+(-h*.35)+'" width="'+(w*.2)+'" height="'+(h*.35)+'" fill="#9a6a3a"/></g>'}
+function rainD(x0,x1,y0,y1,n,col){var o='';for(var i=0;i<n;i++){var x=x0+(x1-x0)*((i*37%n)/n),y=y0+(y1-y0)*((i*53%n)/n);o+='<path d="M'+x.toFixed(0)+' '+y.toFixed(0)+' l-6 22" stroke="'+(col||'#3d8fe0')+'" stroke-width="5" stroke-linecap="round"/>'}return o}
+function snowD(x0,x1,y0,y1,n){var o='';for(var i=0;i<n;i++){var x=x0+(x1-x0)*((i*37%n)/n),y=y0+(y1-y0)*((i*53%n)/n);o+='<g transform="translate('+x.toFixed(0)+' '+y.toFixed(0)+')" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M-9 0H9M0 -9V9M-6 -6L6 6M-6 6L6 -6"/></g>'}return o}
+function pill(x,y,t,w,f,c){w=w||140;return '<g><rect x="'+(x-w/2)+'" y="'+(y-22)+'" width="'+w+'" height="44" rx="22" fill="'+(f||'var(--card)')+'" stroke="'+(c||'var(--ink2)')+'" stroke-width="3"/><text x="'+x+'" y="'+(y+9)+'" text-anchor="middle" font-size="24" font-weight="800" font-family="Cairo" fill="'+(c&&c!='var(--ink2)'?c:'var(--ink)')+'">'+t+'</text></g>'}
+function txt(x,y,t,s,c,a){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'" font-size="'+(s||24)+'" font-weight="800" font-family="Cairo" fill="'+(c||'var(--ink)')+'">'+t+'</text>'}
+
+
+var CAM={f:{x:0,y:0,w:760},lab:{x:0,y:60,w:760}};
+var P;function T0(){return{sc:'yard',d1:0,d2:0,pud:1,vap:0,vis:0,wind:0,shade:0,two:0,hot:0,sun:1,L1:1,L2:1,drop:0,wrap:0,day:0,dl:0,water:0,st:0}}
+function shirt(x,y,c,wet,id){var dc=mix(c,'#1b3a6b',wet*.45),dr='';if(wet>.15)for(var i=0;i<4;i++)dr+='<path d="M'+(x-30+i*20)+' '+(y+120+((TT/6+i*17)%30))+' q-4 8 0 12 q4 -4 0 -12Z" fill="#4a9be0" opacity="'+wet+'"/>';
+ return '<g'+(id?' id="'+id+'"':'')+'><path d="M'+(x-60)+' '+y+' L'+(x-20)+' '+(y-8)+' Q'+x+' '+(y+10)+' '+(x+20)+' '+(y-8)+' L'+(x+60)+' '+y+' L'+(x+80)+' '+(y+40)+' L'+(x+50)+' '+(y+52)+' L'+(x+46)+' '+(y+120)+' L'+(x-46)+' '+(y+120)+' L'+(x-50)+' '+(y+52)+' L'+(x-80)+' '+(y+40)+'Z" fill="'+dc+'" stroke="'+mix(dc,'#000000',.25)+'" stroke-width="4"/><rect x="'+(x-30)+'" y="'+(y-14)+'" width="10" height="20" fill="#ff9a1f"/><rect x="'+(x+20)+'" y="'+(y-14)+'" width="10" height="20" fill="#ff9a1f"/>'+dr+'</g>'}
+function vapor(x,y,o,n){var v='';for(var i=0;i<(n||3);i++){var ph=((TT/1400)+i*.33)%1,yy=y-ph*170;v+='<path d="M'+(x-50+i*50)+' '+yy+' q-14 -20 0 -40 q14 -20 0 -40" stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round" opacity="'+(o*(1-ph))+'"/>'}return v}
+function cup(x,lev,cov,drop,lab){var top=420,bot=620,wy=bot-150*lev,o='<g>';
+ o+='<path d="M'+(x-70)+' '+top+' L'+(x-60)+' '+bot+' Q'+x+' '+(bot+10)+' '+(x+60)+' '+bot+' L'+(x+70)+' '+top+'" fill="#eaf6ff" fill-opacity=".5" stroke="#8fb5d1" stroke-width="6"/>';
+ o+='<path d="M'+(x-66+ (bot-wy)*0)+' '+wy+' L'+(x-60)+' '+bot+' Q'+x+' '+(bot+10)+' '+(x+60)+' '+bot+' L'+(x+66)+' '+wy+'Z" fill="#5fb0ee" opacity=".75"/>';
+ if(cov){o+='<path d="M'+(x-84)+' '+(top-6)+' Q'+x+' '+(top-24)+' '+(x+84)+' '+(top-6)+' L'+(x+80)+' '+(top+16)+' L'+(x-80)+' '+(top+16)+'Z" fill="#dff1ff" fill-opacity=".8" stroke="#9cc3df" stroke-width="3"/><rect x="'+(x-76)+'" y="'+(top+6)+'" width="152" height="10" fill="#e8584f"/>';
+  for(var i=0;i<7;i++)o+='<circle cx="'+(x-54+i*18)+'" cy="'+(top+24+(i%2)*6)+'" r="'+(4+(i%3))+'" fill="#7cc4ff" stroke="#3d8fe0" stroke-width="1.5" opacity="'+drop+'"/>'}
+ o+='<path d="M'+(x+76)+' 470 h24" stroke="#555" stroke-width="3"/>';
+ o+=pill(x,690,lab,110,'#fff59d','#3a2a00')+'</g>';return o}
+function SCN(){
+ var yard='<g id="g_yard"><rect id="sky" x="-50" y="-50" width="860" height="660" fill="#9ad6ff"/>'+sunD(140,110,.8,'sunY')+'<path d="M-50 560 Q300 540 810 556 V800 H-50Z" fill="#8fc46a"/><g id="shadeG"><path d="M430 250 H760 V560 H430Z" fill="#000" opacity=".16"/><path d="M420 250 L600 190 L780 250Z" fill="#c0703a"/><rect x="430" y="250" width="14" height="310" fill="#8a5a2b"/></g><path d="M60 230 V560 M700 230 V560" stroke="#8a5a2b" stroke-width="12"/><path id="line" d="M60 236 Q380 262 700 236" stroke="#555" stroke-width="4" fill="none"/><g id="shirts"></g><ellipse id="pud" cx="510" cy="640" rx="170" ry="40" fill="#5fb0ee" stroke="#3d8fe0" stroke-width="4"/><g id="vap"></g><g id="windG"></g><g id="labY"></g></g>';
+ var lab='<g id="g_lab" opacity="0"><rect x="-50" y="-50" width="860" height="860" fill="#f4efe6"/><rect x="-50" y="620" width="860" height="200" fill="#c99a62"/><g id="cups"></g><g id="vapL"></g><g id="dayL"></g></g>';
+ var sts='<g id="g_st" opacity="0"><rect x="-50" y="-50" width="860" height="860" fill="#f4f9fc"/><g id="stp"></g></g>';
+ return '<rect x="-600" y="-600" width="2000" height="2000" fill="var(--stage)"/>'+yard+lab+sts}
+function render(){
+ ['yard','lab','st'].forEach(function(k){$('#g_'+k).style.opacity=P.sc==k?1:0});
+ if(P.sc=='yard'){
+  $('#shadeG').style.opacity=P.shade;$('#sunY').style.opacity=P.sun;$('#sky').setAttribute('fill',P.sun?(P.hot?'#ffd59a':'#9ad6ff'):'#b7c3cf');
+  var s=P.two?shirt(250,250,'#ffcc33',1-P.d1)+shirt(560,256,'#ffcc33',1-P.d2):shirt(260,250,'#ffcc33',1-P.d1)+shirt(510,256,'#3f5fc8',1-P.d1);$('#shirts').innerHTML=s;
+  $('#pud').setAttribute('rx',170*P.pud);$('#pud').setAttribute('ry',40*P.pud);$('#pud').style.opacity=P.pud>.02?1:0;
+  var v='';if(P.vap>0){v+=vapor(510,620,P.vap*(P.vis?1:.25));if(P.d1<1)v+=vapor(260,360,P.vap*(P.vis?1:.25)*(1-P.d1),2);if(P.two&&P.d2<1)v+=vapor(560,360,P.vap*(P.vis?1:.25)*(1-P.d2)*.4,2)}$('#vap').innerHTML=v;
+  var w='';if(P.wind){for(var i=0;i<3;i++){var x=((TT/6+i*260)%900)-120;w+='<path d="M'+x+' '+(150+i*120)+' h120 q30 0 30 -20" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" opacity=".85"/>'}}$('#windG').innerHTML=w;
+  $('#labY').innerHTML=P.vis?pill(510,420,'water vapor (invisible)',280,'var(--card)','var(--accd)'):''}
+ if(P.sc=='lab'){$('#cups').innerHTML=cup(240,P.L1,P.wrap,P.drop,'(A) covered')+cup(520,P.L2,0,0,'(B) open');
+  $('#vapL').innerHTML=P.L2<.98?vapor(520,400,.9,2).replace(/#ffffff/g,'#9cc3df'):'';
+  $('#dayL').innerHTML=P.dl?pill(380,120,P.day<.05?'Start':'After '+ar(Math.round(P.day))+' day(s)',200,'var(--card)','var(--accd)'):''}
+ if(P.sc=='st'){var S=[['Solid','Ice cubes','#cfe9ff'],['Liquid','Water','#5fb0ee'],['Gaseous','Water vapor','#ffffff']],o='';
+  S.forEach(function(q,i){var x=130+i*250,on=P.st>i;o+='<g opacity="'+(on?1:.25)+'"><rect x="'+(x-110)+'" y="140" width="220" height="460" rx="24" fill="#fff" stroke="#9cc3df" stroke-width="4"/>'+txt(x,200,q[0],34,'#1f6fb2')+txt(x,560,q[1],28);
+   if(i==0)o+='<rect x="'+(x-60)+'" y="330" width="56" height="56" rx="8" fill="#d6efff" stroke="#7ab6e0" stroke-width="4"/><rect x="'+(x)+'" y="350" width="56" height="56" rx="8" fill="#d6efff" stroke="#7ab6e0" stroke-width="4"/><rect x="'+(x-30)+'" y="280" width="56" height="56" rx="8" fill="#d6efff" stroke="#7ab6e0" stroke-width="4"/>';
+   if(i==1)o+='<path d="M'+(x-50)+' 300 L'+(x-40)+' 460 H'+(x+40)+' L'+(x+50)+' 300" fill="none" stroke="#8fb5d1" stroke-width="5"/><rect x="'+(x-44)+' " y="360" width="88" height="98" fill="#5fb0ee"/>';
+   if(i==2)o+='<rect x="'+(x-70)+'" y="400" width="140" height="80" rx="12" fill="#e8584f"/><rect x="'+(x-80)+'" y="390" width="160" height="16" rx="8" fill="#b8443c"/>'+vapor(x,380,1,3).replace(/#ffffff/g,'#9cc3df');
+   o+='</g>'});$('#stp').innerHTML=o}}
+var LOOP=1;(function loop(t){TT=t;if(P&&(P.vap||P.wind||P.d1<1||P.sc=='st'||P.sc=='lab'))render();requestAnimationFrame(loop)})(0);
+var QZ=[
+['mc','Wet clothes dry in sunlight because of:',['melting','evaporation'],1],
+['fill','The process by which liquid water changes into water vapor is called ___',['evaporation','evaporating']],
+['mc','When the temperature of liquid water rises, it changes into:',['invisible water vapor','ice'],0],
+['mc','Evaporation increases in:',['cold weather','hot weather'],1],
+['mc','Which of these makes water evaporate faster?',['presence of winds','cold weather','shade'],0],
+['mc','In the activity, the amount of water became less in:',['the covered cup','the open cup'],1],
+['mc','Water droplets collected on the inside surface of:',['the plastic wrap','the table'],0],
+['mc','Water exists in nature in ___ states.',['two','three','four'],1],['mc','Water vapor is water in the ___ state.',['solid','liquid','gaseous'],2],
+['mc','Put (✓) or (✗): The level of water in a cup left open for several days does not change.',['✓','✗'],1],
+['open','Give a reason: clothes hanging on lines dry faster in sunlight.','Because sunlight changes liquid water into water vapor that spreads through the air.'],
+['open','Give a reason: water evaporates faster in the presence of winds.','Because both the Sun’s heat and the presence of wind help water change into water vapor more quickly.'],
+['open','Give a reason: puddles in the streets dry up when the temperature is high.','Because heat changes liquid water into water vapor that spreads through the air (evaporation).']];
+var STEPS=[
+{t:'Think',h:'How do wet clothes dry?',p:'When we hang wet clothes in the sunlight, they dry after a while. What happened to the water?',cam:'f',st:{},bub:['Wet clothes in the sunlight','','tr',380,300,330],
+ demo:{h:mcq('Wet clothes dry in sunlight because of ………',['melting','evaporation']),b:function(b){mc(b,1,'Correct! That is evaporation.','No. Melting changes ice into water. Here the water goes into the air.')}}},
+{t:'States of water',h:'Water exists in three states',p:'Water exists in nature in three states. Tap to show each state.',d:'<div class="def"><b>States of water:</b> solid state such as ice cubes – liquid state such as water – gaseous state such as water vapor.</div>',cam:'f',st:{sc:'st',st:0},
+ demo:{h:'<button id="z1">Solid</button><button id="z2">Liquid</button><button id="z3">Gaseous</button>',b:function(){[1,2,3].forEach(function(k){$('#z'+k).onclick=function(){P.st=Math.max(P.st,k);render()}})}}},
+{t:'Evaporation',h:'Water’s journey upward',p:'Move the slider to let the hours pass. When the temperature of liquid water rises, it changes into invisible water vapor that spreads through the air.',d:'<div class="def">When the temperature of liquid water rises → it changes into invisible water vapor that spreads through the air → this process is called “evaporation”.<br><b>Evaporation:</b> the process by which liquid water changes into water vapor.</div>',cam:'f',st:{vap:1},
+ demo:{h:'<input type="range" id="hs" min="0" max="100" value="0" aria-label="Hours"><div class="res md" id="hm">The clothes are wet and the puddle is full.</div>',b:function(){
+  $('#hs').oninput=function(){var v=this.value/100;P.d1=v;P.pud=1-v*.95;render();$('#hm').textContent=v<.95?'The water is slowly changing into water vapor.':'After a few hours, the clothes are dry and the puddle is almost gone: the water went into the air.'}}}},
+{t:'How it happens',h:'From the puddle to the air',p:'Tap the steps in order and watch the puddle.',d:'<div class="def">1- Water is in the liquid state, like a puddle.<br>2- The Sun’s heat raises its temperature, and it changes into invisible water vapor.<br>3- The water vapor spreads through the air.</div>',cam:'f',st:{d1:1,pud:1},
+ demo:{h:'<button id="k1">1 Liquid water</button><button id="k2" disabled>2 The Sun’s heat</button><button id="k3" disabled>3 Vapor in the air</button><button id="k4" disabled>Show me the vapor</button><div class="res md" id="km"></div>',b:function(){
+  $('#k1').onclick=function(){this.disabled=true;$('#k2').disabled=false;bub('Liquid water in a puddle','','tr',510,640,320)};
+  $('#k2').onclick=function(){this.disabled=true;P.vap=1;render();$('#k3').disabled=false;$('#km').textContent='The Sun heats the water and it changes into vapor that we cannot see.'};
+  $('#k3').onclick=function(){this.disabled=true;tw(P,{pud:.35},2500);$('#k4').disabled=false;$('#km').textContent='The vapor rises into the air and the puddle gets smaller.'};
+  $('#k4').onclick=function(){P.vis=1;render();$('#km').textContent='These white lines are only a drawing: real water vapor is invisible.'}}}},
+{t:'Faster evaporation',h:'What makes water evaporate faster?',p:'Turn the factors on or off, then tap “Start” to see how fast the clothes dry.',d:'<div class="def"><b>Water evaporates faster in:</b><br>1- <b>Hot weather</b> (temperature is high).<br>2- <b>Presence of winds.</b><br><b>Because</b> both the Sun’s heat and the presence of wind help water change into water vapor more quickly.</div>',cam:'f',st:{sun:0,vap:0},
+ demo:{h:'<button id="t1">🌡️ High temperature</button><button id="t2">☀️ Sunny weather</button><button id="t3">🌬️ Wind</button><br><button id="go">Start ▶</button><div class="res md" id="tm"></div>',b:function(){
+  var f={hot:0,sun:0,wind:0};['hot','sun','wind'].forEach(function(k,i){$('#t'+(i+1)).onclick=function(){f[k]=f[k]?0:1;this.classList.toggle('on',!!f[k]);P[k]=f[k];render()}});
+  $('#go').onclick=function(){var n=f.hot+f.sun+f.wind,ms=[7000,4500,3000,1800][n];P.d1=0;P.vap=1;tw(P,{d1:1},ms);$('#tm').textContent=n==0?'With no heat, Sun or wind, evaporation is very slow.':n==3?'All three together: the fastest evaporation!':'Every factor you add makes evaporation faster.'}}}},
+{t:'Give a reason',h:'In the sunlight or in the shade?',p:'Two equally wet T-shirts: one in the sunlight and one in the shade. Race them!',d:'<div class="def"><b>G.R:</b> Clothes hanging on lines dry faster in sunlight, and puddles in the streets dry up when the Sun appears after rainfall.</div>',cam:'f',st:{two:1,shade:1,vap:1},
+ demo:{h:'<button id="rc">Start the race 🏁</button>'+mcq('Why did the shirt in the sunlight dry first?',['Because sunlight changes liquid water into water vapor that spreads through the air','Because shade makes evaporation faster','Because the shirt in the shade was dry'],'rq'),b:function(b){
+  $('#rc').onclick=function(){P.d1=0;P.d2=0;tw(P,{d1:1,d2:.35},3500)};
+  mc(b.querySelector('#rq'),0,'Correct! The Sun’s heat makes evaporation faster.','No. Both were equally wet. The difference is the sunlight.')}}},
+{t:'Give a reason',h:'Wind dries things faster',p:'Turn on the wind and watch where the vapor goes.',d:'<div class="def"><b>G.R:</b> Water evaporates faster in the presence of winds.</div>',cam:'f',st:{vap:1},
+ demo:{h:'<button id="wn">🌬️ Turn on the wind</button><div class="res md" id="wm"></div><button data-rv="Because both the Sun’s heat and the presence of wind help water change into water vapor more quickly.">Show the reason</button><div class="res"></div>',b:function(b){reveal(b);
+  $('#wn').onclick=function(){P.wind=1;P.d1=0;tw(P,{d1:1},2200);$('#wm').textContent='The wind carries the vapor away, so more water can evaporate.'}}}},
+{t:'Activity',h:'Where did the water go?',p:'Materials: water – two glass cups – transparent plastic wrap (cling film) – rubber bands (elastic bands).',d:'<div class="def"><b>Steps:</b><br>1- Pour an equal amount of water into each cup (make sure the water level is exactly the same in both cups).<br>2- Leave one cup open and exposed to the air. Cover the opening of the second cup with transparent plastic wrap, and secure it tightly with a rubber band.<br>3- Place the two cups side by side in the same location and leave them for 2 to 3 days.</div>',cam:'f',st:{sc:'lab',L1:0,L2:0},
+ demo:{h:'<button id="a1">1 Pour equal amounts</button><button id="a2" disabled>2 Cover cup (A)</button><button id="a3" disabled>3 Leave cup (B) open</button><div class="res md" id="am"></div>',b:function(){
+  $('#a1').onclick=function(){this.disabled=true;tw(P,{L1:1,L2:1},900);$('#a2').disabled=false;$('#am').textContent='The water level is the same in both cups.'};
+  $('#a2').onclick=function(){this.disabled=true;P.wrap=1;render();$('#a3').disabled=false;$('#am').textContent='Cup (A) is covered with plastic wrap and a rubber band.'};
+  $('#a3').onclick=function(){this.disabled=true;$('#am').textContent='Cup (B) is open to the air. Now we wait 2 to 3 days.'}}}},
+{t:'Observation',h:'After 2 to 3 days',p:'Move the slider to let the days pass, then compare the two cups.',d:'<div class="def"><b>Observation:</b> 1- The amount of water in the open cup became less than the amount of water in the covered cup. 2- Water droplets collected on the inside surface of the plastic wrap covering the cup.<br><b>Conclusion:</b> the water in both cups evaporated, so:<br>• In the open cup: water vapor spread into the air, so the amount of water in the cup decreased.<br>• In the covered cup: water vapor condensed on the inside of the plastic wrap and returned to the cup, so the cup retained almost the same amount of water.</div>',cam:'f',st:{sc:'lab',wrap:1,dl:1},
+ demo:{h:'<input type="range" id="ds" min="0" max="3" step="0.05" value="0" aria-label="Days"><div class="res md" id="dm"></div>',b:function(){
+  var u=function(){var d=+$('#ds').value;P.day=d;P.L2=1-d*.18;P.L1=1-d*.015;P.drop=Math.min(1,d);render();$('#dm').textContent=d<.3?'Both cups are still the same.':'The open cup (B) has less water. The covered cup (A) stays almost the same, with small droplets under its wrap.'};$('#ds').oninput=u;u()}}},
+{t:'Practice',h:'Faster or slower?',p:'In each case, will the water evaporate faster or slower?',cam:'f',st:{vap:1},
+ game:[[['A puddle on a hot summer day',0,'High temperature makes evaporation faster.','Summer is hot, and heat makes evaporation faster.',{hot:1,sun:1}],['Laundry hanging in the shade on a cold day',1,'Without Sun or heat, evaporation is slower.','Shade and cold do not help evaporation.',{hot:0,sun:0}],['Laundry on a windy day',0,'Wind makes evaporation faster.','Remember: the wind carries the vapor away.',{wind:1,sun:1}],['A puddle in winter',1,'Evaporation is faster in hot weather than in cold weather.','Winter is colder than summer.',{hot:0,sun:0}]],['Faster ⚡','Slower 🐢']]},
+{t:'Check yourself',h:'Lesson questions',p:'Answer these questions. The written ones have a model answer.',cam:'f',st:{d1:1,pud:.3},custom:'quiz'}];
+
+document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key=='ArrowRight')scrollToStep(cur+1);if(e.key=='ArrowLeft')scrollToStep(cur-1)});
+$('#scene').innerHTML=SCN();$('#steps').innerHTML=stepsHTML();
+$('#steps').addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g)scrollToStep(+g.dataset.go)});
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+activate(0);onScroll();
+
+/* Lesson feedback: one vote per lesson per browser */
+(function(){
+  var panel=document.getElementById('lfx');
+  if(!panel)return;
+  var lesson=panel.getAttribute('data-lesson');
+  var key='lfx-'+lesson;
+  var thanks=panel.querySelector('.lfx-thanks');
+  function applyVote(v){
+    panel.querySelectorAll('[data-vote]').forEach(function(btn){
+      btn.disabled=true;
+      if(btn.getAttribute('data-vote')===v)btn.classList.add('selected');
+    });
+    thanks.hidden=false;
+  }
+  try{
+    var saved=localStorage.getItem(key);
+    if(saved==='up'||saved==='down')applyVote(saved);
+  }catch(e){}
+  panel.querySelectorAll('[data-vote]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var vote=btn.getAttribute('data-vote');
+      applyVote(vote);
+      try{localStorage.setItem(key,vote);}catch(e){}
+      try{window.parent.postMessage({type:'lfx',lesson:lesson,vote:vote},'*');}catch(e){}
+    });
+  });
+})();
+</script></body></html>

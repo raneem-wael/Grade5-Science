@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bones and Muscles</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8fcfd;--card:#fff;--ink:#1f3d52;--ink2:#5a7587;--line:#d3e5ec;--navy:#d9eff6;--teal:#17b8a6;--tealD:#0b8f81;--tint:#e5f6f3;--red:#e8584f;--blue:#3b9ad9;--sun:#ffc83d;--bone:#f7eedb;--boneline:#c9b88f;--skin:#f4d3b2;--ok:#1a9a55;--grid:#e6f1f5;--h1:#d6f3ee;--h2:#fff1c6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081426;--card:#0f2742;--ink:#e6eef7;--ink2:#9db4c8;--line:#244764;--navy:#06121f;--teal:#2dd4bf;--tint:#12304a;--red:#ef6a5e;--blue:#6bb8dc;--bone:#d9cfb6;--boneline:#8a7c5a;--skin:#d9aa80;--ok:#5fd18d;--grid:#0d2238;--h1:#0f2a3f;--h2:#143a66}}
+:root[data-theme="dark"]{--bg:#081426;--card:#0f2742;--ink:#e6eef7;--ink2:#9db4c8;--line:#244764;--navy:#06121f;--teal:#2dd4bf;--tint:#12304a;--red:#ef6a5e;--blue:#6bb8dc;--bone:#d9cfb6;--boneline:#8a7c5a;--skin:#d9aa80;--ok:#5fd18d;--grid:#0d2238;--h1:#0f2a3f;--h2:#143a66}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.9;font-size:18px}
+main,.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.hero{background:linear-gradient(135deg,var(--h1),var(--h2));color:var(--ink);padding:26px 0 30px;border-bottom:4px solid var(--teal)}
+.hero .wrap{padding-top:6px}
+h1{font-size:clamp(2rem,7vw,2.9rem);font-weight:800;line-height:1.3;margin:8px 0}
+h2{font-size:1.5rem;font-weight:800;margin:0 0 8px}
+p{margin:6px 0}
+.lead{color:var(--ink2);font-size:1.1rem}
+.nav a{display:inline-block;margin:8px 8px 0 0;padding:4px 16px;border-radius:999px;background:var(--teal);color:#042a26;font-weight:800;text-decoration:none}
+.nav a.o{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 0}
+.pair div{padding:12px 14px;border-radius:14px;font-weight:600;display:flex;align-items:center;gap:10px}.ic{width:34px;height:34px;flex:none}.tg{display:inline-block;background:var(--sun);color:#3a2a00;font-weight:800;border-radius:8px;padding:0 12px;font-size:.9rem}.cp{touch-action:none;cursor:grab}.cp.on{background:var(--ink);color:var(--bg)}.lb{font-family:Cairo,sans-serif;font-size:15px;font-weight:800;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}.score{display:inline-block;background:var(--card);color:var(--ink);border:2px solid var(--teal);border-radius:999px;padding:2px 18px;font-weight:800}
+.pair .b{background:var(--bone);color:#3b3220}.pair .m{background:var(--red);color:#fff}
+.blk{border-inline-start:6px solid var(--c,var(--teal));padding:4px 0 4px 18px;margin:38px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0}
+.hv{border:2px dashed var(--teal);background:var(--tint)}
+.hv h3{margin:0 0 4px;font-size:1.25rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.def{border-radius:12px;padding:12px 14px;background:var(--tint)}.def b{display:block;font-size:1.15rem}
+.tag{display:inline-block;background:var(--sun);color:#2b2100;font-weight:800;border-radius:8px;padding:0 10px;font-size:.95rem}
+button{font-family:inherit;font-size:1rem;font-weight:600;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 18px;cursor:pointer;margin:4px 3px}
+button:hover{background:var(--tint)}button.on{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.msg{min-height:3.6em;margin-top:8px;font-weight:600}.why{color:var(--ink2);font-size:.95rem}
+.strip{display:flex;align-items:center;justify-content:center;height:100px;direction:ltr}
+.bone{width:76px;height:30px;background:var(--bone);border:2px solid var(--boneline);border-radius:15px;flex:none}
+.muscle{width:62%;height:26px;background:#e8a6a0;border-radius:40px;transition:all .6s ease;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:.9rem}
+.muscle.c{width:30%;height:70px;background:var(--red);border-radius:50%/45%}
+svg{width:100%;height:auto;display:block}
+.arm{touch-action:none;user-select:none}
+.ms{stroke:#7d1d16;stroke-width:2}.tn{fill:none;stroke:#e6cdb8;stroke-width:5;stroke-linecap:round}.bn{fill:var(--bone);stroke:var(--boneline);stroke-width:2}
+.fb{fill:none;stroke:#7d1d16;stroke-width:1.3;opacity:.45}
+.bub rect,.bub circle{fill:var(--card);stroke:var(--ink2);stroke-width:2.5}
+.bub.c rect,.bub.c circle{fill:color-mix(in srgb,var(--red) 20%,var(--card));stroke:var(--red)}
+.bub.r rect,.bub.r circle{fill:color-mix(in srgb,var(--blue) 20%,var(--card));stroke:var(--blue)}
+.bub text{fill:var(--ink);font-family:Cairo,sans-serif}.b1{font-size:15px;font-weight:800}.b2{font-size:14px}
+@keyframes pl{50%{transform:scale(1.25);opacity:.4}}.pulse{animation:pl 1.2s infinite;transform-box:fill-box;transform-origin:center}
+.track{position:relative;height:76px;direction:ltr;margin:10px 0}
+.anc{position:absolute;left:0;top:14px;width:64px;height:48px;border-radius:12px;background:var(--red);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+#rope{position:absolute;left:64px;top:34px;height:8px;background:var(--red);border-radius:4px;transition:all .5s}
+#bn{position:absolute;top:22px;height:32px;width:80px;background:var(--bone);border:2px solid var(--boneline);border-radius:16px;color:#3b3220;font-weight:800;display:flex;align-items:center;justify-content:center;transition:left .5s}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(8px)}75%{transform:translateX(-8px)}}.shake{animation:sh .4s 2}
+.wave{display:block;width:100%;height:60px;margin-top:50px}
+.band{background:var(--navy);color:var(--ink);padding:10px 0 70px;margin-top:-1px}
+.band h2{font-size:2rem}
+.tabs{margin:14px 0}.tabs button{background:var(--card)}.tabs button.on{background:var(--teal);border-color:var(--teal);color:#042a26}
+.gh{margin:30px 0 8px;font-weight:800;font-size:1.2rem;border-inline-start:6px solid var(--teal);padding-inline-start:12px}
+.qq{background:var(--card);color:var(--ink);border-radius:14px;padding:12px 16px;margin:10px 0}
+.qq .t{font-weight:600}.in{font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:0 10px;width:8.5em;background:var(--bg);color:var(--ink);margin:0 4px}
+textarea{width:100%;font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink);margin-top:6px}
+.opt{display:block;width:100%;text-align:left;border-radius:12px;margin:5px 0}
+.opt.good,.good{background:var(--ok);border-color:var(--ok);color:#fff}.opt.bad{background:var(--red);border-color:var(--red);color:#fff}
+.res{margin-top:6px;font-size:.98rem}.res.ok{color:var(--ok);font-weight:700}.res.no{color:var(--red);font-weight:700}.res.md{color:var(--ink);background:var(--tint);border-radius:10px;padding:6px 12px}
+@media(max-width:520px){.two,.pair{grid-template-columns:1fr}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+.lfx{max-width:560px;margin:28px auto 36px;padding:14px 18px;background:var(--card);color:var(--ink);border:3px solid var(--teal);border-radius:22px;text-align:center;font-family:Cairo,Tahoma,sans-serif;font-size:1rem;line-height:1.6;box-sizing:border-box}
+.lfx[hidden]{display:none}
+.lfx-q{font-weight:800;font-size:1.15rem}
+.lfx-btns{display:flex;justify-content:center;gap:14px;margin:8px 0}
+.lfx .lfx-b{font-size:1.7rem;line-height:1;width:58px;height:58px;padding:0;margin:0;border:3px solid var(--teal);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer;transition:transform .2s,background .2s}
+.lfx .lfx-b:hover:not(:disabled){transform:scale(1.12);background:var(--grid)}
+.lfx .lfx-b:disabled{cursor:default;opacity:.4}
+.lfx .lfx-b.on{opacity:1;background:var(--teal)}
+.lfx-t{font-weight:700;color:var(--ink2)}
+.lfx-l{display:inline-block;margin-top:8px;font-weight:800;color:#042a26;background:var(--teal);border-radius:999px;padding:2px 18px;text-decoration:none}
+.lfx-l:focus-visible,.lfx .lfx-b:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.lfx .lfx-b{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<span class="tg">Chapter 1 | Lesson 1</span>
+<h1>Bones and Muscles<br>How does your body move?</h1>
+<p class="lead">Try it yourself, understand it, then solve the exercises.</p>
+<div class="nav"><a href="#learn">Lesson</a><a href="#practice" class="o">Exercises</a></div>
+<div class="pair"><div class="b"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><g fill="#fffaf0" stroke="#b9a77f" stroke-width="2.5"><circle cx="9" cy="14" r="6"/><circle cx="9" cy="26" r="6"/><circle cx="31" cy="14" r="6"/><circle cx="31" cy="26" r="6"/><rect x="9" y="14" width="22" height="12"/></g></svg>Hard, strong bones: they support your body</div><div class="m"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 20 H9 M31 20 H38" stroke="#fff" stroke-width="3"/><path d="M9 20 C14 5 26 5 31 20 C26 35 14 35 9 20Z" fill="#fff" fill-opacity=".92"/></svg>Flexible muscles: they move the bones</div></div>
+</div></header>
+
+<main id="learn">
+<section class="blk" style="--c:var(--red)">
+<span class="tg">Learn</span><h2>What are muscles?</h2>
+<div class="def"><b>Muscles</b>They are soft body parts that cause the movement of bones.</div><p><b>Location:</b> muscles are located under the skin and cover most parts of the body.</p><p><b>Their function:</b> muscles help the body to move, because they <b>pull the bones</b> attached to them, causing body parts to move.</p>
+<p>Muscles work in a simple way: they <span class="tag">contract</span> and <span class="tag">relax</span>.</p>
+</section>
+
+<section class="blk" style="--c:var(--blue)">
+<span class="tg">Activity 1</span><h2>How muscles work: contraction and relaxation</h2>
+<div class="box">
+<div id="stripSvg"></div>
+<div style="text-align:center"><button id="bc">Contract the muscle</button><button id="bb" class="on">Relax the muscle</button></div>
+<div class="msg" id="mt"></div>
+</div>
+<div class="two">
+<div class="def"><b>Muscle contraction</b>When the muscle contracts, it becomes <b style="display:inline">shorter and more hard (harder)</b>, pulling the bone attached to it.</div>
+<div class="def"><b>Muscle relaxation</b>When the muscle relaxes, it becomes <b style="display:inline">longer and less hard (softer)</b>, returning to its normal state.</div>
+</div>
+<p class="why">Contract = shorter and harder. Relax = longer and less hard (softer).</p>
+</section>
+
+<section class="blk" style="--c:var(--sun)">
+<span class="tg">Activity 2</span><h2>Example: moving the arm</h2>
+<p>The inner and outer muscles cooperate together at the upper part of the arm to move it easily. Muscles often work <b>in pairs</b>: one muscle contracts and another relaxes. Drag the arm and watch the bubbles:</p>
+<div class="box">
+<div id="armA"></div>
+<p class="why" style="text-align:center">Hold the yellow circle and drag it up and down, or use the buttons:</p>
+<div style="text-align:center"><button id="a0">① Stretch the arm</button><button id="a1">② Bend the arm</button></div>
+<div class="msg" id="desc"></div>
+</div>
+<p>The part where the arm bends and helps the muscles to move the bones attached to it is called a <span class="tag">joint</span>.</p>
+
+<div class="box hv">
+<span class="tg">Activity 3</span><h3>When you lift something heavy</h3>
+<p>Press the button and see what happens to the arm muscle:</p>
+<div id="armH"></div>
+<div style="text-align:center"><button id="hb">Lift something heavy</button></div>
+<div class="msg" id="hm"></div>
+</div>
+</section>
+
+<section class="blk" style="--c:var(--teal)">
+<span class="tg">Activity 4</span><h2>Muscles can only pull, so we need two</h2>
+<p>A muscle can only pull a bone; it <b>cannot push</b> it. That is why any bone that moves forward and backward needs two muscles: one pulls it one way, and the other pulls it the opposite way. Here is the leg at the knee as an example:</p>
+<div class="box">
+<div id="pullSvg"></div>
+<div style="text-align:center"><button id="pl">Front muscle pulls</button><button id="ps">Back muscle pulls</button><button id="pr">Remove the back muscle</button></div>
+<div class="msg" id="pm"></div>
+</div>
+<p class="why">Try removing the back muscle, then pull with the front one and try to bend the leg again: you can’t, because no muscle pulls in the opposite direction.</p>
+</section>
+</main>
+
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C240 0 480 64 720 32 S1200 4 1440 34 V60 H0Z" fill="var(--navy)"/></svg>
+<section class="band" id="practice"><div class="wrap">
+<h2>Exercise time</h2>
+<p class="lead">Answer by yourself first, then press "Check". Written questions have a model answer to compare with yours.</p>
+<div class="score" id="sc"></div>
+<div class="tabs"><button id="t1" class="on">Exercise 1</button><button id="t2">Exercise 2</button><button id="t3">Diagram challenges</button></div>
+<div id="s1"></div><div id="s2" hidden></div>
+<div id="s3" hidden>
+<div class="gh">Challenge 1) Drag each label to its place on the diagram</div>
+<div class="qq"><div id="armL"></div><div id="chips" style="text-align:center"></div><div class="res" id="lr"></div></div>
+<div class="gh">Challenge 2) Set the arm</div>
+<div class="qq"><div class="t" id="ct"></div><div id="armC"></div><div style="text-align:center"><button id="cchk">Check</button><button id="cnx">Next task</button></div><div class="res" id="cr"></div></div>
+</div>
+</div></section>
+
+<section class="lfx" id="lfx" data-lesson="en-ch1-l1" aria-label="Rate this lesson">
+<div class="lfx-q">Did you like this lesson?</div>
+<div class="lfx-btns"><button type="button" class="lfx-b" data-v="up" aria-label="I liked it">👍</button><button type="button" class="lfx-b" data-v="down" aria-label="I didn't like it">👎</button></div>
+<div class="lfx-t" hidden>Thanks for your feedback! 💚</div>
+</section>
+<script>
+var LFX=document.getElementById('lfx');
+(function(){var box=LFX;if(!box)return;
+ var id=box.dataset.lesson,key='lfx-'+id,btns=box.querySelectorAll('.lfx-b'),t=box.querySelector('.lfx-t'),v=null;
+ try{v=localStorage.getItem(key)}catch(e){}
+ function paint(x){btns.forEach(function(b){b.disabled=!!x;b.classList.toggle('on',b.dataset.v==x)});t.hidden=!x}
+ paint(v);
+ btns.forEach(function(b){b.addEventListener('click',function(){if(b.disabled)return;var vote=b.dataset.v;
+  try{localStorage.setItem(key,vote)}catch(e){}
+  paint(vote);
+  try{parent.postMessage({type:'lfx',lesson:id,vote:vote},'*')}catch(e){}})});
+})();
+</script>
+<script>
+var $=function(s){return document.querySelector(s)};
+function Strip(P,mount,cfg){
+ var u=0,raf=0,Y=130,mode=0,note=null,el=function(i){return document.getElementById(P+i)};
+ function bone(x,id){return '<g'+(id?' id="'+P+id+'"':'')+' transform="translate('+x+',0)"><g class="bn"><circle cx="2" cy="'+(Y-16)+'" r="14"/><circle cx="2" cy="'+(Y+16)+'" r="14"/><circle cx="102" cy="'+(Y-16)+'" r="14"/><circle cx="102" cy="'+(Y+16)+'" r="14"/><rect x="2" y="'+(Y-13)+'" width="100" height="26" rx="13"/></g><rect x="4" y="'+(Y-12)+'" width="96" height="24" fill="var(--bone)"/><text x="52" y="'+(Y+5)+'" text-anchor="middle" fill="var(--ink2)" font-size="14" font-weight="700" font-family="Cairo">Bone</text></g>'}
+ $(mount).innerHTML='<svg viewBox="0 0 640 250" role="img" aria-label="A muscle between two bones">'+
+  '<g id="'+P+'b" class="bub"><rect x="150" y="4" width="340" height="56" rx="26"/><circle id="'+P+'b1"/><circle id="'+P+'b2"/><text id="'+P+'ba" class="b1" x="320" y="28" text-anchor="middle"/><text id="'+P+'bb" class="b2" x="320" y="49" text-anchor="middle"/></g>'+
+  '<path id="'+P+'T1" class="tn"/><path id="'+P+'T2" class="tn"/><path id="'+P+'M" class="ms"/><g id="'+P+'F"></g>'+bone(24,'')+'<g id="'+P+'sh">'+bone(0,'R')+'</g>'+
+  '<path id="'+P+'ar" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'+
+  '<path id="'+P+'Rl" fill="none" stroke="var(--ink2)" stroke-width="2"/><text id="'+P+'Rt" text-anchor="middle" y="244" fill="var(--ink2)" font-size="15" font-weight="700" font-family="Cairo">Muscle length</text></svg>';
+ function draw(){
+  var xr=504-110*u,L=xr-138,S=138+.2*L,E=138+.8*L,h=14+30*u,m=E-S;
+  el('M').setAttribute('d','M'+S+' '+Y+' C'+(S+.2*m)+' '+(Y-1.35*h)+' '+(S+.8*m)+' '+(Y-1.35*h)+' '+E+' '+Y+' C'+(S+.8*m)+' '+(Y+1.35*h)+' '+(S+.2*m)+' '+(Y+1.35*h)+' '+S+' '+Y+'Z');
+  el('M').style.fill='hsl(4,'+(55+20*u)+'%,'+(82-38*u)+'%)';
+  var f='';for(var j=-2;j<=2;j++)f+='<path class="fb" d="M'+S+' '+Y+' Q'+((S+E)/2)+' '+(Y+2*j*.38*h)+' '+E+' '+Y+'"/>';el('F').innerHTML=f;
+  el('T1').setAttribute('d','M138 '+Y+' L'+S+' '+Y);el('T2').setAttribute('d','M'+E+' '+Y+' L'+xr+' '+Y);
+  el('R').setAttribute('transform','translate('+xr+',0)');
+  el('Rl').setAttribute('d','M138 206 V226 M138 216 H'+xr+' M'+xr+' 206 V226');el('Rt').setAttribute('x',(138+xr)/2);
+  var ar=el('ar'),x0=xr+24;
+  if(cfg.arrow&&mode==1&&u>.5){ar.setAttribute('d','M'+(x0+54)+' 78 H'+x0+' M'+(x0+14)+' 66 L'+x0+' 78 L'+(x0+14)+' 90');ar.style.stroke='var(--ink)'}
+  else if(cfg.arrow&&mode==2){ar.setAttribute('d','M'+x0+' 78 H'+(x0+54)+' M'+(x0+40)+' 66 L'+(x0+54)+' 78 L'+(x0+40)+' 90 M'+(x0+14)+' 54 L'+(x0+40)+' 102 M'+(x0+40)+' 54 L'+(x0+14)+' 102');ar.style.stroke='var(--red)'}
+  else ar.setAttribute('d','');
+  var t=note||cfg.say(u);
+  el('b').setAttribute('class','bub '+t[0]);el('ba').textContent=t[1];el('bb').textContent=t[2];
+  [[.4,7],[.72,4.5]].forEach(function(q,i){var C=el('b'+(i+1)),T=[(S+E)/2,Y-h];C.setAttribute('cx',320+(T[0]-320)*q[0]);C.setAttribute('cy',60+(T[1]-60)*q[0]);C.setAttribute('r',q[1])});
+  if(cfg.after)cfg.after(u);
+ }
+ function go(to){cancelAnimationFrame(raf);var f=u,t0=null;function s(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/700);u=f+(to-f)*k;draw();if(k<1)raf=requestAnimationFrame(s)}raf=requestAnimationFrame(s)}
+ draw();
+ return{go:go,mode:function(m,n){mode=m;note=n||null;draw()},shake:function(){var g=el('sh');g.classList.remove('shake');void g.getBoundingClientRect();g.classList.add('shake')}};
+}
+var S1=Strip('s','#stripSvg',{say:function(u){return u>.6?['c','The muscle is contracted','Shorter, thicker and harder']:u<.4?['r','The muscle is relaxed','Long, thin and soft']:['','The muscle is in between','Changing between the two states']},
+ after:function(u){$('#mt').innerHTML=u>.5?'The muscle contracted: it got <b>shorter, thicker and harder</b>, and pulled the bone towards it.':'The muscle relaxed: it got <b>longer, softer and thinner</b>, and the bone went back to its place.';$('#bc').classList.toggle('on',u>.5);$('#bb').classList.toggle('on',u<=.5)}});
+$('#bc').onclick=function(){S1.go(1)};$('#bb').onclick=function(){S1.go(0)};
+
+/* arm builder */
+function SVG(p,hv){
+ function bub(id,x,y,w){return '<g id="'+p+id+'" class="bub"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="56" rx="26"/><circle id="'+p+id+'1"/><circle id="'+p+id+'2"/><text id="'+p+id+'a" class="b1" x="'+(x+w/2)+'" y="'+(y+24)+'" text-anchor="middle"/><text id="'+p+id+'b" class="b2" x="'+(x+w/2)+'" y="'+(y+45)+'" text-anchor="middle"/></g>'}
+ var fb='';for(var j=0;j<3;j++)fb+='<path id="'+p+'fb'+j+'" class="fb"/><path id="'+p+'ft'+j+'" class="fb"/>';
+ return '<svg class="arm" viewBox="0 0 640 '+(hv?385:340)+'" role="img" aria-label="Diagram of the arm muscles"><g transform="translate(0,'+(hv?100:55)+')">'+
+ '<path d="M95 112 C160 98 250 112 306 130 L306 192 C250 214 160 216 95 206 Z" fill="var(--skin)" opacity=".3" stroke="#a9794f" stroke-width="2"/>'+
+ '<g id="'+p+'fs"><path d="M-10 -34 L190 -22 Q200 0 190 22 L-10 34 Z" fill="var(--skin)" opacity=".3" stroke="#a9794f" stroke-width="2"/></g>'+
+ '<path d="M92 142 C90 108 142 100 170 128 L152 152 L100 170 Z" fill="hsl(4,55%,70%)" stroke="#7d1d16" stroke-width="2"/>'+
+ '<path id="'+p+'tt1" class="tn"/><path id="'+p+'tt2" class="tn"/><path id="'+p+'bt1" class="tn"/><path id="'+p+'bt2" class="tn"/>'+
+ '<path id="'+p+'tr" class="ms"/><path id="'+p+'bi" class="ms"/>'+fb+
+ '<path id="'+p+'gh" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>'+
+ '<path id="'+p+'vn" fill="none" stroke="#6a2bb0" stroke-width="2.5" stroke-linecap="round"/><path id="'+p+'vn2" fill="none" stroke="#6a2bb0" stroke-width="2.5" stroke-linecap="round"/>'+
+ '<path class="bn" d="M120 150 L282 151 C292 140 314 142 316 160 C317 178 296 183 282 169 L120 170 Z"/><circle class="bn" cx="112" cy="160" r="21"/>'+
+ '<g id="'+p+'fa"><path class="bn" d="M6 -13 L172 -10 Q198 -10 198 -4 L198 0 L6 0 Q-2 -6 6 -13 Z"/><path class="bn" d="M-13 2 Q-15 -10 -3 -9 L0 2 L190 1 L194 10 L-4 13 Q-14 12 -13 2 Z"/></g>'+
+ '<circle cx="300" cy="160" r="9" fill="var(--sun)" stroke="var(--boneline)" stroke-width="2"/>'+
+ '<g id="'+p+'hd" style="cursor:'+(hv?'default':'grab')+'"><circle id="'+p+'hint" class="pulse" r="34" fill="none" stroke="var(--sun)" stroke-width="4" stroke-dasharray="7 6" '+(hv?'display="none"':'')+'/>'+
+  '<g id="'+p+'hr"><path d="M8 -12 Q34 -13 36 -6 L36 6 Q34 13 8 12 Z" fill="var(--skin)" stroke="#a9794f" stroke-width="2"/><path d="M20 -4 H36 M20 3 H36" stroke="#a9794f" stroke-width="1.5"/><ellipse rx="17" ry="14" fill="var(--skin)" stroke="#a9794f" stroke-width="2"/><ellipse cx="-2" cy="-15" rx="10" ry="5" transform="rotate(-25 -2 -15)" fill="var(--skin)" stroke="#a9794f" stroke-width="2"/></g>'+
+ '<g id="'+p+'bx"><rect x="-30" y="-70" width="60" height="58" rx="7" fill="#4b6a78" stroke="#2f4a57" stroke-width="2"/><text y="-36" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" font-family="Cairo">5 kg</text></g></g>'+
+ bub('B1',10,-48,230)+(hv?bub('B2',10,218,230):bub('B2',10,218,230)+bub('B3',390,218,230))+'</g></svg>';
+}
+function Arm(p,hv,mount,lbl){
+ var E=function(i){return document.getElementById(p+i)},st={a:hv?100:0,load:0,hv:false},raf=0,SC=.8;
+ $(mount).innerHTML=SVG(p,hv);if(lbl)['B1','B2','B3'].forEach(function(i){var g=E(i);if(g)g.style.display='none'});
+ function fp(th,x,y){x*=SC;y*=SC;return[300+x*Math.cos(th)+y*Math.sin(th),160-x*Math.sin(th)+y*Math.cos(th)]}
+ function spin(O,I,t,up){var dx=I[0]-O[0],dy=I[1]-O[1],L=Math.hypot(dx,dy),nx=up?dy/L:-dy/L,ny=up?-dx/L:dx/L,S=[O[0]+dx*.2,O[1]+dy*.2],E2=[O[0]+dx*.8,O[1]+dy*.8],sx=E2[0]-S[0],sy=E2[1]-S[1];
+  function P(f,o){return[S[0]+sx*f+nx*o,S[1]+sy*f+ny*o]}
+  return{d:'M'+S+' C'+P(.2,t*1.35)+' '+P(.8,t*1.35)+' '+E2+' C'+P(.8,t*.15)+' '+P(.2,t*.15)+' '+S+'Z',S:S,E:E2,P:P,t:t}}
+ function col(k){k=Math.min(k,1.4);return 'hsl(4,'+(55+20*k)+'%,'+(82-38*k)+'%)'}
+ function sd(i,d){E(i).setAttribute('d',d)}
+ function fib(m,pre){for(var j=0;j<3;j++){var f=(j+1)/4;sd(pre+j,'M'+m.S+' Q'+m.P(.5,2*(.11*m.t+.9*m.t*f))+' '+m.E)}}
+ function bub(id,x,y,w,top,a,b,cls,T){var g=E(id);g.setAttribute('class','bub '+cls);E(id+'a').textContent=a;E(id+'b').textContent=b;
+  var A=[x+w/2,top?y+56:y];[[.4,7],[.72,4.5]].forEach(function(q,i){var c=E(id+(i+1));c.setAttribute('cx',A[0]+(T[0]-A[0])*q[0]);c.setAttribute('cy',A[1]+(T[1]-A[1])*q[0]);c.setAttribute('r',q[1])})}
+ function draw(){
+  var a=st.a,th=a*Math.PI/180,ld=st.load,k0=a/140,kb=k0+.35*ld,kt=1-k0;
+  var O1=[125,142],I1=fp(th,38,-11),O2=[125,178],I2=fp(th,-14,10);
+  var b=spin(O1,I1,10+22*kb,true),t=spin(O2,I2,10+22*kt,false),g=spin(O1,I1,10+22*k0,true);
+  sd('bi',b.d);sd('tr',t.d);sd('gh',g.d);fib(b,'fb');fib(t,'ft');
+  E('bi').style.fill=col(kb);E('tr').style.fill=col(kt);
+  ['gh','vn','vn2'].forEach(function(i){E(i).style.opacity=ld});
+  var T=b.t,P=b.P;sd('vn','M'+P(.25,T*.5)+' Q'+P(.45,T*1.1)+' '+P(.7,T*.7));sd('vn2','M'+P(.4,T*.35)+' Q'+P(.6,T*.9)+' '+P(.8,T*.45));
+  sd('bt1','M'+O1+' L'+b.S);sd('bt2','M'+b.E+' L'+I1);sd('tt1','M'+O2+' L'+t.S);sd('tt2','M'+t.E+' L'+I2);
+  var tf='translate(300,160) rotate('+(-a)+') scale(.8)';E('fa').setAttribute('transform',tf);E('fs').setAttribute('transform',tf);
+  var h=fp(th,214,0);E('hd').setAttribute('transform','translate('+h[0]+','+h[1]+')');E('hr').setAttribute('transform','rotate('+(-a)+')');
+  E('bx').style.opacity=ld;E('bx').style.display=ld>.02?'block':'none';
+  var cb=kb>.6?'c':kb<.4?'r':'',ct=kt>.6?'c':kt<.4?'r':'';
+  var bt=cb=='c'?['Inner muscle: contracted','Short, hard and bulging']:cb=='r'?['Inner muscle: relaxed','Long and soft']:['Inner muscle','Between the two states'];
+  if(hv&&ld>.5)bt=['The muscle bulges and swells','and gets much harder'];
+  bub('B1',10,-48,230,true,bt[0],bt[1],cb,b.P(.5,b.t*.5));
+  if(hv)bub('B2',10,218,230,false,'Dashed line','Its size with no weight','n',g.P(.5,g.t*.9));
+  else{bub('B2',10,218,230,false,ct=='c'?'Outer muscle: contracted':ct=='r'?'Outer muscle: relaxed':'Outer muscle',ct=='c'?'Short, hard and bulging':ct=='r'?'Long and soft':'Between the two states',ct,t.P(.5,t.t*.5));
+   bub('B3',390,218,230,false,'Joint (elbow)','Where the arm bends','n',[300,160])}
+ }
+ function go(to,l){cancelAnimationFrame(raf);var f=st.a,l0=st.load,t0=null;function s(t){if(!t0)t0=t;var u=Math.min(1,(t-t0)/600);st.a=f+(to-f)*u;st.load=l0+(l-l0)*u;draw();if(u<1)raf=requestAnimationFrame(s)}raf=requestAnimationFrame(s)}
+ if(!hv){var svg=E('svg')||$(mount+' svg'),dr=false,hd=E('hd');
+  function ang(e){var pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var q=pt.matrixTransform(svg.getScreenCTM().inverse()),A=Math.atan2(215-q.y,q.x-300)*180/Math.PI;if(A<-100)A=140;if(A<0)A=0;return Math.min(140,A)}
+  hd.addEventListener('pointerdown',function(e){dr=true;cancelAnimationFrame(raf);hd.setPointerCapture(e.pointerId);E('hint').style.display='none';e.preventDefault()});
+  svg.addEventListener('pointermove',function(e){if(dr){st.a=ang(e);draw();txt()}});
+  window.addEventListener('pointerup',function(){dr=false});
+  var main=p=='a';if(main){$('#a0').onclick=function(){go(0,0);setTimeout(txt,650)};$('#a1').onclick=function(){go(135,0);setTimeout(txt,650)}}
+  var txt=function(){if(!main)return;var a=st.a;$('#desc').textContent=a>100?'Bending the arm: the inner muscle contracts and gets harder, and the outer muscle relaxes.':a<40?'Stretching (extending) the arm: the outer muscle contracts and gets hard, and the inner muscle relaxes.':'The arm is halfway: one muscle starts to contract and the other starts to relax.';
+   $('#a0').classList.toggle('on',a<=5);$('#a1').classList.toggle('on',a>=130)};txt();
+ }else if(!lbl){
+  $('#hb').onclick=function(){st.hv=!st.hv;go(100,st.hv?1:0);$('#hb').textContent=st.hv?'Put the heavy thing down':'Lift something heavy';$('#hb').classList.toggle('on',st.hv);
+   $('#hm').textContent=st.hv?'When you lift something heavy, the muscles get harder, bulge more and swell clearly. Compare with the dashed line: that is their size with no weight.':'With no weight: the muscle is contracted but not very swollen.'};
+  $('#hm').textContent='Try the button and watch the inner muscle.';
+ }
+ draw();return{st:st};
+}
+Arm('a',false,'#armA');Arm('h',true,'#armH');
+
+/* pull only: leg with opposing muscles */
+function Leg(mount){
+ var phi=75,solo=false,raf=0,K=[320,200],E=function(i){return document.getElementById('lg'+i)};
+ function bub(id,x,y,w){return '<g id="lg'+id+'" class="bub"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="56" rx="26"/><circle id="lg'+id+'1"/><circle id="lg'+id+'2"/><text id="lg'+id+'a" class="b1" x="'+(x+w/2)+'" y="'+(y+24)+'" text-anchor="middle"/><text id="lg'+id+'b" class="b2" x="'+(x+w/2)+'" y="'+(y+45)+'" text-anchor="middle"/></g>'}
+ var fb='';for(var j=0;j<3;j++)fb+='<path id="lgfq'+j+'" class="fb"/><path id="lgfh'+j+'" class="fb"/>';
+ var bn='class="bn"';
+ $(mount).innerHTML='<svg viewBox="80 0 480 400" role="img" aria-label="Diagram of a leg with two opposite muscles">'+
+ '<line x1="320" y1="40" x2="320" y2="200" stroke="var(--skin)" stroke-width="78" stroke-linecap="round" opacity=".3"/>'+
+ '<g id="lgw1"><g id="lgS"><line x1="0" y1="0" x2="0" y2="158" stroke="var(--skin)" stroke-width="54" stroke-linecap="round" opacity=".3"/></g></g>'+
+ '<path id="lgt1" class="tn"/><path id="lgt2" class="tn"/><path id="lgt3" class="tn"/><path id="lgt4" class="tn"/>'+
+ '<path id="lgH" class="ms"/><path id="lgQ" class="ms"/>'+fb+
+ '<path '+bn+' d="M308 52 L309 186 C296 196 298 216 316 216 L330 216 C346 216 346 196 331 186 L332 52 Z"/><circle '+bn+' cx="320" cy="40" r="22"/><circle '+bn+' cx="338" cy="198" r="10"/>'+
+ '<g id="lgw2"><g id="lgT"><path '+bn+' d="M-14 -4 L14 -4 L8 20 L6 140 L10 152 L-10 152 L-6 140 L-8 20 Z"/><path '+bn+' d="M-17 6 L-11 6 L-11 146 L-15 152 Z"/><path d="M-23 181 L73 181 Q77 181 77 186 L77 188 Q77 192 73 192 L-19 192 Q-23 192 -23 188 Z" fill="#f4f1ea" stroke="#5b7686" stroke-width="2"/><path d="M-15 138 L13 138 L16 150 L52 158 Q72 162 72 178 L72 182 L-17 182 Q-22 160 -15 138 Z" fill="#3b82c4" stroke="#1f4e7a" stroke-width="2" stroke-linejoin="round"/><path d="M52 158 Q62 166 62 182" fill="none" stroke="#1f4e7a" stroke-width="1.5"/><path d="M19 141 L25 153 M30 144 L36 156 M41 147 L47 159" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M16 140 Q6 130 12 126 Q18 126 16 140 M16 140 Q28 130 32 136 Q32 142 16 140" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>'+
+ '<circle cx="320" cy="200" r="8" fill="var(--sun)" stroke="var(--boneline)" stroke-width="2"/>'+
+ bub('F',362,18,190)+bub('B',88,18,190)+'</svg>';
+ function spin(O,I,t,up){var dx=I[0]-O[0],dy=I[1]-O[1],L=Math.hypot(dx,dy),nx=up?dy/L:-dy/L,ny=up?-dx/L:dx/L,S=[O[0]+dx*.2,O[1]+dy*.2],E2=[O[0]+dx*.8,O[1]+dy*.8],sx=E2[0]-S[0],sy=E2[1]-S[1];
+  function P(f,o){return[S[0]+sx*f+nx*o,S[1]+sy*f+ny*o]}
+  return{d:'M'+S+' C'+P(.2,t*1.35)+' '+P(.8,t*1.35)+' '+E2+' C'+P(.8,t*.15)+' '+P(.2,t*.15)+' '+S+'Z',S:S,E:E2,P:P,t:t}}
+ function col(k){return 'hsl(4,'+(55+20*k)+'%,'+(82-38*k)+'%)'}
+ function sd(i,d){E(i).setAttribute('d',d)}
+ function fib(m,pre){for(var j=0;j<3;j++){var f=(j+1)/4;sd(pre+j,'M'+m.S+' Q'+m.P(.5,2*(.11*m.t+.9*m.t*f))+' '+m.E)}}
+ function bubble(id,x,y,w,a,b,cls,T){E(id).setAttribute('class','bub '+cls);E(id+'a').textContent=a;E(id+'b').textContent=b;var A=[x+w/2,y+56];[[.4,7],[.72,4.5]].forEach(function(q,i){var c=E(id+(i+1));c.setAttribute('cx',A[0]+(T[0]-A[0])*q[0]);c.setAttribute('cy',A[1]+(T[1]-A[1])*q[0]);c.setAttribute('r',q[1])})}
+ function draw(){
+  var r=phi*Math.PI/180,d=[-Math.sin(r),Math.cos(r)],n=[Math.cos(r),Math.sin(r)],kh=phi/110,kq=1-kh;
+  function pt(l,f){return[K[0]+l*d[0]+f*n[0],K[1]+l*d[1]+f*n[1]]}
+  var Iq=pt(26,14),Ih=pt(30,-14),Pq=[339,188+12*kh],q=spin([336,72],Pq,16+34*kq,true),h=spin([306,72],Ih,16+34*kh,false);
+  sd('Q',q.d);sd('H',h.d);fib(q,'fq');fib(h,'fh');
+  E('Q').style.fill=col(kq);var H=E('H');
+  H.style.fill=solo?'transparent':col(kh);H.style.strokeDasharray=solo?'6 5':'none';H.style.opacity=solo?.45:1;
+  for(var j=0;j<3;j++)E('fh'+j).style.opacity=solo?0:'';
+  sd('t1','M'+[336,72]+' L'+q.S);sd('t2','M'+q.E+' L'+Pq+' L'+Iq);sd('t3','M'+[306,72]+' L'+h.S);sd('t4','M'+h.E+' L'+Ih);
+  E('t3').style.opacity=E('t4').style.opacity=solo?0:1;
+  var tf='translate(320,200) rotate('+phi+')';E('S').setAttribute('transform',tf);E('T').setAttribute('transform',tf);
+  var cq=kq>.6?'c':kq<.4?'r':'',ch=kh>.6?'c':kh<.4?'r':'';
+  bubble('F',362,18,190,cq=='c'?'Front: contracted':cq=='r'?'Front: relaxed':'Front muscle',cq=='c'?'Pulled the leg forward':cq=='r'?'Long and soft':'Between the two states',cq,q.P(.5,q.t*.5));
+  if(solo)bubble('B',88,18,190,'No back muscle','Nothing pulls the leg back','n',h.P(.5,h.t*.5));
+  else bubble('B',88,18,190,ch=='c'?'Back: contracted':ch=='r'?'Back: relaxed':'Back muscle',ch=='c'?'Pulled the leg back':ch=='r'?'Long and soft':'Between the two states',ch,h.P(.5,h.t*.5));
+  $('#pr').textContent=solo?'Put the back muscle back':'Remove the back muscle';$('#pr').classList.toggle('on',solo);
+ }
+ function go(to){cancelAnimationFrame(raf);var f=phi,t0=null;function s(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/800);phi=f+(to-f)*k;draw();if(k<1)raf=requestAnimationFrame(s)}raf=requestAnimationFrame(s)}
+ function shake(){['lgw1','lgw2'].forEach(function(i){var g=document.getElementById(i);g.classList.remove('shake');void g.getBoundingClientRect();g.classList.add('shake')})}
+ function pm(t){$('#pm').textContent=t}
+ $('#pl').onclick=function(){go(0);pm(solo?'The front muscle contracted and pulled the leg forward, so it straightened. Now try to bend it with the back muscle.':'The front muscle contracted and pulled the leg forward, and the back muscle relaxed.')};
+ $('#ps').onclick=function(){if(solo){shake();pm('Nothing can bend the leg! The front muscle cannot push it back; we need another muscle to pull it the opposite way.')}else{go(110);pm('The back muscle contracted and pulled the leg back, so it bent, and the front muscle relaxed.')}};
+ $('#pr').onclick=function(){solo=!solo;draw();pm(solo?'We removed the back muscle. Pull with the front one, then try to bend the leg.':'The back muscle is back. Now the leg moves both ways.')};
+ pm('The leg is bent now. Try the buttons and watch both muscles.');draw();
+}
+Leg('#pullSvg');
+
+/* practice */
+function F(q,a){return{t:'fill',q:q,a:a}}function O(q,a){return{t:'open',q:q,a:a}}function C(q,o,a){return{t:'mc',q:q,o:o,a:a}}function T(q,a){return{t:'tf',q:q,a:a}}
+var SETS=[[
+['1) Complete the following sentences',[
+ F('Muscles move the body by ___ the bones.',[['pulling']]),
+ F('The human body has hard, strong ___ and flexible ___.',[['bones'],['muscles']]),
+ F('Compared with a relaxed muscle, a contracted muscle is ___ and ___.',[['shorter'],['harder','stiffer']])]],
+['1-b) Give reasons for',[
+ O('Bones cannot move by themselves without muscles.','Because bones are hard and cannot move on their own; muscles contract and pull the bones to move them.'),
+ O('Muscles often work in pairs.','To allow the movement of bones: one muscle contracts and another relaxes. A muscle can only pull, not push, so by taking turns the bone moves in both directions.'),
+ O('Your arm muscle feels hard when you carry something heavy.','Because the muscle contracts more, so it gets shorter, harder, bulges and swells.')]],
+['2) Correct the underlined words',[
+ F('When your arm is stretched, the outer muscle is <u>relaxed</u>. Correct: ___',[['contracted']]),
+ F('A <u>relaxed</u> muscle is short and hard. Correct: ___',[['contracted']]),
+ F('The part where muscles are attached and the arm bends is called the <u>bone</u>. Correct: ___',[['joint']])]],
+['2-b) Answer the following questions',[
+ O('What is meant by muscles?','They are soft body parts that cause the movement of bones.'),
+ O('What is the position of the arm when the inner muscle is contracted and the outer muscle is relaxed?','The arm is bent.'),
+ O('What happens if the front and outer muscles of the arm contract at the same time?','The arm cannot move easily, because each muscle pulls in the opposite direction; so one must contract while the other relaxes.')]],
+['3) Choose the correct answer',[
+ C('Compared with bones, muscles are ... parts.',['hard and stiff','soft and flexible','bony and strong','fixed and unchanging'],1),
+ C('A muscle becomes hard during movement because it ...',['gets more blood','contracts and gets shorter','disappears completely','turns into bone'],1),
+ C('When you move your arm from bent to stretched, the outer muscle changes from ...',['contracted to relaxed','relaxed to contracted','hard to soft','contracted to hard'],1)]],
+['3-b) The figure in the book shows a bent arm',[
+ O('State the condition of each muscle (inner and outer).','The inner muscle is contracted (short and hard), and the outer muscle is relaxed (long and soft).'),
+ O('What do you notice about muscle (1) if the person carries something heavy?','It gets harder, bulges more and swells clearly.')]]
+],[
+['1) Put (✓) or (✗)',[
+ T('Bones are the soft, flexible parts inside our bodies.',false),
+ T('When a muscle relaxes, it goes back to its normal length and becomes soft.',true),
+ T('A muscle becomes longer and harder when it contracts.',false)]],
+['1-b) What happens if...?',[
+ O('The human body had only bones and no muscles?','The body could not move, because bones cannot move by themselves; muscles are what pull them.'),
+ O('You bend your arm (for the front and outer muscles)?','The inner muscle contracts and gets harder, and the outer muscle relaxes and gets softer.'),
+ O('You carry something heavy (for the arm muscles)?','They get harder, bulge more and swell clearly.')]],
+['2) Write the scientific term',[
+ F('The process in which a muscle gets shorter: ___',[['contraction','contract']]),
+ F('Body parts that muscles pull on to move them: ___',[['bones','bone']]),
+ F('The state of a muscle when it becomes soft and less hard as the arm moves: ___',[['relaxation','relaxed','relax']])]],
+['2-b) Answer the following questions',[
+ O('Explain how muscles and bones work together in the human body.','Bones give the body its shape and support it, and muscles contract to pull the bones and move them; there is no movement without both together.'),
+ O('Give a reason: the outer muscle contracts when you stretch your arm.','Because it pulls the bones attached to it so the arm stretches, while the inner muscle relaxes.'),
+ O('Compare bones and muscles in terms of hardness.','Bones are hard and strong; muscles are soft and flexible and only get harder when they contract.')]],
+['3) Choose the correct answer',[
+ C('Healthy arm movement depends on the two muscles working ...',['each one alone','by taking turns','by both contracting all the time','by both relaxing all the time'],1),
+ C('When you bend your arm, the inner muscle ...',['relaxes and gets longer','becomes thin','contracts and gets harder','stays the same'],2),
+ C('Muscles move bones by ... them while contracting.',['pushing','pulling','pressing','breaking'],1)]],
+['3-b) The figure in the book shows a stretched arm',[
+ O('State the condition of muscles (1) and (2).','Muscle (1), the inner muscle: relaxed. Muscle (2), the outer muscle: contracted and hard.'),
+ O('How do the two muscles work together to move the arm?','By taking turns: one contracts and pulls the bone while the other relaxes, then they swap roles to move the arm the opposite way.')]]
+]];
+var QD=[];
+function nm(s){return s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().replace(/^(the|a|an) /,'')}
+function okA(v,l){v=nm(v);return v&&l.some(function(x){return nm(x)==v})}
+function html(q,id){
+ var h='<div class="qq" data-id="'+id+'"><div class="t">';
+ if(q.t=='fill'){var n=0;h+=q.q.replace(/___/g,function(){return '<input class="in" aria-label="Answer">'})+'</div><button data-act="fill">Check</button>'}
+ else if(q.t=='open')h+=q.q+'</div><textarea rows="2" placeholder="Write your answer here"></textarea><button data-act="open">Show model answer</button>';
+ else if(q.t=='tf')h+=q.q+'</div><button data-act="tf" data-v="1">✓ True</button><button data-act="tf" data-v="0">✗ False</button>';
+ else h+=q.q+'</div>'+q.o.map(function(o,i){return '<button class="opt" data-act="mc" data-v="'+i+'">'+o+'</button>'}).join('');
+ return h+'<div class="res"></div></div>';
+}
+SETS.forEach(function(S,si){var h='';S.forEach(function(g){h+='<div class="gh">'+g[0]+'</div>';g[1].forEach(function(q){QD.push(q);h+=html(q,QD.length-1)})});$('#s'+(si+1)).innerHTML=h});
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-act]');if(!b)return;var w=b.closest('.qq'),q=QD[+w.dataset.id],r=w.querySelector('.res'),act=b.dataset.act;
+ function say(ok,t){r.className='res '+(ok?'ok':'no');r.textContent=t;if(ok)solved[w.dataset.id]=1;else delete solved[w.dataset.id];upd()}
+ if(act=='fill'){var ins=w.querySelectorAll('input'),all=true;ins.forEach(function(x,i){if(!okA(x.value,q.a[i]))all=false});
+  say(all,all?'Well done! Correct answer':'Not quite. Try again, or the answer is: '+q.a.map(function(x){return x[0]}).join(' / '))}
+ else if(act=='open'){r.className='res md';r.textContent='Model answer: '+q.a}
+ else if(act=='tf'){var c=(b.dataset.v=='1')==q.a;say(c,c?'Correct':'Wrong. The correct answer is: '+(q.a?'True (✓)':'False (✗)'))}
+ else{var i=+b.dataset.v;w.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});b.classList.add(i==q.a?'good':'bad');say(i==q.a,i==q.a?'Correct':'Try another answer')}
+});
+var solved={},AUTO=QD.filter(function(q){return q.t!='open'}).length;function upd(){$('#sc').textContent='Correct answers: '+Object.keys(solved).length+' of '+AUTO}upd();
+function tab(n){[1,2,3].forEach(function(i){$('#s'+i).hidden=i!=n;$('#t'+i).classList.toggle('on',i==n)})}
+[1,2,3].forEach(function(i){$('#t'+i).onclick=function(){tab(i)}});
+
+/* challenge 1: label the drawing */
+(function(){
+ Arm('l',true,'#armL',true);
+ var g=$('#armL svg').querySelector('g'),done={},sel=null,cnt=0;
+ var T=[['Inner muscle',205,125,200,92,'middle'],['Outer muscle',217,182,215,222,'middle'],['Joint',300,160,326,166,'start'],['Upper arm bone',150,160,74,108,'middle']];
+ T.forEach(function(t,i){g.insertAdjacentHTML('beforeend','<circle data-t="'+i+'" cx="'+t[1]+'" cy="'+t[2]+'" r="17" fill="var(--sun)" fill-opacity=".4" stroke="var(--sun)" stroke-width="3" stroke-dasharray="5 4" style="cursor:pointer"/><text x="'+t[1]+'" y="'+(t[2]+5)+'" text-anchor="middle" class="b1" fill="var(--ink)" style="pointer-events:none">'+(i+1)+'</text>')});
+ var lr=$('#lr'),ch=$('#chips');
+ [2,0,3,1].forEach(function(n){ch.insertAdjacentHTML('beforeend','<button class="cp" data-n="'+n+'">'+T[n][0]+'</button>')});
+ function put(n,t,c){
+  if(done[t])return;
+  if(n!=t){lr.className='res no';lr.textContent='Not this place. Try another one.';return}
+  done[t]=1;cnt++;var k=g.querySelector('[data-t="'+t+'"]');k.setAttribute('fill','var(--ok)');k.setAttribute('stroke','var(--ok)');k.removeAttribute('stroke-dasharray');
+  g.insertAdjacentHTML('beforeend','<text class="lb" x="'+T[t][3]+'" y="'+T[t][4]+'" text-anchor="'+T[t][5]+'">'+T[t][0]+'</text>');
+  ch.querySelector('[data-n="'+n+'"]').style.visibility='hidden';
+  lr.className='res ok';lr.textContent=cnt==4?'Well done! All labels are in place.':'Correct! Keep going.';
+ }
+ ch.querySelectorAll('.cp').forEach(function(c){
+  c.addEventListener('pointerdown',function(e){
+   var n=+c.dataset.n,mv=false,cl=c.cloneNode(true);cl.style.cssText='position:fixed;pointer-events:none;z-index:99;margin:0;left:'+(e.clientX-40)+'px;top:'+(e.clientY-20)+'px';document.body.appendChild(cl);
+   function m(ev){mv=true;cl.style.left=(ev.clientX-40)+'px';cl.style.top=(ev.clientY-20)+'px'}
+   function up(ev){document.removeEventListener('pointermove',m);document.removeEventListener('pointerup',up);cl.remove();
+    if(mv){var t=document.elementFromPoint(ev.clientX,ev.clientY);t=t&&t.closest&&t.closest('[data-t]');if(t)put(n,+t.dataset.t)}
+    else{sel=sel===n?null:n;ch.querySelectorAll('.cp').forEach(function(x){x.classList.toggle('on',+x.dataset.n===sel)})}}
+   document.addEventListener('pointermove',m);document.addEventListener('pointerup',up);
+  });
+ });
+ g.addEventListener('click',function(e){var t=e.target.closest('[data-t]');if(t&&sel!==null){put(sel,+t.dataset.t);sel=null;ch.querySelectorAll('.cp').forEach(function(x){x.classList.remove('on')})}});
+})();
+
+/* challenge 2: set the arm */
+(function(){
+ var C=Arm('c',false,'#armC',true),ti=0;
+ var K=[['Set the arm stretched (extended).',function(a){return a<25}],['Set the arm fully bent.',function(a){return a>115}],['Set the arm so the inner muscle is contracted and the outer muscle is relaxed.',function(a){return a>95}],['Set the arm so the outer muscle is contracted and the inner muscle is relaxed.',function(a){return a<45}]];
+ function show(){$('#ct').textContent=(ti+1)+') '+K[ti][0];$('#cr').textContent='';$('#cr').className='res'}
+ $('#cchk').onclick=function(){var ok=K[ti][1](C.st.a),r=$('#cr');r.className='res '+(ok?'ok':'no');r.textContent=ok?'Correct! The arm is in the right position.':'Not quite. Move the arm and try again. Hint: bending contracts the inner muscle, and stretching contracts the outer muscle.'};
+ $('#cnx').onclick=function(){ti=(ti+1)%K.length;show()};show();
+})();
+</script>
+</body>
+</html>

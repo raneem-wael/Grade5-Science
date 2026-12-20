@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cloud Movement</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#f6fafe;--card:#fff;--ink:#1d3350;--ink2:#56708f;--line:#cfe0f2;--grid:#e4eef9;--acc:#4aa3e8;--accd:#1f6fb2;--stage:#e6f2fc;--sun:#ffc83d;--red:#e8584f;--ok:#1a9a55;--tint:#e2effb;--h1:#d6eafb;--h2:#fff1c6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1522;--card:#122036;--ink:#e4eefa;--ink2:#9fb4cc;--line:#2a3f5c;--grid:#101c2d;--acc:#6db8f2;--accd:#8cc8f5;--stage:#14253c;--tint:#17293f;--h1:#14253c;--h2:#2a3550;--ok:#5fd18d;--red:#ef6a5e}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.9;font-size:18px}
+.hero{background:linear-gradient(135deg,var(--h1),var(--h2));padding:8px 14px;border-bottom:4px solid var(--acc);display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.hero h1{font-size:1.35rem;margin:0;font-weight:800}
+.tg{display:inline-block;background:var(--sun);color:#3a2a00;font-weight:800;border-radius:8px;padding:0 12px;font-size:.9rem}
+.lesson{max-width:1040px;margin:0 auto;padding:14px 14px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.stagebox{position:sticky;top:10px}
+.stage{position:relative;aspect-ratio:1;border:3px solid var(--line);border-radius:22px;overflow:hidden;background:var(--stage)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+#ov{pointer-events:none}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px}
+.panel h2{font-size:1.45rem;font-weight:800;margin:4px 0 6px;line-height:1.5}.panel p{margin:6px 0}
+.def{background:var(--tint);border-radius:12px;padding:8px 14px;margin:10px 0;border-inline-start:5px solid var(--acc);font-size:.98rem}
+.demo{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}.demo:empty{display:none}
+button{font-family:inherit;font-size:1rem;font-weight:600;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer;margin:4px 3px}
+button:hover:not(:disabled){background:var(--tint)}button.on{background:var(--ink);color:var(--bg)}button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opt{display:block;width:100%;text-align:left;border-radius:12px;margin:5px 0}
+.good{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}.bad{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+.res{margin-top:6px;font-size:.98rem}.res.ok{color:var(--ok);font-weight:700}.res.no{color:var(--red);font-weight:700}.res.md{background:var(--tint);border-radius:10px;padding:6px 12px}
+.in{font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:0 10px;width:8.5em;background:var(--bg);color:var(--ink);margin:0 4px}
+textarea{width:100%;font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink);margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--accd)}
+.qq{border:2px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0}
+.cp{touch-action:none;cursor:grab}.cp.on{background:var(--ink);color:var(--bg)}
+.steps{position:relative;padding-inline-start:32px}
+.steps::before{content:"";position:absolute;inset-inline-start:11px;top:30px;bottom:30px;width:4px;background:var(--line);border-radius:2px}
+.step{position:relative;min-height:74vh;display:flex;align-items:center;padding:14px 0}
+.step .node{position:absolute;inset-inline-start:-32px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--card);border:4px solid var(--line);transition:all .3s;z-index:1}
+.step.dn .node{border-color:var(--acc)}.step.on .node{background:var(--acc);border-color:var(--acc);transform:scale(1.25)}
+.step .panel{width:100%;opacity:.5;transition:opacity .4s,box-shadow .4s,border-color .4s}
+.step.on .panel{opacity:1;border-color:var(--acc);box-shadow:0 8px 0 -3px color-mix(in srgb,var(--acc) 45%,transparent)}
+.sn{display:flex;justify-content:space-between;gap:8px;margin-top:14px;border-top:2px dashed var(--line);padding-top:10px}
+.sn button{background:var(--acc);border-color:var(--acc);color:#1c3a00;font-weight:800;padding:4px 22px}.sn button.g{background:var(--card);color:var(--ink);border-color:var(--ink)}
+#prog{position:fixed;top:0;inset-inline:0;height:5px;z-index:40}#prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:0 3px 3px 0;transition:width .15s}
+.sum{max-width:760px;margin:0 auto 60px;padding:0 16px}
+.note{background:#fff7b8;color:#3a3200;border-radius:6px 6px 22px 6px;padding:18px 24px 22px;box-shadow:0 10px 0 -4px rgba(120,100,0,.18);transform:rotate(-1deg);border-top:14px solid #f3dc5b}
+.note h2{margin:0 0 6px;font-size:1.5rem}.note li{margin:4px 0}.note b{color:#4a6e00}
+@keyframes pl{50%{transform:scale(1.3);opacity:.4}}.pulse{animation:pl 1.2s infinite;transform-box:fill-box;transform-origin:center}
+.bub rect,.bub circle{fill:var(--card);stroke:var(--ink2);stroke-width:3}.bub text{fill:var(--ink);font-family:Cairo,sans-serif}.b1{font-size:25px;font-weight:800}.b2{font-size:21px}
+#ov .bub{transition:opacity .4s}
+.chip{display:inline-block;border-radius:999px;padding:0 12px;font-weight:700;font-size:.92rem;margin:2px}.chip.g{background:var(--acc);color:#04301f}.sw{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:middle;margin-inline-end:6px;border:2px solid var(--ink2)}
+@media(max-width:780px){.lesson{grid-template-columns:1fr;padding-top:6px}.stagebox{top:0;margin:0 -14px;padding:8px 14px 10px;z-index:20;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border-bottom:4px solid var(--acc);box-shadow:0 10px 16px -8px rgba(31,61,43,.35)}.stage{width:min(100%,42vh);margin:0 auto}.step{min-height:50vh}.steps{padding-inline-start:28px}.step .node{inset-inline-start:-28px;width:22px;height:22px;margin-top:-11px}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Lesson feedback counter */
+.lfx{max-width:760px;margin:0 auto 36px;padding:18px 20px;background:var(--card);border:2px solid var(--line);border-radius:18px;text-align:center;color:var(--ink)}
+.lfx[hidden]{display:none}
+.lfx p{margin:0 0 8px;font-weight:800;font-size:1.15rem}
+.lfx .lfx-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.lfx button{font-size:1.35rem;min-width:64px;padding:5px 18px}
+.lfx button:disabled{opacity:.75;cursor:default}
+.lfx button.selected{background:var(--acc);border-color:var(--acc);color:#17351f;opacity:1}
+.lfx .lfx-thanks{margin-top:8px;color:var(--accd);font-weight:800}
+
+</style></head><body>
+<div id="prog"><i></i></div>
+<header class="hero"><span class="tg">Chapter 8 | Lesson 2</span><h1>Cloud Movement</h1></header>
+<main class="lesson"><div class="stagebox"><div class="stage"><svg id="scene" viewBox="0 0 760 760" role="img" aria-label="Clouds pushed by the wind past a reference point"></svg><svg id="ov" viewBox="0 0 760 760" aria-hidden="true"></svg></div></div><div class="steps" id="steps"></div></main>
+<section class="sum"><aside class="note"><h2>Summary</h2><ul>
+<li>We observe cloud movement by standing in front of a fixed object (it does not move), which we call a <b>reference point</b>, such as a tall tree, a window frame, a lamppost or a tower (building).</li>
+<li>As the wind blows, the shape and size of clouds constantly change, and the wind pushes them in a specific direction.</li>
+<li>In Egypt, winds usually move from <b>west to east</b>.</li>
+<li><b>Compass:</b> a tool used to determine directions. It contains a magnetic needle that moves freely and usually points north.</li>
+<li>To use a compass, hold it horizontally and wait for the needle to settle. Identify north, then find the other three directions (east, west and south).</li>
+<li>Conclusion: clouds move from west to east because the wind pushes them.</li>
+</ul></aside></section>
+<section class="lfx" id="lfx" data-lesson="en-ch8-l2" hidden aria-label="Rate this lesson">
+  <p>Did you like this lesson?</p>
+  <div class="lfx-actions">
+    <button type="button" data-vote="up" aria-label="I liked it">👍</button>
+    <button type="button" data-vote="down" aria-label="I didn’t like it">👎</button>
+  </div>
+  <div class="lfx-thanks" hidden>Thanks for your feedback! 💚</div>
+</section>
+<script>var $=function(s){return document.querySelector(s)};
+function hx(c){return[parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]}
+function mix(a,b,t){a=hx(a);b=hx(b);return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
+function cl(x){return Math.max(0,Math.min(1,x))}
+/* ---------- camera + bubbles ---------- */
+function setCam(c,ms,cb){var f={x:cam.x,y:cam.y,w:cam.w},t0=null;cancelAnimationFrame(raf);hideBub();
+ function s(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam={x:f.x+(c.x-f.x)*e,y:f.y+(c.y-f.y)*e,w:f.w+(c.w-f.w)*e};$('#scene').setAttribute('viewBox',cam.x+' '+cam.y+' '+cam.w+' '+cam.w);if(k<1)raf=requestAnimationFrame(s);else if(cb)cb()}raf=requestAnimationFrame(s)}
+function hideBub(){document.querySelectorAll('#ov g.bub').forEach(function(b){b.style.opacity=0})}
+function bub(t1,t2,pos,tx,ty,w,slot){
+ slot=slot||0;w=w||320;var h=t2?88:60,Q={tl:[14,14],tr:[746-w,14],bl:[14,746-h],br:[746-w,746-h]}[pos]||[14,14];
+ var sx=(tx-cam.x)/cam.w*760,sy=(ty-cam.y)/cam.w*760,top=Q[1]+h/2<sy,ax=Q[0]+w/2,ay=top?Q[1]+h:Q[1],d='';
+ [[.4,9],[.72,6]].forEach(function(q){d+='<circle cx="'+(ax+(sx-ax)*q[0])+'" cy="'+(ay+(sy-ay)*q[0])+'" r="'+q[1]+'"/>'});
+ var old=$('#bs'+slot);if(old)old.remove();
+ $('#ov').insertAdjacentHTML('beforeend','<g id="bs'+slot+'" class="bub"><rect x="'+Q[0]+'" y="'+Q[1]+'" width="'+w+'" height="'+h+'" rx="34"/>'+d+'<text class="b1" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+38)+'" text-anchor="middle">'+t1+'</text>'+(t2?'<text class="b2" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+68)+'" text-anchor="middle">'+t2+'</text>':'')+'</g>');
+ var b=$('#bs'+slot);b.style.opacity=0;requestAnimationFrame(function(){b.style.opacity=1})}
+function nm(s){return s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().replace(/^(the|a|an) /,'')}
+function say(box,ok,t){var r=box.querySelector('.res');r.className='res '+(ok?'ok':'no');r.textContent=t}
+function mc(box,ans,okT,noT){box.querySelectorAll('.opt').forEach(function(b,i){b.onclick=function(){box.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=i==ans;b.classList.add(ok?'good':'bad');say(box,ok,ok?okT:noT)}})}
+function reveal(box){box.querySelectorAll('[data-rv]').forEach(function(b){b.onclick=function(){var r=b.nextElementSibling;r.className='res md';r.textContent='Model answer: '+b.dataset.rv}})}
+var HD = '<div class="def"><b>Definition:</b> ';
+var SPACE = '<div class="def"><b></b> ';
+
+function quiz(box){var h='';QZ.forEach(function(q,i){h+='<div class="qq" data-i="'+i+'"><b>'+(i+1)+') '+(q[0]=='fill'?q[1].replace('___','<input class="in">'):q[1])+'</b>';if(q[0]=='mc')q[2].forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+o+'</button>'});else if(q[0]=='fill')h+='<br><button data-f="1">Check</button>';else h+='<textarea rows="2" placeholder="Write your answer"></textarea><button data-o="1">Show the model answer</button>';h+='<div class="res"></div></div>'});
+ box.innerHTML=h+'<div class="res md" id="qs">Correct answers: 0</div>';var done={};function upd(i,ok){if(ok)done[i]=1;else delete done[i];$('#qs').textContent='Correct answers: '+Object.keys(done).length}
+ box.querySelectorAll('.qq').forEach(function(w){var i=+w.dataset.i,q=QZ[i],r=w.querySelector('.res');
+  w.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){w.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=+b.dataset.k==q[3];b.classList.add(ok?'good':'bad');r.className='res '+(ok?'ok':'no');r.textContent=ok?'Correct!':'Try again.';upd(i,ok)}});
+  var f=w.querySelector('[data-f]');if(f)f.onclick=function(){var ok=q[2].some(function(a){return nm(a)==nm(w.querySelector('input').value)});r.className='res '+(ok?'ok':'no');r.textContent=ok?'Correct!':'Not quite. The answer: '+q[2][0];upd(i,ok)};
+  var o=w.querySelector('[data-o]');if(o)o.onclick=function(){r.className='res md';r.textContent='Model answer: '+q[2]}})}
+
+function stepsHTML(){return STEPS.map(function(s,i){return '<section class="step" id="st'+i+'" data-i="'+i+'"><span class="node"></span><div class="panel"><span class="tg">'+s.t+'</span><h2>'+s.h+'</h2><p>'+s.p+'</p>'+(s.d||'')+'<div class="demo" id="demo'+i+'"></div><div class="sn">'+(i?'<button class="g" data-go="'+(i-1)+'">Previous</button>':'<span></span>')+(i<STEPS.length-1?'<button data-go="'+(i+1)+'">Next</button>':'')+'</div></div></section>'}).join('')}
+var tick=0;
+function stepTarget(){var m=innerWidth<=780,t=m?$('.stagebox').getBoundingClientRect().bottom:0;return t+(innerHeight-t)/2}
+function scrollToStep(i){var e=$('#st'+i);if(!e)return;var r=e.getBoundingClientRect();scrollBy({top:r.top+r.height/2-stepTarget(),behavior:'smooth'})}
+function onScroll(){if(tick)return;tick=requestAnimationFrame(function(){tick=0;var t=stepTarget(),best=0,bd=1e9;document.querySelectorAll('.step').forEach(function(e,k){var r=e.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-t);if(d<bd){bd=d;best=k}});activate(best);var h=document.documentElement;$('#prog i').style.width=Math.min(100,scrollY/Math.max(1,h.scrollHeight-innerHeight)*100)+'%'})}
+
+var cam={x:0,y:0,w:760},CUR=null,cur=-1,raf=0,ready={},TT=0;
+function ar(n){return String(n)}
+function tw(obj,to,ms,cb){var f={},t0=null,k;for(k in to)f[k]=obj[k];var me=P;function s(t){if(me!==P)return;if(!t0)t0=t;var u=Math.min(1,(t-t0)/ms);for(var k in to)obj[k]=f[k]+(to[k]-f[k])*u;render();if(u<1)requestAnimationFrame(s);else if(cb)cb()}requestAnimationFrame(s)}
+function mcq(q,o,id){return '<div'+(id?' id="'+id+'"':'')+'><b>'+q+'</b>'+o.map(function(x){return '<button class="opt">'+x+'</button>'}).join('')+'<div class="res"></div></div>'}
+function game(box,items,labels){var i=0,sco=0;
+ function show(){
+  if(i>=items.length){box.innerHTML='<div class="res ok">Done! Your score: '+ar(sco)+' out of '+ar(items.length)+'.</div><button id="again">Start again</button>';$('#again').onclick=function(){i=0;sco=0;show()};return}
+  var it=items[i];if(it[4]){Object.assign(P,it[4]);render()}
+  var lb=it[5]||labels;
+  box.innerHTML='<div class="qq"><b>'+ar(i+1)+' of '+ar(items.length)+') '+it[0]+'</b></div>'+lb.map(function(x,k){return '<button class="opt" data-k="'+k+'">'+x+'</button>'}).join('')+'<div class="res"></div><button id="nq" style="display:none">Next one</button>';
+  var done=false,miss=false;box.querySelectorAll('.opt').forEach(function(b,k){b.onclick=function(){if(done)return;var ok=k==it[1];if(ok){done=true;if(!miss)sco++}else{miss=true;b.classList.add('bad')}if(ok)b.classList.add('good');var r=box.querySelector('.res');r.className='res '+(ok?'ok':'no');r.innerHTML=ok?'<b>Correct!</b> '+it[2]:'<b>No.</b> '+it[3]+'<br>Try another choice.';if(ok){$('#nq').style.display='inline-block';$('#nq').onclick=function(){i++;show()}}}})}
+ show()}
+function order(box,items,okT){var pos=[],sh=items.map(function(x,i){return i}).sort(function(a,b){return ((a*7+3)%items.length)-((b*7+3)%items.length)});
+ box.innerHTML='<div class="res md" id="ordT">Tap the steps in the correct order.</div>'+sh.map(function(k){return '<button class="opt" data-k="'+k+'">'+items[k]+'</button>'}).join('')+'<button id="ordR">Start again</button><div class="res"></div>';
+ box.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){if(b.classList.contains('good'))return;var k=+b.dataset.k,r=box.querySelector('.res');if(k==pos.length){pos.push(k);b.classList.add('good');b.textContent=ar(pos.length)+') '+items[k];r.className='res';r.textContent='';if(pos.length==items.length){r.className='res ok';r.textContent=okT}}else{b.classList.add('bad');setTimeout(function(){b.classList.remove('bad')},600);r.className='res no';r.textContent='That’s not the next step. Think: what happens first?'}}});
+ $('#ordR').onclick=function(){order(box,items,okT)}}
+function activate(i){
+ if(i<0||i>=STEPS.length||i==cur)return;var S=STEPS[i],prev=cur;CUR=S;P=Object.assign(T0(),S.st);render();
+ STEPS.forEach(function(s2,k){if(k!=i&&!s2.custom)$('#demo'+k).innerHTML=''});
+ var box=$('#demo'+i);
+ if(S.custom=='quiz'){if(!ready[i]){quiz(box);ready[i]=1}}else if(S.game)game(box,S.game[0],S.game[1]);else if(S.demo){box.innerHTML=S.demo.h;if(S.demo.b)S.demo.b(box)}
+ $('#ov').innerHTML='';var b=S.bub;setCam(CAM[S.cam||'f'],Math.abs(i-prev)==1?900:600,function(){if(b)bub(b[0],b[1],b[2],b[3],b[4],b[5])});
+ var lfx=document.getElementById('lfx');if(lfx)lfx.hidden=(i!==STEPS.length-1);cur=i;document.querySelectorAll('.step').forEach(function(e,k){e.classList.toggle('on',k==i);e.classList.toggle('dn',k<i)})}
+/* ---------- shared drawings ---------- */
+function sunD(x,y,s,id){var r='';for(var i=0;i<12;i++){var a=i*30*Math.PI/180;r+='<line x1="'+(Math.cos(a)*60).toFixed(1)+'" y1="'+(Math.sin(a)*60).toFixed(1)+'" x2="'+(Math.cos(a)*84).toFixed(1)+'" y2="'+(Math.sin(a)*84).toFixed(1)+'"/>'}
+ return '<g'+(id?' id="'+id+'"':'')+' transform="translate('+x+' '+y+') scale('+s+')"><circle r="100" fill="#fff3b0" opacity=".5"/><g stroke="#ffb020" stroke-width="9" stroke-linecap="round">'+r+'</g><circle r="50" fill="#ffcc33" stroke="#f0a000" stroke-width="5"/></g>'}
+function cloudD(x,y,s,f,st,id){f=f||'#fff';st=st||'#9fb3c8';var c='<circle cx="-42" cy="8" r="30"/><circle cx="-6" cy="-14" r="40"/><circle cx="38" cy="4" r="32"/><rect x="-72" y="8" width="144" height="32" rx="16"/>';
+ return '<g'+(id?' id="'+id+'"':'')+' transform="translate('+x+' '+y+') scale('+s+')"><g fill="'+st+'" stroke="'+st+'" stroke-width="7">'+c+'</g><g fill="'+f+'">'+c+'</g><ellipse cx="-18" cy="-24" rx="16" ry="8" fill="#fff" opacity=".55"/></g>'}
+function kidD(x,y,s,pose,id,shirt){shirt=shirt||'#fff';var arm=pose==1?'<path d="M18 -96 L40 -150 L46 -178" stroke="#f1c27d" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M18 -96 L36 -138" stroke="'+shirt+'" stroke-width="20" stroke-linecap="round"/>':pose==2?'<path d="M18 -96 L58 -116 L84 -112" stroke="#f1c27d" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M18 -96 L48 -112" stroke="'+shirt+'" stroke-width="20" stroke-linecap="round"/>':'<path d="M20 -96 L30 -40" stroke="#f1c27d" stroke-width="15" stroke-linecap="round"/><path d="M20 -96 L27 -62" stroke="'+shirt+'" stroke-width="20" stroke-linecap="round"/>';
+ return '<g'+(id?' id="'+id+'"':'')+' transform="translate('+x+' '+y+') scale('+s+')"><path d="M-12 -20 L-14 0 M12 -20 L14 0" stroke="#2f4f7f" stroke-width="16" stroke-linecap="round"/><path d="M-14 0 h-14 M14 0 h14" stroke="#333" stroke-width="10" stroke-linecap="round"/><path d="M-22 -26 L-20 -66 L20 -66 L22 -26Z" fill="#2f4f7f"/><path d="M-26 -60 L-24 -104 Q0 -112 24 -104 L26 -60Z" fill="'+shirt+'" stroke="#9aa8b6" stroke-width="3"/><path d="M-20 -96 L-30 -40" stroke="#f1c27d" stroke-width="15" stroke-linecap="round"/><path d="M-20 -96 L-27 -62" stroke="'+shirt+'" stroke-width="20" stroke-linecap="round"/>'+arm+'<rect x="-8" y="-118" width="16" height="16" fill="#e8b06a"/><circle cy="-140" r="30" fill="#f1c27d"/><path d="M-31 -142 Q-32 -176 0 -176 Q32 -176 31 -142 Q26 -160 0 -162 Q-24 -160 -31 -142Z" fill="#3a2a1a"/><circle cx="-10" cy="-142" r="3.5" fill="#222"/><circle cx="10" cy="-142" r="3.5" fill="#222"/><path d="M-8 -126 Q0 -120 8 -126" stroke="#a0522d" stroke-width="3" fill="none" stroke-linecap="round"/></g>'}
+function palmD(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 0 Q-6 -60 4 -120" stroke="#8a6a3c" stroke-width="12" fill="none" stroke-linecap="round"/><g fill="#3f9a3a"><path d="M4 -120 Q-40 -140 -70 -110 Q-36 -124 4 -116Z"/><path d="M4 -120 Q44 -146 76 -112 Q40 -126 4 -116Z"/><path d="M4 -120 Q-20 -160 -50 -160 Q-20 -146 2 -118Z"/><path d="M4 -120 Q30 -162 60 -158 Q30 -146 6 -118Z"/></g></g>'}
+function houseD(x,y,w,h,c){return '<g transform="translate('+x+' '+y+')"><rect x="0" y="'+(-h)+'" width="'+w+'" height="'+h+'" fill="'+(c||'#e6c48f')+'" stroke="#b08a52" stroke-width="3"/><rect x="'+(w*.2)+'" y="'+(-h*.75)+'" width="'+(w*.2)+'" height="'+(h*.25)+'" fill="#7aa7c7"/><rect x="'+(w*.6)+'" y="'+(-h*.75)+'" width="'+(w*.2)+'" height="'+(h*.25)+'" fill="#7aa7c7"/><rect x="'+(w*.4)+'" y="'+(-h*.35)+'" width="'+(w*.2)+'" height="'+(h*.35)+'" fill="#9a6a3a"/></g>'}
+function rainD(x0,x1,y0,y1,n,col){var o='';for(var i=0;i<n;i++){var x=x0+(x1-x0)*((i*37%n)/n),y=y0+(y1-y0)*((i*53%n)/n);o+='<path d="M'+x.toFixed(0)+' '+y.toFixed(0)+' l-6 22" stroke="'+(col||'#3d8fe0')+'" stroke-width="5" stroke-linecap="round"/>'}return o}
+function snowD(x0,x1,y0,y1,n){var o='';for(var i=0;i<n;i++){var x=x0+(x1-x0)*((i*37%n)/n),y=y0+(y1-y0)*((i*53%n)/n);o+='<g transform="translate('+x.toFixed(0)+' '+y.toFixed(0)+')" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M-9 0H9M0 -9V9M-6 -6L6 6M-6 6L6 -6"/></g>'}return o}
+function pill(x,y,t,w,f,c){w=w||140;return '<g><rect x="'+(x-w/2)+'" y="'+(y-22)+'" width="'+w+'" height="44" rx="22" fill="'+(f||'var(--card)')+'" stroke="'+(c||'var(--ink2)')+'" stroke-width="3"/><text x="'+x+'" y="'+(y+9)+'" text-anchor="middle" font-size="24" font-weight="800" font-family="Cairo" fill="'+(c&&c!='var(--ink2)'?c:'var(--ink)')+'">'+t+'</text></g>'}
+function txt(x,y,t,s,c,a){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'" font-size="'+(s||24)+'" font-weight="800" font-family="Cairo" fill="'+(c||'var(--ink)')+'">'+t+'</text>'}
+
+
+var CAM={f:{x:0,y:0,w:760},cmp:{x:380,y:380,w:380}};
+var P;function T0(){return{sc:'town',cx:0,wind:0,dir:1,cmp:0,nd:0,t:0,clk:0,mk:0,ma:0,mc:0,ref:0,lbl:1}}
+function arrow(x,y,len,dir,c){var e=x+len*dir;return '<path d="M'+x+' '+y+' H'+(e-dir*20)+'" stroke="'+c+'" stroke-width="16" stroke-linecap="round"/><path d="M'+(e-dir*30)+' '+(y-22)+' L'+e+' '+y+' L'+(e-dir*30)+' '+(y+22)+'Z" fill="'+c+'"/>'}
+function tower(x,y){return '<g transform="translate('+x+' '+y+')"><rect x="-26" y="-300" width="52" height="300" fill="#d9b77e" stroke="#a9874e" stroke-width="4"/><rect x="-34" y="-230" width="68" height="16" fill="#c49a5c"/><rect x="-36" y="-316" width="72" height="22" fill="#c49a5c"/><path d="M-22 -316 Q0 -380 22 -316Z" fill="#b98c4f"/><circle cy="-388" r="6" fill="#b98c4f"/><rect x="-10" y="-280" width="20" height="34" rx="10" fill="#7a5a34"/><rect x="-10" y="-190" width="20" height="34" rx="10" fill="#7a5a34"/><rect x="-14" y="-60" width="28" height="60" rx="14" fill="#7a5a34"/></g>'}
+function treeD(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-12" y="-110" width="24" height="110" fill="#8a5a2b"/><circle cy="-150" r="70" fill="#4caf50"/><circle cx="-50" cy="-120" r="46" fill="#43a047"/><circle cx="52" cy="-118" r="46" fill="#43a047"/></g>'}
+function compass(x,y,r,id){var L=[['N',0,-1],['E',1,0],['S',0,1],['W',-1,0]],o='';L.forEach(function(q){o+=txt(x+q[1]*(r-24),y+q[2]*(r-26)+8,q[0],26,q[0]=='N'?'#c62828':'#333')});
+ return '<g id="'+id+'"><circle cx="'+x+'" cy="'+y+'" r="'+(r+12)+'" fill="#c9a86a" stroke="#8a6a32" stroke-width="5"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fffdf4" stroke="#8a6a32" stroke-width="3"/>'+o+'<g id="'+id+'n" transform="translate('+x+' '+y+')"><path d="M0 '+(-r*.62)+' L12 0 L-12 0Z" fill="#d32f2f"/><path d="M0 '+(r*.62)+' L12 0 L-12 0Z" fill="#78909c"/><circle r="8" fill="#555"/></g></g>'}
+function SCN(){
+ var cl3='<g id="cls">'+cloudD(150,140,1)+cloudD(430,240,.8)+cloudD(660,120,.9)+'</g>';
+ var town='<g id="g_town"><rect x="-50" y="-50" width="860" height="660" fill="#9ad6ff"/>'+cl3+'<g id="windA">'+arrow(80,330,160,1,'#ffffffcc')+arrow(420,300,160,1,'#ffffffcc')+'</g><path d="M-50 590 Q300 570 810 586 V800 H-50Z" fill="#e7c98f"/>'+houseD(470,600,120,90,'#ead2a0')+houseD(600,604,140,120,'#e2c08a')+palmD(60,606,1)+treeD(640,610,.8)+'<g id="refT">'+tower(380,600)+'</g><g id="ring"></g>'+kidD(170,730,1.1,2,'kid')+'<g id="clk"></g>'+'<g id="dirL"></g>'+compass(560,600,90,'cp')+'</g>';
+ var map='<g id="g_map" opacity="0"><rect x="-50" y="-50" width="860" height="860" fill="#7cc4ec"/><path d="M90 200 Q330 172 560 196 L590 228 L650 222 L630 300 L600 268 L612 640 L90 640Z" fill="#f0d79a" stroke="#c8a85c" stroke-width="5"/><path d="M600 268 L630 300 L700 560 L690 640 L612 640Z" fill="#7cc4ec"/><path d="M370 640 Q360 520 390 420 Q410 340 360 250 Q340 220 300 206 M360 250 Q380 222 420 206" stroke="#3d8fe0" stroke-width="9" fill="none" stroke-linecap="round"/>'+txt(230,600,'Egypt',46,'#8a6a32')+txt(330,120,'Mediterranean Sea',26,'#1f5f8a')+'<g id="mAr"></g><g id="mCl"></g><g id="mDir">'+pill(110,60,'West',130,'#fff','#c62828')+pill(650,60,'East',130,'#fff','#1f6fb2')+'</g></g>';
+ return '<rect x="-600" y="-600" width="2000" height="2000" fill="var(--stage)"/>'+town+map}
+function render(){
+ ['town','map'].forEach(function(k){$('#g_'+k).style.opacity=P.sc==k?1:0});
+ $('#cls').setAttribute('transform','translate('+(P.cx)+' 0)');
+ $('#windA').style.opacity=P.wind;$('#windA').setAttribute('transform',P.dir<0?'translate(760 0) scale(-1 1)':'');
+ $('#cp').style.opacity=P.cmp;$('#cpn').setAttribute('transform','translate(560 600) rotate('+(P.nd)+')');
+ $('#ring').innerHTML=P.ref?'<rect class="pulse" x="330" y="190" width="100" height="420" rx="40" fill="none" stroke="#ff9a1f" stroke-width="6" stroke-dasharray="8 6"/>':'';
+ $('#dirL').innerHTML=P.lbl?pill(90,40,'⬅ West',130,'#fff','#c62828')+pill(670,40,'East ➡',130,'#fff','#1f6fb2'):'';
+ $('#clk').innerHTML=P.clk?'<g>'+pill(640,110,'🕒 '+ar(Math.round(P.t))+' minutes',190,'var(--card)','var(--accd)')+'</g>':'';
+ var a='';[260,360,460].forEach(function(y,i){var x=60+((P.ma*300+i*90)%300);a+=arrow(x,y,200,1,'#ffb300')});$('#mAr').innerHTML=a;
+ $('#mCl').innerHTML=cloudD(80+P.mc*480,300,.7)+cloudD(20+P.mc*480,450,.6)}
+var LOOP=0;(function loop(t){if(P&&P.sc=='map'&&LOOP){P.ma=(t/4000)%1;P.mc=(t/7000)%1;render()}else if(P&&P.sc=='town'&&LOOP&&P.wind){P.cx=((P.cx+P.dir*1.2+900)%900);if(P.cx>600)P.cx-=900;render()}requestAnimationFrame(loop)})(0);
+var QZ=[
+['mc','Clouds move in the sky by the effect of:',['the Sun','the wind'],1],
+['mc','In Egypt, winds usually move from:',['east to west','west to east','north to south'],1],
+['fill','A fixed object that we use to observe cloud movement is called a ___',['reference point','reference-point']],
+['fill','A tool used to determine the four directions is the ___',['compass','compas']],
+['mc','Which of these can be used as a reference point?',['a flying airplane','a tower','a bird'],1],
+['mc','The compass needle usually points to the:',['north','east'],0],
+['mc','In the activity, we look at the cloud again after:',['5 minutes','15 minutes','2 hours'],1],
+['mc','To use a compass correctly, we hold it:',['horizontally','upside down'],0],
+['mc','Cross out the odd word: House – Tower – Flying airplane – Tree',['Flying airplane','Tower','Tree'],0],
+['open','Give a reason: the importance of reference points when observing clouds.','Because a reference point is fixed (does not move), so we can watch the clouds pass beside it and know the direction of their movement.'],
+['open','Give a reason: the weather in Egypt changes from west to east.','Because winds in Egypt usually move from west to east, pushing the clouds in this direction.'],
+['open','Give a reason: the compass is important in monitoring cloud movement.','Because it determines the directions, so we can know the direction in which clouds move.']];
+var STEPS=[
+{t:'Think',h:'Do clouds move in any direction?',p:'If we look at a cloud in the sky now, does it move randomly in every direction, or does it have a specific path?',cam:'f',st:{lbl:0},bub:['Where are these clouds going?','','tr',380,200,360],
+ demo:{h:mcq('How do clouds move?',['Randomly, in every direction','In a specific direction']),b:function(b){mc(b,1,'Correct! Let’s find out what moves them and in which direction.','No, clouds have a pattern of movement. Keep going to find out.')}}},
+{t:'Clouds and wind',h:'What moves the clouds?',p:'Turn the wind on and off and watch what the clouds do.',d:'<div class="def">As the wind blows, the shape and size of clouds constantly change, and the wind pushes them in a specific direction.</div>',cam:'f',st:{},
+ demo:{h:'<button id="w1">Wind on 🌬️</button><button id="w0">Wind off</button><div class="res md" id="wm">The clouds are not moving.</div>',b:function(){
+  LOOP=1;$('#w1').onclick=function(){P.wind=1;render();$('#wm').textContent='The wind pushes the clouds, so they move.'};
+  $('#w0').onclick=function(){P.wind=0;render();$('#wm').textContent='Without wind, the clouds do not move by themselves.'}}}},
+{t:'West to east',h:'In Egypt: from west to east',p:'The pattern of cloud movement depends on the wind direction. In Egypt, winds usually move from west to east, so clouds move in the same direction. Play the map.',d:'<div class="def"><b>Take care:</b> In Egypt, winds usually move from west to east.</div>',cam:'f',st:{sc:'map'},
+ demo:{h:'<button id="m1">Play the wind on the map ▶</button><div class="res md" id="mm"></div>',b:function(){LOOP=0;$('#m1').onclick=function(){LOOP=1;$('#mm').textContent='The arrows and clouds travel from west (left of the map) to east (right).'}}}},
+{t:'Wind direction',h:'If the wind changes, so do the clouds',p:'Choose the wind direction and see where the clouds go.',d:'<div class="def">Different wind directions make clouds move in different patterns, so the weather can be different from place to place.</div>',cam:'f',st:{wind:1},
+ demo:{h:'<button id="d1">West to east ➡</button><button id="d2">⬅ East to west</button><div class="res md" id="dm"></div>',b:function(){LOOP=1;
+  $('#d1').onclick=function(){P.dir=1;render();$('#dm').textContent='The clouds move east with the wind.'};
+  $('#d2').onclick=function(){P.dir=-1;render();$('#dm').textContent='When the wind changed direction, the clouds changed direction too.'}}}},
+{t:'Reference point',h:'A fixed object to compare with',p:'You can observe cloud movement if you stand in front of a fixed object (it does not move), which we call a reference point. Decide: can this be a reference point?',d:'<div class="def"><b>Reference point:</b> a fixed object (does not move), such as a tall tree, a window frame, a lamppost or a tower (building).</div>',cam:'f',st:{ref:1},
+ game:[[['A tower',0,'A tower is fixed; it does not move.','A tower does not move from its place.'],['A flying airplane',1,'An airplane moves, so it cannot be used.','The airplane itself is moving!'],['A tall tree',0,'A tree stays in its place.','A tree does not move from its place.'],['A flying bird',1,'A bird moves.','A bird flies from place to place.'],['A window frame',0,'A window frame is fixed.','A window does not move.']],['Reference point ✔','Not a reference point ✘']]},
+{t:'Compass',h:'A compass shows directions',p:'To know where the clouds are going, we need to know where east and west are. Hold the compass horizontally and wait for the needle to settle.',d:'<div class="def"><b>Compass:</b> a tool used to determine directions. It contains a magnetic needle that moves freely and usually points north.</div>',cam:'cmp',st:{cmp:1,nd:70},
+ demo:{h:'<button id="c1">Hold it horizontally</button>'+mcq('North is at the top. Which direction is on the left?',['East','West','South'],'cq'),b:function(b){
+  $('#c1').onclick=function(){P.nd=70;tw(P,{nd:-25},400,function(){tw(P,{nd:10},400,function(){tw(P,{nd:0},500)})})};
+  mc(b.querySelector('#cq'),1,'Correct! When north is at the top, west is on the left and east is on the right.','Look again: the letter on the left is W for west.')}}},
+{t:'Activity',h:'Follow the clouds: choose a point and find directions',p:'During this activity, we will observe the movement of the clouds and determine their direction of movement using a compass.',d:'<div class="def">1- <b>Choose a fixed reference point:</b> stand in a safe place where you can see the sky clearly, and choose a reference point beside which you can watch clouds pass, such as the top of a tree.<br>2- <b>Determine directions using a compass:</b> hold the compass horizontally and wait for the needle to settle. Identify north, then use it to find the other three directions (east, west and south).</div>',cam:'f',st:{cmp:0,lbl:0},
+ demo:{h:'<button id="p1">1 Choose the tower</button><button id="p2" disabled>2 Use the compass</button><div class="res md" id="pm"></div>',b:function(){
+  $('#p1').onclick=function(){this.disabled=true;P.ref=1;render();$('#p2').disabled=false;$('#pm').textContent='The tower is fixed; we will compare the clouds’ position with it.'};
+  $('#p2').onclick=function(){this.disabled=true;P.cmp=1;P.lbl=1;render();$('#pm').textContent='West is on the left and east is on the right.'}}}},
+{t:'Activity',h:'Observe every 15 minutes',p:'Choose a distinct cloud and record its position relative to the reference point. Move the slider: wait 15 minutes, then look at the cloud again.',d:'<div class="def">3- <b>Observe cloud movement:</b> choose a distinct cloud and record its position relative to the reference point. Wait 15 minutes, then look at the cloud again.<br>4- <b>Compare the observations:</b> after repeating the observation more than once, compare the observations you recorded.</div>',cam:'f',st:{ref:1,clk:1,cx:-160},
+ demo:{h:'<input type="range" id="ts" min="0" max="45" step="15" value="0" aria-label="Time"><div class="res md" id="tm"></div>',b:function(){LOOP=0;
+  var u=function(){var v=+$('#ts').value;tw(P,{t:v,cx:-160+v*6.2},600);$('#tm').textContent=v==0?'Start: the cloud is on the west side of the tower.':v<45?'After '+ar(v)+' minutes the cloud has moved east.':'After 45 minutes the cloud has passed the tower towards the east.'};$('#ts').oninput=u;u()}}},
+{t:'Conclusion',h:'The rule is confirmed',p:'The cloud’s position relative to the tree (or tower) changed after 15 minutes: it moved east.',d:'<div class="def"><b>Observation:</b> the cloud’s position relative to the tree changed after 15 minutes. The cloud moved east.<br><b>Conclusion:</b> clouds move from west to east because the wind pushes them.</div>',cam:'f',st:{sc:'map'},
+ demo:{h:mcq('If clouds appear in the west, where will they go?',['They will move east','They will stay in place','They will move further west']),b:function(b){LOOP=1;mc(b,0,'Correct! The wind pushes them from west to east.','No. Remember the wind direction in Egypt.')}}},
+{t:'Give reasons',h:'Why use a reference point and a compass?',p:'Think of your answer first, then check the model answer.',cam:'f',st:{ref:1,cmp:1},
+ demo:{h:'<div class="qq"><b>1) The importance of the reference point when observing clouds.</b><textarea rows="2" placeholder="Write your answer"></textarea><button data-rv="Because it is fixed and does not move, so we can see in which direction the clouds move compared to it.">Show the answer</button><div class="res"></div></div><div class="qq"><b>2) The compass is important in monitoring cloud movement.</b><textarea rows="2" placeholder="Write your answer"></textarea><button data-rv="Because it determines the directions, so we know which way is west and which way is east.">Show the answer</button><div class="res"></div></div>',b:function(b){reveal(b)}}},
+{t:'Check yourself',h:'Lesson questions',p:'Answer these questions. The written ones have a model answer.',cam:'f',st:{},custom:'quiz'}];
+
+document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key=='ArrowRight')scrollToStep(cur+1);if(e.key=='ArrowLeft')scrollToStep(cur-1)});
+$('#scene').innerHTML=SCN();$('#steps').innerHTML=stepsHTML();
+$('#steps').addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g)scrollToStep(+g.dataset.go)});
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+activate(0);onScroll();
+
+/* Lesson feedback: one vote per lesson per browser */
+(function(){
+  var panel=document.getElementById('lfx');
+  if(!panel)return;
+  var lesson=panel.getAttribute('data-lesson');
+  var key='lfx-'+lesson;
+  var thanks=panel.querySelector('.lfx-thanks');
+  function applyVote(v){
+    panel.querySelectorAll('[data-vote]').forEach(function(btn){
+      btn.disabled=true;
+      if(btn.getAttribute('data-vote')===v)btn.classList.add('selected');
+    });
+    thanks.hidden=false;
+  }
+  try{
+    var saved=localStorage.getItem(key);
+    if(saved==='up'||saved==='down')applyVote(saved);
+  }catch(e){}
+  panel.querySelectorAll('[data-vote]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var vote=btn.getAttribute('data-vote');
+      applyVote(vote);
+      try{localStorage.setItem(key,vote);}catch(e){}
+      try{window.parent.postMessage({type:'lfx',lesson:lesson,vote:vote},'*');}catch(e){}
+    });
+  });
+})();
+</script></body></html>

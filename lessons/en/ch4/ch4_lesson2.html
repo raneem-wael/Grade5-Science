@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fertilizer and Growth</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#f9fcf5;--card:#fff;--ink:#1f3d2b;--ink2:#587566;--line:#d6e6cc;--grid:#e8f2de;--acc:#8cc63f;--accd:#4f8a14;--stage:#f1f9e6;--sun:#ffc83d;--red:#e8584f;--ok:#1a9a55;--tint:#edf7de;--h1:#e3f5c8;--h2:#fff1c6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1a12;--card:#13271b;--ink:#e6f2e9;--ink2:#9db8a6;--line:#2b4a36;--grid:#112218;--acc:#9bd84a;--accd:#9bd84a;--stage:#16301f;--tint:#183324;--h1:#16301f;--h2:#24401a;--ok:#5fd18d;--red:#ef6a5e}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.9;font-size:18px}
+.hero{background:linear-gradient(135deg,var(--h1),var(--h2));padding:8px 14px;border-bottom:4px solid var(--acc);display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.hero h1{font-size:1.35rem;margin:0;font-weight:800}
+.tg{display:inline-block;background:var(--sun);color:#3a2a00;font-weight:800;border-radius:8px;padding:0 12px;font-size:.9rem}
+.lesson{max-width:1040px;margin:0 auto;padding:14px 14px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.stagebox{position:sticky;top:10px}
+.stage{position:relative;aspect-ratio:1;border:3px solid var(--line);border-radius:22px;overflow:hidden;background:var(--stage)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+#ov{pointer-events:none}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px}
+.panel h2{font-size:1.45rem;font-weight:800;margin:4px 0 6px;line-height:1.5}.panel p{margin:6px 0}
+.def{background:var(--tint);border-radius:12px;padding:8px 14px;margin:10px 0;border-inline-start:5px solid var(--acc);font-size:.98rem}
+.demo{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}.demo:empty{display:none}
+button{font-family:inherit;font-size:1rem;font-weight:600;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer;margin:4px 3px}
+button:hover:not(:disabled){background:var(--tint)}button.on{background:var(--ink);color:var(--bg)}button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opt{display:block;width:100%;text-align:left;border-radius:12px;margin:5px 0}
+.good{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}.bad{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+.res{margin-top:6px;font-size:.98rem}.res.ok{color:var(--ok);font-weight:700}.res.no{color:var(--red);font-weight:700}.res.md{background:var(--tint);border-radius:10px;padding:6px 12px}
+.in{font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:0 10px;width:8.5em;background:var(--bg);color:var(--ink);margin:0 4px}
+textarea{width:100%;font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink);margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--accd)}
+.qq{border:2px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0}
+.steps{position:relative;padding-inline-start:32px}
+.steps::before{content:"";position:absolute;inset-inline-start:11px;top:30px;bottom:30px;width:4px;background:var(--line);border-radius:2px}
+.step{position:relative;min-height:74vh;display:flex;align-items:center;padding:14px 0}
+.step .node{position:absolute;inset-inline-start:-32px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--card);border:4px solid var(--line);transition:all .3s;z-index:1}
+.step.dn .node{border-color:var(--acc)}.step.on .node{background:var(--acc);border-color:var(--acc);transform:scale(1.25)}
+.step .panel{width:100%;opacity:.5;transition:opacity .4s,box-shadow .4s,border-color .4s}
+.step.on .panel{opacity:1;border-color:var(--acc);box-shadow:0 8px 0 -3px color-mix(in srgb,var(--acc) 45%,transparent)}
+.sn{display:flex;justify-content:space-between;gap:8px;margin-top:14px;border-top:2px dashed var(--line);padding-top:10px}
+.sn button{background:var(--acc);border-color:var(--acc);color:#1c3a00;font-weight:800;padding:4px 22px}.sn button.g{background:var(--card);color:var(--ink);border-color:var(--ink)}
+#prog{position:fixed;top:0;inset-inline:0;height:5px;z-index:40}#prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:0 3px 3px 0;transition:width .15s}
+.sum{max-width:760px;margin:0 auto 60px;padding:0 16px}
+.note{background:#fff7b8;color:#3a3200;border-radius:6px 6px 22px 6px;padding:18px 24px 22px;box-shadow:0 10px 0 -4px rgba(120,100,0,.18);transform:rotate(-1deg);border-top:14px solid #f3dc5b}
+.note h2{margin:0 0 6px;font-size:1.5rem}.note li{margin:4px 0}.note b{color:#4a6e00}
+@keyframes pl{50%{transform:scale(1.3);opacity:.4}}.pulse{animation:pl 1.4s infinite;transform-box:fill-box;transform-origin:center}
+.bub rect,.bub circle{fill:var(--card);stroke:var(--ink2);stroke-width:3}.bub text{fill:var(--ink);font-family:Cairo,sans-serif}.b1{font-size:25px;font-weight:800}.b2{font-size:21px}
+#ov .bub{transition:opacity .4s}
+@media(max-width:780px){.lesson{grid-template-columns:1fr;padding-top:6px}.stagebox{top:0;margin:0 -14px;padding:8px 14px 10px;z-index:20;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border-bottom:4px solid var(--acc);box-shadow:0 10px 16px -8px rgba(31,61,43,.35)}.stage{width:min(100%,42vh);margin:0 auto}.step{min-height:50vh}.steps{padding-inline-start:28px}.step .node{inset-inline-start:-28px;width:22px;height:22px;margin-top:-11px}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.row button{margin:2px}.pri{background:var(--acc);border-color:var(--acc);color:#1c3a00;font-weight:800}
+.def b{color:var(--accd)}
+
+/* Lesson feedback counter */
+.lfx{max-width:760px;margin:0 auto 36px;padding:18px 20px;background:var(--card);border:2px solid var(--line);border-radius:18px;text-align:center;color:var(--ink)}
+.lfx[hidden]{display:none}
+.lfx p{margin:0 0 8px;font-weight:800;font-size:1.15rem}
+.lfx .lfx-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.lfx button{font-size:1.35rem;min-width:64px;padding:5px 18px}
+.lfx button:disabled{opacity:.75;cursor:default}
+.lfx button.selected{background:var(--acc);border-color:var(--acc);color:#17351f;opacity:1}
+.lfx .lfx-thanks{margin-top:8px;color:var(--accd);font-weight:800}
+</style></head><body>
+<div id="prog"><i></i></div>
+<header class="hero"><span class="tg">Chapter 4 | Lesson 2</span><h1>Fertilizer and Growth</h1></header>
+<main class="lesson"><div class="stagebox"><div class="stage"><svg id="scene" viewBox="0 0 760 760" role="img" aria-label="How fertilizer affects plant growth"></svg><svg id="ov" viewBox="0 0 760 760" aria-hidden="true"></svg></div></div><div class="steps" id="steps"></div></main>
+<section class="sum"><aside class="note"><h2>Summary</h2><ul>
+<li><b>Think:</b> if a plant’s leaves are yellow and weak even though it is watered regularly, we advise adding fertilizer to the soil.</li>
+<li><b>Fertilizer:</b> a substance added to the soil that contains important nutrients for the plant.</li>
+<li>Plants need fertilizer in the soil to grow more quickly and become larger and stronger.</li>
+<li><b>Its importance:</b> fertilizer provides the plant with nutrients that the plant absorbs with water, so the plant grows more quickly and becomes larger and stronger: its leaves grow larger and increase in number, and its stem becomes longer and stronger.</li>
+<li><b>When studying the importance of fertilizer for growth:</b></li>
+<li><b>Condition to change:</b> presence or absence of fertilizer.</li>
+<li><b>Conditions to keep the same:</b> presence of water – presence of air – temperature – sunlight – plant type and size – type of soil.</li>
+<li><b>Activity (Notice the difference with fertilizer):</b> Materials and tools: two small kidney bean seedlings – agricultural fertilizer – a ruler or measuring tape.</li>
+<li><b>Steps:</b> 1) Water pot (A) with a suitable amount of water only, and water pot (B) with a suitable amount of water mixed with a specified amount of fertilizer. 2) Place both pots in the same place, to receive the same amount of sunlight and the same temperature. 3) Measure the height of the plant in each pot every few days, and record your observations at the end of the experiment.</li>
+<li><b>Plant (B):</b> the plant in pot (B) grows well and quickly and becomes: large in size, with a long, strong stem and large, more numerous and greener leaves.</li>
+<li><b>Plant (A):</b> the plant in pot (A) grows weakly and becomes: small in size, with a short, weak stem and small, few and less green leaves.</li>
+<li><b>Conclusion:</b> the plant needs fertilizer to grow quickly and become larger and stronger, so its leaves grow larger and increase in number and its stems become longer and stronger.</li>
+<li><b>Give reasons for: fertilizer is very important for plant growth:</b> because it provides the plant with nutrients that it absorbs with water, so it grows more quickly and becomes larger and stronger.</li>
+<li><b>The basic conditions for plant growth:</b> water, air, sunlight, a suitable temperature and fertilizer.</li></ul></aside></section>
+<section class="lfx" id="lfx" data-lesson="en-ch4-l2" hidden aria-label="Rate this lesson">
+  <p>Did you like this lesson?</p>
+  <div class="lfx-actions">
+    <button type="button" data-vote="up" aria-label="I liked it">👍</button>
+    <button type="button" data-vote="down" aria-label="I didn’t like it">👎</button>
+  </div>
+  <div class="lfx-thanks" hidden>Thanks for your feedback! 💚</div>
+</section>
+<script>var $=function(s){return document.querySelector(s)};
+var CAM={full:{x:0,y:0,w:760}};
+function hx(c){return[parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]}
+function mix(a,b,t){a=hx(a);b=hx(b);return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
+function cl(x){return Math.max(0,Math.min(1,x))}
+function ar(n){return String(n).replace(/\d/g,function(d){return '0123456789'.charAt(d)})}
+/* ===== lesson 5: fertilizer & growth ===== */
+CAM.la={x:10,y:200,w:400};CAM.lb={x:350,y:200,w:400};
+function T0(){return{sc:'pot',pv:0,bv:0,bag:0,fall:0,gran:0,abs:0,d:0,p1:0,pb:0,s:0,m:0,hl:'',f:[0,0,0,0,0]}}
+var P=T0(),cam={x:0,y:0,w:760},CUR=null,cur=-1,raf=0,ready={},CMP={R:[],L:[]};
+function ray8(cx,cy,r1,r2,w){var o='';for(var a=0;a<8;a++){var q=a*Math.PI/4;o+='<line x1="'+(cx+r1*Math.cos(q))+'" y1="'+(cy+r1*Math.sin(q))+'" x2="'+(cx+r2*Math.cos(q))+'" y2="'+(cy+r2*Math.sin(q))+'" stroke="#ffc83d" stroke-width="'+w+'" stroke-linecap="round"/>'}return o}
+var LEAFL='M0 0 C-40 -4 -56 -36 -40 -54 C-16 -48 -2 -26 0 0Z',LEAFR='M0 0 C36 -10 52 -42 34 -58 C12 -50 0 -28 0 0Z';
+function leafPair(x,y,s,vig){var d=(1-vig)*38,c1=mix('#d9c85a','#6fb53a',vig),c2=mix('#e6da86','#94cc4a',vig),st=mix('#9a8a2a','#3f7a1a',vig);
+ return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="'+LEAFL+'" fill="'+c1+'" stroke="'+st+'" stroke-width="3" transform="rotate('+(-d)+')"/><path d="'+LEAFR+'" fill="'+c2+'" stroke="'+st+'" stroke-width="3" transform="rotate('+d+')"/></g>'}
+function plantS(cx,base,h,vig,th,sc){var top=base-h,FR=[.28,.46,.63,.8,1],s='<path d="M'+cx+' '+base+' C'+(cx-14)+' '+(base-h*.4)+' '+(cx+14)+' '+(base-h*.7)+' '+cx+' '+top+'" stroke="'+mix('#a89a50','#5fa02a',vig)+'" stroke-width="'+th+'" fill="none" stroke-linecap="round"/>';
+ for(var i=0;i<5;i++){var k=cl((h-(i*34+26))/40);if(k<=0)continue;s+=leafPair(cx+(i%2?5:-5),base-h*FR[i],k*sc*(i==4?.85:1),vig)}return s}
+function potFront(cx,y,w){return '<path d="M'+(cx-w/2-8)+' '+y+' H'+(cx+w/2+8)+' V'+(y+26)+' H'+(cx-w/2-8)+'Z" fill="#c8693a" stroke="#8a431f" stroke-width="4"/><path d="M'+(cx-w/2)+' '+(y+26)+' H'+(cx+w/2)+' L'+(cx+w/2-18)+' '+(y+120)+' H'+(cx-w/2+18)+'Z" fill="#d9794a" stroke="#8a431f" stroke-width="4"/>'}
+function bagS(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-40 40 Q-48 -10 -24 -26 L24 -26 Q48 -10 40 40Z" fill="#d9b36c" stroke="#8a6a30" stroke-width="4"/><rect x="-24" y="-34" width="48" height="12" rx="4" fill="#b88f45"/><text y="16" text-anchor="middle" font-size="22" font-weight="800" font-family="Cairo" fill="#4a3510">Fertilizer</text></g>'}
+function canS(x,y,s,r){return '<g transform="translate('+x+' '+y+') rotate('+r+') scale('+s+')"><rect x="-40" y="-24" width="80" height="48" rx="8" fill="#5aa9d6" stroke="#2b82b8" stroke-width="4"/><path d="M40 -6 L78 -34 L84 -26 L44 10Z" fill="#5aa9d6" stroke="#2b82b8" stroke-width="4"/><path d="M-40 -8 C-76 -10 -70 22 -40 14" fill="none" stroke="#2b82b8" stroke-width="6"/></g>'}
+function dropsS(cx,u,gr){var o='';if(u<=0||u>=1)return o;o+=canS(cx-95,285,1,-18);
+ for(var i=0;i<6;i++){var v=cl(u*1.6-i*.1);if(v<=0||v>=1)continue;var x=cx-28+28*v,y=235+240*v;o+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="#4fb3e8"/>';if(gr)o+='<circle cx="'+(x+9)+'" cy="'+(y-7)+'" r="4" fill="#6b4a22"/>'}return o}
+function rulerS(cx,h){var x=cx-100,o='<rect x="'+(x-9)+'" y="236" width="18" height="250" rx="3" fill="#f6e7a8" stroke="#a88a2a" stroke-width="3"/>';
+ for(var y=480;y>=240;y-=20)o+='<path d="M'+(x-9)+' '+y+' h'+(((480-y)%40)?6:12)+'" stroke="#7a6418" stroke-width="2"/>';
+ o+='<path d="M'+(cx-12)+' '+(480-h)+' H'+(x+9)+'" stroke="#e8584f" stroke-width="3" stroke-dasharray="6 5"/><circle cx="'+x+'" cy="'+(480-h)+'" r="7" fill="#e8584f"/>';return o}
+function cmLines(arr,x){var y=330,o='';arr.forEach(function(st){st.forEach(function(l,j){o+='<text x="'+x+'" y="'+(y+j*28)+'" text-anchor="middle" font-size="22" font-weight="600" font-family="Cairo" fill="#1f3d2b">'+l+'</text>'});y+=st.length*28+18});return o}
+var FT=['Water','Air','Sunlight','Suitable temperature','Fertilizer'];
+function SCN(){
+ var tx=function(x,y,t,sz,f){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+sz+'" font-weight="800" font-family="Cairo" fill="'+(f||'#1f3d2b')+'">'+t+'</text>'};
+ var table=function(y){return '<rect x="-100" y="'+y+'" width="960" height="400" fill="#c79a62"/><rect x="-100" y="'+y+'" width="960" height="12" fill="#a87a45"/>'};
+ var gp='<g id="g_pot">'+table(590)+'<ellipse cx="380" cy="470" rx="95" ry="12" fill="#6b4426"/><g id="pgr">'+[[330,472],[352,476],[376,470],[398,476],[420,472],[342,466],[392,466],[364,478]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="#5a4a22"/><circle cx="'+(p[0]-1)+'" cy="'+(p[1]-1)+'" r="2" fill="#8fd05a"/>'}).join('')+'</g><g id="pp"></g>'+potFront(380,470,190)+canS(120,520,1.25,0)+'<g id="pbag">'+bagS(0,0,1.4)+'</g><g id="pfall"></g><g id="pnut"></g></g>';
+ var cm='<g id="g_cmp"><rect x="390" y="90" width="340" height="580" rx="26" fill="#fff" stroke="#8a6fd1" stroke-width="6"/><rect x="30" y="90" width="340" height="580" rx="26" fill="#fff" stroke="#8a6fd1" stroke-width="6"/>'+tx(560,138,'Condition to change',34)+tx(560,172,'The condition we change',20,'#587566')+tx(200,138,'Kept the same',34)+tx(200,172,'Conditions to keep the same',20,'#587566')
+  +'<g transform="translate(560 238)"><circle r="30" fill="#8a6fd1"/><path d="M-15 -4 A16 16 0 0 1 11 -12 M15 4 A16 16 0 0 1 -11 12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M14 -20 V-8 H2 M-14 20 V8 H-2" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'
+  +'<g transform="translate(200 238)"><circle r="30" fill="#8a6fd1"/><rect x="-13" y="-3" width="26" height="21" rx="4" fill="#fff"/><path d="M-8 -3 V-10 A8 8 0 0 1 8 -10 V-3" stroke="#fff" stroke-width="4" fill="none"/></g><g id="cmR"></g><g id="cmL"></g></g>';
+ var lab='<g id="g_lab"><g id="lsun"><circle cx="110" cy="120" r="46" fill="#ffc83d"/>'+ray8(110,120,58,80,8)+'</g>'
+  +'<g transform="translate(660 170)"><rect x="-11" y="-80" width="22" height="130" rx="11" fill="#fff" stroke="#666" stroke-width="4"/><rect id="ltf" x="-5" y="50" width="10" height="0" fill="#4fb3e8"/><circle cy="62" r="22" fill="#e8584f" stroke="#666" stroke-width="4"/></g>'+tx(660,262,'Temperature',20)+'<text id="ltt" x="660" y="288" text-anchor="middle" font-size="24" font-weight="800" font-family="Cairo" fill="#1a9a55">suitable ✓</text>'
+  +table(600)+'<g transform="translate(345 560)"><rect x="-18" y="-40" width="36" height="80" rx="8" fill="#5fa02a" stroke="#3f7a1a" stroke-width="4"/><rect x="-10" y="-52" width="20" height="14" rx="3" fill="#d9b36c"/><rect x="-14" y="-12" width="28" height="28" rx="3" fill="#fff"/><text y="8" text-anchor="middle" font-size="14" font-weight="800" font-family="Cairo" fill="#3f7a1a">Fertilizer</text></g>'+canS(425,560,.75,0)
+  +'<ellipse cx="210" cy="480" rx="62" ry="10" fill="#6b4426"/><ellipse cx="550" cy="480" rx="62" ry="10" fill="#6b4426"/><g id="lp1"></g><g id="lp2"></g>'+potFront(210,480,130)+potFront(550,480,130)
+  +'<circle cx="210" cy="556" r="25" fill="#fff"/><circle cx="550" cy="556" r="25" fill="#fff"/>'+tx(210,567,'(B)',30)+tx(550,567,'(A)',30)+tx(210,648,'Water + fertilizer',24,'#3a2a14')+tx(550,648,'Water only',24,'#3a2a14')
+  +'<g id="ld1"></g><g id="ld2"></g><g id="lr"></g><rect id="ldim" x="-100" y="-100" width="960" height="960" fill="#142a3a" opacity=".25" style="pointer-events:none"/></g>';
+ var ico=[
+  function(x){return '<path d="M0 -50 C26 -18 40 4 40 26 A40 40 0 0 1 -40 26 C-40 4 -26 -18 0 -50Z" transform="translate('+(x+65)+' 140)" fill="#4fb3e8" stroke="#2b82b8" stroke-width="4"/>'},
+  function(x){return '<g transform="translate('+(x+65)+' 140)" fill="none" stroke="#79b8d6" stroke-width="7" stroke-linecap="round"><path d="M-40 -28 H16 C40 -28 40 -52 18 -52"/><path d="M-40 4 H28 C52 4 52 30 30 30"/><path d="M-26 36 H8 C28 36 28 56 12 56"/></g>'},
+  function(x){return '<g transform="translate('+(x+65)+' 140)"><circle r="22" fill="#ffc83d"/>'+ray8(0,0,30,44,6)+'</g>'},
+  function(x){return '<g transform="translate('+(x+65)+' 140)"><rect x="-9" y="-48" width="18" height="76" rx="9" fill="#fff" stroke="#666" stroke-width="4"/><rect x="-4" y="-8" width="8" height="38" fill="#e8584f"/><circle cy="38" r="18" fill="#e8584f" stroke="#666" stroke-width="4"/></g>'},
+  function(x){return bagS(x+65,142,1.35)}];
+ var five='<g id="g_five">'+table(640);
+ FT.forEach(function(n,i){var x=608-i*147;five+='<g data-fi="'+i+'" style="cursor:pointer"><rect id="ft'+i+'" x="'+x+'" y="40" width="130" height="210" rx="18" fill="#fff" stroke="#c9d6c0" stroke-width="6"/>'+ico[i](x)+(i==3?tx(x+65,214,'Temperature',19)+tx(x+65,238,'suitable',19):tx(x+65,224,n,i==2?21:24))+'<text id="fb'+i+'" x="'+(x+105)+'" y="84" text-anchor="middle" font-size="34" font-weight="800" fill="#1a9a55"></text></g>'});
+ five+='<ellipse cx="380" cy="520" rx="95" ry="12" fill="#6b4426"/><g id="fp"></g>'+potFront(380,520,190)+'</g>';
+ return '<rect x="-600" y="-600" width="2000" height="2000" fill="var(--stage)"/>'+gp+cm+lab+five}
+function render(){
+ ['pot','cmp','lab','five'].forEach(function(k){$('#g_'+k).style.opacity=P.sc==k?1:0});var i;
+ if(P.sc=='pot'){var h=110+140*P.pv;$('#pp').innerHTML=plantS(380,470,h,P.pv,5+5*P.pv,1+.1*P.pv);
+  $('#pbag').setAttribute('transform','translate('+(610-44*P.bag)+' 380) rotate('+(-52*P.bag)+')');$('#pbag').style.opacity=P.bv;$('#pgr').style.opacity=P.gran;
+  var g='',nu='';for(i=0;i<8;i++){var u=cl(P.fall*1.6-i*.1);if(u>0&&u<1)g+='<circle cx="'+(562-170*u+(i%4)*8)+'" cy="'+(372+110*u)+'" r="5" fill="#5a4a22"/>'}
+  for(i=0;i<6;i++){var v=cl(P.abs*1.5-i*.1);if(v>0&&v<1)nu+='<circle cx="'+(380+(i-2.5)*16*(1-v))+'" cy="'+(520-230*v)+'" r="7" fill="#8fd05a" stroke="#3f7a1a" stroke-width="2" opacity="'+Math.sin(v*Math.PI)+'"/>'}
+  $('#pfall').innerHTML=g;$('#pnut').innerHTML=nu}
+ if(P.sc=='lab'){var d=P.d,s=P.s,h1=70+170*d,hb=70+90*d;
+  $('#lsun').style.opacity=.2+.8*s;$('#ldim').setAttribute('opacity',.25*(1-s));$('#ltf').setAttribute('y',50-(.2+.45*s)*125);$('#ltf').setAttribute('height',(.2+.45*s)*125);$('#ltf').setAttribute('fill',mix('#4fb3e8','#f2a33a',s));$('#ltt').style.opacity=cl((s-.5)/.5);
+  $('#lp1').innerHTML=plantS(210,480,h1,1,5+6*d,1.1);$('#lp2').innerHTML=plantS(550,480,hb,.8,4+3*d,.85);
+  $('#ld1').innerHTML=dropsS(210,P.p1,1);$('#ld2').innerHTML=dropsS(550,P.pb,0);
+  $('#lr').innerHTML=P.m>0?rulerS(210,h1)+rulerS(550,hb):'';$('#lr').style.opacity=P.m;
+  $('#lp1').classList.toggle('pulse',P.hl=='a');$('#lp2').classList.toggle('pulse',P.hl=='b')}
+ if(P.sc=='five'){var c=P.f.reduce(function(a,b){return a+b},0),v2=c/5;
+  for(i=0;i<5;i++){$('#ft'+i).setAttribute('stroke',P.f[i]?'#1a9a55':'#c9d6c0');$('#ft'+i).setAttribute('fill',P.f[i]?'#d4f2de':'#fff');$('#fb'+i).textContent=P.f[i]?'✓':''}
+  $('#fp').innerHTML=plantS(380,520,60+130*v2,v2,4+4*v2,.85+.25*v2)}
+ if(P.sc=='cmp'){$('#cmR').innerHTML=cmLines(CMP.R,560);$('#cmL').innerHTML=cmLines(CMP.L,200)}}
+function addFert(cb){var Q=P;Q.bv=1;tw(Q,{bag:1},500,function(){Q.fall=0;tw(Q,{fall:1,gran:1},800,function(){tw(Q,{bag:0},400);Q.abs=0;tw(Q,{abs:1},1500,function(){tw(Q,{pv:1},1400,cb)})})})}
+function fiveToggle(i){P.f[i]=1-P.f[i];render();var b=document.querySelectorAll('#fv button')[i];if(b)b.classList.toggle('on',!!P.f[i]);fiveMsg()}
+function fiveMsg(){var el=$('#fm');if(!el)return;var c=P.f.reduce(function(a,b){return a+b},0),m=FT.filter(function(_,i){return !P.f[i]});el.textContent=c==5?'All five conditions are there: the plant is tall, strong and green!':c==0?'You haven’t turned on any condition yet.':'Still missing: '+m.join(' and ')+'. The more conditions there are, the stronger the plant.'}
+function tw(obj,to,ms,cb){var f={},t0=null,k;for(k in to)f[k]=obj[k];function s(t){if(!t0)t0=t;var u=Math.min(1,(t-t0)/ms);for(var k in to)obj[k]=f[k]+(to[k]-f[k])*u;render();if(u<1)requestAnimationFrame(s);else if(cb)cb()}requestAnimationFrame(s)}
+/* ---------- camera + bubbles ---------- */
+function setCam(c,ms,cb){var f={x:cam.x,y:cam.y,w:cam.w},t0=null;cancelAnimationFrame(raf);hideBub();
+ function s(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam={x:f.x+(c.x-f.x)*e,y:f.y+(c.y-f.y)*e,w:f.w+(c.w-f.w)*e};$('#scene').setAttribute('viewBox',cam.x+' '+cam.y+' '+cam.w+' '+cam.w);if(k<1)raf=requestAnimationFrame(s);else if(cb)cb()}raf=requestAnimationFrame(s)}
+function hideBub(){document.querySelectorAll('#ov g.bub').forEach(function(b){b.style.opacity=0})}
+function bub(t1,t2,pos,tx,ty,w,slot){
+ slot=slot||0;w=w||320;var h=t2?88:60,Q={tl:[14,14],tr:[746-w,14],bl:[14,746-h],br:[746-w,746-h]}[pos]||[14,14];
+ var sx=(tx-cam.x)/cam.w*760,sy=(ty-cam.y)/cam.w*760,top=Q[1]+h/2<sy,ax=Q[0]+w/2,ay=top?Q[1]+h:Q[1],d='';
+ [[.4,9],[.72,6]].forEach(function(q){d+='<circle cx="'+(ax+(sx-ax)*q[0])+'" cy="'+(ay+(sy-ay)*q[0])+'" r="'+q[1]+'"/>'});
+ var old=$('#bs'+slot);if(old)old.remove();
+ $('#ov').insertAdjacentHTML('beforeend','<g id="bs'+slot+'" class="bub"><rect x="'+Q[0]+'" y="'+Q[1]+'" width="'+w+'" height="'+h+'" rx="34"/>'+d+'<text class="b1" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+38)+'" text-anchor="middle">'+t1+'</text>'+(t2?'<text class="b2" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+68)+'" text-anchor="middle">'+t2+'</text>':'')+'</g>');
+ var b=$('#bs'+slot);b.style.opacity=0;requestAnimationFrame(function(){b.style.opacity=1})}
+/* ---------- helpers ---------- */
+function nm(s){return s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().replace(/^(the|a|an) /,'')}
+function say(box,ok,t){var r=box.querySelector('.res');r.className='res '+(ok?'ok':'no');r.textContent=t}
+function mc(box,ans,okT,noT){box.querySelectorAll('.opt').forEach(function(b,i){b.onclick=function(){box.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=i==ans;b.classList.add(ok?'good':'bad');say(box,ok,ok?okT:noT)}})}
+function reveal(box){box.querySelectorAll('[data-rv]').forEach(function(b){b.onclick=function(){var r=b.nextElementSibling;r.className='res md';r.textContent='Model answer: '+b.dataset.rv}})}
+/* ===== lesson 5: steps ===== */
+function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
+var CQ=[{s:'R',t:'Presence or absence of fertilizer',l:['Presence or absence','of fertilizer.']},{s:'L',t:'Water',l:['Presence of water.']},{s:'L',t:'Sunlight',l:['Sunlight.']},{s:'L',t:'Air',l:['Presence of air.']},{s:'L',t:'Temperature',l:['Temperature.']},{s:'L',t:'Plant type and size',l:['Plant type and size.']},{s:'L',t:'Type of soil',l:['Type of soil.']}];
+var STEPS=[
+{t:'Think',h:'Why are the plant’s leaves yellow and weak?',p:'Your classmate planted a plant in a pot and watered it regularly, but its leaves turned yellow and weak. What do you advise so that the plant grows well and its leaves turn green?',cam:'full',st:{sc:'pot'},bub:['Yellow, weak leaves','and watered regularly','tr',380,380],
+ demo:{h:'<b>Your classmate planted a plant in a pot and watered it regularly, but found that its leaves were yellow and weak. What advice would you give so that the plant grows healthy and its leaves turn green?</b><button class="opt">Add fertilizer to the soil</button><button class="opt">Give it more water</button><button class="opt">Put it in the dark</button><div class="res"></div>',b:function(b){var done=0;
+  b.querySelectorAll('.opt').forEach(function(x,i){x.onclick=function(){if(done)return;
+   if(i==0){done=1;x.classList.add('good');say(b,1,'Correct! Fertilizer provides the plant with the nutrients it needs, so its leaves turn green and it grows stronger. Look at the picture.');addFert()}
+   else{x.classList.add('bad');say(b,0,i==1?'It is already watered regularly, so the problem is something else.':'The plant needs sunlight to grow, so darkness is not the answer. Try again.')}}})}}},
+{t:'Fertilizer and Growth',h:'Fertilizer: extra food for the plant',p:'Plants need fertilizer in the soil to grow more quickly and become larger and stronger. Fertilizer contains important nutrients: the plant absorbs them with water, so its leaves grow larger and increase in number, and its stem becomes longer and stronger. Tap "Add fertilizer" and see for yourself.',d:'<div class="def"><b>Fertilizer:</b> a substance added to the soil that contains important nutrients for the plant.</div><div class="def">• <b>Fertilizer:</b> a substance added to the soil that contains important nutrients for the plant.<br>• <b>Its importance:</b> it provides the plant with nutrients that the plant absorbs with water, so the plant grows more quickly and becomes larger and stronger.</div>',cam:'full',st:{sc:'pot',bv:1},bub:['Fertilizer','Nutrients for the plant','tl',600,380],
+ demo:{h:'<div class="row"><button id="fa" class="pri">Add fertilizer</button><button id="fr">Start again</button></div><div class="res md" id="fm1">The plant is weak and its leaves are yellow. Add fertilizer!</div>',b:function(b){
+  $('#fa').onclick=function(){if(P.pv>.5)return;$('#fm1').textContent='The nutrients enter the plant, and its leaves and stem grow larger and greener.';addFert()};
+  $('#fr').onclick=function(){P.pv=0;P.fall=0;P.gran=0;P.abs=0;P.bag=0;render();$('#fm1').textContent='The plant is weak and its leaves are yellow. Add fertilizer!'}}}},
+{t:'Setting up the experiment',h:'Change only one thing',p:'To find out the exact effect of fertilizer, we change only one thing: presence or absence of fertilizer. Everything else stays the same. Read the sentence and decide: condition to change or condition to keep the same?',d:'<div class="def">• <b>Condition to change:</b> presence or absence of fertilizer.<br>• <b>Conditions to keep the same:</b> presence of water – presence of air – temperature – sunlight – plant type and size – type of soil.</div>',cam:'full',st:{sc:'cmp'},bub:['Only one thing changes','and the rest stays the same','tl',380,300],
+ demo:{h:'<div class="qq"><b id="cq"></b></div><div class="row"><button id="cR">Condition to change</button><button id="cL">Conditions to keep the same</button></div><div class="res md">Choose the place of each sentence.</div>',b:function(b){
+  CMP.R=[];CMP.L=[];render();var Q=shuf(CQ),i=0;function show(){$('#cq').textContent=i<Q.length?Q[i].t:'Done! 🎉'}
+  function ans(side){return function(){if(i>=Q.length)return;var q=Q[i];if(q.s==side){CMP[side].push(q.l);i++;render();show();say(b,1,i>=Q.length?'Well done! Only one thing changes: the presence of fertilizer.':'Correct!')}else say(b,0,'No, this sentence belongs in the other box.')}}
+  $('#cR').onclick=ans('R');$('#cL').onclick=ans('L');show()}}},
+{t:'Activity 1',h:'Notice the difference with fertilizer',p:'Materials and tools: two small kidney bean seedlings (young plants) + agricultural fertilizer. Step 1: pot (A) is watered with water only, and pot (B) is watered with water mixed with a specified amount of fertilizer. Try both.',d:'<div class="def"><b>Materials and tools:</b> two small kidney bean seedlings – agricultural fertilizer – a ruler or measuring tape.<br><b>1)</b> Water pot (A) with a suitable amount of water throughout the experiment, and water pot (B) with a suitable amount of water mixed with a specified amount of fertilizer.</div>',cam:'full',st:{sc:'lab',s:0},bub:['2 kidney bean seedlings','+ fertilizer','tl',380,540],
+ demo:{h:'<div class="row"><button id="po1">Water (B): water + fertilizer</button><button id="po2">Water (A): water only</button></div><div class="res md" id="pm">Tap the two buttons.</div>',b:function(b){var a=0,c=0;function m(){$('#pm').textContent=a&&c?'Great! Pot (B) got water + fertilizer, and pot (A) got water only.':'Keep going: one pot is still missing.'}
+  $('#po1').onclick=function(){var Q=P;Q.p1=0;tw(Q,{p1:1},1500,function(){Q.p1=0});a=1;this.classList.add('on');m()};
+  $('#po2').onclick=function(){var Q=P;Q.pb=0;tw(Q,{pb:1},1500,function(){Q.pb=0});c=1;this.classList.add('on');m()}}}},
+{t:'Activity 2',h:'Same place, same conditions',p:'Step 2: We place both pots in the same place, to receive the same amount of sunlight and the same temperature. Notice that both are in exactly the same conditions.',d:'<div class="def"><b>2)</b> Place both pots in the same place. <b>Give reasons for:</b> to receive the same amount of sunlight and the same temperature.</div>',cam:'full',st:{sc:'lab',s:0},bub:['A dark, cold place','Move them to the sun?','tl',380,300],
+ demo:{h:'<div class="row"><button id="mv" class="pri">Move both pots to a sunny place</button></div><div class="res md" id="mvm">Tap to move them.</div>',b:function(b){
+  $('#mv').onclick=function(){tw(P,{s:1},1600);$('#mvm').textContent='Now both pots get sunlight and a suitable temperature (see the thermometer). Their conditions are the same.'}}}},
+{t:'Activity 3',h:'Measure the height after a few days',p:'Step 3: Measure the height of the plant in each pot every few days and record the difference in how they grow. Move the days slider, then tap "Measure the height".',d:'<div class="def"><b>3)</b> Measure the height of the plant in each pot every few days, then record your observations at the end of the experiment.</div>',cam:'full',st:{sc:'lab',s:1,d:0},
+ demo:{h:'<b>Days passing:</b><input type="range" id="dr" min="0" max="100" value="0"><div class="row"><button id="ms" class="pri">Measure the height</button></div><div class="res md" id="mr">Move the days slider first.</div><div id="rc" style="display:none"><b>Record: which plant grew taller?</b><div class="row"><button id="r1">Plant (B)</button><button id="r2">Plant (A)</button></div></div>',b:function(b){
+  $('#dr').oninput=function(){P.d=this.value/100;render()};
+  $('#ms').onclick=function(){if(P.d<.5){$('#mr').textContent='Wait a few days first! Move the slider until both plants grow.';return}tw(P,{m:1},500);$('#mr').textContent='We measured the height of both plants: the red line shows the top of each plant.';$('#rc').style.display='block'};
+  $('#r1').onclick=function(){say(b,1,'Correct! Plant (B) is taller; it is the one that got fertilizer.');$('#mr').className='res ok';$('#mr').textContent='We recorded: plant (B) is taller than plant (A).'};
+  $('#r2').onclick=function(){$('#mr').className='res no';$('#mr').textContent='Look at the two red lines again: which plant’s top is higher?'}}}},
+{t:'Observation',h:'What did we observe?',p:'After a few days the difference is clear. Tap each plant to see it up close.',d:'<div class="def"><b>Plant (B):</b> the plant in pot (B) grows well and quickly and becomes: large in size, with a long, strong stem and large, more numerous and greener leaves.</div><div class="def"><b>Plant (A):</b> the plant in pot (A) grows weakly and becomes: small in size, with a short, weak stem and small, few and less green leaves.</div>',cam:'full',st:{sc:'lab',s:1,d:1,m:1},
+ demo:{h:'<div class="row"><button id="o1">Plant (B)</button><button id="o2">Plant (A)</button><button id="o3" class="pri">Both together</button></div><div class="res md" id="om">Tap a plant.</div>',b:function(b){
+  $('#o1').onclick=function(){P.hl='a';render();setCam(CAM.la,600,function(){bub('Plant (B)','Grows well and quickly','tl',210,300,330)});$('#om').textContent='Large size, a long, strong stem, and large, more numerous and greener leaves.'};
+  $('#o2').onclick=function(){P.hl='b';render();setCam(CAM.lb,600,function(){bub('Plant (A)','Grows weakly','tl',550,380,330)});$('#om').textContent='Small size, a short, weak stem, and small, few and less green leaves.'};
+  $('#o3').onclick=function(){P.hl='';render();setCam(CAM.full,600);$('#om').textContent='The difference is clear: plant (B) is taller and stronger.'}}}},
+{t:'Conclusion',h:'Fertilizer makes plants grow faster',p:'The plant that got fertilizer grew more quickly and became stronger, because fertilizer contains the nutrients the plant needs. Now answer the "Give reasons for" question.',d:'<div class="def"><b>Conclusion:</b> the plant needs fertilizer to grow quickly and become larger and stronger, so its leaves grow larger and increase in number and its stems become longer and stronger.</div>',cam:'full',st:{sc:'lab',s:1,d:1,m:1},
+ demo:{h:'<div class="qq" id="mq7"><b>Give reasons for: fertilizer is very important for plant growth.</b><button class="opt">Because it provides the plant with nutrients that it absorbs with water, so it grows more quickly and becomes larger and stronger</button><button class="opt">Because the plant no longer needs water</button><button class="opt">Because the plant no longer needs sunlight</button><div class="res"></div></div>',b:function(b){
+  mc($('#mq7'),0,'Correct! That is the reason: fertilizer provides the plant with the nutrients it needs to grow.','No. Fertilizer does not replace water or sunlight. Try again.')}}},
+{t:'Conditions for growth',h:'5 basic conditions for plant growth',p:'From everything we learned, the basic conditions for plant growth are 5: water, air, sunlight, a suitable temperature and fertilizer. Turn them on one by one and see what the plant looks like.',d:'<div class="def">So the basic conditions for plant growth are: water, air, sunlight, a suitable temperature and fertilizer.</div><div class="def">Notice: germination needs only 3 conditions (water, air and warmth), while growth needs all five conditions.</div>',cam:'full',st:{sc:'five'},onCell:function(i){fiveToggle(i)},bub:['A plant needs 5 conditions','Turn them all on','br',380,420],
+ demo:{h:'<div class="row" id="fv"><button>Water</button><button>Air</button><button>Sunlight</button><button>Suitable temperature</button><button>Fertilizer</button></div><div class="res md" id="fm">You haven’t turned on any condition yet.</div>',b:function(b){
+  b.querySelectorAll('#fv button').forEach(function(x,i){x.onclick=function(){fiveToggle(i)}})}}},
+{t:'Test yourself',h:'Quick review',p:'Answer by yourself. Your correct answers are counted above.',custom:'quiz',cam:'full',st:{sc:'five',f:[1,1,1,1,1]}}];
+var QZ=[
+ ['mc','What is the importance of fertilizer for the plant?',['It provides the plant with nutrients so it grows larger and stronger','It provides the plant with water','It blocks sunlight from the plant'],0],
+ ['fill','Fertilizer is a substance added to the soil that contains important ___ for the plant.',['nutrients','nutrient','nutrients']],
+ ['mc','In the fertilizer activity, the condition to change is:',['Water','Presence or absence of fertilizer','Sunlight','Type of soil'],1],
+ ['mc','Which of the following is a condition to keep the same in the fertilizer activity?',['presence of fertilizer','Type of soil','absence of fertilizer'],1],
+ ['mc','The plant grows more quickly and becomes taller and stronger in pot:',['(B), watered with water and fertilizer','(A), watered with water only'],0],
+ ['mc','The conclusion of the activity:',['fertilizer makes the plant grow more quickly','fertilizer slows down plant growth'],0],
+ ['fill','The basic conditions for growth: water, air, sunlight, a suitable temperature and ___.',['Fertilizer']],
+ ['open','Give reasons for: fertilizer is very important for plant growth.','Because it provides the plant with nutrients that it absorbs with water, so it grows more quickly and becomes larger and stronger.'],
+ ['open','Name the basic conditions for plant growth.','Water, air, sunlight, a suitable temperature and fertilizer.']];
+function quiz(box){var h='';QZ.forEach(function(q,i){h+='<div class="qq" data-i="'+i+'"><b>'+ar(i+1)+') '+(q[0]=='fill'?q[1].replace('___','<input class="in">'):q[1])+'</b>';if(q[0]=='mc')q[2].forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+o+'</button>'});else if(q[0]=='fill')h+='<br><button data-f="1">Check</button>';else h+='<textarea rows="2" placeholder="Write your answer"></textarea><button data-o="1">Show the model answer</button>';h+='<div class="res"></div></div>'});
+ box.innerHTML=h+'<div class="res md" id="qs">Correct answers: 0</div>';var done={};function upd(i,ok){if(ok)done[i]=1;else delete done[i];$('#qs').textContent='Correct answers: '+ar(Object.keys(done).length)}
+ box.querySelectorAll('.qq').forEach(function(w){var i=+w.dataset.i,q=QZ[i],r=w.querySelector('.res');
+  w.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){w.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=+b.dataset.k==q[3];b.classList.add(ok?'good':'bad');r.className='res '+(ok?'ok':'no');r.textContent=ok?'Correct!':'Try again.';upd(i,ok)}});
+  var f=w.querySelector('[data-f]');if(f)f.onclick=function(){var ok=q[2].some(function(a){return nm(a)==nm(w.querySelector('input').value)});r.className='res '+(ok?'ok':'no');r.textContent=ok?'Correct!':'Not quite. The answer: '+q[2][0];upd(i,ok)};
+  var o=w.querySelector('[data-o]');if(o)o.onclick=function(){r.className='res md';r.textContent='Model answer: '+q[2]}})}
+/* ---------- scroll engine ---------- */
+function stepsHTML(){return STEPS.map(function(s,i){return '<section class="step" id="st'+i+'" data-i="'+i+'"><span class="node"></span><div class="panel"><span class="tg">'+s.t+'</span><h2>'+s.h+'</h2><p>'+s.p+'</p>'+(s.d||'')+'<div class="demo" id="demo'+i+'"></div><div class="sn">'+(i?'<button class="g" data-go="'+(i-1)+'">Previous</button>':'<span></span>')+(i<STEPS.length-1?'<button data-go="'+(i+1)+'">Next</button>':'')+'</div></div></section>'}).join('')}
+function activate(i){
+ if(i<0||i>=STEPS.length||i==cur)return;var S=STEPS[i];CUR=S;P=Object.assign(T0(),S.st);render();
+ STEPS.forEach(function(s2,k){if(k!=i&&!s2.custom)$('#demo'+k).innerHTML=''});
+ var box=$('#demo'+i);if(S.custom=='quiz'){if(!ready[i]){quiz(box);ready[i]=1}}else if(S.demo){box.innerHTML=S.demo.h;if(S.demo.b)S.demo.b(box)}
+ $('#ov').innerHTML='';var b=S.bub;setCam(CAM[S.cam],500,function(){if(b)bub(b[0],b[1],b[2],b[3],b[4],b[5])});
+ var lfx=document.getElementById('lfx');if(lfx)lfx.hidden=(i!==STEPS.length-1);cur=i;document.querySelectorAll('.step').forEach(function(e,k){e.classList.toggle('on',k==i);e.classList.toggle('dn',k<i)})}
+var tick=0;
+function stepTarget(){var m=innerWidth<=780,t=m?$('.stagebox').getBoundingClientRect().bottom:0;return t+(innerHeight-t)/2}
+function scrollToStep(i){var e=$('#st'+i);if(!e)return;var r=e.getBoundingClientRect();scrollBy({top:r.top+r.height/2-stepTarget(),behavior:'smooth'})}
+function onScroll(){if(tick)return;tick=requestAnimationFrame(function(){tick=0;var t=stepTarget(),best=0,bd=1e9;document.querySelectorAll('.step').forEach(function(e,k){var r=e.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-t);if(d<bd){bd=d;best=k}});activate(best);var h=document.documentElement;$('#prog i').style.width=Math.min(100,scrollY/Math.max(1,h.scrollHeight-innerHeight)*100)+'%'})}
+$('#scene').innerHTML=SCN();$('#steps').innerHTML=stepsHTML();
+$('#steps').addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g)scrollToStep(+g.dataset.go)});
+$('#scene').addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('[data-fi]');if(c&&CUR&&CUR.onCell)CUR.onCell(+c.dataset.fi)});
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key=='ArrowRight')scrollToStep(cur+1);if(e.key=='ArrowLeft')scrollToStep(cur-1)});
+activate(0);onScroll();
+
+/* Lesson feedback: one vote per lesson per browser */
+(function(){
+  var panel=document.getElementById('lfx');
+  if(!panel)return;
+  var lesson=panel.getAttribute('data-lesson');
+  var key='lfx-'+lesson;
+  var thanks=panel.querySelector('.lfx-thanks');
+  function applyVote(v){
+    panel.querySelectorAll('[data-vote]').forEach(function(btn){
+      btn.disabled=true;
+      if(btn.getAttribute('data-vote')===v)btn.classList.add('selected');
+    });
+    thanks.hidden=false;
+  }
+  try{
+    var saved=localStorage.getItem(key);
+    if(saved==='up'||saved==='down')applyVote(saved);
+  }catch(e){}
+  panel.querySelectorAll('[data-vote]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var vote=btn.getAttribute('data-vote');
+      applyVote(vote);
+      try{localStorage.setItem(key,vote);}catch(e){}
+      try{window.parent.postMessage({type:'lfx',lesson:lesson,vote:vote},'*');}catch(e){}
+    });
+  });
+})();
+</script></body></html>

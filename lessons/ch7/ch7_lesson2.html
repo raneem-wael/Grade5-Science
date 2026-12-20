@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حيوانات تضع البيض</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#fffaf3;--card:#fff;--ink:#3b2318;--ink2:#7a5a48;--line:#f4d9c4;--grid:#fcefe2;--acc:#f07a3a;--accd:#c4452a;--stage:#fff3e6;--sun:#ffc83d;--red:#e8584f;--ok:#1a9a55;--tint:#ffeee0;--h1:#ffd3b8;--h2:#c8f0e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#1d1310;--card:#2a1c16;--ink:#fbeee2;--ink2:#d4b8a4;--line:#4f3427;--grid:#251914;--acc:#ff9152;--accd:#ffb487;--stage:#2b2019;--tint:#3b2419;--h1:#3b2419;--h2:#173b33;--ok:#5fd18d;--red:#ef6a5e}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.9;font-size:18px}
+.hero{background:linear-gradient(135deg,var(--h1),var(--h2));padding:8px 14px;border-bottom:4px solid var(--acc);display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.hero h1{font-size:1.35rem;margin:0;font-weight:800}
+.tg{display:inline-block;background:var(--sun);color:#3a2a00;font-weight:800;border-radius:8px;padding:0 12px;font-size:.9rem}
+.lesson{max-width:1040px;margin:0 auto;padding:14px 14px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.stagebox{position:sticky;top:10px}
+.stage{position:relative;aspect-ratio:1;border:3px solid var(--line);border-radius:22px;overflow:hidden;background:var(--stage)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+#ov{pointer-events:none}.stage svg{transition:opacity .26s ease}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px}
+.panel h2{font-size:1.45rem;font-weight:800;margin:4px 0 6px;line-height:1.5}.panel p{margin:6px 0}
+.def{background:var(--tint);border-radius:12px;padding:8px 14px;margin:10px 0;border-inline-start:5px solid var(--acc);font-size:.98rem}
+.demo{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}.demo:empty{display:none}
+button{font-family:inherit;font-size:1rem;font-weight:600;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer;margin:4px 3px}
+button:hover:not(:disabled){background:var(--tint)}button.on{background:var(--ink);color:var(--bg)}button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opt{display:block;width:100%;text-align:right;border-radius:12px;margin:5px 0}
+.good{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}.bad{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+.res{margin-top:6px;font-size:.98rem}.res.ok{color:var(--ok);font-weight:700}.res.no{color:var(--red);font-weight:700}.res.md{background:var(--tint);border-radius:10px;padding:6px 12px}
+.in{font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:0 10px;width:8.5em;background:var(--bg);color:var(--ink);margin:0 4px}
+textarea{width:100%;font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink);margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--accd)}
+.qq{border:2px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0}
+.steps{position:relative;padding-inline-start:32px}
+.steps::before{content:"";position:absolute;inset-inline-start:11px;top:30px;bottom:30px;width:4px;background:var(--line);border-radius:2px}
+.step{position:relative;min-height:74vh;display:flex;align-items:center;padding:14px 0}
+.step .node{position:absolute;inset-inline-start:-32px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--card);border:4px solid var(--line);transition:all .3s;z-index:1}
+.step.dn .node{border-color:var(--acc)}.step.on .node{background:var(--acc);border-color:var(--acc);transform:scale(1.25)}
+.step .panel{width:100%;opacity:.5;transition:opacity .4s,box-shadow .4s,border-color .4s}
+.step.on .panel{opacity:1;border-color:var(--acc);box-shadow:0 8px 0 -3px color-mix(in srgb,var(--acc) 45%,transparent)}
+.sn{display:flex;justify-content:space-between;gap:8px;margin-top:14px;border-top:2px dashed var(--line);padding-top:10px}
+.sn button{background:var(--acc);border-color:var(--acc);color:#3a1405;font-weight:800;padding:4px 22px}.sn button.g{background:var(--card);color:var(--ink);border-color:var(--ink)}
+#prog{position:fixed;top:0;inset-inline:0;height:5px;z-index:40}#prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:0 3px 3px 0;transition:width .15s}
+.sum{max-width:760px;margin:0 auto 60px;padding:0 16px}
+.note{background:#fff7b8;color:#3a3200;border-radius:6px 6px 22px 6px;padding:18px 24px 22px;box-shadow:0 10px 0 -4px rgba(120,100,0,.18);transform:rotate(-1deg);border-top:14px solid #f3dc5b}
+.note h2{margin:0 0 6px;font-size:1.5rem}.note li{margin:4px 0}.note b{color:#7a2a96}
+@keyframes pl{50%{transform:scale(1.3);opacity:.4}}.pulse{animation:pl 1.4s infinite;transform-box:fill-box;transform-origin:center}
+.bub rect,.bub circle{fill:var(--card);stroke:var(--ink2);stroke-width:3}.bub text{fill:var(--ink);font-family:Cairo,sans-serif}.b1{font-size:25px;font-weight:800}.b2{font-size:21px}
+#ov .bub{transition:opacity .4s}
+@media(max-width:780px){.lesson{grid-template-columns:1fr;padding-top:6px}.stagebox{top:0;margin:0 -14px;padding:8px 14px 10px;z-index:20;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border-bottom:4px solid var(--acc);box-shadow:0 10px 16px -8px rgba(31,61,43,.35)}.stage{width:min(100%,42vh);margin:0 auto}.step{min-height:50vh}.steps{padding-inline-start:28px}.step .node{inset-inline-start:-28px;width:22px;height:22px;margin-top:-11px}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.flow{stroke-dasharray:8 9;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-34}}
+.br{animation:br 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes br{50%{transform:scale(1.14)}}
+button.on:hover:not(:disabled){background:var(--ink)}
+.hlg ellipse{animation:dsh 1.4s linear infinite}@keyframes dsh{to{stroke-dashoffset:-38}}
+@keyframes fly{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-220px);opacity:0}}
+.flyup{transform-box:fill-box;transform-origin:center;animation:fly 2.2s linear infinite}
+@keyframes dng{0%{transform:translateX(0);opacity:1}60%{transform:translateX(-140px);opacity:1}80%{transform:translateX(-120px);opacity:1}100%{transform:translateX(-120px);opacity:0}}
+.danger{transform-box:fill-box;transform-origin:center;animation:dng 2.4s ease-in infinite}
+.pulse2{transform-box:fill-box;transform-origin:center;animation:pl 1.6s ease-in-out infinite}
+.lbx{transition:opacity .35s}
+.swb{width:44px;height:44px;border-radius:50%;padding:0;border:3px solid var(--ink);margin:4px 5px}
+.cmp{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:.92rem}.cmp th,.cmp td{padding:4px 8px;border:2px solid var(--line);background:var(--card);text-align:center;line-height:1.6}.cmp th{background:var(--tint)}.cmp th.hd{background:var(--acc);color:#3a1405;border-color:var(--acc);font-size:.88rem}.cmp tr.rw{cursor:pointer}.cmp tr.on td{border-color:var(--acc);background:var(--tint);font-weight:700}
+
+.lfx{margin-top:16px;padding:14px;border:2px solid var(--line);border-radius:16px;background:var(--tint);text-align:center}.lfx p{margin:0 0 8px;font-weight:800}.lfx-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.lfx-b{min-width:110px;border-color:var(--accd);background:var(--card)}.lfx-b:disabled{opacity:.55}.lfx-thanks{margin-top:8px;font-weight:800;color:var(--ok)}
+</style></head><body>
+<div id="prog"><i></i></div>
+<header class="hero"><span class="tg">الفصل السابع | الدرس الثاني</span><h1>حيوانات تضع البيض</h1></header>
+<main class="lesson"><div class="stagebox"><div class="stage"><svg id="scene" viewBox="0 0 760 760" role="img" aria-label="حيوانات تضع البيض"></svg><svg id="ov" viewBox="0 0 760 760" aria-hidden="true"></svg></div></div><div class="steps" id="steps"></div></main>
+<section class="sum"><aside class="note"><h2>الملخص</h2><ul>
+<li>لا تنمو صغار الأسماك داخل أجسام أمهاتها على عكس القطط، بل تطلق السمكة الأم عددًا كبيرًا من <b>البيض</b> في الماء.</li>
+<li><b>مراحل نمو الأسماك من البيض حتى الفقس:</b> ١- تطلق السمكة الأم عددًا كبيرًا من البيض في الماء. ٢- بعد مدة معينة، تفقس الصغار من البيض التي وضعت في الماء. ٣- تخرج أسماك صغيرة جدًا من البيض وتبدأ بالسباحة.</li>
+<li><b>عملية الفقس:</b> خروج الصغار من البيض بعد اكتمال نموها داخل البيضة.</li>
+<li><b>علّل:</b> تطلق السمكة الأم عددًا كبيرًا من البيض في الماء ← لضمان بقاء عدد كبير من صغار الأسماك على قيد الحياة حتى في المياه المفتوحة.</li>
+<li>تتشابه صغار الأسماك التي فقست للتو من البيض مع والديها في الشكل العام، لكنها تكون أصغر حجمًا، ولم يكتمل نموها بعد. ثم تنمو الصغار تدريجيًا، وتكتمل أعضاؤها، حتى تصبح سمكة بالغة مثل والديها.</li>
+<li><b>مقارنة بين القطط والأسماك:</b> طريقة التكاثر: القطط تلد صغارًا / الأسماك تضع البيض. عدد الصغار: القطط تلد عددًا قليلًا من الصغار في كل مرة / الأسماك تضع عددًا كبيرًا من البيض. مكان نمو الصغار: داخل جسم الأم حتى تكتمل / داخل البيض في الماء. رعاية الصغار: تعتني الأم بصغارها وترضعها وتحميها / لا ترعى صغارها غالبًا، وتعتمد الصغار على نفسها بعد الفقس.</li>
+<li><b>سبب اختلاف عدد الصغار:</b> القطط تلد عددًا قليلًا، لأن الأم ترعى صغارها وتحميها، وتوفر لها الغذاء حتى تكبر. الأسماك تضع عددًا كبيرًا من البيض؛ لأن كثيرًا منه قد لا يبقى حيًا في الماء، لذلك تضع أعدادًا كبيرة لضمان بقاء عدد من صغار الأسماك.</li>
+</ul></aside></section>
+<script>var $=function(s){return document.querySelector(s)};
+var CAM={full:{x:0,y:0,w:760}};
+function hx(c){return[parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]}
+function mix(a,b,t){a=hx(a);b=hx(b);return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
+function cl(x){return Math.max(0,Math.min(1,x))}
+function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.charAt(d)})}
+function lp(a,b,t){return a+(b-a)*t}
+var SX=[650,515,380,245,110],SY=function(i){return 650-52*i};
+function T0(){return{sc:'farm',time:0,ans:0,at:0,eg:0,dv:0,ht:0,sw:0,many:0,run:0,hs:0,gr:0,cmpo:0,asp:0,side:-1,wy:0,L:{}}}
+var P=T0(),cam={x:0,y:0,w:760},CUR=null,cur=-1,raf=0,ready={};
+/* trait palettes */
+var EYE=[['بني','#5a3a1a'],['أزرق','#4a90c8'],['أخضر','#4a9a6a'],['عسلي','#a87a3a']];
+var HAIRC=[['أسود','#2a1810'],['بني','#6b4423'],['أشقر','#d9b074'],['أحمر','#b84a2a']];
+var HAIRS=[['ناعم (أملس)',0],['مجعّد',1]];
+var SKIN=[['فاتح','#f5d1b0'],['متوسط','#d9a070'],['قمحي','#b07848'],['داكن','#7a4a2a']];
+var TRAITS=[['لون العين',EYE,'eye'],['لون الشعر',HAIRC,'hair'],['شكل الشعر',HAIRS,'hs'],['لون البشرة',SKIN,'skin']];
+
+/* draw a stylized head/face */
+function HEAD(o){
+ var x=o.x||0,y=o.y||0,r=o.r||70,sk=o.sk||'#f0bf94',hc=o.hc||'#2a1810',ec=o.ec||'#5a3a1a',hs=o.hs||0,hl=o.hl||'',ad=o.ad||0;
+ var s='<g transform="translate('+x+' '+y+')">';
+ /* ears — drawn first so face oval covers the inner edge */
+ s+='<ellipse cx="'+(-r*.72)+'" cy="'+(r*.1)+'" rx="'+(r*.1)+'" ry="'+(r*.16)+'" fill="'+sk+'" stroke="#000" stroke-width="2"/>';
+ s+='<ellipse cx="'+(r*.72)+'" cy="'+(r*.1)+'" rx="'+(r*.1)+'" ry="'+(r*.16)+'" fill="'+sk+'" stroke="#000" stroke-width="2"/>';
+ /* face oval (bold black outline) */
+ s+='<ellipse cx="0" cy="'+(r*.02)+'" rx="'+(r*.68)+'" ry="'+(r*.88)+'" fill="'+sk+'" stroke="#000" stroke-width="2.5"/>';
+ /* hair — single cap shape covering top of head and sides, with a natural side-swept fringe */
+ if(hs==0){
+  /* straight hair cap */
+  s+='<path d="M '+(-r*.72)+' '+(r*.08)+' Q '+(-r*.95)+' '+(-r*.6)+' '+(-r*.75)+' '+(-r*.95)+' Q '+(-r*.35)+' '+(-r*1.12)+' 0 '+(-r*1.1)+' Q '+(r*.4)+' '+(-r*1.1)+' '+(r*.75)+' '+(-r*.95)+' Q '+(r*.95)+' '+(-r*.6)+' '+(r*.72)+' '+(r*.08)+' L '+(r*.65)+' '+(-r*.15)+' Q '+(r*.3)+' '+(-r*.45)+' '+(-r*.05)+' '+(-r*.25)+' Q '+(-r*.35)+' '+(-r*.1)+' '+(-r*.55)+' '+(-r*.3)+' Q '+(-r*.7)+' '+(-r*.15)+' '+(-r*.72)+' '+(r*.08)+' Z" fill="'+hc+'" stroke="#000" stroke-width="2"/>';
+  var lt2=mix(hc,'#ffffff',.35),sw2=Math.max(1.4,r*.03);
+  s+='<path d="M '+(-r*.45)+' '+(-r*.95)+' Q '+(-r*.1)+' '+(-r*.75)+' '+(r*.3)+' '+(-r*.5)+' M '+(-r*.1)+' '+(-r*1.02)+' Q '+(r*.3)+' '+(-r*.85)+' '+(r*.55)+' '+(-r*.45)+' M '+(-r*.7)+' '+(-r*.6)+' Q '+(-r*.78)+' '+(-r*.3)+' '+(-r*.7)+' '+(-r*.05)+'" fill="none" stroke="'+lt2+'" stroke-width="'+sw2+'" stroke-linecap="round" opacity=".8"/>';
+ } else {
+  /* curly hair — dark base cap + many small coils, each with a light spiral so the curls read clearly */
+  var lt=mix(hc,'#ffffff',.5),sw=Math.max(1.6,r*.035);
+  s+='<path d="M '+(-r*.8)+' '+(r*.15)+' Q '+(-r*1.08)+' '+(-r*.7)+' 0 '+(-r*1.18)+' Q '+(r*1.08)+' '+(-r*.7)+' '+(r*.8)+' '+(r*.15)+' Q '+(r*.6)+' '+(-r*.35)+' 0 '+(-r*.42)+' Q '+(-r*.6)+' '+(-r*.35)+' '+(-r*.8)+' '+(r*.15)+' Z" fill="'+hc+'" stroke="#000" stroke-width="2"/>';
+  var pts=[[-.8,.08],[-.9,-.22],[-.88,-.52],[-.72,-.8],[-.48,-1.0],[-.18,-1.1],[.14,-1.1],[.44,-1.02],[.7,-.82],[.88,-.54],[.9,-.24],[.8,.08],[-.52,-.62],[-.22,-.78],[.1,-.8],[.4,-.66],[-.58,-.34],[-.3,-.46],[0,-.5],[.3,-.46],[.56,-.34]];
+  pts.forEach(function(q){var cx=q[0]*r,cy=q[1]*r,c=r*.17;
+   s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+c+'" fill="'+hc+'" stroke="#000" stroke-width="1.6"/>';
+   s+='<path d="M '+(cx+c*.55)+' '+cy+' A '+(c*.55)+' '+(c*.55)+' 0 1 0 '+cx+' '+(cy+c*.55)+' A '+(c*.3)+' '+(c*.3)+' 0 1 0 '+(cx+c*.18)+' '+(cy-c*.12)+'" fill="none" stroke="'+lt+'" stroke-width="'+sw+'" stroke-linecap="round"/>';
+  });
+ }
+ if(o.cl){s+='<path d="M '+(-r*.4)+' '+(r*.04)+' Q '+(-r*.28)+' '+(r*.14)+' '+(-r*.16)+' '+(r*.04)+' M '+(r*.16)+' '+(r*.04)+' Q '+(r*.28)+' '+(r*.14)+' '+(r*.4)+' '+(r*.04)+'" fill="none" stroke="#000" stroke-width="'+Math.max(2,r*.05)+'" stroke-linecap="round"/>'}else{
+ /* eyes */
+ s+='<ellipse cx="'+(-r*.28)+'" cy="'+(r*.02)+'" rx="'+(r*.14)+'" ry="'+(r*.11)+'" fill="#fff" stroke="#000" stroke-width="1.8"/>';
+ s+='<ellipse cx="'+(r*.28)+'" cy="'+(r*.02)+'" rx="'+(r*.14)+'" ry="'+(r*.11)+'" fill="#fff" stroke="#000" stroke-width="1.8"/>';
+ s+='<circle cx="'+(-r*.28)+'" cy="'+(r*.02)+'" r="'+(r*.09)+'" fill="'+ec+'"/>';
+ s+='<circle cx="'+(r*.28)+'" cy="'+(r*.02)+'" r="'+(r*.09)+'" fill="'+ec+'"/>';
+ s+='<circle cx="'+(-r*.26)+'" cy="0" r="'+(r*.025)+'" fill="#fff"/>';
+ s+='<circle cx="'+(r*.3)+'" cy="0" r="'+(r*.025)+'" fill="#fff"/>';
+ }
+ /* brows */
+ s+='<path d="M '+(-r*.42)+' '+(-r*.2)+' Q '+(-r*.28)+' '+(-r*.28)+' '+(-r*.14)+' '+(-r*.2)+'" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>';
+ s+='<path d="M '+(r*.14)+' '+(-r*.2)+' Q '+(r*.28)+' '+(-r*.28)+' '+(r*.42)+' '+(-r*.2)+'" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>';
+ /* nose */
+ s+='<path d="M '+(-r*.04)+' '+(r*.15)+' Q '+(r*.08)+' '+(r*.33)+' 0 '+(r*.4)+'" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" opacity=".7"/>';
+ /* mustache (adult male) + mouth below */
+ if(ad==1){
+  s+='<path d="M '+(-r*.28)+' '+(r*.52)+' Q '+(-r*.16)+' '+(r*.45)+' '+(-r*.05)+' '+(r*.5)+' L '+(r*.05)+' '+(r*.5)+' Q '+(r*.16)+' '+(r*.45)+' '+(r*.28)+' '+(r*.52)+' Q '+(r*.18)+' '+(r*.6)+' '+(r*.08)+' '+(r*.58)+' L '+(-r*.08)+' '+(r*.58)+' Q '+(-r*.18)+' '+(r*.6)+' '+(-r*.28)+' '+(r*.52)+' Z" fill="'+hc+'" stroke="#000" stroke-width="1.8" stroke-linejoin="round"/>';
+  s+='<path d="M '+(-r*.14)+' '+(r*.67)+' Q 0 '+(r*.72)+' '+(r*.14)+' '+(r*.67)+'" fill="none" stroke="#a03a2a" stroke-width="2.6" stroke-linecap="round"/>';
+ } else {
+  s+='<path d="M '+(-r*.18)+' '+(r*.57)+' Q 0 '+(r*.66)+' '+(r*.18)+' '+(r*.57)+'" fill="none" stroke="#a03a2a" stroke-width="2.6" stroke-linecap="round"/>';
+ }
+ /* cheeks */
+ s+='<circle cx="'+(-r*.45)+'" cy="'+(r*.35)+'" r="'+(r*.08)+'" fill="#f08a7a" opacity=".4"/>';
+ s+='<circle cx="'+(r*.45)+'" cy="'+(r*.35)+'" r="'+(r*.08)+'" fill="#f08a7a" opacity=".4"/>';
+ /* highlight ring — drawn LAST so it sits on top of everything */
+ if(hl){
+  var H={eye:[0,r*.02,r*.72,r*.22],hair:[0,-r*.5,r*1.02,r*.7],skin:[0,r*.25,r*.82,r*.55],hs:[0,-r*.3,r*1.1,r*.95]};
+  var q=H[hl]; if(q) s+='<ellipse cx="'+q[0]+'" cy="'+q[1]+'" rx="'+q[2]+'" ry="'+q[3]+'" fill="none" stroke="#ff9a1f" stroke-width="5" stroke-dasharray="8 6"/>';
+ }
+ return s+'</g>';
+}
+
+/* small body under head (just torso + arms for a bust look) */
+function BUST(x,y,r,col,sk){col=col||'#2f6fd8';sk=sk||'#f0bf94';return '<g transform="translate('+x+' '+(y+r*.88)+')"><rect x="'+(-r*.13)+'" y="'+(-r*.08)+'" width="'+(r*.26)+'" height="'+(r*.2)+'" fill="'+sk+'"/><path d="M '+(-r*.9)+' '+(r*.85)+' Q '+(-r*.95)+' '+(r*.5)+' '+(-r*.7)+' '+(r*.3)+' Q '+(-r*.35)+' '+(r*.12)+' '+(-r*.14)+' '+(r*.1)+' L '+(r*.14)+' '+(r*.1)+' Q '+(r*.35)+' '+(r*.12)+' '+(r*.7)+' '+(r*.3)+' Q '+(r*.95)+' '+(r*.5)+' '+(r*.9)+' '+(r*.85)+' Z" fill="'+col+'" stroke="rgba(0,0,0,.2)" stroke-width="2"/><path d="M '+(-r*.14)+' '+(r*.1)+' L 0 '+(r*.35)+' L '+(r*.14)+' '+(r*.1)+'" fill="'+sk+'" stroke="rgba(0,0,0,.15)" stroke-width="1"/></g>';}
+
+/* person figure (reused from template, simplified) */
+function PS(o){
+ var a=o.a,k=o.k||2,g=o.g||'m',x=o.x||0,y=o.y||0,sw=o.sw||0;
+ function L(A,V){if(a<=A[0])return V[0];for(var i=1;i<A.length;i++)if(a<=A[i])return V[i-1]+(V[i]-V[i-1])*(a-A[i-1])/(A[i]-A[i-1]);return V[V.length-1]}
+ var cm=L([0,1,5,10,15,20,60,80],[52,75,110,138,166,176,174,166]);if(g=='f')cm*=.94;
+ var H=cm*k;
+ var hd=H*L([0,1,5,10,15,20,80],[.26,.24,.2,.18,.17,.17,.17]);
+ var neck=H*.035;
+ var leg=H*L([0,1,5,10,15,20,80],[.32,.36,.42,.44,.46,.48,.48]);
+ var tl=H-hd-neck-leg;
+ var tw=H*L([0,5,15,20,60,80],[.42,.3,.25,.24,.26,.26]);if(g=='f')tw*=.92;
+ var lw=tw*.34,aw=tw*.22;
+ var sk=o.sk||'#f0bf94',hc=o.hc||'#2a1810';
+ var sh=o.shc||(a<2?'#9fd8f2':a<12?'#e8584f':a<20?'#3fae6a':(g=='f'?'#d94f8f':'#2f6fd8'));
+ var pn=o.pnc||(g=='f'&&a>=2?sh:'#3b4a6b');
+ var yHip=-leg,yShoulder=yHip-tl,yNeckTop=yShoulder-neck,yHeadCenter=yNeckTop-hd/2;
+ var s='<g transform="translate('+x+' '+y+')">';
+ /* cape (behind everything) */
+ if(o.cape){var wv=Math.sin((o.wv||0)*4)*tw*.12;
+  s+='<path d="M '+(-tw*.45)+' '+(yShoulder+4)+' L '+(tw*.45)+' '+(yShoulder+4)+' Q '+(tw*.9+wv)+' '+(yHip+leg*.2)+' '+(tw*1.05+wv)+' '+(yHip+leg*.55)+' Q 0 '+(yHip+leg*.72)+' '+(-tw*1.05-wv)+' '+(yHip+leg*.55)+' Q '+(-tw*.9-wv)+' '+(yHip+leg*.2)+' '+(-tw*.45)+' '+(yShoulder+4)+' Z" fill="'+o.cape+'" stroke="#000" stroke-width="2.2" stroke-linejoin="round"/>';}
+ /* legs — each rotates around the hip for running */
+ [-1,1].forEach(function(d){var lx=d*tw*.2;
+  s+='<g transform="rotate('+(-d*sw)+' '+lx+' '+yHip+')">';
+  s+='<rect x="'+(lx-lw/2)+'" y="'+yHip+'" width="'+lw+'" height="'+(leg-lw*.25)+'" rx="'+(lw*.3)+'" fill="'+(a<2?sk:pn)+'" stroke="#000" stroke-width="2"/>';
+  s+='<ellipse cx="'+(lx+d*lw*.08)+'" cy="'+(-lw*.1)+'" rx="'+(lw*.7)+'" ry="'+(lw*.3)+'" fill="#222" stroke="#000" stroke-width="2"/>';
+  s+='</g>';
+ });
+ if(g=='f'&&a>=2) s+='<path d="M '+(-tw*.6)+' '+(yHip+leg*.1)+' L '+(-tw*.4)+' '+yHip+' L '+(tw*.4)+' '+yHip+' L '+(tw*.6)+' '+(yHip+leg*.1)+' Z" fill="'+sh+'" stroke="#000" stroke-width="2.2"/>';
+ if(a<2) s+='<rect x="'+(-tw*.55)+'" y="'+(yHip-lw*.1)+'" width="'+(tw*1.1)+'" height="'+(leg*.6)+'" rx="'+(tw*.2)+'" fill="#fff" stroke="#000" stroke-width="2"/>';
+ /* arms — swing while running, or raised up (flex) */
+ var yArmTop=yShoulder+tw*.08,armL=tl*.85;
+ [-1,1].forEach(function(d){var ax=d*(tw*.5+aw*.5),ang=o.up?-d*150:d*sw*.9;
+  s+='<g transform="rotate('+ang+' '+ax+' '+(yArmTop+aw*.3)+')">';
+  s+='<rect x="'+(ax-aw/2)+'" y="'+yArmTop+'" width="'+aw+'" height="'+armL+'" rx="'+(aw*.4)+'" fill="'+sh+'" stroke="#000" stroke-width="2"/>';
+  s+='<circle cx="'+ax+'" cy="'+(yArmTop+armL+aw*.3)+'" r="'+(aw*.55)+'" fill="'+sk+'" stroke="#000" stroke-width="2"/>';
+  s+='</g>';
+ });
+ /* torso with V-neck */
+ var vTop=yShoulder-neck*.3,vBottom=yShoulder+tw*.3;
+ s+='<path d="M '+(-tw*.55)+' '+yShoulder+' Q '+(-tw*.58)+' '+((yShoulder+yHip)/2)+' '+(-tw*.5)+' '+yHip+' L '+(tw*.5)+' '+yHip+' Q '+(tw*.58)+' '+((yShoulder+yHip)/2)+' '+(tw*.55)+' '+yShoulder+' Q '+(tw*.32)+' '+vTop+' '+(tw*.12)+' '+vTop+' L 0 '+vBottom+' L '+(-tw*.12)+' '+vTop+' Q '+(-tw*.32)+' '+vTop+' '+(-tw*.55)+' '+yShoulder+' Z" fill="'+sh+'" stroke="#000" stroke-width="2.2" stroke-linejoin="round"/>';
+ if(o.emb) s+='<g transform="translate(0 '+(yShoulder+tl*.5)+') scale('+(tw/60)+')"><circle r="16" fill="#fff" stroke="#000" stroke-width="2"/>'+STAR(0,1,.75,'#3fae6a')+'</g>';
+ s+='<rect x="'+(-hd*.14)+'" y="'+yNeckTop+'" width="'+(hd*.28)+'" height="'+(neck+2)+'" fill="'+sk+'" stroke="#000" stroke-width="2"/>';
+ s+=HEAD({x:0,y:yHeadCenter,r:hd*.5,sk:sk,hc:hc,ec:o.ec||'#5a3a1a',hs:o.hs||0,ad:(a>=22&&a<60&&g=='m')?1:0,hl:o.hl||'',cl:o.cl});
+ return s+'</g>';
+}
+
+function pill(x,y,t,w,c){w=w||150;return '<g><rect x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="42" rx="21" fill="var(--card)" stroke="'+(c||'var(--accd)')+'" stroke-width="3"/><text x="'+x+'" y="'+(y+29)+'" text-anchor="middle" font-size="22" font-weight="800" font-family="Cairo" fill="var(--ink)">'+t+'</text></g>'}
+function BB(x,y,t,w,c){w=w||200;return '<g><rect x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="46" rx="23" fill="var(--card)" stroke="'+(c||'var(--accd)')+'" stroke-width="3.5"/><path d="M'+(x-10)+' '+(y+45)+' L'+x+' '+(y+62)+' L'+(x+12)+' '+(y+45)+'" fill="var(--card)" stroke="'+(c||'var(--accd)')+'" stroke-width="3.5"/><rect x="'+(x-14)+'" y="'+(y+42)+'" width="28" height="7" fill="var(--card)"/><text x="'+x+'" y="'+(y+31)+'" text-anchor="middle" font-size="22" font-weight="800" font-family="Cairo" fill="var(--ink)">'+t+'</text></g>'}
+function HEART(x,y,s){return '<path transform="translate('+x+' '+y+') scale('+s+')" d="M0 8 C-14 -4 -14 -18 -2 -18 C4 -18 0 -10 0 -10 C0 -10 -4 -18 2 -18 C14 -18 14 -4 0 8Z" fill="#e8584f"/>'}
+function SHIELD(x,y,s){s=s||1;return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 -40 L35 -28 L35 10 Q35 42 0 56 Q-35 42 -35 10 L-35 -28 Z" fill="#3fae6a" stroke="#1f6a3a" stroke-width="3.5"/><path d="M-14 4 L-4 18 L18 -14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>'}
+function STAR(x,y,s,c){s=s||1;c=c||'#f2c200';return '<path transform="translate('+x+' '+y+') scale('+s+')" d="M0 -18 L5 -6 L18 -4 L9 5 L12 18 L0 11 L-12 18 L-9 5 L-18 -4 L-5 -6 Z" fill="'+c+'"/>'}
+function ARROW(x1,y1,x2,y2,c){c=c||'var(--accd)';var dx=x2-x1,dy=y2-y1,L=Math.sqrt(dx*dx+dy*dy),ux=dx/L,uy=dy/L,hx=x2-ux*16,hy=y2-uy*16,px=-uy*10,py=ux*10;return '<path d="M '+x1+' '+y1+' L '+x2+' '+y2+'" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/><path d="M '+x2+' '+y2+' L '+(hx+px)+' '+(hy+py)+' L '+(hx-px)+' '+(hy-py)+' Z" fill="'+c+'"/>'}
+
+/* close-up: parent + child faces side by side, big enough to compare eyes/hair/skin */
+function CLOSE(pa,ch,mid,cap){
+ var s='';
+ [[200,360,160,pa,'الأب',1],[565,380,140,ch,'الابن',0]].forEach(function(q,i){
+  s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+q[2]+'" fill="var(--card)" stroke="var(--accd)" stroke-width="6"/>';
+  s+=HEAD(Object.assign({},q[3],{x:q[0],y:q[1]+q[2]*.12,r:q[2]*.62,ad:q[5]}));
+  s+=pill(q[0],q[1]+q[2]+18,q[4],130);
+  if(cap&&cap[i]) s+='<text x="'+q[0]+'" y="'+(q[1]+q[2]+96)+'" text-anchor="middle" font-size="22" font-weight="800" font-family="Cairo" fill="var(--ink)">'+cap[i]+'</text>';
+ });
+ s+='<text x="385" y="395" text-anchor="middle" font-size="64" font-weight="800" font-family="Cairo" fill="var(--accd)">'+(mid||'=')+'</text>';
+ return s;
+}
+
+/* ================ SCENES ================ */
+function BK(v){v=cl(v);var c1=1.70158,c3=c1+1;return 1+c3*Math.pow(v-1,3)+c1*Math.pow(v-1,2)}
+function TX(x,y,t,sz,col,w){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+(sz||22)+'" font-weight="'+(w||800)+'" font-family="Cairo" fill="'+(col||'var(--ink)')+'">'+t+'</text>'}
+function TITLE(t){return '<rect x="70" y="16" width="620" height="54" rx="27" fill="var(--card)" stroke="var(--accd)" stroke-width="3"/>'+TX(380,52,t,25)}
+function BAR(x,y,w,lab,v,col){v=cl(v);return '<g><text x="'+(x+w)+'" y="'+(y-8)+'" text-anchor="start" font-size="19" font-weight="800" font-family="Cairo" fill="var(--ink)">'+lab+'</text><rect x="'+x+'" y="'+y+'" width="'+w+'" height="26" rx="13" fill="var(--bg)" stroke="var(--ink2)" stroke-width="2.5"/><rect x="'+(x+3+(w-6)*(1-v))+'" y="'+(y+3)+'" width="'+Math.max(0,(w-6)*v)+'" height="20" rx="10" fill="'+col+'"/></g>'}
+function PANEL(y){return '<rect x="14" y="'+y+'" width="732" height="'+(752-y)+'" rx="20" fill="var(--card)" stroke="var(--line)" stroke-width="3"/>'}
+function G(x,y,s,inner){return '<g transform="translate('+x+' '+y+') scale('+(s||1)+')">'+inner+'</g>'}
+function fm(id,k,t){var e=$(id);if(!e)return;e.className='res '+(k===1?'ok':k===0?'no':'md');e.textContent=t}
+function popSeq(keys,i,cb){i=i||0;if(i>=keys.length){if(cb)cb();return}var o={};o[keys[i]]=1;tw(P,o,420,function(){popSeq(keys,i+1,cb)})}
+
+/* ---------- Disney-style cat ---------- */
+var OL='stroke="#3b2318" stroke-width="2.6" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"';
+var CO={f:'#f39a4c',d:'#c75f27',l:'#fff1dc'},CG={f:'#a7afb9',d:'#5e6771',l:'#f2f4f6'},CY={f:'#f6b872',d:'#d57d3b',l:'#fff6e8'};
+var EG='#79c043',EA='#e2a321';
+function CATHEAD(o){var c=o.c||CO,ec=o.ec||EG,es=o.es==null?1:o.es,t=o.t==null?P.time:o.t;
+ var blink=o.cl||((t+(o.ph||0)*1.7)%4.3<.12),s='';
+ [-1,1].forEach(function(d){s+='<g transform="scale('+d+' 1) translate(-34 -34) scale('+es+') translate(34 34)"><path d="M-58 -20 Q-62 -72 -46 -92 Q-28 -78 -12 -50 Z" fill="'+c.f+'" '+OL+'/><path d="M-49 -34 Q-51 -66 -44 -78 Q-33 -68 -23 -48 Z" fill="#f7a6b0"/><path d="M-50 -40 L-40 -50 M-48 -50 L-38 -58" stroke="'+c.l+'" stroke-width="2.5" stroke-linecap="round" opacity=".8"/></g>'});
+ s+='<path d="M-58 -6 C-60 -42 -32 -58 0 -58 C32 -58 60 -42 58 -6 L68 6 L57 11 L64 23 L48 26 C36 44 16 50 0 50 C-16 50 -36 44 -48 26 L-64 23 L-57 11 L-68 6 Z" fill="'+c.f+'" '+OL+'/>';
+ s+='<path d="M-12 -55 L-7 -38 M0 -58 L0 -35 M12 -55 L7 -38 M-58 0 L-43 3 M-61 12 L-46 11 M58 0 L43 3 M61 12 L46 11" stroke="'+c.d+'" stroke-width="5" stroke-linecap="round" fill="none"/>';
+ s+='<ellipse cx="0" cy="22" rx="27" ry="19" fill="'+c.l+'"/><ellipse cx="-22" cy="-38" rx="15" ry="7" fill="#fff" opacity=".25"/>';
+ [-1,1].forEach(function(d){var ex=d*24,ey=-6;
+  if(blink){s+='<path d="M'+(ex-14)+' '+(ey-1)+' Q'+ex+' '+(ey+9)+' '+(ex+14)+' '+(ey-1)+'" fill="none" stroke="#3b2318" stroke-width="4.5" stroke-linecap="round"/>';return}
+  var lk=(o.lk||0)*4;
+  s+='<ellipse cx="'+ex+'" cy="'+ey+'" rx="15" ry="17" fill="'+ec+'" '+OL+'/><ellipse cx="'+ex+'" cy="'+(ey+5)+'" rx="12" ry="9" fill="#fff" opacity=".18"/>';
+  s+='<ellipse cx="'+(ex+lk)+'" cy="'+(ey+1)+'" rx="6.5" ry="12" fill="#1a0f0a"/><circle cx="'+(ex-5+lk*.4)+'" cy="'+(ey-7)+'" r="5" fill="#fff"/><circle cx="'+(ex+5+lk*.4)+'" cy="'+(ey+6)+'" r="2.4" fill="#fff"/>';
+  s+='<path d="M'+(ex-16)+' '+(ey-6)+' Q'+ex+' '+(ey-22)+' '+(ex+16)+' '+(ey-6)+'" fill="none" stroke="#3b2318" stroke-width="4" stroke-linecap="round"/>';
+ });
+ s+='<ellipse cx="-40" cy="20" rx="9" ry="5" fill="#ff8a9a" opacity=".4"/><ellipse cx="40" cy="20" rx="9" ry="5" fill="#ff8a9a" opacity=".4"/>';
+ s+='<path d="M-7 9 L7 9 Q4 16 0 17 Q-4 16 -7 9 Z" fill="#f08a9a" '+OL+'/>';
+ if(o.tg)s+='<path d="M0 17 Q-5 25 -12 21 M0 17 Q5 25 12 21" fill="none" stroke="#3b2318" stroke-width="2.6" stroke-linecap="round"/><path d="M-6 23 Q0 '+(40+Math.sin(t*14)*4)+' 6 23 Z" fill="#ff8a9a" '+OL+'/>';
+ else if(o.sm)s+='<path d="M-13 20 Q0 40 13 20 Z" fill="#a8323f" '+OL+'/><ellipse cx="0" cy="31" rx="6" ry="4" fill="#ff8a9a"/>';
+ else s+='<path d="M0 17 Q-5 25 -12 21 M0 17 Q5 25 12 21" fill="none" stroke="#3b2318" stroke-width="2.6" stroke-linecap="round"/>';
+ s+='<path d="M-22 22 L-62 14 M-22 26 L-64 28 M-22 30 L-58 40 M22 22 L62 14 M22 26 L64 28 M22 30 L58 40" stroke="#3b2318" stroke-width="1.4" opacity=".5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>';
+ return s}
+function TAIL(path,c,w,s){return '<path d="'+path+'" fill="none" stroke="#3b2318" stroke-width="'+(w+5.2/s)+'" stroke-linecap="round"/><path d="'+path+'" fill="none" stroke="'+c.f+'" stroke-width="'+w+'" stroke-linecap="round"/><path d="'+path+'" fill="none" stroke="'+c.d+'" stroke-width="'+w+'" stroke-dasharray="7 13" opacity=".7"/>'}
+/* curled kitten inside the womb */
+function CURL(x,y,s,c){return G(x,y,s,TAIL('M18 14 Q34 -6 14 -26',c,9,s)+'<circle r="30" fill="'+c.f+'" '+OL+'/><path d="M-6 -26 Q2 -16 -4 -6 M10 -24 Q16 -14 10 -6" stroke="'+c.d+'" stroke-width="4" fill="none" stroke-linecap="round"/><g transform="translate(-10 4) scale(.42)">'+CATHEAD({c:c,cl:1,es:.55})+'</g>')}
+function WOMB(cx,cy,r,g,s){var k='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#ffd7dd" stroke="#e86a86" stroke-width="'+(3/s)+'" stroke-dasharray="'+(6/s)+' '+(5/s)+'"/>',sc=lp(.18,.55,g)*r/46;
+ k+=CURL(cx-16*r/46,cy+6*r/46,sc,CO)+CURL(cx+16*r/46,cy-8*r/46,sc*.95,CG);return k}
+/* sitting cat: x,y = ground point; ag 0..1 (kitten → adult); pg pregnant belly */
+function CATSIT(o){var ag=o.ag==null?1:o.ag,c=o.c||CO,t=P.time,s=(o.s||1)*lp(.36,1,ag),hs=lp(1.55,1,ag),bw=1+(o.pg||0)*.32;
+ var w=Math.sin(t*2.1+(o.ph||0))*14*(o.wag==null?1:o.wag);
+ var r='<g transform="translate('+o.x+' '+o.y+') scale('+(o.fl?-s:s)+' '+s+')"><ellipse cx="0" cy="2" rx="74" ry="10" fill="rgba(0,0,0,.13)"/>';
+ r+=TAIL('M34 -14 C96 -14 112 -58 '+(86+w)+' -100',c,17,s);
+ r+='<ellipse cx="'+(-40*bw)+'" cy="-30" rx="40" ry="32" fill="'+c.f+'" '+OL+'/><ellipse cx="'+(40*bw)+'" cy="-30" rx="40" ry="32" fill="'+c.f+'" '+OL+'/>';
+ r+='<path d="M'+(-42*bw)+' -18 C'+(-58*bw)+' -72 -40 -118 -18 -132 L18 -132 C40 -118 '+(58*bw)+' -72 '+(42*bw)+' -18 Z" fill="'+c.f+'" '+OL+'/>';
+ r+='<path d="M'+(-52*bw)+' -66 Q'+(-40*bw)+' -72 '+(-31*bw)+' -62 M'+(-48*bw)+' -92 Q'+(-38*bw)+' -98 '+(-30*bw)+' -88 M'+(52*bw)+' -66 Q'+(40*bw)+' -72 '+(31*bw)+' -62 M'+(48*bw)+' -92 Q'+(38*bw)+' -98 '+(30*bw)+' -88 M'+(-58*bw)+' -36 Q'+(-46*bw)+' -46 '+(-34*bw)+' -38 M'+(58*bw)+' -36 Q'+(46*bw)+' -46 '+(34*bw)+' -38" stroke="'+c.d+'" stroke-width="6" fill="none" stroke-linecap="round"/>';
+ r+='<path d="M-20 -130 Q0 -114 20 -130 Q'+(30*bw)+' -90 '+(17*bw)+' -48 Q0 -38 '+(-17*bw)+' -48 Q'+(-30*bw)+' -90 -20 -130 Z" fill="'+c.l+'"/>';
+ r+='<ellipse cx="'+(-64*bw)+'" cy="-5" rx="15" ry="8" fill="'+c.l+'" '+OL+'/><ellipse cx="'+(64*bw)+'" cy="-5" rx="15" ry="8" fill="'+c.l+'" '+OL+'/>';
+ [-1,1].forEach(function(d){var lx=d*17;r+='<rect x="'+(lx-11)+'" y="-90" width="22" height="84" rx="11" fill="'+c.f+'" '+OL+'/><path d="M'+(lx-11)+' -60 L'+(lx-3)+' -60 M'+(lx-11)+' -42 L'+(lx-3)+' -42" stroke="'+c.d+'" stroke-width="4" stroke-linecap="round"/><ellipse cx="'+lx+'" cy="-6" rx="15" ry="9" fill="'+c.l+'" '+OL+'/><path d="M'+(lx-5)+' -11 L'+(lx-5)+' -3 M'+(lx+5)+' -11 L'+(lx+5)+' -3" stroke="#3b2318" stroke-width="1.5" vector-effect="non-scaling-stroke"/>'});
+ if(o.wb!=null)r+=WOMB(0,-78,46,o.wb,s);
+ var hy=-128-46*hs;
+ r+='<g transform="translate(0 '+hy+') scale('+(hs*.95)+') rotate('+(o.hr||0)+')">'+CATHEAD({c:c,ec:o.ec,cl:o.cl,es:lp(.65,1,cl(ag*2.5)),ph:o.ph,sm:o.sm,lk:o.lk})+'</g>';
+ return r+'</g>'}
+/* newborn kitten lying on its belly (eyes closed) */
+function CATNEW(o){var c=o.c||CO,t=P.time,s=o.s||1,b=Math.sin(t*3+(o.ph||0))*1.5;
+ var r='<g transform="translate('+o.x+' '+o.y+') scale('+(o.fl?-s:s)+' '+s+')"><ellipse cx="10" cy="2" rx="64" ry="8" fill="rgba(0,0,0,.12)"/>';
+ r+=TAIL('M50 -12 Q74 -8 '+(72+Math.sin(t*2+(o.ph||0))*4)+' 4',c,10,s);
+ r+='<ellipse cx="14" cy="'+(-22-b)+'" rx="48" ry="'+(24+b)+'" fill="'+c.f+'" '+OL+'/><path d="M0 -42 Q6 -32 2 -24 M18 -44 Q24 -34 20 -26 M36 -40 Q42 -32 38 -24" stroke="'+c.d+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
+ r+='<ellipse cx="-14" cy="-4" rx="12" ry="6" fill="'+c.l+'" '+OL+'/><ellipse cx="44" cy="-4" rx="12" ry="6" fill="'+c.l+'" '+OL+'/>';
+ r+='<g transform="translate(-34 -34) scale(.62)">'+CATHEAD({c:c,cl:1,es:.55})+'</g>';
+ if(o.wet)r+='<g opacity="'+o.wet+'" fill="#7ec8f0" stroke="#3b88b8" stroke-width="1"><path d="M0 -60 q4 8 0 10 q-4 -2 0 -10Z"/><path d="M30 -58 q4 8 0 10 q-4 -2 0 -10Z"/><path d="M50 -44 q4 8 0 10 q-4 -2 0 -10Z"/></g>';
+ return r+'</g>'}
+/* kitten seen from behind (nursing) */
+function KITB(x,y,s,c,ph){var t=P.time,wg=Math.sin(t*5+ph)*2.5,r='<g transform="translate('+(x+wg)+' '+y+') scale('+s+')">';
+ r+=TAIL('M14 -8 Q36 -10 '+(32+Math.sin(t*3+ph)*8)+' -32',c,8,s);
+ r+='<ellipse cx="0" cy="-18" rx="25" ry="20" fill="'+c.f+'" '+OL+'/><path d="M-14 -34 Q-8 -24 -12 -14 M0 -38 Q6 -28 2 -18 M14 -34 Q18 -24 14 -14" stroke="'+c.d+'" stroke-width="4" fill="none" stroke-linecap="round"/>';
+ r+='<ellipse cx="-12" cy="-1" rx="7" ry="5" fill="#f7a6b0" '+OL+'/><ellipse cx="12" cy="-1" rx="7" ry="5" fill="#f7a6b0" '+OL+'/>';
+ r+='<g transform="translate(-8 -40)"><path d="M-16 -6 L-14 -26 L-2 -14 Z M16 -6 L14 -26 L2 -14 Z" fill="'+c.f+'" '+OL+'/><circle r="17" fill="'+c.f+'" '+OL+'/><path d="M-6 -15 L-4 -6 M6 -15 L4 -6" stroke="'+c.d+'" stroke-width="3.5" stroke-linecap="round"/></g>';
+ return r+'</g>'}
+/* mother lying on her side, head on the left */
+function CATLIE(o){var c=o.c||CO,t=P.time,s=o.s||1,w=Math.sin(t*1.6)*10,br=Math.sin(t*2)*2;
+ var r='<g transform="translate('+o.x+' '+o.y+') scale('+s+')"><ellipse cx="20" cy="4" rx="196" ry="14" fill="rgba(0,0,0,.13)"/>';
+ r+=TAIL('M170 -34 C236 -34 232 12 '+(150+w)+' 12',c,17,s);
+ r+='<ellipse cx="30" cy="'+(-60-br)+'" rx="152" ry="'+(60+br)+'" fill="'+c.f+'" '+OL+'/>';
+ r+='<path d="M-96 -34 Q30 6 156 -34 Q148 -4 30 2 Q-88 0 -96 -34Z" fill="'+c.l+'"/>';
+ for(var i=0;i<6;i++){var sx=-62+i*38;r+='<path d="M'+sx+' '+(-116-br)+' Q'+(sx+10)+' -100 '+(sx+4)+' -82" stroke="'+c.d+'" stroke-width="8" fill="none" stroke-linecap="round"/>'}
+ r+='<ellipse cx="128" cy="-46" rx="46" ry="38" fill="'+c.f+'" '+OL+'/><path d="M108 -74 Q118 -62 112 -50 M132 -78 Q142 -64 136 -52" stroke="'+c.d+'" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="168" cy="-8" rx="20" ry="9" fill="'+c.l+'" '+OL+'/>';
+ r+='<rect x="-152" y="-28" width="104" height="22" rx="11" fill="'+c.f+'" '+OL+'/><path d="M-120 -28 L-120 -18 M-96 -28 L-96 -18" stroke="'+c.d+'" stroke-width="4" stroke-linecap="round"/><ellipse cx="-150" cy="-16" rx="17" ry="11" fill="'+c.l+'" '+OL+'/>';
+ r+='<g transform="translate(-100 -114) rotate('+(o.hr==null?-6:o.hr)+') scale(1.05)">'+CATHEAD({c:c,ec:o.ec,cl:o.cl,tg:o.tg,sm:o.sm,lk:o.lk})+'</g>';
+ return r+'</g>'}
+function CUSH(x,y,s){return G(x,y,s,'<ellipse cx="0" cy="6" rx="300" ry="92" fill="#2f9f74" stroke="#1d5f45" stroke-width="3"/><ellipse cx="0" cy="-4" rx="290" ry="84" fill="#46c091" stroke="#1d5f45" stroke-width="3"/><ellipse cx="0" cy="-10" rx="225" ry="54" fill="#36a77c"/>'+[-200,-120,-40,40,120,200].map(function(px){return '<path d="M'+px+' -78 Q'+(px+8)+' -60 '+px+' -46" stroke="#2a8a64" stroke-width="3" fill="none"/>'}).join(''))}
+function ROOM(){return '<rect x="0" y="0" width="760" height="760" fill="#fde7cc"/><rect x="0" y="0" width="760" height="420" fill="#f9d7b0"/><rect x="40" y="70" width="190" height="230" rx="8" fill="#bfe6f2" stroke="#8a5a35" stroke-width="8"/><path d="M135 70 L135 300 M40 185 L230 185" stroke="#8a5a35" stroke-width="6"/><path d="M240 64 Q262 200 244 320 L270 320 Q256 200 270 64Z" fill="#d06aa8"/><rect x="0" y="420" width="760" height="340" fill="#e9c9a3"/><ellipse cx="380" cy="620" rx="380" ry="120" fill="#d9a8d8" opacity=".6"/>'}
+
+/* ---------- other animals (cute, big eyes) ---------- */
+function EYEC(x,y,r,col){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+(r*1.12)+'" fill="#fff" '+OL+'/><circle cx="'+(x+r*.08)+'" cy="'+(y+r*.15)+'" r="'+(r*.64)+'" fill="'+col+'"/><circle cx="'+(x+r*.08)+'" cy="'+(y+r*.15)+'" r="'+(r*.36)+'" fill="#1a0f0a"/><circle cx="'+(x-r*.18)+'" cy="'+(y-r*.2)+'" r="'+(r*.24)+'" fill="#fff"/>'}
+function CATI(x,y,s){return CATSIT({x:x,y:y+50*s,s:.42*s,ag:1,c:CO})}
+function DOG(x,y,s){var w=Math.sin(P.time*7)*10;return G(x,y,s,'<path d="M22 30 Q44 '+(18-w*.3)+' '+(40+w)+' -2" stroke="#3b2318" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M22 30 Q44 '+(18-w*.3)+' '+(40+w)+' -2" stroke="#c98a4b" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="24" rx="30" ry="28" fill="#c98a4b" '+OL+'/><ellipse cx="0" cy="26" rx="15" ry="18" fill="#f3dcc0"/><rect x="-17" y="24" width="12" height="26" rx="6" fill="#c98a4b" '+OL+'/><rect x="5" y="24" width="12" height="26" rx="6" fill="#c98a4b" '+OL+'/><ellipse cx="-11" cy="49" rx="9" ry="5" fill="#f3dcc0" '+OL+'/><ellipse cx="11" cy="49" rx="9" ry="5" fill="#f3dcc0" '+OL+'/><circle cx="0" cy="-18" r="30" fill="#c98a4b" '+OL+'/><ellipse cx="0" cy="-3" rx="17" ry="12" fill="#f3dcc0" '+OL+'/><ellipse cx="0" cy="-11" rx="7" ry="5" fill="#2a1a12"/><path d="M0 -6 Q-5 1 -10 -2 M0 -6 Q5 1 10 -2" stroke="#3b2318" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="2" cy="4" rx="5" ry="6" fill="#ff8a9a" '+OL+'/>'+EYEC(-12,-24,6.5,'#6b3a1a')+EYEC(12,-24,6.5,'#6b3a1a')+'<ellipse cx="-30" cy="-12" rx="10" ry="22" transform="rotate(18 -30 -12)" fill="#8a5a2e" '+OL+'/><ellipse cx="30" cy="-12" rx="10" ry="22" transform="rotate(-18 30 -12)" fill="#8a5a2e" '+OL+'/>')}
+function CAMEL(x,y,s){return G(x,y,s,'<path d="M42 -2 Q50 10 46 22" stroke="#3b2318" stroke-width="5" fill="none" stroke-linecap="round"/>'+[-24,-10,18,32].map(function(lx){return '<rect x="'+(lx-4)+'" y="2" width="9" height="46" rx="4" fill="#c99555" '+OL+'/><ellipse cx="'+lx+'" cy="48" rx="7" ry="4" fill="#8a6a3a" '+OL+'/>'}).join('')+'<path d="M-14 -12 Q4 -54 24 -12 Z" fill="#e0b27a" '+OL+'/><ellipse cx="6" cy="-2" rx="42" ry="22" fill="#e0b27a" '+OL+'/><path d="M-28 -8 Q-38 -22 -40 -48 L-28 -52 Q-24 -28 -12 -14 Z" fill="#e0b27a" '+OL+'/><ellipse cx="-40" cy="-56" rx="17" ry="12" fill="#e0b27a" '+OL+'/><ellipse cx="-53" cy="-52" rx="8" ry="7" fill="#f0cfa0" '+OL+'/><ellipse cx="-32" cy="-67" rx="3.5" ry="6" fill="#c99555" '+OL+'/>'+EYEC(-42,-60,4.8,'#5a3a1a')+'<path d="M-58 -48 Q-54 -44 -50 -47" stroke="#3b2318" stroke-width="2" fill="none"/>')}
+function FISH(x,y,s){var w=Math.sin(P.time*6)*8;return G(x,y,s,'<path d="M30 0 Q52 '+(-30+w)+' 64 '+(-18+w)+' Q52 0 64 '+(18+w)+' Q52 '+(30+w)+' 30 0Z" fill="#ff8a1e" '+OL+'/><path d="M-8 -24 Q8 -46 24 -22 Z" fill="#ff8a1e" '+OL+'/><ellipse cx="0" cy="0" rx="40" ry="27" fill="#ffa63d" '+OL+'/><ellipse cx="-4" cy="9" rx="26" ry="11" fill="#ffd39a"/><path d="M0 -12 Q6 -4 0 4 M12 -14 Q18 -4 12 6 M24 -10 Q28 -2 24 6" stroke="#e07a10" stroke-width="2.5" fill="none"/><ellipse cx="4" cy="8" rx="11" ry="6" transform="rotate(25 4 8)" fill="#ff8a1e" '+OL+'/>'+EYEC(-19,-5,9,'#2a1a10')+'<path d="M-37 6 Q-33 11 -28 7" stroke="#3b2318" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="-48" cy="'+(-20-((P.time*30)%30))+'" r="4" fill="none" stroke="#7ec8f0" stroke-width="2"/>')}
+function CHICK(x,y,s){return G(x,y,s,'<path d="M-6 30 L-8 50 M6 30 L8 50 M-14 50 L-2 50 M2 50 L14 50" stroke="#e8902a" stroke-width="4" stroke-linecap="round"/><path d="M24 2 Q50 -30 46 -2 Q56 -14 48 14 Z" fill="#c0703a" '+OL+'/><ellipse cx="4" cy="10" rx="34" ry="30" fill="#fff4e0" '+OL+'/><path d="M-2 4 Q16 -4 26 10 Q14 26 -2 18 Z" fill="#f0d6b0" '+OL+'/><circle cx="-28" cy="-42" r="6" fill="#e8403a" '+OL+'/><circle cx="-20" cy="-46" r="6.5" fill="#e8403a" '+OL+'/><circle cx="-12" cy="-42" r="6" fill="#e8403a" '+OL+'/><circle cx="-20" cy="-24" r="18" fill="#fff4e0" '+OL+'/><path d="M-36 -26 L-50 -21 L-36 -16 Z" fill="#ffa22a" '+OL+'/><ellipse cx="-34" cy="-11" rx="4" ry="6" fill="#e8403a" '+OL+'/>'+EYEC(-23,-28,5.5,'#2a1a10'))}
+function FROG(x,y,s){return G(x,y,s,'<ellipse cx="-32" cy="32" rx="18" ry="12" fill="#5bb03a" '+OL+'/><ellipse cx="32" cy="32" rx="18" ry="12" fill="#5bb03a" '+OL+'/><ellipse cx="0" cy="18" rx="38" ry="28" fill="#6cc04a" '+OL+'/><ellipse cx="0" cy="26" rx="22" ry="16" fill="#d7f2a8"/><ellipse cx="-16" cy="44" rx="9" ry="5" fill="#5bb03a" '+OL+'/><ellipse cx="16" cy="44" rx="9" ry="5" fill="#5bb03a" '+OL+'/><circle cx="-20" cy="-28" r="14" fill="#6cc04a" '+OL+'/><circle cx="20" cy="-28" r="14" fill="#6cc04a" '+OL+'/><ellipse cx="0" cy="-8" rx="40" ry="24" fill="#6cc04a" '+OL+'/>'+EYEC(-20,-30,9,'#3a2a10')+EYEC(20,-30,9,'#3a2a10')+'<path d="M-22 -2 Q0 14 22 -2" stroke="#3b2318" stroke-width="2.6" fill="none" stroke-linecap="round"/><ellipse cx="-28" cy="2" rx="6" ry="3.5" fill="#ff8a9a" opacity=".5"/><ellipse cx="28" cy="2" rx="6" ry="3.5" fill="#ff8a9a" opacity=".5"/>')}
+function TURTLE(x,y,s){var hb=Math.sin(P.time*2)*2;return G(x,y,s,'<path d="M36 16 L52 20 L38 24 Z" fill="#8fd08a" '+OL+'/><ellipse cx="-26" cy="30" rx="10" ry="13" fill="#8fd08a" '+OL+'/><ellipse cx="24" cy="30" rx="10" ry="13" fill="#8fd08a" '+OL+'/><circle cx="'+(-48+hb)+'" cy="4" r="16" fill="#8fd08a" '+OL+'/>'+EYEC(-52+hb,0,5.2,'#2a1a10')+'<path d="M'+(-58+hb)+' 10 Q'+(-53+hb)+' 14 '+(-48+hb)+' 11" stroke="#3b2318" stroke-width="2" fill="none"/><path d="M-38 22 Q-40 -34 0 -36 Q40 -34 38 22 Z" fill="#4f9d5a" '+OL+'/><path d="M-12 -24 L12 -24 L20 -6 L12 12 L-12 12 L-20 -6 Z" fill="#7cc488" '+OL+'/><path d="M-20 -6 L-36 -2 M20 -6 L36 -2 M-12 -24 L-18 -32 M12 -24 L18 -32 M-12 12 L-16 20 M12 12 L16 20" stroke="#3b2318" stroke-width="2" vector-effect="non-scaling-stroke"/><rect x="-41" y="16" width="82" height="9" rx="4.5" fill="#3d7e46" '+OL+'/>')}
+function HUMI(x,y,s){return PS(Object.assign({a:9,k:.78*s,x:x,y:y+52*s,shc:'#2f9bd6',pnc:'#1f3a6b'},{sk:'#f0c8a0',hc:'#3a2a1e'}))}
+function EGGI(x,y,s,crk){return G(x,y,s,'<ellipse cx="0" cy="0" rx="18" ry="24" fill="#fff6e2" '+OL+'/><circle cx="-6" cy="-6" r="2.5" fill="#e0c9a0"/><circle cx="6" cy="6" r="2" fill="#e0c9a0"/>'+(crk?'<path d="M-16 -2 L-8 4 L-2 -4 L5 4 L11 -3 L17 2" stroke="#3b2318" stroke-width="2" fill="none"/>':''))}
+var ANI=[['القطط',CATI],['الجمل',CAMEL],['الكلب',DOG],['الإنسان',HUMI],['الأسماك',FISH],['الدجاج',CHICK],['الضفدع',FROG],['السلحفاة',TURTLE]];
+
+function SUN(x,y,r,t){var s='<g transform="translate('+x+' '+y+') rotate('+(t*30)+')">';for(var i=0;i<8;i++)s+='<path d="M0 '+(-r*1.35)+' L0 '+(-r*1.75)+'" stroke="#ffb000" stroke-width="'+(r*.22)+'" stroke-linecap="round" transform="rotate('+(i*45)+')"/>';return s+'<circle r="'+r+'" fill="#ffc83d" stroke="#e09a00" stroke-width="2"/></g>'}
+/* ---------- fish, eggs, sea ---------- */
+function RN(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+var FB={b:'#5aa6d6',f:'#3f86b8',l:'#e8f4fb',st:'#2f6f9a'},FP={b:'#7c8a7a',f:'#5d6b5c',l:'#d9e3d6',st:'#4a574a'};
+/* fish facing left by default; gr = growth 0 (just hatched) .. 1 (adult) */
+function FISH2(o){var c=o.c||FB,t=P.time,s=o.s||1,gr=o.gr==null?1:o.gr,fn=lp(.45,1,gr),w=Math.sin(t*7+(o.ph||0))*6*(o.wg==null?1:o.wg);
+ var bc=gr<1?mix(c.b,'#ffffff',(1-gr)*.45):c.b;
+ var r='<g transform="translate('+o.x+' '+o.y+') scale('+(o.fl?-s:s)+' '+s+') rotate('+(o.rt||0)+')" opacity="'+(o.op==null?1:o.op)+'">';
+ r+='<path d="M32 0 Q'+(32+20*fn)+' '+(-26*fn)+' '+(32+30*fn)+' '+(-22*fn+w)+' Q'+(32+22*fn)+' '+w*.5+' '+(32+30*fn)+' '+(22*fn+w)+' Q'+(32+20*fn)+' '+(26*fn)+' 32 0Z" fill="'+c.f+'" '+OL+'/>';
+ r+='<path d="M-14 -22 Q4 '+(-22-22*fn)+' 26 -18 Z" fill="'+c.f+'" '+OL+'/><path d="M-4 22 Q8 '+(22+12*fn)+' 18 20 Z" fill="'+c.f+'" '+OL+'/>';
+ r+='<ellipse cx="0" cy="0" rx="42" ry="26" fill="'+bc+'" '+OL+'/><ellipse cx="-4" cy="10" rx="28" ry="11" fill="'+c.l+'"/>';
+ r+='<g opacity="'+gr+'"><path d="M4 -24 Q10 0 4 24 M18 -20 Q24 0 18 20" stroke="'+c.st+'" stroke-width="4" fill="none" stroke-linecap="round"/>';
+ for(var i=0;i<4;i++)r+='<path d="M'+(-4+i*9)+' -8 q4 4 0 8" stroke="'+c.st+'" stroke-width="1.6" fill="none" opacity=".6"/>';
+ r+='</g><path d="M-20 -17 Q-13 0 -20 17" stroke="'+c.st+'" stroke-width="2.4" fill="none"/>';
+ r+='<ellipse cx="2" cy="8" rx="'+(12*fn)+'" ry="6" transform="rotate('+(20+w*2)+' 2 8)" fill="'+c.f+'" '+OL+'/>';
+ r+='<ellipse cx="-14" cy="-10" rx="14" ry="5" fill="#fff" opacity=".3"/>';
+ r+=EYEC(-25,-5,lp(11,8.5,gr),'#2a1a10');
+ if(o.mo)r+='<path d="M-42 0 L-30 -8 L-30 10 Z" fill="#7a1f2a" '+OL+'/><path d="M-41 -2 L-38 2 L-35 -3 L-32 2" stroke="#fff" stroke-width="2" fill="none"/>';
+ else r+='<path d="M-41 5 Q-37 9 -33 6" stroke="#3b2318" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+ return r+'</g>'}
+function EGG2(x,y,r,dv,op){var s='<g opacity="'+(op==null?1:op)+'"><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="rgba(225,244,255,.55)" stroke="#7fb9dc" stroke-width="1.6"/>';
+ if(dv>0){s+='<circle cx="'+(x+r*.15)+'" cy="'+(y+r*.2)+'" r="'+(r*.32*(1-dv*.45))+'" fill="#ffd36b" opacity=".9"/>';
+  s+='<path d="M'+(x-r*.45)+' '+(y+r*.12)+' Q'+(x-r*.2)+' '+(y-r*.55)+' '+(x+r*.42)+' '+(y-r*.18)+'" stroke="#4a8ab8" stroke-width="'+(r*.2*dv)+'" fill="none" stroke-linecap="round" opacity="'+dv+'"/><circle cx="'+(x-r*.38)+'" cy="'+(y-r*.06)+'" r="'+(r*.12*dv)+'" fill="#1a1a2a"/>'}
+ return s+'<circle cx="'+(x-r*.4)+'" cy="'+(y-r*.4)+'" r="'+(r*.2)+'" fill="#fff" opacity=".75"/></g>'}
+function SEA(t,x0,w){x0=x0||0;w=w||760;var s='<rect x="'+x0+'" y="0" width="'+w+'" height="760" fill="url(#seaG)"/>';
+ for(var i=0;i<4;i++){var rx=x0+((i*230+40)%w);s+='<path d="M'+rx+' 0 L'+(rx+60)+' 0 L'+(rx+170)+' 640 L'+(rx+90)+' 640Z" fill="#fff" opacity="'+(.07+.04*Math.sin(t*.8+i))+'"/>'}
+ s+='<path d="M'+x0+' 650 Q'+(x0+w*.25)+' 620 '+(x0+w*.5)+' 648 T'+(x0+w)+' 640 L'+(x0+w)+' 760 L'+x0+' 760Z" fill="#f2d9a0" stroke="#c9a96a" stroke-width="2"/>';
+ [[.12,1],[.3,.8],[.82,1.1],[.94,.7]].forEach(function(q,i){var bx=x0+w*q[0],sw=Math.sin(t*1.2+i)*16;s+='<path d="M'+bx+' 660 Q'+(bx-14+sw)+' '+(600-40*q[1])+' '+(bx+sw)+' '+(520-80*q[1])+'" stroke="#3a9a5a" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M'+(bx+10)+' 660 Q'+(bx+22+sw)+' '+(610-30*q[1])+' '+(bx+12+sw*1.2)+' '+(560-50*q[1])+'" stroke="#52b86e" stroke-width="8" fill="none" stroke-linecap="round"/>'});
+ s+='<g fill="#ff8fa8" stroke="#c45a78" stroke-width="2"><circle cx="'+(x0+w*.6)+'" cy="652" r="16"/><circle cx="'+(x0+w*.6+18)+'" cy="640" r="12"/><circle cx="'+(x0+w*.6-16)+'" cy="642" r="10"/></g>';
+ for(var b=0;b<7;b++){var f=(t*.18+RN(b))%1;s+='<circle cx="'+(x0+w*RN(b+20)+Math.sin(t*2+b)*6)+'" cy="'+(650-f*640)+'" r="'+(3+RN(b+5)*5)+'" fill="none" stroke="#fff" stroke-width="2" opacity="'+(.6*(1-f))+'"/>'}
+ return s}
+function BABYCHICK(x,y,s){var b=Math.abs(Math.sin(P.time*6))*3;return G(x,y-b,s,'<path d="M-4 16 L-6 26 M6 16 L8 26" stroke="#e8902a" stroke-width="3" stroke-linecap="round"/><circle cx="0" cy="0" r="20" fill="#ffe14d" '+OL+'/><path d="M2 2 Q12 -2 14 8 Q6 12 2 2Z" fill="#ffd21a" '+OL+'/>'+EYEC(-8,-5,4.5,'#2a1a10')+'<path d="M-20 -2 L-28 1 L-20 4Z" fill="#ffa22a" '+OL+'/>')}
+
+var SCENES=['farm','vs','sea','egg','risk','growf','cmp','why'];
+function SCN(){return '<defs><linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fdaf2"/><stop offset=".55" stop-color="#3f9fd0"/><stop offset="1" stop-color="#1f6aa0"/></linearGradient></defs><rect x="-600" y="-600" width="2000" height="2000" fill="var(--stage)"/>'+SCENES.map(function(k){return '<g id="g_'+k+'" opacity="0"><g id="'+k+'_fig"></g></g>'}).join('')+'<g id="tgt"></g>'}
+
+/* farm: hen with eggs (فكّر) */
+function rFarm(){var t=P.time,s='<rect x="0" y="0" width="760" height="480" fill="#cdeefc"/>'+SUN(640,140,34,t)+'<rect x="0" y="470" width="760" height="290" fill="#8fd06a"/>';
+ for(var f=0;f<9;f++)s+='<rect x="'+(f*90+10)+'" y="390" width="16" height="96" rx="4" fill="#e9c08a" stroke="#8a5a35" stroke-width="2"/>';
+ s+='<rect x="0" y="410" width="760" height="14" fill="#e9c08a" stroke="#8a5a35" stroke-width="2"/><rect x="0" y="448" width="760" height="14" fill="#e9c08a" stroke="#8a5a35" stroke-width="2"/>';
+ s+='<ellipse cx="300" cy="600" rx="150" ry="44" fill="#d9a85a" stroke="#8a6a3a" stroke-width="3"/>';
+ for(var i=0;i<14;i++)s+='<path d="M'+(170+i*19)+' 590 l14 -12" stroke="#b5823a" stroke-width="3"/>';
+ s+=EGGI(240,580,1.3)+EGGI(300,574,1.3)+EGGI(360,580,1.3)+EGGI(270,598,1.2)+EGGI(330,598,1.2);
+ s+=CHICK(540,480+Math.sin(t*2)*3,2.3);
+ var cx=130+Math.sin(t*.6)*60;s+=BABYCHICK(cx,650,1.3);
+ if(P.ans==1){var e=BK(cl((t-P.at)*2.5));s+='<g transform="translate(160 190) scale('+e+')"><circle r="78" fill="#fff" stroke="#1a9a55" stroke-width="5"/>'+EGGI(0,6,2.2)+TX(0,-46,'يضع بيضًا ✓',18,'#1a9a55')+'</g>'}
+ if(P.ans==2){var e2=BK(cl((t-P.at)*2.5));s+='<g transform="translate(160 190) scale('+e2+')"><circle r="78" fill="#fff" stroke="#e8584f" stroke-width="5"/>'+CATNEW({x:0,y:22,s:.7})+'<path d="M-44 -44 L44 44 M44 -44 L-44 44" stroke="#e8584f" stroke-width="10" stroke-linecap="round"/></g>'}
+ s+=TITLE('الدجاجة دي بتولد صغار ولا بتحط بيض؟');$('#farm_fig').innerHTML=s}
+
+/* vs: cat (young inside her body) vs fish (eggs in water) */
+function rVs(){var t=P.time,s=SEA(t,0,380)+'<rect x="380" y="0" width="380" height="760" fill="#fff0e2"/><path d="M380 80 L380 740" stroke="var(--ink2)" stroke-width="4" stroke-dasharray="12 10"/>';
+ s+='<line x1="400" y1="600" x2="740" y2="600" stroke="var(--ink2)" stroke-width="3"/>'+CATSIT({x:570,y:600,s:.95,pg:1,wb:.85});
+ var fx=200+Math.sin(t*.7)*14,fy=260;s+=FISH2({x:fx,y:fy,s:1.6});
+ for(var i=0;i<16;i++){var f=(t*.22+i/16)%1;s+=EGG2(fx+16-f*(60+RN(i)*90),fy+40+f*(220+RN(i+3)*120),9,0,1-f*.3)}
+ s+=pill(570,640,'القطة: الصغار تنمو داخل جسمها',300)+pill(190,690,'السمكة: تطلق البيض في الماء',300);
+ s+=TITLE('على عكس القطط...');$('#vs_fig').innerHTML=s}
+
+/* sea: the 3 stages (release → hatch → swim) */
+var NEG=48;function egPos(i){var a=RN(i)*Math.PI*2,r=Math.sqrt(RN(i+99))*120;return [330+Math.cos(a)*r*1.5,500+Math.sin(a)*r*.55]}
+function rSea(){var t=P.time,s=SEA(t);
+ var fx=570+Math.sin(t*.7)*18,fy=230+Math.sin(t*1.1)*10,vx=fx+20,vy=fy+40;
+ s+=FISH2({x:fx,y:fy,s:1.9});
+ for(var i=0;i<NEG;i++){var ri=i/NEG*.8,pr=cl((P.eg-ri)/.2);if(pr<=0)continue;var tp=egPos(i),e=1-Math.pow(1-pr,3),ex=lp(vx,tp[0],e),ey=lp(vy,tp[1],e)+Math.sin(t*1.5+i)*2;
+  var hi=cl((P.ht-(i/NEG)*.6)/.4);
+  if(hi<1)s+=EGG2(ex,ey,12,P.dv,1-hi);
+  if(hi>0){var dx=(RN(i+7)-.5)*620,dy=(RN(i+3)-.75)*520,sw=P.sw,px=ex+dx*sw+Math.sin(t*1.4+i)*18*sw,py=ey+dy*sw+Math.cos(t*1.1+i)*10*sw;
+   s+=FISH2({x:px,y:py,s:.46,gr:.05,fl:dx>0&&sw>.05,ph:i,op:hi})}}
+ var stg=P.sw>0?3:P.ht>0?2:P.eg>0?1:0,T=['دوس الزرار وابدأ','١- السمكة الأم بتطلق البيض في الماء','٢- الصغار بتفقس من البيض','٣- أسماك صغيرة جدًا بتبدأ تسبح'];
+ s+='<rect x="90" y="86" width="580" height="50" rx="25" fill="var(--card)" stroke="var(--accd)" stroke-width="3"/>'+TX(380,119,T[stg],21);
+ s+=TITLE('مراحل نمو الأسماك من البيض حتى الفقس');$('#sea_fig').innerHTML=s}
+
+/* egg: one big egg — hatching (عملية الفقس) */
+function rEgg(){var t=P.time,s=SEA(t),cx=380,cy=400,R=170,dv=P.dv,h=P.ht;
+ if(h<.5)s+='<circle cx="'+(cx+40)+'" cy="'+(cy+60)+'" r="'+(50*(1-dv*.5))+'" fill="#ffd36b" stroke="#e0a830" stroke-width="2" opacity="'+(1-h*2)+'"/>';
+ var sw=cl(h*1.3),px=lp(cx,cx+Math.sin(t*.9)*230,sw),py=lp(cy-10,cy-60+Math.sin(t*1.7)*70,sw),fl=sw>.3&&Math.cos(t*.9)>0;
+ if(dv>0)s+=FISH2({x:px,y:py,s:lp(.6,1.7,dv),gr:.05,rt:lp(-35,0,sw),op:cl(dv*1.5),fl:fl,wg:lp(.2,1,sw)});
+ if(h==0)s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="rgba(225,244,255,.45)" stroke="#7fb9dc" stroke-width="4"/><circle cx="'+(cx-R*.45)+'" cy="'+(cy-R*.45)+'" r="'+(R*.14)+'" fill="#fff" opacity=".6"/>';
+ else if(h<1){var zz=' L'+(cx+R*.6)+' '+(cy-20)+' L'+(cx+R*.2)+' '+(cy+16)+' L'+(cx-R*.2)+' '+(cy-18)+' L'+(cx-R*.6)+' '+(cy+14)+' Z',st='fill="rgba(225,244,255,.5)" stroke="#7fb9dc" stroke-width="4" stroke-linejoin="round"';
+  s+='<g opacity="'+(1-h)+'" transform="translate('+(h*150)+' '+(-h*130)+') rotate('+(h*35)+' '+cx+' '+cy+')"><path d="M'+(cx-R)+' '+cy+' A'+R+' '+R+' 0 0 1 '+(cx+R)+' '+cy+zz+'" '+st+'/></g>';
+  s+='<g opacity="'+(1-h)+'" transform="translate('+(-h*130)+' '+(h*90)+') rotate('+(-h*30)+' '+cx+' '+cy+')"><path d="M'+(cx-R)+' '+cy+' A'+R+' '+R+' 0 0 0 '+(cx+R)+' '+cy+zz+'" '+st+'/></g>'}
+ s+='<rect x="90" y="610" width="580" height="54" rx="27" fill="var(--card)" stroke="var(--accd)" stroke-width="3"/>'+TX(380,645,h>.9?'خرجت من البيضة! ده هو الفقس ✓':dv>=1?'اكتمل نموها جوه البيضة... جاهزة للفقس':'الصغيرة بتنمو جوه البيضة...',21);
+ s+=TITLE('عملية الفقس');$('#egg_fig').innerHTML=s}
+
+/* risk: why so many eggs? a hungry fish passes through open water */
+function riskEggs(){var N=P.many?40:2,a=[];for(var i=0;i<N;i++){var p=P.many?[200+RN(i+40)*380,470+RN(i+70)*130]:[i?440:330,540];a.push([p[0],p[1],P.many?RN(i+11)<.6:true])}return a}
+function rRisk(){var t=P.time,s=SEA(t),E=riskEggs(),px=lp(980,-260,P.run),alive=0;
+ s+=FISH2({x:640,y:240+Math.sin(t)*8,s:1.1})+'<g opacity=".9">'+pill(640,280,'الأم',90)+'</g>';
+ E.forEach(function(e,i){var eaten=e[2]&&px-110<e[0];if(eaten){var j=e[0]-(px-110);if(j<40)s+=STAR(e[0],e[1],.6*(1-j/40),'#fff');return}alive++;
+  if(P.hs>0){var dx=(RN(i+5)-.5)*300,dy=-RN(i+9)*200;s+=EGG2(e[0],e[1],12,1,1-P.hs)+FISH2({x:e[0]+dx*P.hs+Math.sin(t*1.5+i)*10*P.hs,y:e[1]+dy*P.hs,s:.46,gr:.05,fl:dx>0,ph:i,op:P.hs})}
+  else s+=EGG2(e[0],e[1],12,.6)});
+ if(P.run>0&&P.run<1)s+=FISH2({x:px,y:540+Math.sin(t*3)*20,s:3.2,c:FP,mo:Math.sin(t*10)>0,wg:1.5});
+ s+='<rect x="14" y="84" width="732" height="66" rx="20" fill="var(--card)" stroke="var(--line)" stroke-width="3"/>'+TX(560,126,'عدد البيض: '+ar(E.length),22)+TX(200,126,P.run>=1?'اللي عاشوا: '+ar(alive):'اللي عاشوا: ...',22,P.run>=1?(alive?'#1a9a55':'#e8584f'):'var(--ink)');
+ if(P.run>=1)s+='<rect x="110" y="680" width="540" height="56" rx="28" fill="'+(alive?'#e3f7ea':'#fde4e2')+'" stroke="'+(alive?'#1a9a55':'#e8584f')+'" stroke-width="3"/>'+TX(380,716,alive?'عدد كبير من الصغار عاش ✓':'مفيش ولا سمكة صغيرة عاشت ✗',22,alive?'#1a9a55':'#e8584f');
+ s+=TITLE('علّل: ليه بيض كتير؟');$('#risk_fig').innerHTML=s}
+
+/* growf: young fish vs adult */
+function rGrowf(){var t=P.time,g=P.gr,s=SEA(t);
+ s+=FISH2({x:560+Math.sin(t*.6)*20,y:220,s:1.8})+pill(560,290,'السمكة البالغة (الأم)',220);
+ var yx=300+Math.sin(t*.8)*20,ys=lp(.5,1.8,g);s+=FISH2({x:yx,y:470,s:ys,gr:g,ph:2});
+ if(P.cmpo)s+='<g opacity=".9"><ellipse cx="'+yx+'" cy="470" rx="'+(46*ys)+'" ry="'+(30*ys)+'" fill="none" stroke="#ff9a1f" stroke-width="4" stroke-dasharray="8 6"/><ellipse cx="'+(560+Math.sin(t*.6)*20)+'" cy="220" rx="'+(46*1.8)+'" ry="'+(30*1.8)+'" fill="none" stroke="#ff9a1f" stroke-width="4" stroke-dasharray="8 6"/></g>';
+ s+=pill(yx,470+40*ys+18,g>=.95?'سمكة بالغة':'صغار الأسماك',170);
+ s+=PANEL(632);var done=g>=.95;
+ [[630,'الشكل العام','يشبه والديه ✓','#1a9a55'],[380,'الحجم',done?'مثل والديها ✓':'أصغر حجمًا',done?'#1a9a55':'#e07a10'],[130,'النمو',done?'اكتمل ✓':'لم يكتمل بعد',done?'#1a9a55':'#e07a10']].forEach(function(q){s+=TX(q[0],668,q[1],19,'var(--ink2)')+TX(q[0],712,q[2],22,q[3])});
+ s+=TITLE('صغار الأسماك ووالديها');$('#growf_fig').innerHTML=s}
+
+/* cmp: cats vs fish, one aspect at a time */
+var ASP=['طريقة التكاثر','عدد الصغار','مكان نمو الصغار','رعاية الصغار'];
+function rCmp(){var t=P.time,a=P.asp,s=SEA(t,0,380)+'<rect x="380" y="0" width="380" height="760" fill="#fff0e2"/><path d="M380 150 L380 740" stroke="var(--ink2)" stroke-width="4" stroke-dasharray="12 10"/>';
+ if(P.side>=0)s+='<rect x="'+(P.side==0?386:6)+'" y="150" width="368" height="600" rx="20" fill="none" stroke="#ff9a1f" stroke-width="7" opacity="'+(.6+.4*Math.sin(t*6))+'"/>';
+ s+=pill(570,96,'🐱 القطط',150)+pill(190,96,'🐟 الأسماك',150);
+ var cap=[['تلد صغارًا','تضع البيض'],['عدد قليل من الصغار','عدد كبير من البيض'],['داخل جسم الأم حتى تكتمل','داخل البيض في الماء'],['تعتني بصغارها وترضعها وتحميها','لا ترعاها غالبًا، والصغار تعتمد على نفسها']][a];
+ if(a==2){s+='<line x1="400" y1="560" x2="740" y2="560" stroke="var(--ink2)" stroke-width="3"/>'+CATSIT({x:570,y:560,s:.85,pg:1,wb:.9});
+  [[120,330],[250,380],[160,470],[280,520]].forEach(function(q,i){s+=EGG2(q[0],q[1]+Math.sin(t*1.5+i)*4,38,.8)})}
+ else{s+=CUSH(570,530,.55)+CATLIE({x:590,y:520,s:.55,hr:a==3?10:-6});var kn=3;
+  for(var k=0;k<kn;k++)s+=KITB(540+k*42,548,.9,[CO,CG,CY][k],k);
+  if(a==3){for(var h=0;h<3;h++){var g=(t*.5+h/3)%1;s+='<g opacity="'+Math.sin(g*Math.PI)+'">'+HEART(500+h*60,420-g*100,1.2)+'</g>'}s+=SHIELD(700,300,1)}
+  if(a<3){var fx=190+Math.sin(t*.7)*12;s+=FISH2({x:fx,y:240,s:1.2});var n=a==1?40:22;for(var i=0;i<n;i++){var p=[60+RN(i+40)*260,380+RN(i+70)*200];s+=EGG2(p[0],p[1]+Math.sin(t*1.4+i)*2,10,0)}}
+  else{var mx=lp(150,-120,((t*.12)%1));s+=FISH2({x:mx,y:220,s:1.1});for(var j=0;j<6;j++)s+=FISH2({x:80+RN(j)*230+Math.sin(t+j)*14,y:380+RN(j+4)*220,s:.5,gr:.1,fl:RN(j+8)>.5,ph:j})}}
+ if(a==1){s+='<circle cx="690" cy="220" r="46" fill="var(--card)" stroke="var(--accd)" stroke-width="4"/>'+TX(690,236,ar(3),42,'var(--accd)');s+='<circle cx="310" cy="220" r="46" fill="var(--card)" stroke="var(--accd)" stroke-width="4"/>'+TX(310,232,'كتير',26,'var(--accd)')}
+ s+='<rect x="396" y="640" width="348" height="90" rx="20" fill="var(--card)" stroke="var(--line)" stroke-width="3"/>'+TX(570,694,cap[0],a==3?17:20);
+ s+='<rect x="16" y="640" width="348" height="90" rx="20" fill="var(--card)" stroke="var(--line)" stroke-width="3"/>'+(a==3?TX(190,680,'لا ترعى صغارها غالبًا،',17)+TX(190,708,'والصغار تعتمد على نفسها',17):TX(190,694,cap[1],20));
+ s+=TITLE('مقارنة: '+ASP[a]);$('#cmp_fig').innerHTML=s}
+
+/* why: few kittens all cared for vs many eggs, many lost */
+function rWhy(){var t=P.time,w=P.wy,s=SEA(t,0,380)+'<rect x="380" y="0" width="380" height="760" fill="#fff0e2"/><path d="M380 150 L380 740" stroke="var(--ink2)" stroke-width="4" stroke-dasharray="12 10"/>';
+ s+=pill(570,96,'🐱 القطط: عدد قليل',210)+pill(190,96,'🐟 الأسماك: عدد كبير',210);
+ s+=CUSH(570,520,.55)+CATLIE({x:590,y:510,s:.55,hr:10});for(var k=0;k<3;k++)s+=KITB(540+k*44,540,lp(.8,1.25,w),[CO,CG,CY][k],k);
+ s+='<g opacity="'+cl(w*2)+'">'+SHIELD(700,300,1)+'<g transform="translate(450 300)"><ellipse rx="40" ry="14" fill="#e8584f" stroke="#3b2318" stroke-width="2.5"/><ellipse cy="-6" rx="34" ry="9" fill="#fff"/></g>'+TX(450,350,'غذاء',18)+TX(700,370,'حماية',18)+'</g>';
+ var N=30,alive=0;for(var i=0;i<N;i++){var p=[50+RN(i+40)*280,250+RN(i+70)*330],lost=RN(i+17)<.73,lt=RN(i+23)*.6;
+  if(lost&&w>lt){var j=cl((w-lt)/.1);if(j<1)s+=EGG2(p[0],p[1]+j*60,11,.3,1-j);continue}
+  alive++;var hh=cl((w-.7)/.3);if(hh>0)s+=FISH2({x:p[0]+Math.sin(t*1.3+i)*14*hh,y:p[1]-hh*20,s:.46,gr:.08,ph:i,op:hh,fl:RN(i)>.5});if(hh<1)s+=EGG2(p[0],p[1],11,.5,1-hh)}
+ s+='<rect x="396" y="640" width="348" height="90" rx="20" fill="var(--card)" stroke="var(--line)" stroke-width="3"/>'+TX(570,680,'كبروا: '+ar(3)+' من '+ar(3),20,'#1a9a55')+TX(570,710,'لأن الأم بترعاهم وتحميهم',16,'var(--ink2)');
+ s+='<rect x="16" y="640" width="348" height="90" rx="20" fill="var(--card)" stroke="var(--line)" stroke-width="3"/>'+TX(190,680,'فضل: '+ar(alive)+' من '+ar(N),20,alive<N?'#e07a10':'var(--ink)')+TX(190,710,'كتير منه ما بيعيشش في الماء',16,'var(--ink2)');
+ s+=TITLE('ليه العدد مختلف؟');$('#why_fig').innerHTML=s}
+function SHIELD(x,y,s){return G(x,y,s,'<path d="M0 -40 L35 -28 L35 10 Q35 42 0 56 Q-35 42 -35 10 L-35 -28 Z" fill="#3fae6a" '+OL+'/><path d="M-14 4 L-4 18 L18 -14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')}
+
+var RND={farm:rFarm,vs:rVs,sea:rSea,egg:rEgg,risk:rRisk,growf:rGrowf,cmp:rCmp,why:rWhy};
+function render(){SCENES.forEach(function(k){var g=$('#g_'+k);g.style.opacity=P.sc==k?1:0;g.style.pointerEvents=P.sc==k?'auto':'none'});if(RND[P.sc])RND[P.sc]()}
+function loop(ts){P.time=ts/1000;render();requestAnimationFrame(loop)}
+
+function tw(obj,to,ms,cb){var f={},t0=null,k;for(k in to)f[k]=obj[k];function s(t){if(!t0)t0=t;var u=Math.min(1,(t-t0)/ms);for(var k in to)obj[k]=f[k]+(to[k]-f[k])*u;render();if(u<1)requestAnimationFrame(s);else if(cb)cb()}requestAnimationFrame(s)}
+
+function setCam(c,ms,cb){var f={x:cam.x,y:cam.y,w:cam.w},t0=null;cancelAnimationFrame(raf);hideBub();
+ function s(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam={x:f.x+(c.x-f.x)*e,y:f.y+(c.y-f.y)*e,w:f.w+(c.w-f.w)*e};$('#scene').setAttribute('viewBox',cam.x+' '+cam.y+' '+cam.w+' '+cam.w);if(k<1)raf=requestAnimationFrame(s);else if(cb)cb()}raf=requestAnimationFrame(s)}
+function hideBub(){document.querySelectorAll('#ov g.bub').forEach(function(b){b.style.opacity=0})}
+function bub(t1,t2,pos,tx,ty,w,slot){
+ slot=slot||0;w=w||320;var h=t2?88:60,Q={tl:[14,14],tr:[746-w,14],bl:[14,746-h],br:[746-w,746-h]}[pos]||[14,14];
+ var sx=(tx-cam.x)/cam.w*760,sy=(ty-cam.y)/cam.w*760,top=Q[1]+h/2<sy,ax=Q[0]+w/2,ay=top?Q[1]+h:Q[1],d='';
+ [[.4,9],[.72,6]].forEach(function(q){d+='<circle cx="'+(ax+(sx-ax)*q[0])+'" cy="'+(ay+(sy-ay)*q[0])+'" r="'+q[1]+'"/>'});
+ var old=$('#bs'+slot);if(old)old.remove();
+ $('#ov').insertAdjacentHTML('beforeend','<g id="bs'+slot+'" class="bub"><rect x="'+Q[0]+'" y="'+Q[1]+'" width="'+w+'" height="'+h+'" rx="34"/>'+d+'<text class="b1" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+38)+'" text-anchor="middle">'+t1+'</text>'+(t2?'<text class="b2" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+68)+'" text-anchor="middle">'+t2+'</text>':'')+'</g>');
+ var b=$('#bs'+slot);b.style.opacity=0;requestAnimationFrame(function(){b.style.opacity=1})}
+
+/* helpers kept from template */
+function nm(s){return s.replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim().replace(/^ال/,'')}
+function say(box,ok,t){var r=box.querySelector('.res');r.className='res '+(ok?'ok':'no');r.textContent=t}
+function mq(box,ans,okT,noT){box.querySelectorAll('.opt').forEach(function(b,i){b.onclick=function(){box.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=i==ans;b.classList.add(ok?'good':'bad');say(box,ok,ok?okT:(Array.isArray(noT)?noT[i]:noT))}})}
+function on(id){var e=$(id);if(e)e.disabled=false}
+function tx(id,t){var e=$(id);if(e)e.textContent=t}
+function mcq(q,opts,id){return '<div class="qq" id="'+id+'"><b>'+q+'</b>'+opts.map(function(o){return '<button class="opt">'+o+'</button>'}).join('')+'<div class="res"></div></div>'}
+
+/* ================ STEPS ================ */
+var DEF=function(h){return '<div class="def">'+h+'</div>'};
+function syncSlider(id,key,sc){var e=$(id);(function sy(){if(e&&P.sc==sc){e.value=P[key]*100;if(P[key]<1)requestAnimationFrame(sy)}})()}
+var STEPS=[
+{t:'فكّر',h:'بتولد ولا بتحط بيض؟',p:'بص على الدجاجة دي وعشّها والكتكوت الصغير. يا ترى بتولد صغار زي القطة، ولا بتحط بيض؟',d:DEF('<b>فكّر:</b> انظر إلى الشكل المقابل، ثم حدد: هل هذا الحيوان يلد صغارًا أم يضع بيضًا؟'),cam:'full',st:{sc:'farm'},
+ demo:{h:mcq('هل هذا الحيوان يلد صغارًا أم يضع بيضًا؟',['يلد صغارًا','يضع بيضًا'],'mqt'),b:function(b){
+  mq(b.querySelector('#mqt'),1,'صح! الدجاجة بتحط بيض، والكتكوت بيطلع منه. ودي موضوع درسنا.','لأ، بص على العش: الدجاجة بتحط بيض.');
+  b.querySelectorAll('#mqt .opt').forEach(function(x,i){x.addEventListener('click',function(){P.ans=i==1?1:2;P.at=P.time})})}}},
+{t:'حيوانات تضع البيض',h:'على عكس القطط',p:'في القطط، الصغار بتكبر جوه جسم الأم. لكن الأسماك مختلفة: السمكة الأم بتطلق بيض كتير جدًا في الماء، والصغار بتنمو جوه البيض.',d:DEF('لا تنمو صغار الأسماك داخل أجسام أمهاتها على عكس القطط، بل تطلق السمكة الأم عددًا كبيرًا من البيض في الماء.'),cam:'full',st:{sc:'vs'},
+ demo:{h:mcq('صغار الأسماك:',['لا تنمو داخل جسم أمها، بل تطلق الأم البيض في الماء','تنمو داخل جسم أمها مثل القطط','تولد وترضع حليب أمها'],'mqv'),b:function(b){mq(b.querySelector('#mqv'),0,'صح! على عكس القطط.','لأ، ده في القطط. السمكة الأم بتطلق البيض في الماء.')}}},
+{t:'مراحل نمو الأسماك',h:'١- السمكة بتطلق البيض',p:'دوس الزرار وشوف السمكة الأم بتطلق بيض كتير جدًا في الماء.',d:DEF('<b>١-</b> تطلق السمكة الأم عددًا كبيرًا من البيض في الماء.'),cam:'full',st:{sc:'sea'},
+ demo:{h:'<button id="s1">🥚 اطلق البيض</button><div class="res md" id="s1m">دوس الزرار.</div>',b:function(){
+  $('#s1').onclick=function(){P.eg=0;tw(P,{eg:1},2600,function(){fm('#s1m',1,'السمكة الأم أطلقت '+ar(NEG)+' بيضة! عدد كبير من البيض في الماء.')});fm('#s1m',2,'البيض بيخرج...')}}}},
+{t:'مراحل نمو الأسماك',h:'٢- الصغار بتفقس',p:'البيض بيفضل في الماء مدة معينة والصغار بتنمو جواه. حرّك السلايدر، وبعدين دوس "الفقس".',d:DEF('<b>٢-</b> بعد مدة معينة، تفقس الصغار من البيض التي وضعت في الماء.'),cam:'full',st:{sc:'sea',eg:1},
+ demo:{h:'<b>مدة معينة:</b><input type="range" id="dv" min="0" max="100" value="0" aria-label="المدة"><button id="s2" disabled>🐣 الفقس</button><div class="res md" id="s2m">حرّك السلايدر وشوف الصغار جوه البيض.</div>',b:function(){
+  $('#dv').oninput=function(){P.dv=this.value/100;if(P.dv>=1){on('#s2');fm('#s2m',1,'اكتمل نموها! دوس "الفقس".')}else fm('#s2m',2,'الصغار بتنمو جوه البيض...')};
+  $('#s2').onclick=function(){this.disabled=true;tw(P,{ht:1},2200,function(){fm('#s2m',1,'الصغار فقست من البيض!')})}}}},
+{t:'مراحل نمو الأسماك',h:'٣- الأسماك الصغيرة بتسبح',p:'أسماك صغيرة جدًا طلعت من البيض. دوس الزرار وشوفها بتبدأ تسبح.',d:DEF('<b>٣-</b> تخرج أسماك صغيرة جدًا من البيض وتبدأ بالسباحة.'),cam:'full',st:{sc:'sea',eg:1,dv:1,ht:1},
+ demo:{h:'<button id="s3">🐟 ابدأ السباحة</button><div class="res md" id="s3m">دوس الزرار.</div>'+mcq('بعد الفقس تخرج من البيض:',['أسماك صغيرة جدًا تبدأ بالسباحة','أسماك بالغة كبيرة','قطط صغيرة'],'mqs'),b:function(b){
+  $('#s3').onclick=function(){P.sw=0;tw(P,{sw:1},2500,function(){fm('#s3m',1,'الأسماك الصغيرة جدًا بدأت تسبح!')})};
+  mq(b.querySelector('#mqs'),0,'صح!','لأ، بتخرج أسماك صغيرة جدًا.')}}},
+{t:'تدريب',h:'رتّب المراحل التلاتة',p:'دوس على المراحل بالترتيب، وكل مرحلة صح هتحصل قدامك.',cam:'full',st:{sc:'sea'},
+ demo:{h:'<button class="so" data-k="2">تخرج أسماك صغيرة جدًا وتبدأ بالسباحة</button><button class="so" data-k="0">تطلق السمكة الأم البيض في الماء</button><button class="so" data-k="1">بعد مدة معينة تفقس الصغار</button><div class="res md" id="som">اختار المرحلة الأولى.</div>',b:function(b){
+  var nx=0,A=[function(){tw(P,{eg:1},1800)},function(){tw(P,{dv:1},900,function(){tw(P,{ht:1},1500)})},function(){tw(P,{sw:1},2000)}];
+  b.querySelectorAll('.so').forEach(function(x){x.onclick=function(){var k=+x.dataset.k;if(k==nx){x.disabled=true;A[k]();nx++;fm('#som',1,nx>2?'برافو! الترتيب صح.':'صح! والمرحلة اللي بعدها؟')}else fm('#som',0,'مش دي دلوقتي. فكّر: البيض بيجي منين الأول؟')}})}}},
+{t:'عملية الفقس',h:'يعني إيه فقس؟',p:'قرّبنا على بيضة واحدة. حرّك السلايدر وشوف السمكة الصغيرة بتنمو جواها، ولما نموها يكتمل دوس "افقس".',d:DEF('<b>عملية الفقس:</b> خروج الصغار من البيض بعد اكتمال نموها داخل البيضة.'),cam:'full',st:{sc:'egg'},
+ demo:{h:'<b>نمو الصغيرة جوه البيضة:</b><input type="range" id="edv" min="0" max="100" value="0" aria-label="النمو"><button id="eh" disabled>🐣 افقس</button><button id="e0">من الأول</button><div class="res md" id="ehm">حرّك السلايدر.</div>'+mcq('عملية الفقس هي:',['خروج الصغار من البيض بعد اكتمال نموها داخل البيضة','دخول الصغار إلى البيضة','وضع البيض في الماء'],'mqh'),b:function(b){
+  $('#edv').oninput=function(){P.dv=this.value/100;if(P.dv>=1){on('#eh');fm('#ehm',1,'اكتمل نموها جوه البيضة! دوس "افقس".')}else{$('#eh').disabled=true;fm('#ehm',2,'لسه بتنمو... الفقس بيحصل بعد ما النمو يكتمل.')}};
+  $('#eh').onclick=function(){this.disabled=true;tw(P,{ht:1},1600,function(){fm('#ehm',1,'خرجت من البيضة وبدأت تسبح. ده هو الفقس!')})};
+  $('#e0').onclick=function(){Object.assign(P,{dv:0,ht:0});$('#edv').value=0;$('#eh').disabled=true;fm('#ehm',2,'حرّك السلايدر.')};
+  mq(b.querySelector('#mqh'),0,'صح!','لأ، الفقس خروج الصغار من البيض بعد اكتمال نموها.')}}},
+{t:'علّل',h:'ليه السمكة بتطلق بيض كتير؟',p:'الماء المفتوح فيه أسماك كبيرة جعانة! جرّب: مرة السمكة تطلق بيضتين بس، ومرة عدد كبير. بعدين دوس "مرّ الوقت" وشوف كام سمكة صغيرة هتعيش.',d:'<div class="def" style="border-inline-start-color:var(--sun)"><b>علّل:</b> تطلق السمكة الأم عددًا كبيرًا من البيض في الماء.<br><b>السبب:</b> لضمان بقاء عدد كبير من صغار الأسماك على قيد الحياة حتى في المياه المفتوحة.</div>',cam:'full',st:{sc:'risk',many:0},
+ demo:{h:'<button class="mn on" data-m="0">🥚🥚 بيضتين بس</button><button class="mn" data-m="1">🥚×٤٠ عدد كبير</button><br><button id="rg">▶ مرّ الوقت</button><div class="res md" id="rgm">اختار وبعدين دوس "مرّ الوقت".</div>'+mcq('تطلق السمكة الأم عددًا كبيرًا من البيض في الماء؛',['لضمان بقاء عدد كبير من صغار الأسماك على قيد الحياة','لأنها ترضع صغارها','لأن البيض يغرق كله'],'mqr'),b:function(b){
+  b.querySelectorAll('.mn').forEach(function(x){x.onclick=function(){b.querySelectorAll('.mn').forEach(function(y){y.classList.remove('on')});x.classList.add('on');Object.assign(P,{many:+x.dataset.m,run:0,hs:0});$('#rg').disabled=false;fm('#rgm',2,'دوس "مرّ الوقت".')}});
+  $('#rg').onclick=function(){var me=this;me.disabled=true;P.run=0;P.hs=0;fm('#rgm',2,'سمكة كبيرة جعانة بتعدّي...');tw(P,{run:1},3200,function(){tw(P,{hs:1},1400,function(){me.disabled=false;
+   fm('#rgm',P.many?1:0,P.many?'رغم إن كتير من البيض اتاكل، عدد كبير من الصغار فضل عايش! عشان كده السمكة بتطلق عدد كبير.':'البيضتين اتاكلوا ومفيش ولا سمكة عاشت! جرّب "عدد كبير".')})})};
+  mq(b.querySelector('#mqr'),0,'صح!','لأ، راجع التجربة: الكتير بيضمن إن عدد كبير يعيش.')}}},
+{t:'التشابه والاختلاف',h:'الصغيرة شبه أهلها؟',p:'حرّك السلايدر وشوف السمكة الصغيرة بتكبر. دوس "قارن الشكل" وشوف إن الشكل العام واحد.',d:DEF('تتشابه صغار الأسماك التي فقست للتو من البيض مع والديها في الشكل العام.')+DEF('<b>صغار الأسماك:</b> تشبه صغار الأسماك والديها في الشكل العام، لكنها تكون أصغر حجمًا، ولم يكتمل نموها بعد.')+DEF('<b>السمكة البالغة:</b> تنمو الصغار تدريجيًا، وتكتمل أعضاؤها، حتى تصبح سمكة بالغة مثل والديها.'),cam:'full',st:{sc:'growf',gr:0},
+ demo:{h:'<b>النمو:</b><input type="range" id="gr" min="0" max="100" value="0" aria-label="النمو"><button id="grp">▶ شغّل</button><button id="cpo">🔍 قارن الشكل</button><div class="res md" id="grm">صغار الأسماك: أصغر حجمًا ولم يكتمل نموها بعد.</div>'+mcq('صغار الأسماك حديثة الفقس:',['تشبه والديها في الشكل العام لكنها أصغر حجمًا ولم يكتمل نموها','لا تشبه والديها أبدًا','أكبر من والديها'],'mqg'),b:function(b){
+  function msg(){fm('#grm',P.gr>=.95?1:2,P.gr>=.95?'كبرت تدريجيًا واكتملت أعضاؤها: بقت سمكة بالغة مثل والديها.':'بتنمو تدريجيًا... الزعانف والخطوط بتكتمل.')}
+  $('#gr').oninput=function(){P.gr=this.value/100;msg()};
+  $('#grp').onclick=function(){P.gr=0;tw(P,{gr:1},4000,msg);syncSlider('#gr','gr','growf')};
+  $('#cpo').onclick=function(){P.cmpo=P.cmpo?0:1;fm('#grm',2,P.cmpo?'شايف؟ نفس الشكل العام (جسم، ديل، زعانف، عين) بس الحجم مختلف.':'شيلنا المقارنة.')};
+  mq(b.querySelector('#mqg'),0,'صح!','لأ، تشبهها في الشكل العام لكنها أصغر ولم يكتمل نموها.')}}},
+{t:'مقارنة',h:'القطط والأسماك',p:'دوس على أي صف في الجدول وشوف الفرق في الرسمة: القطط يمين والأسماك شمال.',d:'<table class="cmp"><tr><th></th><th class="hd">القطط</th><th class="hd">الأسماك</th></tr><tr class="rw on" data-a="0"><th>طريقة التكاثر</th><td>تلد صغارًا.</td><td>تضع البيض.</td></tr><tr class="rw" data-a="1"><th>عدد الصغار</th><td>تلد عددًا قليلًا من الصغار في كل مرة.</td><td>تضع عددًا كبيرًا من البيض.</td></tr><tr class="rw" data-a="2"><th>مكان نمو الصغار</th><td>تنمو الصغار داخل جسم الأم حتى تكتمل.</td><td>تنمو الصغار داخل البيض في الماء.</td></tr><tr class="rw" data-a="3"><th>رعاية الصغار</th><td>تعتني الأم بصغارها، وترضعها وتحميها.</td><td>لا ترعى صغارها غالبًا، وتعتمد الصغار على نفسها بعد الفقس.</td></tr></table>',cam:'full',st:{sc:'cmp',asp:0,side:-1},
+ demo:{h:'<button id="ap">▶ اعرض الصفوف واحد واحد</button>'+mcq('أي من التالي من صفات الأسماك؟',['تضع عددًا كبيرًا من البيض، ولا ترعى صغارها غالبًا','تلد صغارًا وترضعها','تنمو صغارها داخل جسم الأم'],'mqc'),b:function(b){
+  var rows=b.parentNode.querySelectorAll('tr.rw');function sel(a){P.asp=a;rows.forEach(function(r){r.classList.toggle('on',+r.dataset.a==a)})}
+  rows.forEach(function(r){r.onclick=function(){sel(+r.dataset.a)}});
+  $('#ap').onclick=function(){var a=0;sel(0);(function nx(){if(P.sc!='cmp'||a>3)return;sel(a++);setTimeout(nx,2600)})()};
+  mq(b.querySelector('#mqc'),0,'صح!','لأ، دي صفات القطط.')}}},
+{t:'سبب الاختلاف',h:'ليه القطة قليل والسمكة كتير؟',p:'حرّك السلايدر وشوف اللي بيحصل مع الوقت: صغار القطة كلهم بيكبروا لأن أمهم بترعاهم، لكن كتير من بيض السمك ما بيعيشش في الماء.',d:DEF('<b>القطط:</b> تلد عددًا قليلًا، لأن الأم ترعى صغارها وتحميها، وتوفر لها الغذاء حتى تكبر.')+DEF('<b>الأسماك:</b> تضع عددًا كبيرًا من البيض؛ لأن كثيرًا منه قد لا يبقى حيًا في الماء، لذلك تضع أعدادًا كبيرة لضمان بقاء عدد من صغار الأسماك.'),cam:'full',st:{sc:'why',wy:0},
+ demo:{h:'<b>مرور الوقت:</b><input type="range" id="wy" min="0" max="100" value="0" aria-label="الوقت"><button id="wyp">▶ شغّل</button><div class="res md" id="wym">حرّك السلايدر.</div>'+mcq('تلد القطة عددًا قليلًا من الصغار؛ لأن:',['الأم ترعى صغارها وتحميها وتوفر لها الغذاء حتى تكبر','صغارها تعيش في الماء','كثيرًا منها لا يبقى حيًا'],'mqw'),b:function(b){
+  function msg(){fm('#wym',P.wy>=.98?1:2,P.wy>=.98?'القطط: الـ٣ كبروا. الأسماك: فضل عدد منهم بس، عشان كده بتحط بيض كتير.':'مع الوقت...')}
+  $('#wy').oninput=function(){P.wy=this.value/100;msg()};
+  $('#wyp').onclick=function(){P.wy=0;tw(P,{wy:1},5000,msg);syncSlider('#wy','wy','why')};
+  mq(b.querySelector('#mqw'),0,'صح!','لأ، السبب إن الأم بترعاهم وتحميهم وتوفر لهم الغذاء.')}}},
+{t:'تدريب',h:'قطط ولا أسماك؟',p:'اقرأ كل جملة وقول هي عن القطط ولا الأسماك. الجنب الصح هينوّر.',cam:'full',st:{sc:'cmp',asp:0,side:-1},
+ demo:{h:'<div class="res md" id="cq" style="font-size:1.05rem;font-weight:700"></div><button class="cb" data-k="0">🐱 القطط</button><button class="cb" data-k="1">🐟 الأسماك</button><div class="res md" id="cr">اختار.</div>',b:function(b){
+  var it=[['تلد صغارًا',0,0],['تضع عددًا كبيرًا من البيض',1,1],['تنمو الصغار داخل جسم الأم حتى تكتمل',0,2],['لا ترعى صغارها غالبًا',1,3],['تلد عددًا قليلًا من الصغار في كل مرة',0,1],['تنمو الصغار داخل البيض في الماء',1,2],['تعتني الأم بصغارها وترضعها وتحميها',0,3],['تعتمد الصغار على نفسها بعد الفقس',1,3]],i=0,sc=0;
+  function show(){if(i<it.length)P.asp=it[i][2];tx('#cq',i<it.length?ar(i+1)+') '+it[i][0]:'خلصت! نتيجتك '+ar(sc)+' من '+ar(it.length)+'.')}
+  b.querySelectorAll('.cb').forEach(function(x){x.onclick=function(){if(i>=it.length)return;var k=+x.dataset.k,ok=k==it[i][1];if(ok)sc++;P.side=it[i][1];fm('#cr',ok?1:0,(ok?'صح! ':'لأ. ')+'دي صفة '+(it[i][1]?'الأسماك':'القطط')+'.');i++;setTimeout(function(){P.side=-1;show()},900)}});setTimeout(show,320)}}},
+{t:'تدريب',h:'صح ولا غلط؟',p:'قرر لكل جملة.',cam:'full',st:{sc:'sea',eg:1,dv:1,ht:1,sw:1},
+ demo:{h:'<div class="res md" id="tq" style="font-size:1.05rem;font-weight:700"></div><button id="ty">✓ صح</button><button id="tn">✗ غلط</button><div class="res md" id="trr">قرر.</div>',b:function(){
+  var it=[['تنمو صغار الأسماك داخل جسم أمها.',0,'غلط: السمكة الأم تطلق البيض في الماء.'],['تطلق السمكة الأم عددًا كبيرًا من البيض في الماء.',1,'صح.'],['عملية الفقس: خروج الصغار من البيض بعد اكتمال نموها.',1,'صح.'],['صغار الأسماك حديثة الفقس أكبر من والديها.',0,'غلط: أصغر حجمًا ولم يكتمل نموها.'],['تشبه صغار الأسماك والديها في الشكل العام.',1,'صح.'],['ترضع السمكة الأم صغارها.',0,'غلط: الأسماك لا ترعى صغارها غالبًا.'],['تلد القطط عددًا قليلًا لأن الأم ترعى صغارها وتحميها.',1,'صح.'],['كل بيض الأسماك يبقى حيًا في الماء.',0,'غلط: كثير منه قد لا يبقى حيًا.']],i=0,sc=0;
+  function show(){tx('#tq',i<it.length?ar(i+1)+') '+it[i][0]:'خلصت! نتيجتك '+ar(sc)+' من '+ar(it.length)+'.')}
+  function ans(v){if(i>=it.length)return;var ok=it[i][1]==v;if(ok)sc++;fm('#trr',ok?1:0,(ok?'إجابتك صح! ':'إجابتك غلط. ')+it[i][2]);i++;show()}
+  show();$('#ty').onclick=function(){ans(1)};$('#tn').onclick=function(){ans(0)}}}}];
+
+var QZ=[
+['mc','الدجاجة حيوان:',['يضع بيضًا','يلد صغارًا','لا يتكاثر'],0],
+['mc','على عكس القطط، صغار الأسماك:',['لا تنمو داخل جسم أمها، بل تطلق الأم البيض في الماء','تنمو داخل جسم أمها','ترضع حليب أمها'],0],
+['mc','أول مرحلة في نمو الأسماك:',['تطلق السمكة الأم عددًا كبيرًا من البيض في الماء','تخرج أسماك صغيرة وتبدأ بالسباحة','تفقس الصغار من البيض'],0],
+['fill','بعد مدة معينة، ___ الصغار من البيض التي وضعت في الماء.',['تفقس','تفقص']],
+['fill','خروج الصغار من البيض بعد اكتمال نموها داخل البيضة يسمى عملية ___.',['الفقس','فقس']],
+['mc','تخرج من البيض بعد الفقس:',['أسماك صغيرة جدًا تبدأ بالسباحة','أسماك بالغة','بيض جديد'],0],
+['mc','صغار الأسماك حديثة الفقس تشبه والديها في:',['الشكل العام','الحجم','اكتمال النمو'],0],
+['mc','مكان نمو صغار الأسماك:',['داخل البيض في الماء','داخل جسم الأم','على الأرض'],0],
+['mc','رعاية الصغار في الأسماك:',['لا ترعى صغارها غالبًا، وتعتمد الصغار على نفسها بعد الفقس','ترضع صغارها','تحمي صغارها حتى تكبر'],0],
+['mc','تلد القطة عددًا قليلًا من الصغار؛ لأن:',['الأم ترعى صغارها وتحميها وتوفر لها الغذاء','صغارها تعيش في الماء','كثيرًا منها لا يبقى حيًا'],0],
+['open','علّل: تطلق السمكة الأم عددًا كبيرًا من البيض في الماء.','لضمان بقاء عدد كبير من صغار الأسماك على قيد الحياة حتى في المياه المفتوحة.'],
+['open','اذكر مراحل نمو الأسماك من البيض حتى الفقس.','١- تطلق السمكة الأم عددًا كبيرًا من البيض في الماء. ٢- بعد مدة معينة، تفقس الصغار من البيض التي وضعت في الماء. ٣- تخرج أسماك صغيرة جدًا من البيض وتبدأ بالسباحة.'],
+['open','قارن بين القطط والأسماك من حيث: طريقة التكاثر، وعدد الصغار، ومكان نمو الصغار، ورعاية الصغار.','القطط: تلد صغارًا - تلد عددًا قليلًا من الصغار في كل مرة - تنمو الصغار داخل جسم الأم حتى تكتمل - تعتني الأم بصغارها وترضعها وتحميها. الأسماك: تضع البيض - تضع عددًا كبيرًا من البيض - تنمو الصغار داخل البيض في الماء - لا ترعى صغارها غالبًا وتعتمد الصغار على نفسها بعد الفقس.']];
+
+STEPS.push({t:'اختبر نفسك',h:'أسئلة على الدرس',p:'جاوب على الأسئلة دي، والمقالي فيه إجابة نموذجية.',cam:'full',st:{sc:'sea',eg:1,dv:1,ht:1,sw:1},custom:'quiz'});
+$('#scene').addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('[data-h]');if(h&&CUR&&CUR.onHot)CUR.onHot(h.dataset.h)});
+function quiz(box){var h='';QZ.forEach(function(q,i){h+='<div class="qq" data-i="'+i+'"><b>'+ar(i+1)+') '+(q[0]=='fill'?q[1].replace('___','<input class="in">'):q[1])+'</b>';if(q[0]=='mc')q[2].forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+o+'</button>'});else if(q[0]=='fill')h+='<br><button data-f="1">تأكد</button>';else h+='<textarea rows="2" placeholder="اكتب إجابتك"></textarea><button data-o="1">شوف الإجابة النموذجية</button>';h+='<div class="res"></div></div>'});
+ box.innerHTML=h+'<div class="res md" id="qs">إجاباتك الصح: ٠</div>';var done={};function upd(i,ok){if(ok)done[i]=1;else delete done[i];$('#qs').textContent='إجاباتك الصح: '+ar(Object.keys(done).length)}
+ box.querySelectorAll('.qq').forEach(function(w){var i=+w.dataset.i,q=QZ[i],r=w.querySelector('.res');
+  w.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){w.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=+b.dataset.k==q[3];b.classList.add(ok?'good':'bad');r.className='res '+(ok?'ok':'no');r.textContent=ok?'صح!':'جرّب تاني.';upd(i,ok)}});
+  var f=w.querySelector('[data-f]');if(f)f.onclick=function(){var ok=q[2].some(function(a){return nm(a)==nm(w.querySelector('input').value)});r.className='res '+(ok?'ok':'no');r.textContent=ok?'صح!':'مش مظبوط. الإجابة: '+q[2][0];upd(i,ok)};
+  var o=w.querySelector('[data-o]');if(o)o.onclick=function(){r.className='res md';r.textContent='الإجابة النموذجية: '+q[2]}})}
+/* ---------- scroll engine ---------- */
+function stepsHTML(){return STEPS.map(function(s,i){return '<section class="step" id="st'+i+'" data-i="'+i+'"><span class="node"></span><div class="panel"><span class="tg">'+s.t+'</span><h2>'+s.h+'</h2><p>'+s.p+'</p>'+(s.d||'')+'<div class="demo" id="demo'+i+'"></div><div class="sn">'+(i?'<button class="g" data-go="'+(i-1)+'">السابق</button>':'<span></span>')+(i<STEPS.length-1?'<button data-go="'+(i+1)+'">التالي</button>':'')+'</div>'+(i===STEPS.length-1?'<section class="lfx" id="lfx" data-lesson="ch7-l2"><p>إيه رأيك في الدرس؟</p><div class="lfx-actions"><button class="lfx-b" data-vote="up">👍 عجبني</button><button class="lfx-b" data-vote="down">👎 محتاج تحسين</button></div><div class="lfx-thanks" aria-live="polite"></div></section>':'')+'</div></section>'}).join('')}
+var FV=0;
+function activate(i){
+ if(i<0||i>=STEPS.length||i==cur)return;var S=STEPS[i],first=cur<0,my=++FV;CUR=S;window.__tg=null;
+ function swap(){P=Object.assign(T0(),JSON.parse(JSON.stringify(S.st)));render();$('#ov').innerHTML='';$('#tgt').innerHTML='';if(window.__tg){window.__tg();window.__tg=null}var b=S.bub;setCam(CAM[S.cam],500,function(){if(b)bub(b[0],b[1],b[2],b[3],b[4],b[5])})}
+ STEPS.forEach(function(s2,k){if(k!=i&&!s2.custom)$('#demo'+k).innerHTML=''});
+ var box=$('#demo'+i);if(S.custom=='quiz'){if(!ready[i]){quiz(box);ready[i]=1}}else if(S.demo){box.innerHTML=S.demo.h;if(S.demo.b)S.demo.b(box)}
+ var sv=[$('#scene'),$('#ov')];
+ if(first||matchMedia('(prefers-reduced-motion:reduce)').matches)swap();
+ else{sv.forEach(function(e){e.style.opacity=0});setTimeout(function(){if(my!=FV)return;swap();sv.forEach(function(e){e.style.opacity=1})},260)}
+ cur=i;document.querySelectorAll('.step').forEach(function(e,k){e.classList.toggle('on',k==i);e.classList.toggle('dn',k<i)})}
+var tick=0;
+function stepTarget(){var m=innerWidth<=780,t=m?$('.stagebox').getBoundingClientRect().bottom:0;return t+(innerHeight-t)/2}
+function scrollToStep(i){var e=$('#st'+i);if(!e)return;var r=e.getBoundingClientRect();scrollBy({top:r.top+r.height/2-stepTarget(),behavior:'smooth'})}
+function onScroll(){if(tick)return;tick=requestAnimationFrame(function(){tick=0;var t=stepTarget(),best=0,bd=1e9;document.querySelectorAll('.step').forEach(function(e,k){var r=e.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-t);if(d<bd){bd=d;best=k}});activate(best);var h=document.documentElement;$('#prog i').style.width=Math.min(100,scrollY/Math.max(1,h.scrollHeight-innerHeight)*100)+'%'})}
+$('#scene').innerHTML=SCN();$('#steps').innerHTML=stepsHTML();
+$('#steps').addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g)scrollToStep(+g.dataset.go)});
+$('#scene').addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('[data-fi]');if(c&&CUR&&CUR.onCell)CUR.onCell(+c.dataset.fi)});
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key=='ArrowLeft')scrollToStep(cur+1);if(e.key=='ArrowRight')scrollToStep(cur-1)});
+activate(0);onScroll();requestAnimationFrame(loop);
+/* ---------- GOAT lesson feedback ---------- */
+var FEEDBACK_ID='ch7-l2';
+var feedbackBox=document.getElementById('lfx');
+if(feedbackBox){
+ var savedVote=localStorage.getItem('lfx-'+FEEDBACK_ID);
+ if(savedVote){feedbackBox.querySelectorAll('[data-vote]').forEach(function(b){b.disabled=true});feedbackBox.querySelector('.lfx-thanks').textContent='شكرًا لمشاركتك رأيك!'}
+ feedbackBox.addEventListener('click',function(e){var b=e.target.closest('[data-vote]');if(!b||localStorage.getItem('lfx-'+FEEDBACK_ID))return;var vote=b.dataset.vote;localStorage.setItem('lfx-'+FEEDBACK_ID,vote);feedbackBox.querySelectorAll('[data-vote]').forEach(function(x){x.disabled=true});feedbackBox.querySelector('.lfx-thanks').textContent='شكرًا لمشاركتك رأيك!';parent.postMessage({type:'lfx',lesson:FEEDBACK_ID,vote:vote},'*')});
+}
+</script></body></html>

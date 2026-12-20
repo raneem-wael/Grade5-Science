@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Structure of Bones</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f8fcfd;
+            --card: #fff;
+            --ink: #1f3d52;
+            --ink2: #5a7587;
+            --line: #d3e5ec;
+            --teal: #17b8a6;
+            --tint: #e5f6f3;
+            --red: #e8584f;
+            --blue: #3b9ad9;
+            --sun: #ffc83d;
+            --org: #ff8a3d;
+            --bone: #f7eedb;
+            --boneline: #c9b88f;
+            --ok: #1a9a55;
+            --grid: #e6f1f5;
+            --h1: #d6f3ee;
+            --h2: #fff1c6;
+            --stage: #eaf6f9;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top,0px)
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #081426;
+                --card: #0f2742;
+                --ink: #e6eef7;
+                --ink2: #9db4c8;
+                --line: #244764;
+                --teal: #2dd4bf;
+                --tint: #12304a;
+                --red: #ef6a5e;
+                --blue: #6bb8dc;
+                --bone: #e3d9c0;
+                --boneline: #8a7c5a;
+                --ok: #5fd18d;
+                --grid: #0d2238;
+                --h1: #0f2a3f;
+                --h2: #143a66;
+                --stage: #10304a
+            }
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg);
+            background-image: linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+            background-size: 28px 28px;
+            color: var(--ink);
+            font-family: Cairo,Tahoma,sans-serif;
+            line-height: 1.9;
+            font-size: 18px
+        }
+
+        .hero {
+            background: linear-gradient(135deg,var(--h1),var(--h2));
+            padding: 8px 14px;
+            border-bottom: 4px solid var(--teal);
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+            .hero h1 {
+                font-size: 1.35rem;
+                margin: 0;
+                font-weight: 800
+            }
+
+        .tg {
+            display: inline-block;
+            background: var(--sun);
+            color: #3a2a00;
+            font-weight: 800;
+            border-radius: 8px;
+            padding: 0 12px;
+            font-size: .9rem
+        }
+
+        .lesson {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 14px 14px 40px;
+            display: grid;
+            grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+            gap: 18px;
+            align-items: start
+        }
+
+        .stagebox {
+            position: sticky;
+            top: 10px
+        }
+
+        .stage {
+            position: relative;
+            aspect-ratio: 1;
+            border: 3px solid var(--line);
+            border-radius: 22px;
+            overflow: hidden;
+            background: var(--stage)
+        }
+
+            .stage svg {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%
+            }
+
+        #scene {
+            touch-action: pan-y
+        }
+
+        .drag #scene {
+            touch-action: none;
+            cursor: grab
+        }
+
+        #ov {
+            pointer-events: none
+        }
+
+        .panel {
+            background: var(--card);
+            border: 2px solid var(--line);
+            border-radius: 20px;
+            padding: 16px 18px
+        }
+
+            .panel h2 {
+                font-size: 1.45rem;
+                font-weight: 800;
+                margin: 4px 0 6px;
+                line-height: 1.5
+            }
+
+        .def {
+            background: var(--tint);
+            border-radius: 12px;
+            padding: 8px 14px;
+            margin: 10px 0;
+            border-inline-start: 5px solid var(--teal);
+            font-size: .98rem
+        }
+
+            .def b {
+                color: var(--ink)
+            }
+
+        .demo {
+            margin-top: 12px;
+            border-top: 2px dashed var(--line);
+            padding-top: 10px
+        }
+
+        button {
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            border: 2px solid var(--ink);
+            background: var(--card);
+            color: var(--ink);
+            border-radius: 999px;
+            padding: 5px 16px;
+            cursor: pointer;
+            margin: 4px 3px
+        }
+
+            button:hover {
+                background: var(--tint)
+            }
+
+            button.on {
+                background: var(--ink);
+                color: var(--bg)
+            }
+
+            button:focus-visible, input:focus-visible, textarea:focus-visible {
+                outline: 3px solid var(--sun);
+                outline-offset: 2px
+            }
+
+        .opt {
+            display: block;
+            width: 100%;
+            text-align: left;
+            border-radius: 12px;
+            margin: 5px 0
+        }
+
+        .good {
+            background: var(--ok) !important;
+            border-color: var(--ok) !important;
+            color: #fff !important
+        }
+
+        .bad {
+            background: var(--red) !important;
+            border-color: var(--red) !important;
+            color: #fff !important
+        }
+
+        .res {
+            margin-top: 6px;
+            font-size: .98rem
+        }
+
+            .res.ok {
+                color: var(--ok);
+                font-weight: 700
+            }
+
+            .res.no {
+                color: var(--red);
+                font-weight: 700
+            }
+
+            .res.md {
+                background: var(--tint);
+                border-radius: 10px;
+                padding: 6px 12px
+            }
+
+        .in {
+            font-family: inherit;
+            font-size: 1rem;
+            border: 2px solid var(--line);
+            border-radius: 10px;
+            padding: 0 10px;
+            width: 8.5em;
+            background: var(--bg);
+            color: var(--ink);
+            margin: 0 4px
+        }
+
+        input[type=range] {
+            width: 100%;
+            accent-color: var(--teal)
+        }
+
+        .chip {
+            display: inline-block;
+            border-radius: 999px;
+            padding: 0 12px;
+            font-weight: 700;
+            font-size: .92rem;
+            margin: 2px
+        }
+
+            .chip.h {
+                background: var(--teal);
+                color: #042a26
+            }
+
+            .chip.w {
+                background: var(--org);
+                color: #3a1a00
+            }
+
+        .qq {
+            border: 2px solid var(--line);
+            border-radius: 14px;
+            padding: 8px 12px;
+            margin: 8px 0
+        }
+
+        .bo {
+            stroke: var(--boneline);
+            stroke-linecap: round
+        }
+
+        .bf {
+            stroke: var(--bone);
+            stroke-linecap: round
+        }
+
+        .bn {
+            fill: var(--bone);
+            stroke: var(--boneline);
+            stroke-width: 1.6
+        }
+
+        .kpad, .kfr, .spad, .sfr {
+            display: none
+        }
+
+        .kpad {
+            fill: #7cc4e8;
+            stroke: #3b9ad9;
+            stroke-width: 1
+        }
+
+        .kfr {
+            fill: none;
+            stroke: var(--red);
+            stroke-width: 2
+        }
+
+        .spad rect {
+            fill: #7cc4e8
+        }
+
+        .sfr line {
+            stroke: var(--red);
+            stroke-width: 1.6;
+            stroke-dasharray: 2 1.5
+        }
+
+        .kOn .kpad, .sOn .spad {
+            display: inline
+        }
+
+        .kOff .kfr, .sOff .sfr {
+            display: inline
+        }
+
+        .jm {
+            fill: var(--sun);
+            stroke: #fff;
+            stroke-width: 2.5;
+            cursor: pointer
+        }
+
+            .jm.h {
+                fill: var(--teal)
+            }
+
+            .jm.w {
+                fill: var(--org)
+            }
+
+            .jm.q {
+                fill: var(--sun)
+            }
+
+        .org {
+            transition: opacity .6s
+        }
+
+        #child, #skel, #ribs, #skull, #brain, #lungs {
+            transition: opacity .8s
+        }
+
+        #fig {
+            transition: transform .9s cubic-bezier(.4,1.6,.5,1);
+            transform-origin: 200px 726px
+        }
+
+        @keyframes pl {
+            50% {
+                transform: scale(1.35);
+                opacity: .4
+            }
+        }
+
+        .pulse {
+            animation: pl 1.2s infinite;
+            transform-box: fill-box;
+            transform-origin: center
+        }
+
+        .bub rect, .bub circle {
+            fill: var(--card);
+            stroke: var(--ink2);
+            stroke-width: 3
+        }
+
+        .bub text {
+            fill: var(--ink);
+            font-family: Cairo,sans-serif
+        }
+
+        .b1 {
+            font-size: 25px;
+            font-weight: 800
+        }
+
+        .b2 {
+            font-size: 21px
+        }
+
+        #ov .bub {
+            transition: opacity .4s
+        }
+
+        .steps {
+            position: relative;
+            padding-inline-start: 32px
+        }
+
+            .steps::before {
+                content: "";
+                position: absolute;
+                inset-inline-start: 11px;
+                top: 30px;
+                bottom: 30px;
+                width: 4px;
+                background: var(--line);
+                border-radius: 2px
+            }
+
+        .step {
+            position: relative;
+            min-height: 74vh;
+            display: flex;
+            align-items: center;
+            padding: 14px 0
+        }
+
+            .step .node {
+                position: absolute;
+                inset-inline-start: -32px;
+                top: 50%;
+                width: 26px;
+                height: 26px;
+                margin-top: -13px;
+                border-radius: 50%;
+                background: var(--card);
+                border: 4px solid var(--line);
+                transition: all .3s;
+                z-index: 1
+            }
+
+            .step.dn .node {
+                border-color: var(--teal)
+            }
+
+            .step.on .node {
+                background: var(--teal);
+                border-color: var(--teal);
+                transform: scale(1.25)
+            }
+
+            .step .panel {
+                width: 100%;
+                opacity: .5;
+                transition: opacity .4s,box-shadow .4s,border-color .4s
+            }
+
+            .step.on .panel {
+                opacity: 1;
+                border-color: var(--teal);
+                box-shadow: 0 8px 0 -3px color-mix(in srgb,var(--teal) 35%,transparent)
+            }
+
+        .sn {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 14px;
+            border-top: 2px dashed var(--line);
+            padding-top: 10px
+        }
+
+            .sn button {
+                background: var(--teal);
+                border-color: var(--teal);
+                color: #042a26;
+                font-weight: 800;
+                padding: 4px 22px
+            }
+
+                .sn button.g {
+                    background: var(--card);
+                    color: var(--ink);
+                    border-color: var(--ink)
+                }
+
+        #prog {
+            position: fixed;
+            top: 0;
+            inset-inline: 0;
+            height: 5px;
+            z-index: 40
+        }
+
+            #prog i {
+                display: block;
+                height: 100%;
+                width: 0;
+                background: var(--teal);
+                border-radius: 0 3px 3px 0;
+                transition: width .15s
+            }
+
+        @media(max-width:780px) {
+            .lesson {
+                grid-template-columns: 1fr;
+                padding-top: 6px
+            }
+
+            .stagebox {
+                top: 0;
+                margin: 0 -14px;
+                padding: 8px 14px 10px;
+                z-index: 20;
+                background-color: var(--bg);
+                background-image: linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+                background-size: 28px 28px;
+                border-bottom: 4px solid var(--teal);
+                box-shadow: 0 10px 16px -8px rgba(31,61,82,.35)
+            }
+
+            .stage {
+                width: min(100%,42vh);
+                margin: 0 auto
+            }
+
+            .step {
+                min-height: 50vh
+            }
+
+            .steps {
+                padding-inline-start: 28px
+            }
+
+            .step .node {
+                inset-inline-start: -28px;
+                width: 22px;
+                height: 22px;
+                margin-top: -11px
+            }
+
+            body {
+                font-size: 17px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                transition: none !important;
+                animation: none !important;
+                scroll-behavior: auto !important
+            }
+        }
+    </style>
+<style>
+.lfx{max-width:560px;margin:28px auto 36px;padding:14px 18px;background:var(--card);color:var(--ink);border:3px solid var(--teal);border-radius:22px;text-align:center;font-family:Cairo,Tahoma,sans-serif;font-size:1rem;line-height:1.6;box-sizing:border-box}
+.lfx[hidden]{display:none}
+.lfx-q{font-weight:800;font-size:1.15rem}
+.lfx-btns{display:flex;justify-content:center;gap:14px;margin:8px 0}
+.lfx .lfx-b{font-size:1.7rem;line-height:1;width:58px;height:58px;padding:0;margin:0;border:3px solid var(--teal);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer;transition:transform .2s,background .2s}
+.lfx .lfx-b:hover:not(:disabled){transform:scale(1.12);background:var(--grid)}
+.lfx .lfx-b:disabled{cursor:default;opacity:.4}
+.lfx .lfx-b.on{opacity:1;background:var(--teal)}
+.lfx-t{font-weight:700;color:var(--ink2)}
+.lfx-l{display:inline-block;margin-top:8px;font-weight:800;color:#042a26;background:var(--teal);border-radius:999px;padding:2px 18px;text-decoration:none}
+.lfx-l:focus-visible,.lfx .lfx-b:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.lfx .lfx-b{transition:none}}
+</style>
+</head>
+<body>
+    <div id="prog"><i></i></div>
+    <header class="hero"><span class="tg">Chapter 1 | Lesson 2</span><h1>Structure of Bones</h1></header>
+    <main class="lesson"><div class="stagebox"><div class="stage"><svg id="scene" viewBox="0 0 760 760" role="img" aria-label="The body and the skeleton"></svg><svg id="ov" viewBox="0 0 760 760" aria-hidden="true"></svg></div></div><div class="steps" id="steps"></div></main>
+    <section class="lfx" id="lfx" data-lesson="en-ch1-l2" aria-label="Rate this lesson">
+<div class="lfx-q">Did you like this lesson?</div>
+<div class="lfx-btns"><button type="button" class="lfx-b" data-v="up" aria-label="I liked it">👍</button><button type="button" class="lfx-b" data-v="down" aria-label="I didn't like it">👎</button></div>
+<div class="lfx-t" hidden>Thanks for your feedback! 💚</div>
+</section>
+<script>
+var LFX=document.getElementById('lfx');
+(function(){var box=LFX;if(!box)return;
+ var id=box.dataset.lesson,key='lfx-'+id,btns=box.querySelectorAll('.lfx-b'),t=box.querySelector('.lfx-t'),v=null;
+ try{v=localStorage.getItem(key)}catch(e){}
+ function paint(x){btns.forEach(function(b){b.disabled=!!x;b.classList.toggle('on',b.dataset.v==x)});t.hidden=!x}
+ paint(v);
+ btns.forEach(function(b){b.addEventListener('click',function(){if(b.disabled)return;var vote=b.dataset.v;
+  try{localStorage.setItem(key,vote)}catch(e){}
+  paint(vote);
+  try{parent.postMessage({type:'lfx',lesson:id,vote:vote},'*')}catch(e){}})});
+})();
+</script>
+<script>
+    /* ===== drawing builders ===== */
+        function ln(x1, y1, x2, y2, w) { var a = ' x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"'; return '<line class="bo"' + a + ' stroke-width="' + (w + 3) + '"/><line class="bf"' + a + ' stroke-width="' + w + '"/>' }
+        function pth(d, w) { return '<path class="bo" fill="none" d="' + d + '" stroke-width="' + (w + 3) + '"/><path class="bf" fill="none" d="' + d + '" stroke-width="' + w + '"/>' }
+        function mir(h) { return '<g transform="translate(400,0) scale(-1,1)">' + h + '</g>' }
+        function chain(x, y, L) { var o = '', c = '', yy = y; L.forEach(function (l, i) { o += '<g class="fj" data-k="' + i + '" data-x="' + x + '" data-y="' + yy + '">' + ln(x, yy, x, yy + l, 3.4) + '<circle class="bn" cx="' + x + '" cy="' + yy + '" r="2"/>'; c += '</g>'; yy += l }); return o + c }
+        function ARM(s) {
+            var f = [[91.5, [14, 10, 8]], [97.5, [16, 11, 8]], [103.5, [15, 10, 8]], [109.5, [12, 9, 7]]].map(function (q) { return chain(q[0], 382, q[1]) }).join('') + chain(85, 362, [13, 10]);
+            return '<g id="arm' + s + '" data-n="Upper arm bone"><circle class="bn" cx="114" cy="155" r="9"/>' + ln(113, 160, 106, 246, 9) + '<circle class="bn" cx="105" cy="252" r="8"/>' +
+                '<g id="fore' + s + '" data-n="Forearm bones">' + ln(109, 258, 104, 344, 5) + ln(100, 258, 95, 344, 5) + '<circle class="bn" cx="99" cy="350" r="6"/>' +
+                '<g id="hand' + s + '" data-n="Hand bones"><path class="bn" d="M88 354 L112 354 L113 382 L87 382Z"/>' + f + '</g></g></g>'
+        }
+        function LEG(s) {
+            var mt = '', tz = '';[156, 162, 168, 174, 180].forEach(function (x) { mt += ln(x, 686, x, 704, 3.2); tz += ln(x, 704, x, 713, 3.2) });
+            var low = '<g id="low' + s + '" data-n="Lower leg bones"><path class="bn" d="M146 537 L186 537 L178 549 L174 652 L168 662 L164 662 L158 652 L154 549Z"/><path class="bn" d="M141 543 L148 543 L149 654 L145 658Z"/><g id="foot' + s + '" data-n="Foot bones"><path class="bn" d="M158 668 L178 668 L184 700 L152 700Z"/>' + mt + tz + '</g></g>';
+            return '<g id="leg' + s + '" data-n="Thigh bone">' + low + '<circle class="bn" cx="168" cy="388" r="10"/>' +
+                '<path class="bn" d="M160 394 L176 394 L174 500 C186 508 190 526 176 531 L156 531 C142 526 146 508 158 500Z"/><circle class="bn" data-n="Kneecap" cx="166" cy="514" r="8"/>' +
+                '<ellipse class="kpad" cx="166" cy="533.5" rx="24" ry="4.6"/><path class="kfr" d="M146 533 l4 -3 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6"/></g>'
+        }
+        var JS_ = [['shoulder', 'Shoulder', 114, 155, 'w'], ['elbow', 'Elbow', 105, 252, 'h'], ['wrist', 'Wrist', 99, 352, 'w'], ['fingers', 'Finger', 97, 398, 'h'], ['hip', 'Hip', 168, 388, 'w'], ['knee', 'Knee', 166, 534, 'h'], ['ankle', 'Ankle', 168, 664, 'h'], ['toes', 'Toe', 168, 708, 'h']];
+        function build() {
+            var v = '', dc = '', fr = '';
+            for (var i = 0; i < 22; i++) { var y = 124 + i * 8.8, w = i < 5 ? 14 : i < 17 ? 18 : 24; v += '<rect class="bn" x="' + (200 - w / 2) + '" y="' + y + '" width="' + w + '" height="6" rx="2"/>'; dc += '<rect x="' + (201 - w / 2) + '" y="' + (y + 6) + '" width="' + (w - 2) + '" height="2.8" rx="1.2"/>'; fr += '<line x1="' + (197 - w / 2) + '" y1="' + (y + 7.4) + '" x2="' + (203 + w / 2) + '" y2="' + (y + 7.4) + '"/>' }
+            var rb = ''; for (var i = 0; i < 7; i++) { var y = 158 + i * 16.5, w = 40 + 26 * Math.sin((i + .5) / 7 * Math.PI), d = 'M197 ' + y + ' C' + (200 - w - 12) + ' ' + (y - 6) + ' ' + (200 - w - 10) + ' ' + (y + 20) + ' 197 ' + (y + 27); rb += pth(d, 4.5) + mir(pth(d, 4.5)) }
+            var jm = ''; JS_.forEach(function (j) { [j[2], 400 - j[2]].forEach(function (x) { jm += '<circle class="jm q" data-t="' + j[4] + '" data-j="' + j[0] + '" cx="' + x + '" cy="' + j[3] + '" r="9"/>' }) });
+            var st = pth('M198 144 Q160 134 118 148', 5) + '<path class="bn" d="M134 150 L120 152 L126 204 L150 190Z"/>';
+            var skull = '<g id="skull" data-n="Skull"><ellipse class="bn" cx="200" cy="64" rx="38" ry="36"/><path class="bn" d="M168 78 C168 104 176 112 186 114 L214 114 C224 112 232 104 232 78Z"/><path class="bn" d="M176 110 L224 110 L220 128 Q200 140 180 128Z"/><path d="M182 118 H218 M190 114 V122 M200 114 V122 M210 114 V122" stroke="#9a8a63" stroke-width="1.2" fill="none"/><ellipse cx="186" cy="76" rx="8" ry="9" fill="#33505f"/><ellipse cx="214" cy="76" rx="8" ry="9" fill="#33505f"/><path d="M200 88 L195 100 L205 100Z" fill="#33505f"/></g>';
+            var pelvis = '<g data-n="Pelvis"><path class="bn" d="M200 318 C176 306 132 308 126 340 C122 366 138 392 166 398 C180 400 192 392 200 384 C208 392 220 400 234 398 C262 392 278 366 274 340 C268 308 224 306 200 318Z"/><path class="bn" d="M184 322 L216 322 L206 372 L194 372Z"/><ellipse cx="160" cy="384" rx="6" ry="9" fill="none" stroke="#c9b88f" stroke-width="2"/><ellipse cx="240" cy="384" rx="6" ry="9" fill="none" stroke="#c9b88f" stroke-width="2"/><circle cx="168" cy="388" r="13" fill="none" stroke="#c9b88f" stroke-width="2.5"/><circle cx="232" cy="388" r="13" fill="none" stroke="#c9b88f" stroke-width="2.5"/></g>';
+            var skel = '<g id="skel" clip-path="url(#sc)">' + '<g data-n="Backbone">' + v + '<g class="spad">' + dc + '</g><g class="sfr">' + fr + '</g></g>' + skull + pelvis + '<g data-n="Shoulder bones">' + st + mir(st) + '</g>' +
+                '<g id="ribs" data-n="Ribs">' + rb + '<rect class="bn" x="195" y="152" width="10" height="78" rx="4"/><path class="bn" d="M198 228 L202 228 L200 244Z"/></g>' +
+                ARM('L') + mir(ARM('R')) + LEG('L') + mir(LEG('R')) + '</g>';
+            var lung = '<path d="M192 166 C168 160 142 190 146 242 C148 266 182 268 192 254Z" fill="#a7d9ef" stroke="#5aa3c8" stroke-width="2"/>';
+            var orgs = '<g id="brain" class="org"><path d="M200 36 C226 32 240 50 236 68 C232 82 214 88 200 84 C186 88 168 82 164 68 C160 50 174 32 200 36Z" fill="#f2a1b5" stroke="#c9667f" stroke-width="2"/><path d="M200 38 V82 M182 50 Q190 58 182 68 M218 50 Q210 58 218 68" fill="none" stroke="#c9667f" stroke-width="1.8"/></g><g id="lungs" class="org">' + lung + mir(lung) + '<path d="M214 214 C202 196 176 212 214 250 C250 212 226 196 214 214Z" fill="#e8584f" stroke="#a82d26" stroke-width="2"/></g>';
+            var ch = build_child();
+            return { fig: '<g id="fig">' + ch + orgs + skel + '<g id="jm">' + jm + '</g><g id="rings"></g><g id="ind"></g></g>' };
+        }
+        function build_child() {
+            function lg() { return '<path d="M166 340 L165 520" stroke="#2d527e" stroke-width="78" stroke-linecap="round"/><path d="M165 520 L168 672" stroke="#2d527e" stroke-width="64" stroke-linecap="round"/><path d="M166 340 L165 520" stroke="#3e6fa8" stroke-width="74" stroke-linecap="round"/><path d="M165 520 L168 672" stroke="#3e6fa8" stroke-width="60" stroke-linecap="round"/><path d="M146 680 L190 680 L198 708 Q202 724 184 726 L142 726 Q136 712 146 680Z" fill="#fff" stroke="#9fb4c8" stroke-width="2"/><path d="M144 718 L196 718 L196 726 L144 726Z" fill="#17b8a6"/><path d="M160 688 L178 692 M158 696 L180 700" stroke="#17b8a6" stroke-width="2.5"/>' }
+            function ar() { return '<path d="M106 226 L99 350" stroke="#e0b48c" stroke-width="28" stroke-linecap="round"/><circle cx="97" cy="374" r="15" fill="#f4cfae"/><path d="M106 228 L99 350" stroke="#f4cfae" stroke-width="24" stroke-linecap="round"/>' }
+            function sl() { return '<path d="M116 146 L106 234" stroke="#c9423a" stroke-width="42" stroke-linecap="round"/><path d="M116 146 L106 234" stroke="#ff7a6b" stroke-width="38" stroke-linecap="round"/>' }
+            return '<g id="child">' + lg() + mir(lg()) + ar() + mir(ar()) +
+                '<path d="M114 128 C150 112 250 112 286 128 L298 176 L270 338 L130 338 L102 176Z" fill="#ff7a6b" stroke="#c9423a" stroke-width="3"/>' + sl() + mir(sl()) +
+                '<path d="M130 330 H270 V346 H130Z" fill="#5a3d2b"/><rect x="190" y="330" width="20" height="16" rx="3" fill="#ffc83d"/>' +
+                '<path d="M200 214 l7 15 17 2 -12 11 4 17 -16 -9 -16 9 4 -17 -12 -11 17 -2z" fill="#fff"/><path d="M170 120 Q200 138 230 120" fill="none" stroke="#c9423a" stroke-width="4"/>' +
+                '<rect x="187" y="100" width="26" height="30" fill="#f4cfae"/><g transform="translate(200 72) scale(1.2) translate(-200 -72)"><circle cx="156" cy="82" r="8" fill="#eec0a0"/><circle cx="244" cy="82" r="8" fill="#eec0a0"/><circle cx="200" cy="72" r="44" fill="#f4cfae"/>' +
+                '<path d="M154 74 C148 22 252 22 246 74 C240 54 222 46 200 46 C178 46 160 54 154 74Z" fill="#4a2f1f"/><path d="M200 46 C214 46 230 52 238 64" fill="none" stroke="#6b4630" stroke-width="3"/>' +
+                '<ellipse cx="184" cy="80" rx="4.5" ry="6" fill="#2b2b2b"/><ellipse cx="216" cy="80" rx="4.5" ry="6" fill="#2b2b2b"/><circle cx="185.6" cy="77.6" r="1.6" fill="#fff"/><circle cx="217.6" cy="77.6" r="1.6" fill="#fff"/>' +
+                '<path d="M176 68 Q184 64 192 68 M208 68 Q216 64 224 68" fill="none" stroke="#4a2f1f" stroke-width="2.5" stroke-linecap="round"/><circle cx="174" cy="94" r="7" fill="#ff9a9a" opacity=".5"/><circle cx="226" cy="94" r="7" fill="#ff9a9a" opacity=".5"/><path d="M188 98 Q200 110 212 98" fill="none" stroke="#a5533f" stroke-width="3" stroke-linecap="round"/></g></g>';
+        }
+
+        /* ===== lesson engine ===== */
+        var $ = function (s) { return document.querySelector(s) }, OX = 180, sc, ov;
+        var CAM = { full: { x: 0, y: 0, w: 760 }, skull: { x: 280, y: -20, w: 200 }, chest: { x: 230, y: 75, w: 300 }, elbow: { x: 124, y: 92, w: 320 }, knee: { x: 176, y: 358, w: 340 }, hand: { x: 193, y: 300, w: 170 }, shoulder: { x: 124, y: -16, w: 340 }, wrist: { x: 194, y: 267, w: 170 }, hip: { x: 50, y: 150, w: 560 }, ankle: { x: 263, y: 583, w: 170 }, toes: { x: 283, y: 651, w: 130 }, cartK: { x: 266, y: 448, w: 160 }, spine: { x: 250, y: 92, w: 260 } };
+        var cam = { x: 0, y: 0, w: 760 }, raf = 0, ST = {}, CUR = null, scanH = 0, pl = 0, lastU = {};
+        var PV = { elbow: [105, 252], knee: [166, 534] }, BP = { shoulder: ['arm', 114, 155], hip: ['leg', 168, 388], wrist: ['hand', 99, 352], ankle: ['foot', 168, 664] };
+        function T(id, tr) { ((CUR && CUR.side) ? [CUR.side] : ['L', 'R']).forEach(function (s) { var e = $('#' + id + s); if (e) e.setAttribute('transform', tr) }) }
+        function resetPose() { ['arm', 'leg', 'hand', 'foot', 'fore', 'low'].forEach(function (i) { ['L', 'R'].forEach(function (s) { var e = $('#' + i + s); if (e) e.setAttribute('transform', '') }) }); pCurl(0) }
+        function pCurl(c) { document.querySelectorAll('.fj').forEach(function (g) { g.setAttribute('transform', 'rotate(' + (-[62, 80, 56][+g.dataset.k] * c) + ' ' + g.dataset.x + ' ' + g.dataset.y + ')') }) }
+        function ballM(key, px, py, vx, vy, lim) {
+            if (key == 'hip') vx = Math.min(vx, .2);
+            var r = Math.hypot(vx, vy); if (r > 1) { vx /= r; vy /= r; r = 1 }
+            if (lim) { if (vy < .5) vy = .5; var mx = Math.sqrt(Math.max(0, 1 - vy * vy)); vx = Math.max(-mx, Math.min(mx, vx)); r = Math.hypot(vx, vy); if (r > 1) { vx /= r; vy /= r; r = 1 } }
+            var ux, uy, L; if (r < .14) { var u = lastU[key] || [0, 1]; ux = u[0]; uy = u[1]; L = .14 } else { ux = vx / r; uy = vy / r; L = r; lastU[key] = [ux, uy] }
+            return 'translate(' + px + ' ' + py + ') matrix(' + uy + ' ' + (-ux) + ' ' + (ux * L) + ' ' + (uy * L) + ' 0 0) translate(' + (-px) + ' ' + (-py) + ')'
+        }
+        function pBall(j, vx, vy) { var b = BP[j]; T(b[0], ballM(j, b[1], b[2], vx, vy, j == 'wrist' || j == 'ankle')) }
+        function setHinge(j, a, msg) {
+            if (j == 'elbow') T('fore', 'rotate(' + a + ' 105 252)'); else T('low', 'translate(166 534) scale(1 ' + Math.cos(a * Math.PI / 180) + ') translate(-166 -534)');
+            var s = $('#sl'); if (s) s.value = a; var t = $('#stt'); if (t) t.textContent = msg || (a < 4 ? 'Straight. Drag it and see how it moves.' : (j == 'elbow' ? 'It bends in one direction only: up towards the shoulder.' : 'The knee bends backward in one direction only, and the lower leg goes behind the thigh.'))
+        }
+        /* camera / bubbles */
+        function setCam(c, ms, cb) {
+            var f = { x: cam.x, y: cam.y, w: cam.w }, t0 = null; cancelAnimationFrame(raf); hideBub();
+            function s(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; cam = { x: f.x + (c.x - f.x) * e, y: f.y + (c.y - f.y) * e, w: f.w + (c.w - f.w) * e }; sc.setAttribute('viewBox', cam.x + ' ' + cam.y + ' ' + cam.w + ' ' + cam.w); if (k < 1) raf = requestAnimationFrame(s); else if (cb) cb() } raf = requestAnimationFrame(s)
+        }
+        function hideBub() { document.querySelectorAll('#ov g.bub').forEach(function (b) { b.style.opacity = 0 }) }
+        function bub(t1, t2, pos, tx, ty, w, slot) {
+            slot = slot || 0; w = w || 300; var h = t2 ? 88 : 60, P = { tl: [14, 14], tr: [746 - w, 14], bl: [14, 746 - h], br: [746 - w, 746 - h] }[pos] || [14, 14];
+            var sx = (tx - cam.x) / cam.w * 760, sy = (ty - cam.y) / cam.w * 760, top = P[1] + h / 2 < sy, ax = P[0] + w / 2, ay = top ? P[1] + h : P[1], d = '';
+            [[.4, 9], [.72, 6]].forEach(function (q) { d += '<circle cx="' + (ax + (sx - ax) * q[0]) + '" cy="' + (ay + (sy - ay) * q[0]) + '" r="' + q[1] + '"/>' });
+            var old = $('#bs' + slot); if (old) old.remove();
+            ov.insertAdjacentHTML('beforeend', '<g id="bs' + slot + '" class="bub"><rect x="' + P[0] + '" y="' + P[1] + '" width="' + w + '" height="' + h + '" rx="34"/>' + d + '<text class="b1" x="' + (P[0] + w / 2) + '" y="' + (P[1] + 38) + '" text-anchor="middle">' + t1 + '</text>' + (t2 ? '<text class="b2" x="' + (P[0] + w / 2) + '" y="' + (P[1] + 68) + '" text-anchor="middle">' + t2 + '</text>' : '') + '</g>');
+            var b = $('#bs' + slot); b.style.opacity = 0; requestAnimationFrame(function () { b.style.opacity = 1 })
+        }
+        function rings(l) { $('#rings').innerHTML = (l || []).map(function (r) { return '<circle class="pulse" cx="' + r[0] + '" cy="' + r[1] + '" r="' + (r[2] || 16) + '" fill="none" stroke="var(--sun)" stroke-width="4" stroke-dasharray="6 5"/>' }).join('') }
+        function P_(px, py, r, a) { a = a * Math.PI / 180; return [px - r * Math.sin(a), py + r * Math.cos(a)] }
+        function arrowArc(px, py, r, a0, a1, col, dash) {
+            var p0 = P_(px, py, r, a0), p1 = P_(px, py, r, a1), sw = a1 > a0 ? 1 : 0, tip = P_(px, py, r, a1 + (a1 > a0 ? 10 : -10)), rad = a1 * Math.PI / 180, n = [-Math.sin(rad), Math.cos(rad)], b1 = [p1[0] + n[0] * 7, p1[1] + n[1] * 7], b2 = [p1[0] - n[0] * 7, p1[1] - n[1] * 7];
+            return '<path d="M' + p0 + ' A' + r + ' ' + r + ' 0 0 ' + sw + ' ' + p1 + '" fill="none" stroke="' + col + '" stroke-width="4"' + (dash ? ' stroke-dasharray="6 5"' : '') + '/><path d="M' + tip + ' L' + b1 + ' L' + b2 + 'Z" fill="' + col + '"/>'
+        }
+        function ind(k, px, py, r) {
+            var h = '';
+            if (k == 'h') { h = arrowArc(px, py, r, 14, 105, 'var(--teal)', 0) + arrowArc(px, py, r, -14, -44, 'var(--red)', 1); var m = P_(px, py, r + 22, -30); h += '<text x="' + m[0] + '" y="' + m[1] + '" text-anchor="middle" font-size="17" font-weight="800" fill="var(--red)" style="paint-order:stroke;stroke:#fff;stroke-width:4px">Blocked</text>' }
+            else if (k == 'k') { h = '<path d="M' + (px - 60) + ' ' + (py + 112) + ' L' + (px - 60) + ' ' + (py + 40) + '" stroke="var(--teal)" stroke-width="5" stroke-linecap="round"/><path d="M' + (px - 60) + ' ' + (py + 24) + ' L' + (px - 69) + ' ' + (py + 42) + ' L' + (px - 51) + ' ' + (py + 42) + 'Z" fill="var(--teal)"/><text x="' + (px - 60) + '" y="' + (py + 134) + '" text-anchor="middle" font-size="17" font-weight="800" fill="var(--teal)" style="paint-order:stroke;stroke:#fff;stroke-width:4px">Backward only</text>' }
+            else if (k == 'w') { for (var i = 0; i < 8; i++) { var a = i * 45 * Math.PI / 180, x0 = px + Math.cos(a) * r, y0 = py + Math.sin(a) * r, x1 = px + Math.cos(a) * (r + 16), y1 = py + Math.sin(a) * (r + 16); h += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y1 + '" stroke="var(--org)" stroke-width="3.5" stroke-linecap="round"/><circle cx="' + x1 + '" cy="' + y1 + '" r="3.5" fill="var(--org)"/>' } }
+            $('#ind').innerHTML = h
+        }
+        function scan(on, cb) { var f = scanH, to = on ? 830 : 0, t0 = null; function s(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1100); scanH = f + (to - f) * k; $('#scr').setAttribute('height', scanH); var l = $('#scl'); l.setAttribute('y', scanH - 60); l.style.opacity = (k < 1 && on) ? .85 : 0; if (k < 1) requestAnimationFrame(s); else if (cb) cb() } requestAnimationFrame(s) }
+        function vis() {
+            $('#child').style.opacity = ST.x ? (ST.col ? 1 : .12) : 1; $('#skel').style.opacity = ST.col ? 0 : 1;
+            $('#fig').style.transform = ST.col ? 'scale(1.18,.5)' : 'none';
+            $('#skull').style.opacity = ST.br ? .2 : 1; $('#ribs').style.opacity = ST.ht ? .2 : ST.fd ? .1 : 1;
+            $('#brain').style.opacity = ST.br ? 1 : 0; $('#lungs').style.opacity = ST.ht ? 1 : 0;
+            $('#jm').style.display = ST.mk ? 'block' : 'none';
+            document.querySelectorAll('.jm').forEach(function (c) { c.setAttribute('class', 'jm ' + (ST.mk == 2 ? c.dataset.t : 'q')) });
+            sc.setAttribute('class', (ST.drag ? 'drag ' : '') + (ST.cr == 1 ? (ST.co ? 'kOn ' : 'kOff ') : '') + (ST.cr == 2 ? (ST.co ? 'sOn' : 'sOff') : ''))
+        }
+        function stopPlay() { if (pl) { cancelAnimationFrame(pl); pl = 0 } }
+        function play(fn) { stopPlay(); var t0 = null; function s(t) { if (!t0) t0 = t; fn((t - t0) / 1000); pl = requestAnimationFrame(s) } pl = requestAnimationFrame(s) }
+        function sp(e) { var p = sc.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; var q = p.matrixTransform(sc.getScreenCTM().inverse()); return [q.x, q.y] }
+        function dragTo(q) {
+            var D = CUR.drag; if (!D) return;
+            var pv = D.t == 'h' ? PV[D.j] : [BP[D.j][1], BP[D.j][2]], vx = q[0] - OX - pv[0], vy = q[1] - pv[1];
+            if (D.t == 'h') { var th, bad; if (D.j == 'knee') { var c = vy / 130; bad = c > 1.08; th = Math.acos(Math.max(-.574, Math.min(1, c))) * 180 / Math.PI } else { th = Math.atan2(-vx, vy) * 180 / Math.PI; bad = th < 0 && th > -100; if (th < -100) th = D.max; th = Math.max(0, Math.min(D.max, th)) } setHinge(D.j, th, bad ? 'No movement that way! This joint moves in one direction only.' : null) }
+            else pBall(D.j, vx / D.R, vy / D.R)
+        }
+        function hingeBind(j, max) { CUR.drag = { t: 'h', j: j, max: max }; var s = $('#sl'); s.oninput = function () { stopPlay(); setHinge(j, +s.value) }; $('#pp').onclick = function () { play(function (t) { setHinge(j, max * (.5 - .5 * Math.cos(t * 2))) }) }; setHinge(j, 0) }
+        function ballBind(j, R) { CUR.drag = { t: 'b', j: j, R: R }; $('#pp').onclick = function () { play(function (t) { var r = .5 + .45 * Math.abs(Math.sin(t * .45)), a = t * 1.7 + 1.5; pBall(j, Math.cos(a) * r, Math.sin(a) * r + .2) }) } }
+        /* ===== steps ===== */
+        function opts(box, arr, ans, okMsg, badMsg) { var r = box.querySelector('.res'); box.querySelectorAll('.opt').forEach(function (b, i) { b.onclick = function () { box.querySelectorAll('.opt').forEach(function (x) { x.classList.remove('good', 'bad') }); var ok = i == ans; b.classList.add(ok ? 'good' : 'bad'); r.className = 'res ' + (ok ? 'ok' : 'no'); r.textContent = ok ? okMsg : badMsg } }) }
+        var TOG = function (label, off, key, msgOn, msgOff) { return { h: '<button id="tg">' + label + '</button><div class="res md" id="tm">' + msgOff + '</div>', b: function () { var b = $('#tg'); b.onclick = function () { ST[key] = ST[key] ? 0 : 1; b.textContent = ST[key] ? off : label; b.classList.toggle('on', !!ST[key]); $('#tm').textContent = ST[key] ? msgOn : msgOff; vis() } } } };
+        var HD = '<div class="def"><b>Definition:</b> ';
+        var STEPS = [
+            {
+                t: 'Puzzle', h: 'What protects the organs in your body?', p: 'This is a normal child like you, dressed and ready for school. Inside the body there are very important organs, like the brain and the heart. Answer first, then we will take an X-ray to see what is inside.', cam: 'full', st: { x: 0 }, bub: ['A normal child', 'What’s inside?', 'tr', 200, 70, 235],
+                demo: { h: '<b>Which of these body parts protects the body’s organs?</b><button class="opt">Muscles</button><button class="opt">Fat</button><button class="opt">Bones</button><div class="res"></div>', b: function (box) { opts(box, 0, 2, 'Correct! Bones are what protect them. Press "Next" for the X-ray.', 'No. Think of the very hard part inside your body.') } }
+            },
+            {
+                t: 'Bones', h: 'The skeleton', p: 'Under the skin and muscles there are bones. All the bones together make up the skeleton. Bones are very hard and strong, but they cannot move by themselves: muscles move them.', d: HD + 'Bones: they are hard and strong structures that form the body skeleton.</div><div class="def" style="border-color:var(--sun)"><b>Take care:</b> bones cannot move easily on their own, so the body needs special locations called joints.</div>', cam: 'full', st: { x: 1 }, names: 1, bub: ['The skeleton', 'Hard, strong bones', 'tl', 200, 210, 235],
+                demo: { h: 'Try it: press any part of the skeleton to learn its name.' }
+            },
+            { t: 'Function of bones (1)', h: 'Bones support your body', p: 'Bones support the body and keep it steady and strong, like the frame that holds up a house. Try removing the skeleton and see what happens.', d: HD + '<b>Function of bones:</b> bones have a main role in: 1) supporting the body.</div>', cam: 'full', st: { x: 1 }, bub: ['Bones support', 'the body firmly', 'tr', 200, 300, 235], demo: TOG('Remove the skeleton', 'Put the skeleton back', 'col', 'Without bones, the body collapsed and cannot stand.', 'Now the body stands steady thanks to the skeleton.') },
+            { t: 'Function of bones (2)', h: 'The skull protects the brain', p: 'Bones are also like a shield that protects important organs. The skull is a hard bone that covers the brain on all sides, so the brain stays safe if you get hit.', d: HD + '<b>Function of bones:</b> 2) protecting the organs of the body, like the brain and heart.</div>', cam: 'skull', st: { x: 1 }, bub: ['The skull', 'Protects the brain', 'tl', 200, 64, 300], ring: [[200, 64, 46]], demo: TOG('Show inside the skull', 'Close the skull', 'br', 'This is the brain inside the skull. The bone protects it on all sides.', 'Press to see what is inside the skull.') },
+            { t: 'Function of bones (2)', h: 'The ribs protect the heart', p: 'The ribs together form a cage-like shape around the heart and lungs. This cage protects them from any hit.', d: HD + '<b>Function of bones:</b> 2) protecting the organs of the body, like the brain and heart.</div>', cam: 'chest', st: { x: 1 }, bub: ['The ribs', 'Protect heart & lungs', 'tl', 200, 215, 300], demo: TOG('Show inside the ribs', 'Close the ribs', 'ht', 'The heart (red) and the lungs (blue) are inside the cage-like shape, protected by the ribs.', 'Press to see what is inside the ribs.') },
+            { t: 'Joints', h: 'Joints connect bones', p: 'Bones are not stuck to each other, and they are not loose either: they are connected by joints. Joints are what let us move, because they allow bones to bend freely.', d: HD + 'Joint: it is the place (location) where two or more bones connect (meet). <b>Function of joints:</b> joints help in connecting bones to each other, and they help the body move (walking and running, bending the arms and legs).</div>', cam: 'full', st: { x: 1, mk: 1 }, names: 2, bub: ['Joints', 'Connect bones', 'tr', 114, 155, 235], demo: { h: 'Try it: press any yellow dot to learn the name of the joint.' } },
+            { t: 'Types of joints', h: 'Types of joints according to the type of movement they allow', p: 'Joints in the body differ according to the type of movement they allow, so they are divided into two types. The first type allows movement in one direction only (forward and backward, or up and down), like a door. The second type allows movement in more than one direction (forward, backward, sideways and circular movements), like a ball that can turn every way.', d: '<div class="def"><span class="chip h">A) Joints that allow movement in one direction</span> Examples: elbow joint, finger joints, knee joint, ankle joint.<br><span class="chip w">B) Joints that allow movement in more than one direction</span> Examples: shoulder joint, hip joint, wrist joint.</div>', cam: 'full', st: { x: 1, mk: 2 }, names: 3, bub: ['Teal = one way', 'Orange = more than one', 'tr', 114, 155, 235], demo: { h: 'Press any joint to see its type. (Finger, toe and ankle joints: one direction. Hip joint: more than one direction.)' } },
+            {
+                t: 'One-direction joint', h: 'The elbow joint', p: 'The elbow is like a door hinge: it moves in one direction only. The arm bends and straightens again, but it does not twist any other way. Drag the arm (or move the slider) and try.', d: HD + 'The elbow joint allows movement in one direction. It helps to bend and stretch the arm.</div>', cam: 'elbow', st: { x: 1, drag: 1 }, bub: ['Elbow', 'One direction only', 'tl', 105, 252, 300], ring: [[105, 252, 18]], i: ['h', 105, 252, 85],
+                demo: { h: '<input type="range" id="sl" min="0" max="140" value="0" aria-label="Bend the arm"><div class="res md" id="stt"></div><button id="pp">Show me the movement</button>', b: function () { hingeBind('elbow', 140) } }
+            },
+            {
+                t: 'One-direction joint', h: 'The knee joint', p: 'The knee is also like a door: it bends backward and straightens again, in one direction only. As it bends, the lower leg goes behind the thigh, so it looks shorter. Drag the leg up and down (only one leg moves).', d: HD + 'The knee joint allows movement in one direction. It helps to bend and stretch the leg, stand and sit, and walk and run.</div>', cam: 'knee', side: 'L', st: { x: 1, drag: 1 }, bub: ['Knee', 'One direction only', 'tl', 166, 534, 300], ring: [[166, 534, 20]], i: ['k', 166, 534, 0],
+                demo: { h: '<input type="range" id="sl" min="0" max="125" value="0" aria-label="Bend the knee"><div class="res md" id="stt"></div><button id="pp">Show me the movement</button>', b: function () { hingeBind('knee', 125) } }
+            },
+            {
+                t: 'One-direction joint', h: 'Finger joints', p: 'The joints of your fingers (and your toes too) bend in one direction: they close and open. Move the slider and see.', d: HD + 'Finger joints allow movement in one direction. They help to bend and stretch the fingers. There are 14 joints in the fingers of one hand.</div>', cam: 'hand', st: { x: 1 }, bub: ['Finger joints', 'One direction only', 'tl', 97, 398, 300],
+                demo: { h: '<input type="range" id="sl" min="0" max="100" value="0" aria-label="Close the fingers"><div class="res md">The fingers close and open in one direction.</div>', b: function () { $('#sl').oninput = function () { pCurl(this.value / 100) } } }
+            },
+            {
+                t: 'More-than-one-direction joint', h: 'The shoulder joint', p: 'The shoulder is shaped like a ball inside a cup, so it moves in more than one direction: forward, backward, up, and it can turn too. Drag the arm in any direction on the drawing.', d: HD + 'The shoulder joint allows movement in more than one direction. It helps to raise the arm.</div>', cam: 'shoulder', st: { x: 1, drag: 1 }, bub: ['Shoulder', 'More than one way', 'tl', 114, 155, 300], ring: [[114, 155, 18]], i: ['w', 114, 155, 20],
+                demo: { h: '<div class="res md">Drag the arm in any direction: up, to the side, or towards you.</div><button id="pp">Show me the movement</button>', b: function () { ballBind('shoulder', 130) } }
+            },
+            {
+                t: 'More-than-one-direction joint', h: 'The wrist joint', p: 'The wrist connects your hand to your arm, and it moves in more than one direction: you can turn your hand and move it up, down and sideways.', d: HD + 'The wrist joint allows movement in more than one direction. It helps to move the palm of the hand.</div>', cam: 'wrist', st: { x: 1, drag: 1 }, bub: ['Wrist', 'More than one way', 'tl', 99, 352, 300], ring: [[99, 352, 14]], i: ['w', 99, 352, 16],
+                demo: { h: '<div class="res md">Drag the hand in any direction.</div><button id="pp">Show me the movement</button>', b: function () { ballBind('wrist', 70) } }
+            },
+            {
+                t: 'More-than-one-direction joint', h: 'The hip joint', p: 'The hip is also like a ball inside a cup in the pelvic bone, so the leg moves in more than one direction: you walk, run and move it out to the side.', d: HD + 'The hip joint allows movement in more than one direction. It helps us stand and sit, and walk and run.</div>', cam: 'hip', side: 'L', st: { x: 1, drag: 1 }, bub: ['Hip', 'More than one way', 'tl', 168, 388, 300], ring: [[168, 388, 20]], i: ['w', 168, 388, 24],
+                demo: { h: '<div class="res md">Drag the leg in any direction (only one leg moves).</div><button id="pp">Show me the movement</button>', b: function () { ballBind('hip', 140) } }
+            },
+            {
+                t: 'One-direction joint', h: 'The ankle joint', p: 'The ankle connects the leg to the foot. In your book, the ankle joint is one of the joints that allow movement in one direction: it moves the foot up and down.', d: HD + 'The ankle joint allows movement in one direction. It helps to move the foot.</div>', cam: 'ankle', side: 'L', st: { x: 1 }, bub: ['Ankle', 'One direction only', 'tl', 168, 664, 300], ring: [[168, 664, 16]],
+                demo: { h: '<div class="res md">Point your own foot up and down and feel your ankle joint working.</div>' }
+            },
+            {
+                t: 'Cartilage', h: 'Cartilage: the cushion between bones', p: 'In order for bones to move easily, joints contain what is called cartilage. Cartilage is like a cushion between the ends of the bones. Try removing the cartilage.', d: HD + 'Cartilage: it is a part that acts as a cushion between the ends of bones. <b>Function of cartilage:</b> cartilages reduce rubbing (friction) of bones against each other, which protects the bones from wearing out during movement.</div>', cam: 'cartK', st: { x: 1, cr: 1, co: 1 }, bub: ['Cartilage', 'Cushion between bones', 'tl', 166, 534, 300],
+                demo: { h: '<button id="tg" class="on">Remove the cartilage</button><div class="res md" id="tm">The cartilage (blue) is between the bones and protects them from friction.</div>', b: function () { $('#tg').onclick = function () { ST.co = ST.co ? 0 : 1; this.textContent = ST.co ? 'Remove the cartilage' : 'Put the cartilage back'; $('#tm').textContent = ST.co ? 'The cartilage (blue) is between the bones and protects them from friction.' : 'Without cartilage, the bones rub against each other (red line) and wear out.'; vis() } } }
+            },
+            {
+                t: 'Cartilage', h: 'Cartilage in the backbone', p: 'The backbone is made of small bones stacked on top of each other, with cartilage between every two of them. Remove the cartilage and see what happens, then answer the question.', d: HD + 'Cartilage: it is a part that acts as a cushion between the ends of bones.</div><div class="def" style="border-color:var(--sun)"><b>Give a reason:</b> joints contain cartilage between the ends of bones.</div>', cam: 'spine', st: { x: 1, cr: 2, co: 1, fd: 1 }, bub: ['Cartilage', 'In the backbone', 'tl', 200, 230, 300],
+                demo: { h: '<button id="tg" class="on">Remove the cartilage</button><div class="res md" id="tm">The cartilage (blue) is between the bones of the backbone.</div><button id="an">Show the answer</button><div class="res" id="ans"></div>', b: function () { $('#tg').onclick = function () { ST.co = ST.co ? 0 : 1; this.textContent = ST.co ? 'Remove the cartilage' : 'Put the cartilage back'; $('#tm').textContent = ST.co ? 'The cartilage (blue) is between the bones of the backbone.' : 'Without cartilage, the bones rub against each other.'; vis() }; $('#an').onclick = function () { var a = $('#ans'); a.className = 'res md'; a.textContent = 'To reduce rubbing (friction) of bones against each other, which protects the bones from wearing out during movement.' } } }
+            },
+            { t: 'Challenge', h: 'Classify the joints', p: 'The camera will go to each joint, and you say whether it allows movement in one direction or in more than one direction.', cam: 'full', st: { x: 1 }, custom: 'classify' },
+            { t: 'Test yourself', h: 'Lesson questions', p: 'Answer these questions using what you learned. Written questions have a model answer to compare with.', cam: 'full', st: { x: 1 }, custom: 'quiz' }];
+        /* classify game */
+        function classify(box) {
+            var Q = [['elbow', 'Elbow', 'elbow', 'h'], ['shoulder', 'Shoulder', 'shoulder', 'w'], ['knee', 'Knee', 'knee', 'h'], ['wrist', 'Wrist', 'wrist', 'w'], ['fingers', 'Finger', 'hand', 'h'], ['hip', 'Hip', 'hip', 'w'], ['toes', 'Toe', 'toes', 'h'], ['ankle', 'Ankle', 'ankle', 'h']], i = 0, sco = 0;
+            function show() {
+                if (i >= Q.length) { setCam(CAM.full, 900); rings([]); box.innerHTML = '<div class="res ok">Done! Your score: ' + sco + ' of ' + Q.length + '.</div><button id="again">Start again</button>'; $('#again').onclick = function () { i = 0; sco = 0; show() }; return }
+                var q = Q[i], j = JS_.filter(function (x) { return x[0] == q[0] })[0]; setCam(CAM[q[2]], 900); rings([[j[2], j[3], 18]]);
+                box.innerHTML = '<b>' + (i + 1) + ' of ' + Q.length + ') The ' + q[1].toLowerCase() + ' joint moves in:</b><button class="opt" data-a="h">One direction</button><button class="opt" data-a="w">More than one direction</button><div class="res"></div><button id="nq" style="display:none">Next</button>';
+                box.querySelectorAll('.opt').forEach(function (b) { b.onclick = function () { if (box.dataset.d == i) return; box.dataset.d = i; var ok = b.dataset.a == q[3]; if (ok) sco++; b.classList.add(ok ? 'good' : 'bad'); var r = box.querySelector('.res'); r.className = 'res ' + (ok ? 'ok' : 'no'); r.textContent = ok ? 'Correct!' : 'The correct answer: ' + (q[3] == 'h' ? 'one direction' : 'more than one direction'); $('#nq').style.display = 'inline-block'; $('#nq').onclick = function () { i++; show() } } })
+            }
+            box.dataset.d = -1; show()
+        }
+        /* final quiz */
+        function nm(s) { return s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(the|a|an) /, '') }
+        var QZ = [
+            ['mc', 'Which of the following protects the vital organs of the body?', ['Muscles', 'Fat', 'Bones'], 2],
+            ['mc', 'One of the functions of bones is:', ['supporting the body', 'moving the body by themselves', 'storing food'], 0],
+            ['mc', 'The skull protects the:', ['heart', 'brain', 'lungs'], 1],
+            ['mc', 'The ribs protect the:', ['brain', 'heart and lungs', 'intestines'], 1],
+            ['fill', 'The place (location) where two or more bones connect (meet) is called a ___', ['joint', 'joints']],
+            ['mc', 'The function of joints is:', ['making blood', 'making muscles stronger', 'connecting bones to each other'], 2],
+            ['mc', 'The knee joint allows movement in:', ['one direction', 'more than one direction'], 0],
+            ['mc', 'The shoulder joint allows movement in:', ['one direction', 'more than one direction'], 1],
+            ['fill', 'The part that acts as a cushion between the ends of bones is called ___', ['cartilage', 'cartilages']],
+            ['open', 'What is the function of cartilage?', 'Cartilages reduce rubbing (friction) of bones against each other, which protects the bones from wearing out during movement.'],
+            ['open', 'Mention two functions of bones.', '1) Supporting the body. 2) Protecting the organs of the body like the brain and heart.'],
+            ['open', 'Classify these joints: elbow, wrist, hip, knee, ankle, shoulder, finger joints.', 'Joints that allow movement in one direction: elbow, knee, ankle and finger joints. Joints that allow movement in more than one direction: shoulder, hip and wrist joints.']];
+        function quiz(box) {
+            var h = ''; QZ.forEach(function (q, i) {
+                h += '<div class="qq" data-i="' + i + '"><b>' + (i + 1) + ') ' + (q[0] == 'fill' ? q[1].replace('___', '<input class="in">') : q[1]) + '</b>';
+                if (q[0] == 'mc') q[2].forEach(function (o, k) { h += '<button class="opt" data-k="' + k + '">' + o + '</button>' });
+                else if (q[0] == 'fill') h += '<br><button data-f="1">Check</button>'; else h += '<br><textarea rows="2" style="width:100%" placeholder="Write your answer"></textarea><button data-o="1">Show model answer</button>';
+                h += '<div class="res"></div></div>'
+            });
+            box.innerHTML = h + '<div class="res md" id="qs">Correct answers: 0</div>'; var done = {};
+            function sc_(i, ok) { if (ok) done[i] = 1; else delete done[i]; $('#qs').textContent = 'Correct answers: ' + Object.keys(done).length }
+            box.querySelectorAll('.qq').forEach(function (w) {
+                var i = +w.dataset.i, q = QZ[i], r = w.querySelector('.res');
+                w.querySelectorAll('.opt').forEach(function (b) { b.onclick = function () { w.querySelectorAll('.opt').forEach(function (x) { x.classList.remove('good', 'bad') }); var ok = +b.dataset.k == q[3]; b.classList.add(ok ? 'good' : 'bad'); r.className = 'res ' + (ok ? 'ok' : 'no'); r.textContent = ok ? 'Correct!' : 'Try again.'; sc_(i, ok) } });
+                var f = w.querySelector('[data-f]'); if (f) f.onclick = function () { var ok = q[2].some(function (a) { return nm(a) == nm(w.querySelector('input').value) }); r.className = 'res ' + (ok ? 'ok' : 'no'); r.textContent = ok ? 'Correct!' : 'Not quite. The answer: ' + q[2][0]; sc_(i, ok) };
+                var o = w.querySelector('[data-o]'); if (o) o.onclick = function () { r.className = 'res md'; r.textContent = 'Model answer: ' + q[2] }
+            })
+        }
+        function stepsHTML() { return STEPS.map(function (s, i) { return '<section class="step" id="st' + i + '" data-i="' + i + '"><span class="node"></span><div class="panel"><span class="tg">' + s.t + '</span><h2>' + s.h + '</h2><p>' + s.p + '</p>' + (s.d || '') + '<div class="demo" id="demo' + i + '"></div><div class="sn">' + (i ? '<button class="g" data-go="' + (i - 1) + '">Previous</button>' : '<span></span>') + (i < STEPS.length - 1 ? '<button data-go="' + (i + 1) + '">Next</button>' : '') + '</div></div></section>' }).join('') }
+        var cur = -1, seen = {}, ready = {};
+        function activate(i) {
+            if (i < 0 || i >= STEPS.length || i == cur) return; stopPlay(); CUR = STEPS[i]; var S = CUR, was = !!ST.x, prev = cur;
+            ST = Object.assign({ x: 1, col: 0, br: 0, ht: 0, mk: 0, cr: 0, co: 1, fd: 0, drag: 0 }, S.st); vis(); resetPose(); lastU = {};
+            if (!!ST.x !== was || (i == 1 && !scanH)) scan(!!ST.x);
+            ind('', 0, 0, 0); rings(S.ring); if (S.i) ind(S.i[0], S.i[1], S.i[2], S.i[3]);
+            STEPS.forEach(function (s2, k) { if (k != i && !s2.custom) $('#demo' + k).innerHTML = '' });
+            var box = $('#demo' + i);
+            if (S.custom == 'classify') classify(box); else if (S.custom == 'quiz') { if (!ready[i]) { quiz(box); ready[i] = 1 } } else if (S.demo) { box.innerHTML = S.demo.h; if (S.demo.b) S.demo.b(box) }
+            ov.innerHTML = '';
+            var b = S.bub; if (S.custom != 'classify') setCam(CAM[S.cam], Math.abs(i - prev) == 1 ? 1100 : 800, function () { if (b) bub(b[0], b[1], b[2], b[3] + OX, b[4], b[5]) });
+            cur = i; seen[i] = 1;
+            document.querySelectorAll('.step').forEach(function (e, k) { e.classList.toggle('on', k == i); e.classList.toggle('dn', k < i) })
+        }
+        var tick = 0;
+        function stepTarget() { var m = innerWidth <= 780, t = m ? $('.stagebox').getBoundingClientRect().bottom : 0; return t + (innerHeight - t) / 2 }
+        function scrollToStep(i) { var e = $('#st' + i); if (!e) return; var r = e.getBoundingClientRect(); scrollBy({ top: r.top + r.height / 2 - stepTarget(), behavior: 'smooth' }) }
+        function onScroll() { if (tick) return; tick = requestAnimationFrame(function () { tick = 0; var t = stepTarget(), best = 0, bd = 1e9; document.querySelectorAll('.step').forEach(function (e, k) { var r = e.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - t); if (d < bd) { bd = d; best = k } }); activate(best); var h = document.documentElement; $('#prog i').style.width = Math.min(100, scrollY / Math.max(1, h.scrollHeight - innerHeight) * 100) + '%' }) }
+        addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
+        function init() {
+            sc = $('#scene'); ov = $('#ov'); var B = build();
+            sc.innerHTML = '<defs><clipPath id="sc"><rect id="scr" x="-60" y="-60" width="520" height="0"/></clipPath></defs><rect x="-600" y="-600" width="2000" height="2000" fill="var(--stage)"/><ellipse cx="380" cy="730" rx="150" ry="12" fill="#1f3d52" opacity=".1"/><g transform="translate(180,0)">' + B.fig + '</g><rect id="scl" x="-100" y="0" width="1000" height="6" fill="var(--teal)" opacity="0"/>';
+            $('#steps').innerHTML = stepsHTML(); $('#steps').addEventListener('click', function (e) { var g = e.target.closest('[data-go]'); if (g) scrollToStep(+g.dataset.go) });
+            document.addEventListener('keydown', function (e) { if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return; if (e.key == 'ArrowRight') scrollToStep(cur + 1); if (e.key == 'ArrowLeft') scrollToStep(cur - 1) });
+            var dr = 0; sc.addEventListener('pointerdown', function (e) { if (CUR && CUR.drag && ST.drag) { dr = 1; stopPlay(); sc.setPointerCapture(e.pointerId); dragTo(sp(e)) } });
+            sc.addEventListener('pointermove', function (e) { if (dr) dragTo(sp(e)) }); sc.addEventListener('pointerup', function () { dr = 0 });
+            sc.addEventListener('click', function (e) {
+                var n = CUR && CUR.names, q = sp(e); if (!n) return;
+                if (n == 1) { var t = e.target.closest('[data-n]'); if (t) bub(t.dataset.n, '', 'tr', q[0], q[1], 300, 1) }
+                else { var m = e.target.closest('.jm'); if (m) { var j = JS_.filter(function (x) { return x[0] == m.dataset.j })[0]; bub(j[1] + ' joint', n == 3 ? (j[4] == 'h' ? 'One direction' : 'More than one way') : '', (CUR.bub[2] == 'tr' ? 'tl' : 'tr'), q[0], q[1], 300, 1) } }
+            });
+            activate(0); onScroll()
+        }
+        init();
+    </script>
+</body>
+</html>

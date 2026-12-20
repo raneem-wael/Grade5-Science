@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Similarities Between Parents and Children</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#f4fbfb;--card:#fff;--ink:#12343a;--ink2:#4f7378;--line:#cfe8e8;--grid:#e3f4f4;--acc:#14b3ac;--accd:#0a7f86;--stage:#fff4e5;--sun:#ffc83d;--red:#e8584f;--ok:#1a9a55;--tint:#e0f6f5;--h1:#c7f0ee;--h2:#ffe9c4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1d20;--card:#112d31;--ink:#e3f4f4;--ink2:#9cc3c6;--line:#215056;--grid:#10272b;--acc:#2fd0c8;--accd:#6fe3dc;--stage:#2a2a22;--tint:#123f43;--h1:#123f43;--h2:#40301a;--ok:#5fd18d;--red:#ef6a5e}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.9;font-size:18px}
+.hero{background:linear-gradient(135deg,var(--h1),var(--h2));padding:8px 14px;border-bottom:4px solid var(--acc);display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.hero h1{font-size:1.35rem;margin:0;font-weight:800}
+.tg{display:inline-block;background:var(--sun);color:#3a2a00;font-weight:800;border-radius:8px;padding:0 12px;font-size:.9rem}
+.lesson{max-width:1040px;margin:0 auto;padding:14px 14px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.stagebox{position:sticky;top:10px}
+.stage{position:relative;aspect-ratio:1;border:3px solid var(--line);border-radius:22px;overflow:hidden;background:var(--stage)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+#ov{pointer-events:none}.stage svg{transition:opacity .26s ease}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px}
+.panel h2{font-size:1.45rem;font-weight:800;margin:4px 0 6px;line-height:1.5}.panel p{margin:6px 0}
+.def{background:var(--tint);border-radius:12px;padding:8px 14px;margin:10px 0;border-inline-start:5px solid var(--acc);font-size:.98rem}
+.demo{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}.demo:empty{display:none}
+button{font-family:inherit;font-size:1rem;font-weight:600;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer;margin:4px 3px}
+button:hover:not(:disabled){background:var(--tint)}button.on{background:var(--ink);color:var(--bg)}button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opt{display:block;width:100%;text-align:left;border-radius:12px;margin:5px 0}
+.good{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}.bad{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+.res{margin-top:6px;font-size:.98rem}.res.ok{color:var(--ok);font-weight:700}.res.no{color:var(--red);font-weight:700}.res.md{background:var(--tint);border-radius:10px;padding:6px 12px}
+.in{font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:0 10px;width:8.5em;background:var(--bg);color:var(--ink);margin:0 4px}
+textarea{width:100%;font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink);margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--accd)}
+.qq{border:2px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0}
+.steps{position:relative;padding-inline-start:32px}
+.steps::before{content:"";position:absolute;inset-inline-start:11px;top:30px;bottom:30px;width:4px;background:var(--line);border-radius:2px}
+.step{position:relative;min-height:74vh;display:flex;align-items:center;padding:14px 0}
+.step .node{position:absolute;inset-inline-start:-32px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--card);border:4px solid var(--line);transition:all .3s;z-index:1}
+.step.dn .node{border-color:var(--acc)}.step.on .node{background:var(--acc);border-color:var(--acc);transform:scale(1.25)}
+.step .panel{width:100%;opacity:.5;transition:opacity .4s,box-shadow .4s,border-color .4s}
+.step.on .panel{opacity:1;border-color:var(--acc);box-shadow:0 8px 0 -3px color-mix(in srgb,var(--acc) 45%,transparent)}
+.sn{display:flex;justify-content:space-between;gap:8px;margin-top:14px;border-top:2px dashed var(--line);padding-top:10px}
+.sn button{background:var(--acc);border-color:var(--acc);color:#06292b;font-weight:800;padding:4px 22px}.sn button.g{background:var(--card);color:var(--ink);border-color:var(--ink)}
+#prog{position:fixed;top:0;inset-inline:0;height:5px;z-index:40}#prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:0 3px 3px 0;transition:width .15s}
+.sum{max-width:760px;margin:0 auto 60px;padding:0 16px}
+.note{background:#fff7b8;color:#3a3200;border-radius:6px 6px 22px 6px;padding:18px 24px 22px;box-shadow:0 10px 0 -4px rgba(120,100,0,.18);transform:rotate(-1deg);border-top:14px solid #f3dc5b}
+.note h2{margin:0 0 6px;font-size:1.5rem}.note li{margin:4px 0}.note b{color:#7a2a96}
+@keyframes pl{50%{transform:scale(1.3);opacity:.4}}.pulse{animation:pl 1.4s infinite;transform-box:fill-box;transform-origin:center}
+.bub rect,.bub circle{fill:var(--card);stroke:var(--ink2);stroke-width:3}.bub text{fill:var(--ink);font-family:Cairo,sans-serif}.b1{font-size:25px;font-weight:800}.b2{font-size:21px}
+#ov .bub{transition:opacity .4s}
+@media(max-width:780px){.lesson{grid-template-columns:1fr;padding-top:6px}.stagebox{top:0;margin:0 -14px;padding:8px 14px 10px;z-index:20;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border-bottom:4px solid var(--acc);box-shadow:0 10px 16px -8px rgba(31,61,43,.35)}.stage{width:min(100%,42vh);margin:0 auto}.step{min-height:50vh}.steps{padding-inline-start:28px}.step .node{inset-inline-start:-28px;width:22px;height:22px;margin-top:-11px}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.flow{stroke-dasharray:8 9;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-34}}
+.br{animation:br 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes br{50%{transform:scale(1.14)}}
+button.on:hover:not(:disabled){background:var(--ink)}
+.hlg ellipse{animation:dsh 1.4s linear infinite}@keyframes dsh{to{stroke-dashoffset:-38}}
+@keyframes fly{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-220px);opacity:0}}
+.flyup{transform-box:fill-box;transform-origin:center;animation:fly 2.2s linear infinite}
+@keyframes dng{0%{transform:translateX(0);opacity:1}60%{transform:translateX(-140px);opacity:1}80%{transform:translateX(-120px);opacity:1}100%{transform:translateX(-120px);opacity:0}}
+.danger{transform-box:fill-box;transform-origin:center;animation:dng 2.4s ease-in infinite}
+.pulse2{transform-box:fill-box;transform-origin:center;animation:pl 1.6s ease-in-out infinite}
+.lbx{transition:opacity .35s}
+.swb{width:44px;height:44px;border-radius:50%;padding:0;border:3px solid var(--ink);margin:4px 5px}
+.cmp{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:.92rem}.cmp th,.cmp td{padding:4px 8px;border:2px solid var(--line);background:var(--card);text-align:center;line-height:1.6}.cmp th{background:var(--tint)}.cmp th.hd{background:var(--acc);color:#06292b;border-color:var(--acc);font-size:.88rem}.cmp tr.rw{cursor:pointer}.cmp tr.on td{border-color:var(--acc);background:var(--tint);font-weight:700}
+
+.lfx{margin-top:16px;padding:14px;border:2px solid var(--line);border-radius:16px;background:var(--tint);text-align:center}.lfx p{margin:0 0 8px;font-weight:800}.lfx-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.lfx-b{min-width:110px;border-color:var(--accd);background:var(--card)}.lfx-b:disabled{opacity:.55}.lfx-thanks{margin-top:8px;font-weight:800;color:var(--ok)}
+</style></head><body>
+<div id="prog"><i></i></div>
+<header class="hero"><span class="tg">Chapter 6 | Lesson 2</span><h1>Similarities Between Parents and Children</h1></header>
+<main class="lesson"><div class="stagebox"><div class="stage"><svg id="scene" viewBox="0 0 760 760" role="img" aria-label="Similarities Between Parents and Children"></svg><svg id="ov" viewBox="0 0 760 760" aria-hidden="true"></svg></div></div><div class="steps" id="steps"></div></main>
+<section class="sum"><aside class="note"><h2>Summary</h2><ul>
+<li><b>Every human life begins from a father and a mother.</b></li>
+<li>Children look like their parents in some features, because they inherit some features from the father and mother.</li>
+<li><b>Inheritance:</b> the passing of features from parents to their children.</li>
+<li><b>Inherited features:</b> the features that children inherit from their parents.</li>
+<li><b>Examples of inherited features:</b> 1- eye color. 2- hair color. 3- hair shape. 4- skin color.</li>
+<li><b>The role of parents:</b> parents do more than having children: 1- they take care of their children. 2- they protect their children until they grow up.</li>
+</ul></aside></section>
+<script>var $=function(s){return document.querySelector(s)};
+var CAM={full:{x:0,y:0,w:760}};
+function hx(c){return[parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]}
+function mix(a,b,t){a=hx(a);b=hx(b);return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
+function cl(x){return Math.max(0,Math.min(1,x))}
+function ar(n){return String(n).replace(/\d/g,function(d){return '0123456789'.charAt(d)})}
+function lp(a,b,t){return a+(b-a)*t}
+var SX=[650,515,380,245,110],SY=function(i){return 650-52*i};
+function T0(){return{zm:0,sc:'intro',pA:0,pB:0,cA:0,cB:0,chi:0,tri:0,hl:'',rl:0,ia:0,ani:0,fl:0,ar:0,gm:0,ia2:0,px:0,v:0,fv:0,fb:0,ss:0,L:{}}}
+var P=T0(),cam={x:0,y:0,w:760},CUR=null,cur=-1,raf=0,ready={};
+/* trait palettes */
+var EYE=[['Brown','#5a3a1a'],['Blue','#4a90c8'],['Green','#4a9a6a'],['Hazel','#a87a3a']];
+var HAIRC=[['Black','#2a1810'],['Brown','#6b4423'],['Blond','#d9b074'],['Red','#b84a2a']];
+var HAIRS=[['Straight',0],['Curly',1]];
+var SKIN=[['Light','#f5d1b0'],['Medium','#d9a070'],['Wheat','#b07848'],['Dark','#7a4a2a']];
+var TRAITS=[['eye color',EYE,'eye'],['hair color',HAIRC,'hair'],['hair shape',HAIRS,'hs'],['skin color',SKIN,'skin']];
+
+/* draw a stylized head/face */
+function HEAD(o){
+ var x=o.x||0,y=o.y||0,r=o.r||70,sk=o.sk||'#f0bf94',hc=o.hc||'#2a1810',ec=o.ec||'#5a3a1a',hs=o.hs||0,hl=o.hl||'',ad=o.ad||0;
+ var s='<g transform="translate('+x+' '+y+')">';
+ /* ears — drawn first so face oval covers the inner edge */
+ s+='<ellipse cx="'+(-r*.72)+'" cy="'+(r*.1)+'" rx="'+(r*.1)+'" ry="'+(r*.16)+'" fill="'+sk+'" stroke="#000" stroke-width="2"/>';
+ s+='<ellipse cx="'+(r*.72)+'" cy="'+(r*.1)+'" rx="'+(r*.1)+'" ry="'+(r*.16)+'" fill="'+sk+'" stroke="#000" stroke-width="2"/>';
+ /* face oval (bold black outline) */
+ s+='<ellipse cx="0" cy="'+(r*.02)+'" rx="'+(r*.68)+'" ry="'+(r*.88)+'" fill="'+sk+'" stroke="#000" stroke-width="2.5"/>';
+ /* hair — single cap shape covering top of head and sides, with a natural side-swept fringe */
+ if(hs==0){
+  /* straight hair cap */
+  s+='<path d="M '+(-r*.72)+' '+(r*.08)+' Q '+(-r*.95)+' '+(-r*.6)+' '+(-r*.75)+' '+(-r*.95)+' Q '+(-r*.35)+' '+(-r*1.12)+' 0 '+(-r*1.1)+' Q '+(r*.4)+' '+(-r*1.1)+' '+(r*.75)+' '+(-r*.95)+' Q '+(r*.95)+' '+(-r*.6)+' '+(r*.72)+' '+(r*.08)+' L '+(r*.65)+' '+(-r*.15)+' Q '+(r*.3)+' '+(-r*.45)+' '+(-r*.05)+' '+(-r*.25)+' Q '+(-r*.35)+' '+(-r*.1)+' '+(-r*.55)+' '+(-r*.3)+' Q '+(-r*.7)+' '+(-r*.15)+' '+(-r*.72)+' '+(r*.08)+' Z" fill="'+hc+'" stroke="#000" stroke-width="2"/>';
+  var lt2=mix(hc,'#ffffff',.35),sw2=Math.max(1.4,r*.03);
+  s+='<path d="M '+(-r*.45)+' '+(-r*.95)+' Q '+(-r*.1)+' '+(-r*.75)+' '+(r*.3)+' '+(-r*.5)+' M '+(-r*.1)+' '+(-r*1.02)+' Q '+(r*.3)+' '+(-r*.85)+' '+(r*.55)+' '+(-r*.45)+' M '+(-r*.7)+' '+(-r*.6)+' Q '+(-r*.78)+' '+(-r*.3)+' '+(-r*.7)+' '+(-r*.05)+'" fill="none" stroke="'+lt2+'" stroke-width="'+sw2+'" stroke-linecap="round" opacity=".8"/>';
+ } else {
+  /* curly hair — dark base cap + many small coils, each with a light spiral so the curls read clearly */
+  var lt=mix(hc,'#ffffff',.5),sw=Math.max(1.6,r*.035);
+  s+='<path d="M '+(-r*.8)+' '+(r*.15)+' Q '+(-r*1.08)+' '+(-r*.7)+' 0 '+(-r*1.18)+' Q '+(r*1.08)+' '+(-r*.7)+' '+(r*.8)+' '+(r*.15)+' Q '+(r*.6)+' '+(-r*.35)+' 0 '+(-r*.42)+' Q '+(-r*.6)+' '+(-r*.35)+' '+(-r*.8)+' '+(r*.15)+' Z" fill="'+hc+'" stroke="#000" stroke-width="2"/>';
+  var pts=[[-.8,.08],[-.9,-.22],[-.88,-.52],[-.72,-.8],[-.48,-1.0],[-.18,-1.1],[.14,-1.1],[.44,-1.02],[.7,-.82],[.88,-.54],[.9,-.24],[.8,.08],[-.52,-.62],[-.22,-.78],[.1,-.8],[.4,-.66],[-.58,-.34],[-.3,-.46],[0,-.5],[.3,-.46],[.56,-.34]];
+  pts.forEach(function(q){var cx=q[0]*r,cy=q[1]*r,c=r*.17;
+   s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+c+'" fill="'+hc+'" stroke="#000" stroke-width="1.6"/>';
+   s+='<path d="M '+(cx+c*.55)+' '+cy+' A '+(c*.55)+' '+(c*.55)+' 0 1 0 '+cx+' '+(cy+c*.55)+' A '+(c*.3)+' '+(c*.3)+' 0 1 0 '+(cx+c*.18)+' '+(cy-c*.12)+'" fill="none" stroke="'+lt+'" stroke-width="'+sw+'" stroke-linecap="round"/>';
+  });
+ }
+ /* eyes */
+ s+='<ellipse cx="'+(-r*.28)+'" cy="'+(r*.02)+'" rx="'+(r*.14)+'" ry="'+(r*.11)+'" fill="#fff" stroke="#000" stroke-width="1.8"/>';
+ s+='<ellipse cx="'+(r*.28)+'" cy="'+(r*.02)+'" rx="'+(r*.14)+'" ry="'+(r*.11)+'" fill="#fff" stroke="#000" stroke-width="1.8"/>';
+ s+='<circle cx="'+(-r*.28)+'" cy="'+(r*.02)+'" r="'+(r*.09)+'" fill="'+ec+'"/>';
+ s+='<circle cx="'+(r*.28)+'" cy="'+(r*.02)+'" r="'+(r*.09)+'" fill="'+ec+'"/>';
+ s+='<circle cx="'+(-r*.26)+'" cy="0" r="'+(r*.025)+'" fill="#fff"/>';
+ s+='<circle cx="'+(r*.3)+'" cy="0" r="'+(r*.025)+'" fill="#fff"/>';
+ /* brows */
+ s+='<path d="M '+(-r*.42)+' '+(-r*.2)+' Q '+(-r*.28)+' '+(-r*.28)+' '+(-r*.14)+' '+(-r*.2)+'" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>';
+ s+='<path d="M '+(r*.14)+' '+(-r*.2)+' Q '+(r*.28)+' '+(-r*.28)+' '+(r*.42)+' '+(-r*.2)+'" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>';
+ /* nose */
+ s+='<path d="M '+(-r*.04)+' '+(r*.15)+' Q '+(r*.08)+' '+(r*.33)+' 0 '+(r*.4)+'" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" opacity=".7"/>';
+ /* mustache (adult male) + mouth below */
+ if(ad==1){
+  s+='<path d="M '+(-r*.28)+' '+(r*.52)+' Q '+(-r*.16)+' '+(r*.45)+' '+(-r*.05)+' '+(r*.5)+' L '+(r*.05)+' '+(r*.5)+' Q '+(r*.16)+' '+(r*.45)+' '+(r*.28)+' '+(r*.52)+' Q '+(r*.18)+' '+(r*.6)+' '+(r*.08)+' '+(r*.58)+' L '+(-r*.08)+' '+(r*.58)+' Q '+(-r*.18)+' '+(r*.6)+' '+(-r*.28)+' '+(r*.52)+' Z" fill="'+hc+'" stroke="#000" stroke-width="1.8" stroke-linejoin="round"/>';
+  s+='<path d="M '+(-r*.14)+' '+(r*.67)+' Q 0 '+(r*.72)+' '+(r*.14)+' '+(r*.67)+'" fill="none" stroke="#a03a2a" stroke-width="2.6" stroke-linecap="round"/>';
+ } else {
+  s+='<path d="M '+(-r*.18)+' '+(r*.57)+' Q 0 '+(r*.66)+' '+(r*.18)+' '+(r*.57)+'" fill="none" stroke="#a03a2a" stroke-width="2.6" stroke-linecap="round"/>';
+ }
+ /* cheeks */
+ s+='<circle cx="'+(-r*.45)+'" cy="'+(r*.35)+'" r="'+(r*.08)+'" fill="#f08a7a" opacity=".4"/>';
+ s+='<circle cx="'+(r*.45)+'" cy="'+(r*.35)+'" r="'+(r*.08)+'" fill="#f08a7a" opacity=".4"/>';
+ /* highlight ring — drawn LAST so it sits on top of everything */
+ if(hl){
+  var H={eye:[0,r*.02,r*.72,r*.22],hair:[0,-r*.5,r*1.02,r*.7],skin:[0,r*.25,r*.82,r*.55],hs:[0,-r*.3,r*1.1,r*.95]};
+  var q=H[hl]; if(q) s+='<ellipse cx="'+q[0]+'" cy="'+q[1]+'" rx="'+q[2]+'" ry="'+q[3]+'" fill="none" stroke="#ff9a1f" stroke-width="5" stroke-dasharray="8 6"/>';
+ }
+ return s+'</g>';
+}
+
+/* small body under head (just torso + arms for a bust look) */
+function BUST(x,y,r,col,sk){col=col||'#2f6fd8';sk=sk||'#f0bf94';return '<g transform="translate('+x+' '+(y+r*.88)+')"><rect x="'+(-r*.13)+'" y="'+(-r*.08)+'" width="'+(r*.26)+'" height="'+(r*.2)+'" fill="'+sk+'"/><path d="M '+(-r*.9)+' '+(r*.85)+' Q '+(-r*.95)+' '+(r*.5)+' '+(-r*.7)+' '+(r*.3)+' Q '+(-r*.35)+' '+(r*.12)+' '+(-r*.14)+' '+(r*.1)+' L '+(r*.14)+' '+(r*.1)+' Q '+(r*.35)+' '+(r*.12)+' '+(r*.7)+' '+(r*.3)+' Q '+(r*.95)+' '+(r*.5)+' '+(r*.9)+' '+(r*.85)+' Z" fill="'+col+'" stroke="rgba(0,0,0,.2)" stroke-width="2"/><path d="M '+(-r*.14)+' '+(r*.1)+' L 0 '+(r*.35)+' L '+(r*.14)+' '+(r*.1)+'" fill="'+sk+'" stroke="rgba(0,0,0,.15)" stroke-width="1"/></g>';}
+
+/* person figure (reused from template, simplified) */
+function PS(o){
+ var a=o.a,k=o.k||2,g=o.g||'m',x=o.x||0,y=o.y||0;
+ function L(A,V){if(a<=A[0])return V[0];for(var i=1;i<A.length;i++)if(a<=A[i])return V[i-1]+(V[i]-V[i-1])*(a-A[i-1])/(A[i]-A[i-1]);return V[V.length-1]}
+ var cm=L([0,1,5,10,15,20,60,80],[52,75,110,138,166,176,174,166]);if(g=='f')cm*=.94;
+ var H=cm*k;
+ /* head is ~18% of adult height, bigger for kids */
+ var hd=H*L([0,1,5,10,15,20,80],[.26,.24,.2,.18,.17,.17,.17]);
+ var neck=H*.035;
+ /* legs ~48% of adult height, less for kids */
+ var leg=H*L([0,1,5,10,15,20,80],[.32,.36,.42,.44,.46,.48,.48]);
+ var tl=H-hd-neck-leg;              /* torso ~0.3H */
+ var tw=H*L([0,5,15,20,60,80],[.42,.3,.25,.24,.26,.26]);if(g=='f')tw*=.92;
+ var lw=tw*.34,aw=tw*.22;
+ var sk=o.sk||'#f0bf94',hc=o.hc||'#2a1810';
+ var sh=a<2?'#9fd8f2':a<12?'#e8584f':a<20?'#3fae6a':(g=='f'?'#d94f8f':'#2f6fd8');
+ var pn=g=='f'&&a>=2?sh:'#3b4a6b';
+ /* y-coords (0 = feet/ground, negative = up) */
+ var yFoot=0, yHip=-leg, yShoulder=yHip-tl, yNeckTop=yShoulder-neck, yHeadCenter=yNeckTop-hd/2;
+ var s='<g transform="translate('+x+' '+y+')">';
+ /* --- LEGS (two rects from hip down to feet) --- */
+ [-1,1].forEach(function(d){
+  s+='<rect x="'+(d*tw*.2-lw/2)+'" y="'+yHip+'" width="'+lw+'" height="'+(leg-lw*.25)+'" rx="'+(lw*.3)+'" fill="'+(a<2?sk:pn)+'" stroke="#000" stroke-width="2"/>';
+  /* shoe */
+  s+='<ellipse cx="'+(d*tw*.2+d*lw*.08)+'" cy="'+(-lw*.1)+'" rx="'+(lw*.7)+'" ry="'+(lw*.3)+'" fill="#222" stroke="#000" stroke-width="2"/>';
+ });
+ /* dress for female — a triangle over the hips */
+ if(g=='f'&&a>=2){
+  s+='<path d="M '+(-tw*.6)+' '+(yHip+leg*.1)+' L '+(-tw*.4)+' '+yHip+' L '+(tw*.4)+' '+yHip+' L '+(tw*.6)+' '+(yHip+leg*.1)+' Z" fill="'+sh+'" stroke="#000" stroke-width="2.2"/>';
+ }
+ /* baby onesie covers the legs */
+ if(a<2) s+='<rect x="'+(-tw*.55)+'" y="'+(yHip-lw*.1)+'" width="'+(tw*1.1)+'" height="'+(leg*.6)+'" rx="'+(tw*.2)+'" fill="#fff" stroke="#000" stroke-width="2"/>';
+ /* --- ARMS (hanging from shoulder down to about hip level) --- */
+ var yArmTop=yShoulder+tw*.08, armL=tl*.85;
+ [-1,1].forEach(function(d){
+  var ax=d*(tw*.5+aw*.5);
+  s+='<rect x="'+(ax-aw/2)+'" y="'+yArmTop+'" width="'+aw+'" height="'+armL+'" rx="'+(aw*.4)+'" fill="'+sh+'" stroke="#000" stroke-width="2"/>';
+  /* hand */
+  s+='<circle cx="'+ax+'" cy="'+(yArmTop+armL+aw*.3)+'" r="'+(aw*.55)+'" fill="'+sk+'" stroke="#000" stroke-width="2"/>';
+ });
+ /* --- TORSO (shoulder down to hip) with V-neck --- */
+ var vTop=yShoulder-neck*.3, vBottom=yShoulder+tw*.3;
+ s+='<path d="M '+(-tw*.55)+' '+yShoulder+' Q '+(-tw*.58)+' '+((yShoulder+yHip)/2)+' '+(-tw*.5)+' '+yHip+' L '+(tw*.5)+' '+yHip+' Q '+(tw*.58)+' '+((yShoulder+yHip)/2)+' '+(tw*.55)+' '+yShoulder+' Q '+(tw*.32)+' '+vTop+' '+(tw*.12)+' '+vTop+' L 0 '+vBottom+' L '+(-tw*.12)+' '+vTop+' Q '+(-tw*.32)+' '+vTop+' '+(-tw*.55)+' '+yShoulder+' Z" fill="'+sh+'" stroke="#000" stroke-width="2.2" stroke-linejoin="round"/>';
+ /* --- NECK (small bit visible in the V-neck) --- */
+ s+='<rect x="'+(-hd*.14)+'" y="'+yNeckTop+'" width="'+(hd*.28)+'" height="'+(neck+2)+'" fill="'+sk+'" stroke="#000" stroke-width="2"/>';
+ /* --- HEAD --- */
+ s+=HEAD({x:0,y:yHeadCenter,r:hd*.5,sk:sk,hc:hc,ec:o.ec||'#5a3a1a',hs:o.hs||0,ad:(a>=22&&a<60&&g=='m')?1:0,hl:o.hl||''});
+ return s+'</g>';
+}
+
+function pill(x,y,t,w,c){w=w||150;return '<g><rect x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="42" rx="21" fill="var(--card)" stroke="'+(c||'var(--accd)')+'" stroke-width="3"/><text x="'+x+'" y="'+(y+29)+'" text-anchor="middle" font-size="22" font-weight="800" font-family="Cairo" fill="var(--ink)">'+t+'</text></g>'}
+function BB(x,y,t,w,c){w=w||200;return '<g><rect x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="46" rx="23" fill="var(--card)" stroke="'+(c||'var(--accd)')+'" stroke-width="3.5"/><path d="M'+(x-10)+' '+(y+45)+' L'+x+' '+(y+62)+' L'+(x+12)+' '+(y+45)+'" fill="var(--card)" stroke="'+(c||'var(--accd)')+'" stroke-width="3.5"/><rect x="'+(x-14)+'" y="'+(y+42)+'" width="28" height="7" fill="var(--card)"/><text x="'+x+'" y="'+(y+31)+'" text-anchor="middle" font-size="22" font-weight="800" font-family="Cairo" fill="var(--ink)">'+t+'</text></g>'}
+function HEART(x,y,s){return '<path transform="translate('+x+' '+y+') scale('+s+')" d="M0 8 C-14 -4 -14 -18 -2 -18 C4 -18 0 -10 0 -10 C0 -10 -4 -18 2 -18 C14 -18 14 -4 0 8Z" fill="#e8584f"/>'}
+function SHIELD(x,y,s){s=s||1;return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 -40 L35 -28 L35 10 Q35 42 0 56 Q-35 42 -35 10 L-35 -28 Z" fill="#3fae6a" stroke="#1f6a3a" stroke-width="3.5"/><path d="M-14 4 L-4 18 L18 -14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>'}
+function STAR(x,y,s,c){s=s||1;c=c||'#f2c200';return '<path transform="translate('+x+' '+y+') scale('+s+')" d="M0 -18 L5 -6 L18 -4 L9 5 L12 18 L0 11 L-12 18 L-9 5 L-18 -4 L-5 -6 Z" fill="'+c+'"/>'}
+function ARROW(x1,y1,x2,y2,c){c=c||'var(--accd)';var dx=x2-x1,dy=y2-y1,L=Math.sqrt(dx*dx+dy*dy),ux=dx/L,uy=dy/L,hx=x2-ux*16,hy=y2-uy*16,px=-uy*10,py=ux*10;return '<path d="M '+x1+' '+y1+' L '+x2+' '+y2+'" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/><path d="M '+x2+' '+y2+' L '+(hx+px)+' '+(hy+py)+' L '+(hx-px)+' '+(hy-py)+' Z" fill="'+c+'"/>'}
+
+/* close-up: parent + child faces side by side, big enough to compare eyes/hair/skin */
+function CLOSE(pa,ch,mid,cap){
+ var s='';
+ [[200,360,160,pa,'Father',1],[565,380,140,ch,'Son',0]].forEach(function(q,i){
+  s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+q[2]+'" fill="var(--card)" stroke="var(--accd)" stroke-width="6"/>';
+  s+=HEAD(Object.assign({},q[3],{x:q[0],y:q[1]+q[2]*.12,r:q[2]*.62,ad:q[5]}));
+  s+=pill(q[0],q[1]+q[2]+18,q[4],130);
+  if(cap&&cap[i]) s+='<text x="'+q[0]+'" y="'+(q[1]+q[2]+96)+'" text-anchor="middle" font-size="22" font-weight="800" font-family="Cairo" fill="var(--ink)">'+cap[i]+'</text>';
+ });
+ s+='<text x="385" y="395" text-anchor="middle" font-size="64" font-weight="800" font-family="Cairo" fill="var(--accd)">'+(mid||'=')+'</text>';
+ return s;
+}
+
+/* ================ SCENES ================ */
+
+function SCN(){
+ return '<rect x="-600" y="-600" width="2000" height="2000" fill="var(--stage)"/>'+
+  '<g id="g_intro" opacity="0"><g id="in_fig"></g></g>'+
+  '<g id="g_life" opacity="0"><g id="lf_fig"></g></g>'+
+  '<g id="g_pair" opacity="0"><g id="pr_fig"></g></g>'+
+  '<g id="g_inh" opacity="0"><g id="ih_fig"></g></g>'+
+  '<g id="g_tr" opacity="0"><g id="tr_fig"></g></g>'+
+  '<g id="g_role" opacity="0"><g id="rl_fig"></g></g>'+
+  '<g id="g_grid" opacity="0"><g id="gr_fig"></g></g>'+
+  '<g id="tgt"></g>';
+}
+
+/* intro: parent + child side by side (full figures) */
+function rIntro(){
+ var s='';
+ /* ground line */
+ s+='<line x1="30" y1="700" x2="730" y2="700" stroke="var(--ink2)" stroke-width="3" opacity="'+(1-P.zm)+'"/>';
+ /* dad */
+ s+='<g opacity="'+(1-P.zm)+'">';
+ s+=PS({a:34,g:'m',k:2.1,x:260,y:700,sk:'#f5d1b0',hc:'#2a1810',ec:'#4a90c8',hs:0,hl:P.hl});
+ s+=pill(260,720,'Father',150);
+ /* son — same traits (eye color, hair) */
+ s+=PS({a:7,g:'m',k:2.1,x:540,y:700,sk:'#f5d1b0',hc:'#2a1810',ec:'#4a90c8',hs:0,hl:P.hl});
+ s+=pill(540,720,'Son',150);
+ s+='</g>';
+ if(P.zm>0){var f={sk:'#f5d1b0',hc:'#2a1810',ec:'#4a90c8',hs:0,hl:P.hl};s+='<g opacity="'+P.zm+'">'+CLOSE(f,f,'=',P.hl=='eye'?['Blue eyes','Blue eyes']:P.hl=='hair'?['Black hair','Black hair']:null)+'</g>';}
+ /* label */
+ if(P.ar) s+='<rect x="130" y="30" width="500" height="54" rx="27" fill="var(--card)" stroke="var(--accd)" stroke-width="3"/><text x="380" y="66" text-anchor="middle" font-size="24" font-weight="800" font-family="Cairo" fill="var(--accd)">Same eye color and same hair color!</text>';
+ $('#in_fig').innerHTML=s;
+}
+
+/* life: dad + mom ← baby */
+function rLife(){
+ var s='';
+ s+=PS({a:34,g:'m',k:1.8,x:170,y:600,sk:'#f5d1b0'});
+ s+=pill(170,630,'Father',130);
+ s+=PS({a:32,g:'f',k:1.8,x:590,y:600,sk:'#f5d1b0'});
+ s+=pill(590,630,'Mother',130);
+ if(P.v>0){
+  s+='<g opacity="'+P.v+'">';
+  s+=PS({a:.3,g:'m',k:1.8,x:380,y:600,sk:'#f5d1b0'});
+  s+=pill(380,630,'Child',150);
+  s+=ARROW(240,350,340,480);
+  s+=ARROW(520,350,420,480);
+  s+='<text x="380" y="220" text-anchor="middle" font-size="26" font-weight="800" font-family="Cairo" fill="var(--accd)">Every human life begins from a father and a mother</text>';
+  s+='</g>';
+ }
+ $('#lf_fig').innerHTML=s;
+}
+
+/* pair: parent + child with highlightable traits (full figures) */
+function rPair(){
+ var s='';
+ var a={sk:'#f5d1b0',hc:'#6b4423',ec:'#5a3a1a',hs:0};
+ if(P.chi==1){a={sk:'#d9a070',hc:'#2a1810',ec:'#4a9a6a',hs:1};}
+ if(P.chi==2){a={sk:'#b07848',hc:'#2a1810',ec:'#5a3a1a',hs:1};}
+ s+='<line x1="30" y1="700" x2="730" y2="700" stroke="var(--ink2)" stroke-width="3" opacity="'+(1-P.zm)+'"/>';
+ s+='<g opacity="'+(1-P.zm)+'">';
+ s+=PS({a:34,g:'m',k:2.1,x:230,y:700,sk:a.sk,hc:a.hc,ec:a.ec,hs:a.hs,hl:P.hl});
+ s+=pill(230,720,'Father',150);
+ s+=PS({a:7,g:'m',k:2.1,x:540,y:700,sk:a.sk,hc:a.hc,ec:a.ec,hs:a.hs,hl:P.hl});
+ s+=pill(540,720,'Son',150);
+ s+='</g>';
+ if(P.zm>0){var f2={sk:a.sk,hc:a.hc,ec:a.ec,hs:a.hs,hl:P.hl};s+='<g opacity="'+P.zm+'">'+CLOSE(f2,f2,'=')+'</g>';}
+ var T={eye:'Same eye color',hair:'Same hair color',skin:'Same skin color',hs:'Same hair shape'};
+ if(P.hl && T[P.hl]) s+='<rect x="130" y="30" width="500" height="54" rx="27" fill="var(--card)" stroke="var(--accd)" stroke-width="3"/><text x="380" y="66" text-anchor="middle" font-size="26" font-weight="800" font-family="Cairo" fill="var(--accd)">'+T[P.hl]+'</text>';
+ $('#pr_fig').innerHTML=s;
+}
+
+/* inh: inheritance arrows (parents above, child below, full figures) */
+function rInh(){
+ var s='';
+ var sk='#f5d1b0',hc='#6b4423',ec='#4a90c8',hs=0;
+ s+='<line x1="30" y1="360" x2="730" y2="360" stroke="var(--ink2)" stroke-width="3"/>';
+ s+='<line x1="30" y1="720" x2="730" y2="720" stroke="var(--ink2)" stroke-width="3"/>';
+ s+=PS({a:34,g:'m',k:1.3,x:170,y:360,sk:sk,hc:hc,ec:ec,hs:hs});s+=pill(170,375,'Father',120);
+ s+=PS({a:32,g:'f',k:1.3,x:590,y:360,sk:sk,hc:hc,ec:ec,hs:hs});s+=pill(590,375,'Mother',120);
+ s+='<g opacity="'+P.ani+'">';
+ s+=PS({a:5,g:'m',k:1.3,x:380,y:720,sk:sk,hc:hc,ec:ec,hs:hs});s+=pill(380,735,'Son',130);
+ s+=ARROW(230,290,330,540);
+ s+=ARROW(530,290,430,540);
+ s+='<text x="265" y="470" text-anchor="middle" font-size="22" font-weight="800" font-family="Cairo" fill="var(--accd)">Features</text>';
+ s+='<text x="500" y="470" text-anchor="middle" font-size="22" font-weight="800" font-family="Cairo" fill="var(--accd)">Features</text>';
+ s+='</g>';
+ if(P.ar) s+='<rect x="100" y="30" width="560" height="54" rx="27" fill="var(--card)" stroke="var(--accd)" stroke-width="3"/><text x="380" y="66" text-anchor="middle" font-size="22" font-weight="800" font-family="Cairo" fill="var(--ink)">Passing of features from parents to children = inheritance</text>';
+ $('#ih_fig').innerHTML=s;
+}
+
+/* tr: trait interactive — pick parent's trait, child inherits (full figures) */
+function rTr(){
+ var s='';
+ var ti=P.tri,v=P.pA,pal=TRAITS[ti][1],hl=TRAITS[ti][2];
+ var sk='#f5d1b0',hc='#2a1810',ec='#5a3a1a',hs=0;
+ if(ti==0){ec=pal[v][1];}
+ if(ti==1){hc=pal[v][1];}
+ if(ti==2){hs=pal[v][1];}
+ if(ti==3){sk=pal[v][1];}
+ s+='<line x1="30" y1="700" x2="730" y2="700" stroke="var(--ink2)" stroke-width="3" opacity="'+(1-P.zm)+'"/>';
+ s+='<g opacity="'+(1-P.zm)+'">';
+ s+=PS({a:34,g:'m',k:2.1,x:230,y:700,sk:sk,hc:hc,ec:ec,hs:hs,hl:P.ani?hl:''});s+=pill(230,720,'Father',150);
+ var csk='#f5d1b0',chc='#2a1810',cec='#5a3a1a',chs=0;
+ if(P.ani){if(ti==0)cec=pal[v][1];if(ti==1)chc=pal[v][1];if(ti==2)chs=pal[v][1];if(ti==3)csk=pal[v][1];}
+ s+=PS({a:7,g:'m',k:2.1,x:540,y:700,sk:csk,hc:chc,ec:cec,hs:chs,hl:P.ani?hl:''});s+=pill(540,720,'Son',150);
+ if(P.ani) s+=ARROW(310,280,460,320);
+ s+='</g>';
+ if(P.zm>0){
+  var cn=function(isP){var vv=isP||P.ani?pal[v][0]:'?';return vv};
+  s+='<g opacity="'+P.zm+'">'+CLOSE({sk:sk,hc:hc,ec:ec,hs:hs,hl:hl},{sk:csk,hc:chc,ec:cec,hs:chs,hl:P.ani?hl:''},P.ani?'=':'?',[TRAITS[ti][0]+': '+pal[v][0],P.ani?TRAITS[ti][0]+': '+pal[v][0]:'Not inherited yet'])+'</g>';
+ }
+ s+='<rect x="100" y="25" width="560" height="50" rx="25" fill="var(--card)" stroke="var(--accd)" stroke-width="3"/><text x="380" y="57" text-anchor="middle" font-size="22" font-weight="800" font-family="Cairo" fill="var(--ink)">'+TRAITS[ti][0]+' The father has: '+pal[v][0]+'</text>';
+ if(P.ani) s+='<rect x="140" y="88" width="480" height="46" rx="23" fill="var(--ok)" stroke="#0a6633" stroke-width="3"/><text x="380" y="118" text-anchor="middle" font-size="22" font-weight="800" font-family="Cairo" fill="#fff">The son inherited the same '+TRAITS[ti][0]+'! ✓</text>';
+ $('#tr_fig').innerHTML=s;
+}
+
+/* role: care + protect — animated */
+function rRole(){
+ var s='';
+ if(P.rl==0){
+  /* care: mother holding baby, animated hearts rising */
+  s+=PS({a:30,g:'f',k:1.9,x:240,y:620,sk:'#f5d1b0'});
+  s+=pill(240,650,'Mother',130);
+  s+=PS({a:.4,g:'m',k:2.2,x:460,y:620,sk:'#f5d1b0'});
+  s+=pill(480,650,'Child',130);
+  /* arms connecting mother to baby */
+  s+='<path d="M 300 420 Q 380 440 440 460" fill="none" stroke="#f5d1b0" stroke-width="14" stroke-linecap="round" opacity=".85"/>';
+  /* hearts rising */
+  var hs_=[[340,460,1.8,0],[380,440,1.3,.5],[420,470,1.5,1.0],[360,480,1.1,1.5]];
+  hs_.forEach(function(q){
+   s+='<g class="flyup" style="animation-delay:'+q[3]+'s"><path transform="translate('+q[0]+' '+q[1]+') scale('+q[2]+')" d="M0 8 C-14 -4 -14 -18 -2 -18 C4 -18 0 -10 0 -10 C0 -10 -4 -18 2 -18 C14 -18 14 -4 0 8Z" fill="#e8584f"/></g>';
+  });
+  s+='<rect x="130" y="40" width="500" height="54" rx="27" fill="var(--card)" stroke="var(--accd)" stroke-width="3"/><text x="380" y="76" text-anchor="middle" font-size="26" font-weight="800" font-family="Cairo" fill="var(--ink)">Taking care of children ♥</text>';
+ } else {
+  /* protect: father beside child, pulsing shield, dangers flying in from right */
+  s+=PS({a:32,g:'m',k:1.9,x:230,y:620,sk:'#f5d1b0'});
+  s+=pill(230,650,'Father',130);
+  s+=PS({a:5,g:'m',k:2.0,x:480,y:620,sk:'#f5d1b0'});
+  s+=pill(480,650,'Child',130);
+  /* father's protective arm over child */
+  s+='<path d="M 280 310 Q 400 260 520 330" fill="none" stroke="#f5d1b0" stroke-width="16" stroke-linecap="round" opacity=".85"/>';
+  /* pulsing shield in front of child */
+  s+='<g class="pulse2"><g transform="translate(480 320) scale(2.6)"><path d="M0 -40 L35 -28 L35 10 Q35 42 0 56 Q-35 42 -35 10 L-35 -28 Z" fill="#3fae6a" stroke="#1f6a3a" stroke-width="3"/><path d="M-14 4 L-4 18 L18 -14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>';
+  /* dangers flying from right, bouncing off shield */
+  var dg=[['⚡',700,200,0],['🔥',720,320,.8],['⚠️',700,430,1.6]];
+  dg.forEach(function(d){
+   s+='<g class="danger" style="animation-delay:'+d[3]+'s"><text x="'+d[1]+'" y="'+d[2]+'" text-anchor="middle" font-size="44">'+d[0]+'</text></g>';
+  });
+  s+='<rect x="130" y="40" width="500" height="54" rx="27" fill="var(--card)" stroke="var(--accd)" stroke-width="3"/><text x="380" y="76" text-anchor="middle" font-size="26" font-weight="800" font-family="Cairo" fill="var(--ink)">Protecting children 🛡️</text>';
+ }
+ $('#rl_fig').innerHTML=s;
+}
+
+/* grid: 4 trait example cards — centered 2x2 */
+function rGrid(){
+ var ex=[
+  {t:'eye color',sk:'#f5d1b0',hc:'#6b4423',ec:'#4a90c8',hs:0,n:1},
+  {t:'hair color',sk:'#f5d1b0',hc:'#b84a2a',ec:'#5a3a1a',hs:0,n:2},
+  {t:'hair shape',sk:'#d9a070',hc:'#2a1810',ec:'#5a3a1a',hs:1,n:3},
+  {t:'skin color',sk:'#7a4a2a',hc:'#2a1810',ec:'#5a3a1a',hs:0,n:4}
+ ];
+ /* header bar */
+ var s='<rect x="80" y="20" width="600" height="56" rx="28" fill="var(--acc)" stroke="var(--accd)" stroke-width="3"/><text x="380" y="58" text-anchor="middle" font-size="26" font-weight="800" font-family="Cairo" fill="#fff">Examples of inherited features</text>';
+ /* 2x2 grid: card w=280, h=290, gap=40 ← total w=600, h=620; center at (380, 420) */
+ var CW=280,CH=290,GX=40,GY=40;
+ var X0=380-CW-GX/2, Y0=100; /* top-left of first card */
+ ex.forEach(function(q,i){
+  var col=i%2,row=Math.floor(i/2);
+  var cx=X0+col*(CW+GX), cy=Y0+row*(CH+GY);
+  var mx=cx+CW/2, my=cy+CH/2;
+  var hl=P.hl&&P.tri==i;
+  /* card */
+  s+='<rect x="'+cx+'" y="'+cy+'" width="'+CW+'" height="'+CH+'" rx="22" fill="var(--card)" stroke="'+(hl?'var(--accd)':'var(--line)')+'" stroke-width="'+(hl?5:3)+'"/>';
+  /* title pill at top of card */
+  s+='<rect x="'+(mx-100)+'" y="'+(cy+16)+'" width="200" height="40" rx="20" fill="var(--acc)" stroke="var(--accd)" stroke-width="2"/><text x="'+mx+'" y="'+(cy+44)+'" text-anchor="middle" font-size="20" font-weight="800" font-family="Cairo" fill="#fff">'+ar(q.n)+' - '+q.t+'</text>';
+  /* parent + child heads — parent larger on the left, child smaller on the right */
+  s+=HEAD({x:mx-60,y:my+25,r:58,sk:q.sk,hc:q.hc,ec:q.ec,hs:q.hs,ad:1});
+  s+=HEAD({x:mx+60,y:my+45,r:44,sk:q.sk,hc:q.hc,ec:q.ec,hs:q.hs});
+  /* tiny labels under the two heads */
+  s+='<text x="'+(mx-55)+'" y="'+(cy+CH-14)+'" text-anchor="middle" font-size="16" font-weight="700" font-family="Cairo" fill="var(--ink2)">Father</text>';
+  s+='<text x="'+(mx+55)+'" y="'+(cy+CH-14)+'" text-anchor="middle" font-size="16" font-weight="700" font-family="Cairo" fill="var(--ink2)">Son</text>';
+ });
+ $('#gr_fig').innerHTML=s;
+}
+
+function render(){
+ ['intro','life','pair','inh','tr','role','grid'].forEach(function(k){var g=$('#g_'+k);g.style.opacity=P.sc==k?1:0;g.style.pointerEvents=P.sc==k?'auto':'none'});
+ if(P.sc=='intro')rIntro();else if(P.sc=='life')rLife();else if(P.sc=='pair')rPair();else if(P.sc=='inh')rInh();else if(P.sc=='tr')rTr();else if(P.sc=='role')rRole();else if(P.sc=='grid')rGrid();
+}
+
+function tw(obj,to,ms,cb){var f={},t0=null,k;for(k in to)f[k]=obj[k];function s(t){if(!t0)t0=t;var u=Math.min(1,(t-t0)/ms);for(var k in to)obj[k]=f[k]+(to[k]-f[k])*u;render();if(u<1)requestAnimationFrame(s);else if(cb)cb()}requestAnimationFrame(s)}
+
+function setCam(c,ms,cb){var f={x:cam.x,y:cam.y,w:cam.w},t0=null;cancelAnimationFrame(raf);hideBub();
+ function s(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam={x:f.x+(c.x-f.x)*e,y:f.y+(c.y-f.y)*e,w:f.w+(c.w-f.w)*e};$('#scene').setAttribute('viewBox',cam.x+' '+cam.y+' '+cam.w+' '+cam.w);if(k<1)raf=requestAnimationFrame(s);else if(cb)cb()}raf=requestAnimationFrame(s)}
+function hideBub(){document.querySelectorAll('#ov g.bub').forEach(function(b){b.style.opacity=0})}
+function bub(t1,t2,pos,tx,ty,w,slot){
+ slot=slot||0;w=w||320;var h=t2?88:60,Q={tl:[14,14],tr:[746-w,14],bl:[14,746-h],br:[746-w,746-h]}[pos]||[14,14];
+ var sx=(tx-cam.x)/cam.w*760,sy=(ty-cam.y)/cam.w*760,top=Q[1]+h/2<sy,ax=Q[0]+w/2,ay=top?Q[1]+h:Q[1],d='';
+ [[.4,9],[.72,6]].forEach(function(q){d+='<circle cx="'+(ax+(sx-ax)*q[0])+'" cy="'+(ay+(sy-ay)*q[0])+'" r="'+q[1]+'"/>'});
+ var old=$('#bs'+slot);if(old)old.remove();
+ $('#ov').insertAdjacentHTML('beforeend','<g id="bs'+slot+'" class="bub"><rect x="'+Q[0]+'" y="'+Q[1]+'" width="'+w+'" height="'+h+'" rx="34"/>'+d+'<text class="b1" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+38)+'" text-anchor="middle">'+t1+'</text>'+(t2?'<text class="b2" x="'+(Q[0]+w/2)+'" y="'+(Q[1]+68)+'" text-anchor="middle">'+t2+'</text>':'')+'</g>');
+ var b=$('#bs'+slot);b.style.opacity=0;requestAnimationFrame(function(){b.style.opacity=1})}
+
+/* helpers kept from template */
+function nm(s){return s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().replace(/^(the|a|an) /,'')}
+function say(box,ok,t){var r=box.querySelector('.res');r.className='res '+(ok?'ok':'no');r.textContent=t}
+function mq(box,ans,okT,noT){box.querySelectorAll('.opt').forEach(function(b,i){b.onclick=function(){box.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=i==ans;b.classList.add(ok?'good':'bad');say(box,ok,ok?okT:(Array.isArray(noT)?noT[i]:noT))}})}
+function on(id){var e=$(id);if(e)e.disabled=false}
+function tx(id,t){var e=$(id);if(e)e.textContent=t}
+function mcq(q,opts,id){return '<div class="qq" id="'+id+'"><b>'+q+'</b>'+opts.map(function(o){return '<button class="opt">'+o+'</button>'}).join('')+'<div class="res"></div></div>'}
+
+/* ================ STEPS ================ */
+var STEPS=[
+{t:'Think',h:'Why do children look like their parents?',p:'Look at this father and son. Look at the faces, the eye color and the hair color... aren’t they alike? Why? Tap and see.',cam:'full',st:{sc:'intro'},
+ demo:{h:'<button id="hl1">Show me the same eye color</button><button id="hl2">Show me the same hair color</button><button id="hl0">Back to the full picture</button>'+mcq('Children look like their parents in some features because they:',['inherit these features from their parents','learn them over time'],'mqf'),b:function(b){
+  $('#hl1').onclick=function(){P.hl='eye';P.ar=1;tw(P,{zm:1},600)};
+  $('#hl2').onclick=function(){P.hl='hair';P.ar=1;tw(P,{zm:1},600)};
+  $('#hl0').onclick=function(){P.hl='';P.ar=0;tw(P,{zm:0},600)};
+  mq(b.querySelector('#mqf'),0,'Correct! Children inherit these features from their parents. We will learn what "inheritance" means step by step.','No, features like eye color are not learned over time; they pass from parents to children by inheritance.')}}},
+{t:'Life continues, and the role of parents',h:'Where does a human life begin?',p:'How did each of us come into the world? Tap the button.',d:'<div class="def">Every human life begins from a <b>father</b> and a <b>mother</b>.</div>',cam:'full',st:{sc:'life'},
+ demo:{h:'<button id="lv">See how life begins ▶</button>'+mcq('Every human life begins from:',['a father and a mother','the school','friends'],'mql'),b:function(b){
+  $('#lv').onclick=function(){tw(P,{v:1},1600)};
+  mq(b.querySelector('#mql'),0,'Correct!','No, every human life begins from a father and a mother.')}}},
+{t:'Similarities Between Parents and Children',h:'Children look like their parents',p:'Try different families and see the similarities. Tap each feature to see where they are alike.',d:'<div class="def">Children look like their parents in some features, because <b>they inherit some features from the father and mother</b>.</div>',cam:'full',st:{sc:'pair',chi:0},
+ demo:{h:'<b>Choose a family:</b> <button class="fm" data-i="0">Family 1</button><button class="fm on" data-i="0">●</button><button class="fm" data-i="1">Family 2</button><button class="fm" data-i="2">Family 3</button><br><b>Show me the similarity in:</b> <button class="pt" data-h="eye">Eyes</button><button class="pt" data-h="hair">Hair</button><button class="pt" data-h="hs">hair shape</button><button class="pt" data-h="skin">Skin</button><button id="pc">Back to the full picture</button><div class="res md" id="pm">Tap any button.</div>',b:function(b){
+  b.querySelectorAll('.fm').forEach(function(x){x.onclick=function(){P.chi=+x.dataset.i;render();tx('#pm','This is another family. Notice that the father and son have the same features.')}});
+  b.querySelectorAll('.pt').forEach(function(x){x.onclick=function(){P.hl=x.dataset.h;tw(P,{zm:1},600);var N={eye:'eye color',hair:'hair color',hs:'hair shape',skin:'skin color'};tx('#pm','The father and son have the same '+N[P.hl]+' . The son inherited this feature from his father.')}});
+  $('#pc').onclick=function(){P.hl='';tw(P,{zm:0},600);tx('#pm','Back to the full picture.')}}}},
+{t:'Inheritance',h:'What is inheritance?',p:'Features pass from the father and mother to the child. Tap and watch the features pass.',d:'<div class="def"><b>Inheritance:</b> the passing of features from parents to their children.</div>',cam:'full',st:{sc:'inh'},
+ demo:{h:'<button id="ih1">Watch the features pass ▶</button>'+mcq('What is meant by inheritance?',['the passing of features from parents to children','children moving to a new school','learning a new skill'],'mqh'),b:function(b){
+  $('#ih1').onclick=function(){P.ani=0;P.ar=0;tw(P,{ani:1},1200,function(){P.ar=1;render()})};
+  mq(b.querySelector('#mqh'),0,'Correct! Inheritance = the passing of features from parents to children.','No, inheritance means the passing of features from parents to children.')}}},
+{t:'Inherited features',h:'Inherited features',p:'The features children get from their parents have a name: inherited features.',d:'<div class="def"><b>Inherited features:</b> the features that children inherit from their parents.</div><div class="def"><b>Inherited features:</b> the features that children inherit from their parents.</div>',cam:'full',st:{sc:'inh',ani:1,ar:1},
+ demo:{h:mcq('The features that children inherit from their parents are called:',['Inherited features','learned features','school features'],'mqsw'),b:function(b){mq(b.querySelector('#mqsw'),0,'Correct!','No, they are called inherited features because children inherit them.')}}},
+{t:'Examples of inherited features',h:'Examples around us',p:'From the book: 4 clear examples of features that pass from parents to children. Tap each example.',d:'<div class="def"><b>Examples of inherited features:</b> 1- eye color. 2- hair color. 3- hair shape. 4- skin color.</div>',cam:'full',st:{sc:'grid'},
+ demo:{h:'<button class="ex" data-i="0">1 Eye color</button><button class="ex" data-i="1">2 Hair color</button><button class="ex" data-i="2">3 Hair shape</button><button class="ex" data-i="3">4 Skin color</button><div class="res md" id="xm">Tap an example.</div>'+mcq('Which of the following is not an inherited feature?',['learning a new language','eye color','skin color'],'mqex'),b:function(b){
+  var M=['Eye color: the child inherits an eye color like one of the parents (for example blue, like the father).','Hair color: the child inherits a hair color like one of the parents (for example red).','Hair shape: straight or curly? This feature also passes by inheritance.','Skin color: light, medium or dark. This also passes by inheritance.'];
+  b.querySelectorAll('.ex').forEach(function(x){x.onclick=function(){P.tri=+x.dataset.i;P.hl=TRAITS[P.tri][2];render();tx('#xm',M[P.tri])}});
+  mq(b.querySelector('#mqex'),0,'Correct! We learn a new language; we don’t inherit it. But eye, hair and skin color are inherited features.','No, this is an example of inherited features. Learning a new language is something we learn.')}}},
+{t:'Examples of inherited features',h:'Try it: what does the son inherit?',p:'Choose one of the father’s features, and see how the son inherits it.',cam:'full',st:{sc:'tr',tri:0,pA:0,ani:0,zm:1},
+ demo:{h:'<b>Feature:</b> <button class="tt on" data-i="0">eye color</button><button class="tt" data-i="1">hair color</button><button class="tt" data-i="2">hair shape</button><button class="tt" data-i="3">skin color</button><br><b>The father has:</b> <span id="opts"></span><br><button id="go">Show the son inheriting the feature ▶</button><div class="res md" id="rm">Choose a feature and the father’s value, then tap the button.</div>',b:function(b){
+  function fill(){var pal=TRAITS[P.tri][1];$('#opts').innerHTML=pal.map(function(q,i){return '<button class="vv '+(i==P.pA?'on':'')+'" data-v="'+i+'">'+q[0]+'</button>'}).join('');
+   b.querySelectorAll('.vv').forEach(function(x){x.onclick=function(){P.pA=+x.dataset.v;P.ani=0;fill();render()}})}
+  b.querySelectorAll('.tt').forEach(function(x){x.onclick=function(){b.querySelectorAll('.tt').forEach(function(y){y.classList.remove('on')});x.classList.add('on');P.tri=+x.dataset.i;P.pA=0;P.ani=0;fill();render()}});
+  $('#go').onclick=function(){P.ani=1;render();tx('#rm','The son inherited '+TRAITS[P.tri][0]+' from his father: '+TRAITS[P.tri][1][P.pA][0]+'. This is an example of inherited features.')};
+  fill();render()}}},
+{t:'The role of parents',h:'Parents do more than having children',p:'The role of parents is not only having children. Tap the buttons and see.',d:'<div class="def">Parents do more than having children. They have a great role:<br>1- <b>they take care of their children.</b><br>2- <b>they protect their children</b> until they grow up.</div>',cam:'full',st:{sc:'role',rl:0},
+ demo:{h:'<button class="ro on" data-r="0"> Care ❤️</button><button class="ro" data-r="1"> Protection 🛡️</button><div class="res md" id="rom">1- Care: the mother and father take care of their child from the moment he is born.</div>'+mcq('Parents have a great role, which is:',['taking care of their children and protecting them until they grow up','teaching them to play only','choosing their clothes only'],'mqro'),b:function(b){
+  b.querySelectorAll('.ro').forEach(function(x){x.onclick=function(){b.querySelectorAll('.ro').forEach(function(y){y.classList.remove('on')});x.classList.add('on');P.rl=+x.dataset.r;P.ia=1;render();tx('#rom',P.rl==0?'1- Care: the mother and father take care of their child from the moment he is born.':'2- Protection: the father and mother protect their child until he grows up.')}});
+  mq(b.querySelector('#mqro'),0,'Correct! The role of parents: care and protection.','No, the main role of parents is taking care of their children and protecting them.')}}},
+{t:'Practice',h:'Inherited feature or not?',p:'For each sentence decide: is it an inherited feature (passes from parents) or a learned one?',cam:'full',st:{sc:'grid'},
+ demo:{h:'<div class="res md" id="cq" style="font-size:1.05rem;font-weight:700"></div><button id="y1">Inherited</button><button id="y2">Learned (not inherited)</button><div class="res md" id="rr">Decide for each sentence.</div>',b:function(){
+  var it=[['eye color',1,'Correct! Eye color passes from parents by inheritance.'],['The language we speak',0,'Correct! We learn the language; we don’t inherit it.'],['hair color',1,'Correct! It is an inherited feature.'],['Riding a bike',0,'Correct! It is a skill we learn.'],['Hair shape (straight / curly)',1,'Correct! It passes from parents by inheritance.'],['skin color',1,'Correct! It is an inherited feature.'],['Reading and writing',0,'Correct! We learn them at school.']];
+  var i=0,sc=0;function show(){tx('#cq',i<it.length?it[i][0]:'Finished! Your score: '+ar(sc)+' of '+ar(it.length)+'.')}function ans(v){if(i>=it.length)return;var ok=it[i][1]==v;if(ok)sc++;tx('#rr',(ok?'': 'No! ')+it[i][2]);i++;show()}show();$('#y1').onclick=function(){ans(1)};$('#y2').onclick=function(){ans(0)}}}},
+{t:'Practice',h:'Check your understanding',p:'Answer these questions.',cam:'full',st:{sc:'pair',chi:0},
+ demo:{h:mcq('Children look like their parents in some features because they:',['inherit these features from their parents','choose them','buy them'],'t1')+mcq('Similarities between parents and children happen because of:',['some features passing from parents to children','the place they live in','the type of clothes'],'t2')+mcq('Which of these is not the role of parents?',['choosing the child’s clothes only','taking care of their children','protecting their children'],'t3'),b:function(b){mq(b.querySelector('#t1'),0,'Correct!','No, the right answer: they inherit them from their parents.');mq(b.querySelector('#t2'),0,'Correct!','No, the similarity is because features pass from parents.');mq(b.querySelector('#t3'),0,'Correct! The role of parents is bigger: care and protection.','No, the main role of parents is care and protection.')}}}];
+
+var QZ=[
+['mc','Children look like their parents in some features because they:',['inherit these features from their parents','learn them over time','choose them'],0],
+['mc','Every human life begins from:',['a father and a mother','the school','friends'],0],
+['mc','The passing of features from parents to children is called:',['Inheritance','learning','growth'],0],
+['mc','The features that children inherit from their parents are called:',['Inherited features','learned features','school features'],0],
+['fill','Examples of inherited features: eye color, hair color, hair shape and ___ color.',['skin']],
+['mc','Which of the following is not an inherited feature?',['learning a new language','eye color','hair shape'],0],
+['mc','Parents have a great role, which is:',['taking care of children and protecting them','having children only','buying gifts only'],0],
+['open','Give four examples of inherited features.','1- Eye color. 2- Hair color. 3- Hair shape. 4- Skin color.'],
+['open','What is meant by inherited features?','They are the features that children inherit from their parents.'],
+['open','What is the role of parents towards their children?','Parents do more than having children: 1- they take care of their children. 2- they protect their children until they grow up.']];
+
+STEPS.push({t:'Test yourself',h:'Lesson questions',p:'Answer these questions. Written questions have a model answer.',cam:'full',st:{sc:'pair',chi:0},custom:'quiz'});
+$('#scene').addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('[data-h]');if(h&&CUR&&CUR.onHot)CUR.onHot(h.dataset.h)});
+function quiz(box){var h='';QZ.forEach(function(q,i){h+='<div class="qq" data-i="'+i+'"><b>'+ar(i+1)+') '+(q[0]=='fill'?q[1].replace('___','<input class="in">'):q[1])+'</b>';if(q[0]=='mc')q[2].forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+o+'</button>'});else if(q[0]=='fill')h+='<br><button data-f="1">Check</button>';else h+='<textarea rows="2" placeholder="Write your answer"></textarea><button data-o="1">Show the model answer</button>';h+='<div class="res"></div></div>'});
+ box.innerHTML=h+'<div class="res md" id="qs">Correct answers: 0</div>';var done={};function upd(i,ok){if(ok)done[i]=1;else delete done[i];$('#qs').textContent='Correct answers: '+ar(Object.keys(done).length)}
+ box.querySelectorAll('.qq').forEach(function(w){var i=+w.dataset.i,q=QZ[i],r=w.querySelector('.res');
+  w.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){w.querySelectorAll('.opt').forEach(function(x){x.classList.remove('good','bad')});var ok=+b.dataset.k==q[3];b.classList.add(ok?'good':'bad');r.className='res '+(ok?'ok':'no');r.textContent=ok?'Correct!':'Try again.';upd(i,ok)}});
+  var f=w.querySelector('[data-f]');if(f)f.onclick=function(){var ok=q[2].some(function(a){return nm(a)==nm(w.querySelector('input').value)});r.className='res '+(ok?'ok':'no');r.textContent=ok?'Correct!':'Not quite. The answer: '+q[2][0];upd(i,ok)};
+  var o=w.querySelector('[data-o]');if(o)o.onclick=function(){r.className='res md';r.textContent='Model answer: '+q[2]}})}
+/* ---------- scroll engine ---------- */
+function stepsHTML(){return STEPS.map(function(s,i){return '<section class="step" id="st'+i+'" data-i="'+i+'"><span class="node"></span><div class="panel"><span class="tg">'+s.t+'</span><h2>'+s.h+'</h2><p>'+s.p+'</p>'+(s.d||'')+'<div class="demo" id="demo'+i+'"></div><div class="sn">'+(i?'<button class="g" data-go="'+(i-1)+'">Previous</button>':'<span></span>')+(i<STEPS.length-1?'<button data-go="'+(i+1)+'">Next</button>':'')+'</div>'+(i===STEPS.length-1?'<section class="lfx" id="lfx" data-lesson="en-ch6-l2"><p>Did you like this lesson?</p><div class="lfx-actions"><button class="lfx-b" data-vote="up">👍</button><button class="lfx-b" data-vote="down">👎</button></div><div class="lfx-thanks" aria-live="polite"></div></section>':'')+'</div></section>'}).join('')}
+var FV=0;
+function activate(i){
+ if(i<0||i>=STEPS.length||i==cur)return;var S=STEPS[i],first=cur<0,my=++FV;CUR=S;window.__tg=null;
+ function swap(){P=Object.assign(T0(),JSON.parse(JSON.stringify(S.st)));render();$('#ov').innerHTML='';$('#tgt').innerHTML='';if(window.__tg){window.__tg();window.__tg=null}var b=S.bub;setCam(CAM[S.cam],500,function(){if(b)bub(b[0],b[1],b[2],b[3],b[4],b[5])})}
+ STEPS.forEach(function(s2,k){if(k!=i&&!s2.custom)$('#demo'+k).innerHTML=''});
+ var box=$('#demo'+i);if(S.custom=='quiz'){if(!ready[i]){quiz(box);ready[i]=1}}else if(S.demo){box.innerHTML=S.demo.h;if(S.demo.b)S.demo.b(box)}
+ var sv=[$('#scene'),$('#ov')];
+ if(first||matchMedia('(prefers-reduced-motion:reduce)').matches)swap();
+ else{sv.forEach(function(e){e.style.opacity=0});setTimeout(function(){if(my!=FV)return;swap();sv.forEach(function(e){e.style.opacity=1})},260)}
+ cur=i;document.querySelectorAll('.step').forEach(function(e,k){e.classList.toggle('on',k==i);e.classList.toggle('dn',k<i)})}
+var tick=0;
+function stepTarget(){var m=innerWidth<=780,t=m?$('.stagebox').getBoundingClientRect().bottom:0;return t+(innerHeight-t)/2}
+function scrollToStep(i){var e=$('#st'+i);if(!e)return;var r=e.getBoundingClientRect();scrollBy({top:r.top+r.height/2-stepTarget(),behavior:'smooth'})}
+function onScroll(){if(tick)return;tick=requestAnimationFrame(function(){tick=0;var t=stepTarget(),best=0,bd=1e9;document.querySelectorAll('.step').forEach(function(e,k){var r=e.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-t);if(d<bd){bd=d;best=k}});activate(best);var h=document.documentElement;$('#prog i').style.width=Math.min(100,scrollY/Math.max(1,h.scrollHeight-innerHeight)*100)+'%'})}
+$('#scene').innerHTML=SCN();$('#steps').innerHTML=stepsHTML();
+$('#steps').addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g)scrollToStep(+g.dataset.go)});
+$('#scene').addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('[data-fi]');if(c&&CUR&&CUR.onCell)CUR.onCell(+c.dataset.fi)});
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key=='ArrowRight')scrollToStep(cur+1);if(e.key=='ArrowLeft')scrollToStep(cur-1)});
+activate(0);onScroll();
+/* ---------- GOAT lesson feedback ---------- */
+var FEEDBACK_ID='ch6-l2';
+var feedbackBox=document.getElementById('lfx');
+if(feedbackBox){
+ var savedVote=localStorage.getItem('lfx-'+FEEDBACK_ID);
+ if(savedVote){feedbackBox.querySelectorAll('[data-vote]').forEach(function(b){b.disabled=true});feedbackBox.querySelector('.lfx-thanks').textContent='Thanks for your feedback!'}
+ feedbackBox.addEventListener('click',function(e){var b=e.target.closest('[data-vote]');if(!b||localStorage.getItem('lfx-'+FEEDBACK_ID))return;var vote=b.dataset.vote;localStorage.setItem('lfx-'+FEEDBACK_ID,vote);feedbackBox.querySelectorAll('[data-vote]').forEach(function(x){x.disabled=true});feedbackBox.querySelector('.lfx-thanks').textContent='Thanks for your feedback!';parent.postMessage({type:'lfx',lesson:FEEDBACK_ID,vote:vote},'*')});
+}
+</script></body></html>

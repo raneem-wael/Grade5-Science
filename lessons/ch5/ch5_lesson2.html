@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>كيف نستخدم المجهر؟ | معمل العلوم</title>
+<title>كيف نستخدم المجهر؟</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>:root{--bg:#fcf8fd;--card:#fff;--ink:#3a2347;--ink2:#7a6585;--line:#e8d8f0;--grid:#f3e8f8;--acc:#c46bd9;--accd:#8a3aa8;--stage:#e9f2fb;--sun:#ffc83d;--red:#e8584f;--ok:#1a9a55;--tint:#f6eafb;--h1:#f2d9fb;--h2:#ffe9c4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 @media(prefers-color-scheme:dark){:root{--bg:#170e1f;--card:#24152e;--ink:#f3e8f8;--ink2:#c3aad0;--line:#46295a;--grid:#1f1229;--acc:#d68ae8;--accd:#e0a3f0;--stage:#1b2a3e;--tint:#33193f;--h1:#33193f;--h2:#40301a;--ok:#5fd18d;--red:#ef6a5e}}
@@ -54,15 +54,15 @@ button.on:hover:not(:disabled){background:var(--ink)}
 .swb{width:44px;height:44px;border-radius:50%;padding:0;border:3px solid var(--ink);margin:4px 5px}
 .cmp{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:.92rem}.cmp th,.cmp td{padding:4px 8px;border:2px solid var(--line);background:var(--card);text-align:center;line-height:1.6}.cmp th{background:var(--tint)}.cmp th.hd{background:var(--acc);color:#2a0f35;border-color:var(--acc);font-size:.88rem}.cmp tr.rw{cursor:pointer}.cmp tr.on td{border-color:var(--acc);background:var(--tint);font-weight:700}
 
-.lesson-feedback{margin-top:18px;padding:14px 16px;text-align:center;border:2px solid var(--line);border-radius:16px;background:var(--tint)}
-.lesson-feedback h3{margin:0 0 8px;font-size:1.15rem;color:var(--ink)}
-.feedback-actions{display:flex;justify-content:center;gap:12px}
-.feedback-actions button{font-size:1.45rem;min-width:58px;min-height:48px;border-color:var(--acc);background:var(--card)}
-.feedback-actions button:disabled{opacity:.55;cursor:default}
-.feedback-thanks{margin:8px 0 0;color:var(--ok);font-weight:800}
+.lfx{margin-top:18px;padding:14px 16px;text-align:center;border:2px solid var(--line);border-radius:16px;background:var(--tint)}
+.lfx h3{margin:0 0 8px;font-size:1.15rem;color:var(--ink)}
+.lfx-actions{display:flex;justify-content:center;gap:12px}
+.lfx-actions button{font-size:1.45rem;min-width:58px;min-height:48px;border-color:var(--acc);background:var(--card)}
+.lfx-actions button:disabled{opacity:.55;cursor:default}
+.lfx-thanks{margin:8px 0 0;color:var(--ok);font-weight:800}
 </style></head><body>
 <div id="prog"><i></i></div>
-<header class="hero"><span class="tg">وحدة جديدة | الدرس ٢</span><h1>كيف نستخدم المجهر؟</h1></header>
+<header class="hero"><span class="tg">الفصل الخامس | الدرس الثاني</span><h1>كيف نستخدم المجهر؟</h1></header>
 <main class="lesson"><div class="stagebox"><div class="stage"><svg id="scene" viewBox="0 0 760 760" role="img" aria-label="المجهر"></svg><svg id="ov" viewBox="0 0 760 760" aria-hidden="true"></svg></div></div><div class="steps" id="steps"></div></main>
 <section class="sum"><aside class="note"><h2>الملخص</h2><ul>
 <li><b>المجهر:</b> جهاز يستخدم لرؤية الأشياء الصغيرة جدًا التي يصعب رؤيتها بالعين المجردة.</li>
@@ -404,25 +404,25 @@ function quiz(box){var h='';QZ.forEach(function(q,i){h+='<div class="qq" data-i=
   var f=w.querySelector('[data-f]');if(f)f.onclick=function(){var ok=q[2].some(function(a){return nm(a)==nm(w.querySelector('input').value)});r.className='res '+(ok?'ok':'no');r.textContent=ok?'صح!':'مش مظبوط. الإجابة: '+q[2][0];upd(i,ok)};
   var o=w.querySelector('[data-o]');if(o)o.onclick=function(){r.className='res md';r.textContent='الإجابة النموذجية: '+q[2]}})}
 
- /* ---------- lesson feedback ---------- */
-var FEEDBACK_ID='lfx-ch5-lesson2-microscope';
-var FEEDBACK_KEY=FEEDBACK_ID;
+ /* ---------- GOAT lesson feedback ---------- */
+var FEEDBACK_ID='ch5-l2';
+var FEEDBACK_KEY='lfx-'+FEEDBACK_ID;
 function showFeedbackThanks(){
- var thanks=$('#feedback-thanks');
+ var thanks=$('#lfx-thanks');
  if(thanks)thanks.hidden=false;
- document.querySelectorAll('[data-lesson-vote]').forEach(function(b){b.disabled=true});
+ document.querySelectorAll('#lfx .lfx-b').forEach(function(b){b.disabled=true});
 }
 try{if(localStorage.getItem(FEEDBACK_KEY))showFeedbackThanks()}catch(e){}
 document.addEventListener('click',function(e){
- var b=e.target.closest&&e.target.closest('[data-lesson-vote]');
+ var b=e.target.closest&&e.target.closest('#lfx .lfx-b');
  if(!b||b.disabled)return;
- var vote=b.dataset.lessonVote;
+ var vote=b.dataset.vote;
  try{localStorage.setItem(FEEDBACK_KEY,vote)}catch(e){}
  showFeedbackThanks();
  try{window.parent.postMessage({type:'lfx',lesson:FEEDBACK_ID,vote:vote},'*')}catch(e){}
 });
 /* ---------- scroll engine ---------- */
-function stepsHTML(){return STEPS.map(function(s,i){return '<section class="step" id="st'+i+'" data-i="'+i+'"><span class="node"></span><div class="panel"><span class="tg">'+s.t+'</span><h2>'+s.h+'</h2><p>'+s.p+'</p>'+(s.d||'')+'<div class="demo" id="demo'+i+'"></div>'+(i===STEPS.length-1?'<section class="lesson-feedback" id="lesson-feedback"><h3>الدرس عجبك؟</h3><div class="feedback-actions"><button type="button" data-lesson-vote="up" aria-label="أعجبني">👍</button><button type="button" data-lesson-vote="down" aria-label="لم يعجبني">👎</button></div><p class="feedback-thanks" id="feedback-thanks" hidden>شكرًا على رأيك! 💚</p></section>':'')+'<div class="sn">'+(i?'<button class="g" data-go="'+(i-1)+'">السابق</button>':'<span></span>')+(i<STEPS.length-1?'<button data-go="'+(i+1)+'">التالي</button>':'')+'</div></div></section>'}).join('')}
+function stepsHTML(){return STEPS.map(function(s,i){return '<section class="step" id="st'+i+'" data-i="'+i+'"><span class="node"></span><div class="panel"><span class="tg">'+s.t+'</span><h2>'+s.h+'</h2><p>'+s.p+'</p>'+(s.d||'')+'<div class="demo" id="demo'+i+'"></div>'+(i===STEPS.length-1?'<section class="lfx" id="lfx" data-lesson="ch5-l2"><h3>الدرس عجبك؟</h3><div class="lfx-actions"><button type="button" class="lfx-b" data-vote="up" aria-label="أعجبني">👍</button><button type="button" class="lfx-b" data-vote="down" aria-label="لم يعجبني">👎</button></div><p class="lfx-thanks" id="lfx-thanks" hidden>شكرًا على رأيك! 💚</p></section>':'')+'<div class="sn">'+(i?'<button class="g" data-go="'+(i-1)+'">السابق</button>':'<span></span>')+(i<STEPS.length-1?'<button data-go="'+(i+1)+'">التالي</button>':'')+'</div></div></section>'}).join('')}
 var FV=0;
 function activate(i){
  if(i<0||i>=STEPS.length||i==cur)return;var S=STEPS[i],first=cur<0,my=++FV;CUR=S;window.__tg=null;
